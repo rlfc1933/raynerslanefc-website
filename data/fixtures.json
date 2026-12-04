@@ -409,10 +409,10 @@
       "isHome": false,
       "venue": "Silver Jubilee Park",
       "competition": "Combined Counties Prem N",
-      "status": "scheduled",
-      "us": null,
-      "them": null,
-      "scorers": "",
+      "status": "played",
+      "us": 1,
+      "them": 1,
+      "scorers": "Keiran Barnard-White 90+2'",
       "shareHeadline": "A SHORT TRIP EAST",
       "shareHeadlineAuto": "A SHORT TRIP EAST",
       "season": "2026-27",
@@ -725,5 +725,5 @@
       "competitionId": "ccl-prem-north"
     }
   ],
-  "updatedAt": "2026-11-28T17:06:06.848Z"
+  "updatedAt": "2026-12-04T21:48:07.547Z"
 }
