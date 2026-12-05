@@ -556,8 +556,13 @@ function buildFooter() {
             </div>
             <p class="footer__brand-sub">
               A community football club serving Harrow since 1933.<br>
+              Tithe Farm Sports &amp; Social Club, 151 Rayners Lane, Harrow, Middlesex HA2 0XH.<br><br>
               Operated by <strong>Rayners Lane Football Club Limited</strong> &middot; Company No. 17110511.<br>
-              Tithe Farm Sports &amp; Social Club, 151 Rayners Lane, Harrow, Middlesex HA2 0XH.
+              Private limited company registered in England and Wales.<br>
+              Company status: Active.<br>
+              Registered office: 2 Mountside, Stanmore, Middlesex, United Kingdom, HA7 2DT.<br>
+              <a href="https://find-and-update.company-information.service.gov.uk/company/17110511" style="color:var(--yellow);text-decoration:underline">Companies House record</a> &middot;
+              <a href="/about#club-legal-information" style="color:var(--yellow);text-decoration:underline">Club Legal Information</a>
             </p>
             <div class="footer__social">
               <a href="https://twitter.com/RaynersLaneFC" target="_blank" rel="noopener" aria-label="X">
@@ -626,7 +631,7 @@ function buildFooter() {
 
         <div class="footer__bottom">
           <p class="footer__legal">
-            &copy; 2026 Rayners Lane Football Club Limited (Company No. 17110511). All rights reserved.<br>
+            &copy; 2026 Rayners Lane Football Club Limited. All rights reserved.<br>
             <a href='policies.html' style='color:var(--grey);text-decoration:underline'>Privacy</a> &middot;
             <button type="button" onclick="openCookieSettings()" style="background:none;border:none;padding:0;font:inherit;color:var(--grey);text-decoration:underline;cursor:pointer">Cookie Settings</button> &middot;
             <a href='policies.html#fan-zone-terms' style='color:var(--grey);text-decoration:underline'>Fan Zone Terms</a> &middot;

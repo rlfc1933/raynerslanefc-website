@@ -14,6 +14,16 @@
 .ab-nums dt{font-family:var(--font-display);font-size:clamp(5rem,10vw,9rem);line-height:.8;color:var(--yellow);font-variant-numeric:tabular-nums}
 .ab-nums dd{margin:0;font-family:var(--font-body);font-size:15px;line-height:1.55;color:rgba(245,243,237,.86);max-width:32ch}
 
+/* Club legal information */
+.ab-legal{scroll-margin-top:var(--nav-h);color:var(--white)}
+.ab-legal .kl-h2{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1}
+.ab-legal__details{display:grid;gap:14px 28px;max-width:60rem;margin:20px 0}
+@media (min-width:640px){.ab-legal__details{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ab-legal__details > div{border-top:1px solid var(--ed-line);padding-top:10px}
+.ab-legal__details dt{font-weight:800}
+.ab-legal__details dd{margin:2px 0 0}
+.ab-legal__link{color:var(--yellow);text-decoration:underline}
+
 /* Shared splits (the .bio-split class is kept as the structural hook; Kit
    Launch sets its own proportions here) */
 #chairman .bio-split,#manager .bio-split{display:grid;grid-template-columns:1fr;gap:clamp(28px,5vw,72px);align-items:end}
