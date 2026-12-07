@@ -102,6 +102,9 @@
   ];
 
   var TOOLS = [
+    {id:'gaffer',name:"The Gaffer's Office",effect:'internal',desc:'Manager notes, reports and football work',officeRoles:['Team Manager'],roles:['Team Manager']},
+    {id:'chair-office',name:"Chairman's Office",effect:'internal',desc:'Club oversight and manager updates',officeRoles:['Chairman'],roles:['Chairman']},
+    {id:'secretary-office',name:"Secretary's Office",effect:'internal',desc:'Official football systems and manager updates',officeRoles:['Club Secretary'],roles:['Club Secretary']},
     // ── MATCH DAYS ────────────────────────────────────────────────────────
     { id: 'fixtures', name: 'Fixtures and Results', effect: 'public',
       desc: 'Update the season’s matches, kick-off times and final scores. Changes appear on the public website.',
@@ -388,7 +391,7 @@
     'Chairman': {
       title: 'Chairman',
       blurb: 'Oversight of the club, and the only person who can create a staff account.',
-      home:  ['command', 'commercial', 'clubstats', 'users', 'meetings'],
+      home:  ['chair-office', 'command', 'commercial', 'clubstats', 'users', 'meetings'],
       quick: [
         { label: 'Invite somebody to the portal', panel: 'users' },
         { label: 'See how the club is doing',     panel: 'clubstats' },
@@ -410,7 +413,7 @@
     'Club Secretary': {
       title: 'Secretary',
       blurb: 'Fixtures, officials, results and the club’s records.',
-      home:  ['command', 'compliance', 'fixtures', 'meetings', 'records'],
+      home:  ['secretary-office', 'command', 'compliance', 'fixtures', 'meetings', 'records'],
       quick: [
         { label: 'Check the next fixture',   panel: 'fixtures' },
         { label: 'Add the match officials',  panel: 'committee' },
@@ -432,7 +435,7 @@
     'Team Manager': {
       title: 'Team Manager',
       blurb: 'The squad and the team. Your selection is private and never reaches the website.',
-      home:  ['squad', 'players', 'fixtures', 'trialists', 'coaching'],
+      home:  ['gaffer', 'squad', 'players', 'fixtures', 'trialists', 'coaching'],
       quick: [
         { label: 'Update the squad',       panel: 'squad' },
         { label: 'Check the next fixture', panel: 'fixtures' },
@@ -668,6 +671,7 @@
    */
   function canSee(tool, role, isChairman) {
     if (!tool) return false;
+    if (tool.officeRoles) return tool.officeRoles.indexOf(profileKey(role))>-1;
     // `chairman: true` means administrative-only. The System Maintainer is an
     // administrative role too — gating on the flag alone would hide the
     // developer tools from the person whose job they are.
