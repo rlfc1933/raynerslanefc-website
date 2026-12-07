@@ -1,7 +1,9 @@
 /* Public matchday snapshot only. Never writes the Supabase roster. */
 (function(root){
   function merge(roster, review) {
-    var original = Array.isArray(roster) ? roster : [];
+    var original = Array.isArray(roster) ? roster : ((roster && roster.players) || []);
+    // A newer authorised HQ publication supersedes this dated matchday view.
+    if (roster && roster.updatedAt && review && review.asOf && String(roster.updatedAt).slice(0,10) > review.asOf) return original;
     if (!review || !Array.isArray(review.players) || !review.players.length) return [];
     var byId = Object.create(null);
     original.forEach(function(p){byId[p.id]=p;});

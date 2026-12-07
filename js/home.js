@@ -147,6 +147,6 @@
     } else { bug(null); run(null, null); nextHome(null); }
     if (window.Lane100 && $('kl-l100-count')) Lane100.load().then(function (d) { Lane100.counter($('kl-l100-count'), d); });
     getJSON('data/config.json').then(prices);
-    Promise.all([getJSON('data/squad.json'), window.LaneSquadReview.read()]).then(function(r){ squad({players:window.LaneSquadReview.merge(r[0] && r[0].players,r[1])}); });
+    Promise.all([getJSON('data/squad.json'), window.LaneSquadReview.read()]).then(function(r){ squad({players:window.LaneSquadReview.merge(r[0],r[1])}); });
   });
 })();

@@ -15,7 +15,7 @@ var FALLBACK_IMG = 'img/players/player-forward-1.svg';
 async function loadSquad() {
   try {
     var results = await Promise.all([fetch('data/squad.json?t=' + Date.now()).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}), window.LaneSquadReview.read()]);
-    var players = window.LaneSquadReview.merge(results[0] && results[0].players, results[1]);
+    var players = window.LaneSquadReview.merge(results[0], results[1]);
     if (players.length) { renderSquad(players); var fallback=document.getElementById('matchday-fallback'); if(fallback) fallback.hidden=true; }
   } catch(e) { /* dated static match sheet remains visible */ }
 }

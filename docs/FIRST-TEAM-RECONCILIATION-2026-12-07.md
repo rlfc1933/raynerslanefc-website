@@ -32,3 +32,5 @@ Public matchday review now displays 25 names drawn from five match sheets 14 Nov
 - Michael Adefolami: London Fennecs — FA Full-Time 2026/27 four appearances; earlier Rayners appearance 4 Aug; current registration not established. https://fulltime.thefa.com/displayTeam.html?id=899125913
 - Christon John-Ahye: University of Surrey Guildford U23 — FA Full-Time 2026/27 one appearance; possible concurrent registration. https://fulltime.thefa.com/displayTeam.html?divisionseason=284948906&teamID=78349627
 Formal cancellation/release dates unavailable; do not mark dual or youth registrations as exclusive departures. The public current matchday list excludes names without recent evidence; this is not a deletion or confirmation of release. No new image files verified or uploaded. Supabase remains inaccessible; HQ and programme registered roster not changed.
+
+A later dated authorised HQ roster publish supersedes the December public snapshot automatically; no permanent shadow roster. Review period remains explicit in page copy.
