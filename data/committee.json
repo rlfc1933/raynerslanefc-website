@@ -3,7 +3,7 @@
     {
       "name": "Nigel Hanlon",
       "role": "Vice Chairman",
-      "note": "Hanlon Dry Lining \u2014 Home Shirt Sponsor",
+      "note": "Hanlon Dry Lining — Home Shirt Sponsor",
       "photo": "img/committee/nigel-hanlon.jpg"
     },
     {
@@ -11,11 +11,11 @@
       "role": "Club President"
     },
     {
-      "name": "Gary Pitt",
+      "name": "Shaine Thomson",
       "role": "First Team Manager",
-      "note": "",
+      "note": "Appointed November 2026",
       "bio": "",
-      "photo": "/img/players/gary-pitt.webp",
+      "photo": "",
       "featured": false
     },
     {
@@ -77,5 +77,5 @@
       "featured": false
     }
   ],
-  "updatedAt": "2026-07-30T12:23:40.113Z"
+  "updatedAt": "2026-12-07T00:00:00.000Z"
 }
