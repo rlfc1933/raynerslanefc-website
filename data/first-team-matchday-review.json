@@ -1,0 +1,200 @@
+{
+  "asOf": "2026-12-07",
+  "scope": "Public matchday evidence, 14 November to 4 December 2026. Not a registration list or a replacement for Supabase. Earlier and recent groups distinguish match-sheet recency. Positions omitted unless supported; no shirt numbers inferred.",
+  "sources": [
+    "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/kidlington/rayners-lane/578402",
+    "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-challenge-cup/camberley-town/rayners-lane/594563",
+    "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/broadfields-united/578415",
+    "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/amersham-town/578362",
+    "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/hilltop/rayners-lane/578417"
+  ],
+  "players": [
+    {
+      "id": "player-mateo-dos-reis",
+      "name": "Mateo Dos Reis Guerra",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-godwin-fuma",
+      "name": "Godwin Fuma",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-badou-faye",
+      "name": "Badou Faye",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-daniel-ezeigwe-udanoh",
+      "name": "Daniel Udanoh",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-nathan-kpemou",
+      "name": "Nathan Kpemou",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-jaycob-campbell",
+      "name": "Jaycob Campbell",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-ati-diamond",
+      "name": "Ati Diamond",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-carl-adiku",
+      "name": "Carl Adiku",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-dillon-gordan",
+      "name": "Dillon Gordan",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-keiran-barnard-white",
+      "name": "Keiran Barnard-White",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-jaylen-corbin",
+      "name": "Jaylen Corbin",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-alfie-campbell",
+      "name": "Alfie Campbell",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-savas-barima",
+      "name": "Savas Barima",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-verrell-george",
+      "name": "Verrell George",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-jenyo-balogun",
+      "name": "Jenyo Balogun",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-nathaniel-coote",
+      "name": "Nathaniel Coote",
+      "period": "recent",
+      "position": "Midfielder"
+    },
+    {
+      "id": "player-jayden-preko",
+      "name": "Jayden Preko",
+      "period": "recent",
+      "position": "Defender"
+    },
+    {
+      "id": "player-charlie-austin",
+      "name": "Charlie Austin",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-ahmed-dousa",
+      "name": "Ahmed Dousa",
+      "period": "recent",
+      "position": ""
+    },
+    {
+      "id": "player-jamie-pitt",
+      "name": "Jamie Pitt",
+      "period": "earlier",
+      "position": ""
+    },
+    {
+      "id": "player-ikechukwu-ezeji",
+      "name": "Ikechukwu Ezeji",
+      "period": "earlier",
+      "position": ""
+    },
+    {
+      "id": "player-david-bamidele",
+      "name": "David Bamidele",
+      "period": "earlier",
+      "position": ""
+    },
+    {
+      "id": "player-sebastien-malaki",
+      "name": "Sebastien Malaki",
+      "period": "earlier",
+      "position": ""
+    },
+    {
+      "id": "player-ade-gbolahan",
+      "name": "Ade Gbolahan",
+      "period": "earlier",
+      "position": ""
+    },
+    {
+      "id": "player-chibuzor-ozor",
+      "name": "Chibuzor Ozor",
+      "period": "earlier",
+      "position": ""
+    }
+  ],
+  "otherClubEvidence": [
+    {
+      "id": "player-le'kai-chevannes",
+      "name": "Le'Kai Chevannes",
+      "club": "Burnham",
+      "source": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/burnham/abingdon-united/578420",
+      "evidence": "Named for Burnham 5 Dec 2026"
+    },
+    {
+      "id": "player-jevan-el-kaffash",
+      "name": "Jevan El-Kaffash",
+      "club": "Everett Rovers",
+      "source": "https://www.footballwebpages.co.uk/match/2026-2027/spartan-south-midlands-league-premier-division/aylesbury-vale-dynamos/everett-rovers/589889",
+      "evidence": "Scored 5 Dec 2026"
+    },
+    {
+      "id": "player-jalen-johnson",
+      "name": "Jalen Johnson",
+      "club": "North Greenford United",
+      "source": "https://www.northgreenfordutdfc.co.uk/player/jalen-johnson",
+      "evidence": "Official club profile lists current player and previous club Rayners Lane"
+    },
+    {
+      "id": "player-michael-adefolami",
+      "name": "Michael Adefolami",
+      "club": "London Fennecs",
+      "source": "https://fulltime.thefa.com/displayTeam.html?id=899125913",
+      "evidence": "FA Full-Time 2026/27 four appearances; earlier Rayners appearance 4 Aug; current registration not established"
+    },
+    {
+      "id": "player-christon-john-ahye",
+      "name": "Christon John-Ahye",
+      "club": "University of Surrey Guildford U23",
+      "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=284948906&teamID=78349627",
+      "evidence": "FA Full-Time 2026/27 one appearance; possible concurrent registration"
+    }
+  ]
+}

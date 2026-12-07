@@ -69,10 +69,7 @@
   </div>
 </section>
 
-<!-- THE LINE-UP. One view, no tabs. There was a second tab here linking out to
-     the club's old third-party platform; the club deleted that account, so it
-     pointed at a 404. The squad renders from the club's own squad.json /
-     players.json (js/squad.js) and that is now the only source. -->
+<!-- Public matchday snapshot; authoritative registered player profiles remain in the Supabase-generated directory. -->
 <section class="sq-list" id="tab-cards" aria-label="First-team squad">
   <div class="kl-wrap">
     <div class="sq-filter filter-tabs" role="group" aria-label="Show position">
@@ -83,11 +80,11 @@
       <button type="button" class="filter-tab" data-pos="forward">Forwards</button>
     </div>
     <div class="kl-sec__head"><h2 class="kl-h2">Recent first-team match squads</h2></div>
-    <p class="kl-p">Players named on published match sheets between 21 November and 4 December 2026. This is a recent matchday record, not a complete registration or transfer list.</p>
-    <ul class="kl-rows"><li>Ahmed Dousa</li><li>Alfie Campbell</li><li>Ati Diamond</li><li>Badou Faye</li><li>Carl Adiku</li><li>Charlie Austin</li><li>Daniel Udanoh</li><li>Dillon Gordan</li><li>Godwin Fuma</li><li>Jaycob Campbell</li><li>Jayden Preko</li><li>Jaylen Corbin</li><li>Jenyo Balogun</li><li>Keiran Barnard-White</li><li>Mateo Dos Reis Guerra</li><li>Nathan Kpemou</li><li>Nathaniel Coote</li><li>Savas Barima</li><li>Verrell George</li></ul>
-    <p class="kl-p">Sources: <a href="https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-challenge-cup/camberley-town/rayners-lane/594563" rel="noopener">Match sheet 21 Nov</a> · <a href="https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/broadfields-united/578415" rel="noopener">Match sheet 28 Nov</a> · <a href="https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/amersham-town/578362" rel="noopener">Match sheet 1 Dec</a> · <a href="https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/hilltop/rayners-lane/578417" rel="noopener">Match sheet 4 Dec</a>.</p>
+    <p class="kl-p">Players named on published match sheets between 14 November and 4 December 2026. Current registration, availability and permanent shirt numbers are not inferred from match sheets.</p>
+    <ul class="kl-rows" id="matchday-fallback"><li>Ahmed Dousa</li><li>Alfie Campbell</li><li>Ati Diamond</li><li>Badou Faye</li><li>Carl Adiku</li><li>Charlie Austin</li><li>Daniel Udanoh</li><li>Dillon Gordan</li><li>Godwin Fuma</li><li>Jaycob Campbell</li><li>Jayden Preko</li><li>Jaylen Corbin</li><li>Jenyo Balogun</li><li>Keiran Barnard-White</li><li>Mateo Dos Reis Guerra</li><li>Nathan Kpemou</li><li>Nathaniel Coote</li><li>Savas Barima</li><li>Verrell George</li><li>Jamie Pitt</li><li>Ikechukwu Ezeji</li><li>David Bamidele</li><li>Sebastien Malaki</li><li>Ade Gbolahan</li><li>Chibuzor Ozor</li></ul>
+    <p class="kl-p">Sources: <a href="https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/kidlington/rayners-lane/578402" rel="noopener">Match sheet 14 Nov</a> · <a href="https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-challenge-cup/camberley-town/rayners-lane/594563" rel="noopener">Match sheet 21 Nov</a> · <a href="https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/broadfields-united/578415" rel="noopener">Match sheet 28 Nov</a> · <a href="https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/amersham-town/578362" rel="noopener">Match sheet 1 Dec</a> · <a href="https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/hilltop/rayners-lane/578417" rel="noopener">Match sheet 4 Dec</a>.</p>
     <div class="kl-sec__head"><h2 class="kl-h2">Player profiles</h2></div>
-    <p class="kl-p">The player profile directory is awaiting a full registration review. Inclusion here is not confirmation of current availability.</p>
+    <p class="kl-p">Existing club portraits are retained; players without approved photography are shown by initials. Players without a verified position are listed separately.</p>
     <div class="squad-grid" id="squad-grid"></div>
   </div>
 </section>
@@ -125,7 +122,8 @@
 <script src="js/consent.js?v=1"></script>
 <script src="js/components.js"></script>
 <script src="js/player-record.js?v=7"></script>
-<script src="js/squad.js?v=7"></script>
+<script src="js/squad-review.js?v=1"></script>
+<script src="js/squad.js?v=8"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 

@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', loadSquad);
 
 var SHEET = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR1-egjqN8gi8QpgL5-oGC_hMSzH5MzC5fFYL0ZxoTxT9dyb4YAGOPx9m9KT3pUtI2oCBUJ4ptRX9qz/pub?output=csv';
-var POS_ORDER = ['Goalkeeper','Defender','Midfielder','Forward'];
+var POS_ORDER = ['Goalkeeper','Defender','Midfielder','Forward','Position pending'];
 var POS_COLOUR = {Goalkeeper:'#1A5C32',Defender:'#1A3A6E',Midfielder:'#6B3A1F',Forward:'#8B0000'};
 var POS_IMG = {
   Goalkeeper:'img/players/player-gk-1.svg',
@@ -13,30 +13,11 @@ var POS_IMG = {
 var FALLBACK_IMG = 'img/players/player-forward-1.svg';
 
 async function loadSquad() {
-  // 1. Try admin data/squad.json
   try {
-    var r = await fetch('data/squad.json?t=' + Date.now());
-    if (r.ok) {
-      var d = await r.json();
-      if (d.players && d.players.length) { renderSquad(d.players); return; }
-    }
-  } catch(e) {}
-  // 2. Try Google Sheet
-  try {
-    var res = await fetch(SHEET);
-    if (res.ok) {
-      var csv = await res.text();
-      var players = csvToPlayers(csv);
-      if (players.length) { renderSquad(players); return; }
-    }
-  } catch(e) {}
-  // 3. Show placeholder
-  renderSquad([
-    {number:1,  name:'TBC', position:'Goalkeeper'},
-    {number:2,  name:'TBC', position:'Defender'},
-    {number:6,  name:'TBC', position:'Midfielder'},
-    {number:9,  name:'TBC', position:'Forward'},
-  ]);
+    var results = await Promise.all([fetch('data/squad.json?t=' + Date.now()).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}), window.LaneSquadReview.read()]);
+    var players = window.LaneSquadReview.merge(results[0] && results[0].players, results[1]);
+    if (players.length) { renderSquad(players); var fallback=document.getElementById('matchday-fallback'); if(fallback) fallback.hidden=true; }
+  } catch(e) { /* dated static match sheet remains visible */ }
 }
 
 function csvToPlayers(csv) {
@@ -79,7 +60,7 @@ function renderSquad(players) {
   var byPos = {};
   POS_ORDER.forEach(function(p) { byPos[p] = []; });
   players.forEach(function(p) {
-    var pos = p.position || p.pos || 'Forward';
+    var pos = p.position || p.pos || 'Position pending';
     if (!byPos[pos]) byPos[pos] = [];
     byPos[pos].push(p);
   });
@@ -98,7 +79,7 @@ function renderSquad(players) {
     var label = document.createElement('h2');
     label.className = 'squad-group-label';
     label.id = hid;
-    label.innerHTML = '<span class="squad-group-label__n" data-kl-count="' + group.length + '">' + group.length + '</span> <span class="squad-group-label__t">' + pos + 's</span>';
+    label.innerHTML = '<span class="squad-group-label__n" data-kl-count="' + group.length + '">' + group.length + '</span> <span class="squad-group-label__t">' + (pos === 'Position pending' ? 'Position pending' : pos + 's') + '</span>';
     section.appendChild(label);
 
     var row = document.createElement('ol');
@@ -161,7 +142,7 @@ function renderSquad(players) {
 
       var posEl = document.createElement('span');
       posEl.className = 'player-card__pos';
-      posEl.textContent = role + (num ? ' · No. ' + num : '');
+      posEl.textContent = role + (p.matchdayPeriod === 'earlier' ? ' · Named 14 Nov' : '') + (num ? ' · No. ' + num : '');
 
       card.appendChild(nameEl);
       card.appendChild(posEl);
@@ -232,7 +213,7 @@ function closePlayerModal(){ var o=document.getElementById('pm-overlay'); if(o) 
 
 function openPlayerModal(id, basic) {
   var p = _profiles[id] || {};
-  var name = p.name || basic.name || 'TBC';
+  var name = basic.name || p.name || 'TBC';
   var pos  = p.position || basic.position || '';
   var num  = Number(p.number) > 0 ? p.number : (basic.number || '');
   var photo = p.photo || basic.photo || '';

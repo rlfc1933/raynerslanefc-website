@@ -592,7 +592,7 @@ function buildFooter() {
             <ul>
               <li><a href="about.html">Club History</a></li>
               <li><a href="about.html#chairman">Pete Singh — Chairman</a></li>
-              <li><a href="about.html#manager">Gary Pitt — Manager</a></li>
+              <li><a href="about.html#manager">Shaine Thomson — Manager</a></li>
               <li><a href="about.html#committee">Committee</a></li>
               <li><a href="about.html#ground">Tithe Farm</a></li>
               <li><a href="media.html">Media</a></li>

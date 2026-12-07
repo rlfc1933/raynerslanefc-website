@@ -42,6 +42,7 @@
 <script src="js/consent.js?v=1"></script>
 <script src="js/components.js"></script>
 <script src="js/player-record.js?v=7"></script>
+<script src="js/squad-review.js?v=1"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   initComponents('player.html');
@@ -65,9 +66,11 @@ async function loadPlayer() {
     if (slug && !record && !id) { window.location.href = 'squad.html'; return; }
     if (record && record.clubPlayerId) id = record.clubPlayerId;
 
-    var r = await fetch('data/players.json?t=' + Date.now());
-    var d = await r.json();
+    var results = await Promise.all([fetch('data/players.json?t=' + Date.now()).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),window.LaneSquadReview.read()]);
+    var d = results[0] || {}; var review = results[1];
     var player = (d.players || []).find(function(p) { return p.id === id; });
+    var recent = window.LaneSquadReview.merge(d.players, review).find(function(p){return p.id===id;});
+    if (recent) player = recent;
     if (!player && record) {
       // Confirmed, but not in the roster file — a player who has left. His
       // record still stands; it is his, and the club does not delete it.
@@ -81,6 +84,7 @@ async function loadPlayer() {
       if (s && s.playerPage) record = await window.LaneRecord.detail(s.playerPage.split('p=')[1]);
       else if (s) record = { currentSeason: { all: s }, matches: [] };
     }
+    player = Object.assign({},player,{matchdayReviewed:!!recent});
     renderPlayer(player, record);
   } catch(e) { window.location.href = 'squad.html'; }
 }
@@ -95,12 +99,11 @@ function renderPlayer(p, record) {
     : 'p=' + encodeURIComponent((record && record.slug) || ''));
   setPageSEO({
     title: (p.name || 'Player') + (p.position ? ' — ' + p.position : '') + ' | Rayners Lane FC',
-    description: (p.name || 'Player') + (p.position ? ', ' + p.position : '') + ' for Rayners Lane FC — non-league football in Harrow, Combined Counties Premier Division North.',
+    description: (p.name || 'Player') + (p.position ? ', ' + p.position : '') + ' — Rayners Lane FC player record, non-league football in Harrow.',
     canonical: _pCanon, image: _pImg, ogType: 'profile',
     jsonld: {
       '@context': 'https://schema.org', '@type': ['Person', 'Athlete'],
-      name: p.name, jobTitle: p.position || 'Footballer', image: _pImg, url: _pCanon,
-      memberOf: { '@type': 'SportsTeam', name: 'Rayners Lane FC', '@id': 'https://raynerslanefc.co.uk/#team' }
+      name: p.name, jobTitle: p.position || 'Footballer', image: _pImg, url: _pCanon
     }
   });
   var parts = String(p.name || '').split(/\s+/).filter(Boolean);
@@ -128,6 +131,7 @@ function renderPlayer(p, record) {
     '<section class="kl-sec pl-season" aria-labelledby="pl-season-h">' +
       '<div class="kl-wrap pl-season__in">' +
         '<h2 class="kl-h2" id="pl-season-h">This season</h2>' +
+        (p.matchdayReviewed ? '<p class="kl-p">Named in a published Rayners Lane match squad between 14 November and 4 December 2026; current registration not independently verified.</p>' : '<p class="kl-p">Historical club profile; current first-team status not verified.</p>') +
         (p.bio ? '<p class="kl-p pl-bio">' + esc(p.bio) + '</p>' : '') +
         // Statistics the club has not recorded are shown as "–", never as 0.
         // A zero is a claim — "he has played no games" — and right now the club

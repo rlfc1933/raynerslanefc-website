@@ -1,0 +1,15 @@
+/* Public matchday snapshot only. Never writes the Supabase roster. */
+(function(root){
+  function merge(roster, review) {
+    var original = Array.isArray(roster) ? roster : [];
+    if (!review || !Array.isArray(review.players) || !review.players.length) return [];
+    var byId = Object.create(null);
+    original.forEach(function(p){byId[p.id]=p;});
+    return review.players.map(function(e){
+      var p = byId[e.id] || {};
+      return Object.assign({}, p, {id:e.id,name:e.name,position:p.position || p.pos || e.position || '',pos:p.position || p.pos || e.position || '',photo:p.photo || '',number:null,no:null,matchdayPeriod:e.period});
+    });
+  }
+  function read(){return fetch('data/first-team-matchday-review.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+  root.LaneSquadReview={merge:merge,read:read};
+})(typeof window==='undefined'?globalThis:window);
