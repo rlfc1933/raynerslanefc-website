@@ -1,0 +1,27 @@
+# Player photo sourcing register — 7 December 2026
+
+Status: research only. No images have been approved, copied into the player asset library or published. A labelled profile image is not proof a genuine portrait exists. Use the match numbers below only for the specific dated match, not as permanent squad numbers. Club staff or the photographer must confirm the subject of each candidate image and permissions to edit and publish it.
+
+| Player | Source and evidence | Photo sourcing status |
+| --- | --- | --- |
+| Godwin Fuma | [15 Aug FA Vase team sheet](https://www.footballwebpages.co.uk/match/2026-2027/fa-vase/rayners-lane/new-bradwell-st-peter/571413): No. 8, substituted 38 min. [26 Sep Bedfont](https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/bedfont/rayners-lane/578325): No. 18, on at half time. [PDA Central London Islington youth record](https://fulltime.thefa.com/displayTeam.html?divisionseason=13326188&teamID=583944139). | Two dated match photography leads; individual portrait unverified. |
+| Dillon Gordan | [26 Sep Bedfont team sheet](https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/bedfont/rayners-lane/578325): No. 8, started, substituted 68 min. | Match photography lead; unrelated NFL results excluded. |
+| Ahmed Dousa | [26 Sep Bedfont team sheet](https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/bedfont/rayners-lane/578325): No. 17, on 68 min. [Ilford league list](https://fulltime.thefa.com/displayTeam.html?divisionseason=577096849&teamID=554707401). | Match photography lead; no verified individual portrait. Registration status remains unconfirmed. |
+| Jayden Preko | [Hillingdon Borough player profile](https://www.pitchero.com/clubs/hillingdonborough/teams/275912/player/jayden-preko-3552783), [squad photo galleries](https://www.pitchero.com/clubs/hillingdonborough/photos), [FA league record](https://fulltime.thefa.com/displayTeam.html?divisionseason=571630056&teamID=375213994). | Club gallery/profile leads; image retrieval blocked, portrait unverified. |
+| Nathaniel Coote | [Hillingdon Borough squad page](https://www.pitchero.com/clubs/hillingdonborough/teams/275912/the-team), [club photo galleries](https://www.pitchero.com/clubs/hillingdonborough/photos), [Edgware & Kingsbury Reserves league record](https://fulltime.thefa.com/displayTeam.html?divisionseason=690364265&teamID=346124397). | Club gallery lead; no named portrait verified. |
+| Savas Barima | [Edgware & Kingsbury league record](https://fulltime.thefa.com/displayTeam.html?id=219228387), [Savas Twum-Barima profile](https://www.sofascore.com/football/player/savas-twum-barima/2804178), [Bedfont team page](https://www.teamstats.net/team/football/bedfont-fc). | Bedfont image link is generic avatar-circle.png, rejected. Confirm name variant and source actual club photo. |
+| Verrell George | [Egham Town signing/match report](https://officialeghamtownfcltd.com/articles/egham-town-5-fareham-town-2) confirms Slough Town link; [FotMob profile](https://www.fotmob.com/players/1614528/verrell-george), [Sofascore profile](https://www.sofascore.com/football/player/verrell-george/1899633). | FotMob image retrieval failed; BeSoccer image is nofoto_jugador.png, rejected. Egham media team best lead for original. |
+| Jaylen Corbin | [1 Dec Amersham](https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/amersham-town/578362): No. 7, scored; [4 Dec Hilltop](https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/hilltop/rayners-lane/578417): No. 11. | No reliable external portrait found. Club photographer or player-supplied photo needed. |
+
+## Actual match photography leads
+
+- [Sports Shots Luke: Rayners Lane vs New Bradwell St Peter, 15 Aug 2026](https://www.flickr.com/photos/sportsshotsluke/albums/72177720335173154) — Fuma wore 8 in the first 38 minutes. Album surfaced but full resolution images inaccessible to this session.
+- [Non League Football Shots / J. Ginger: Bedfont vs Rayners Lane, 26 Sep 2026](https://www.flickr.com/photos/102523749%40N08/55586587337) — photo credited to J. Ginger; ask for match set and confirmed labelled photos of Gordan (8), Dousa (17), Fuma (18). Individual image not inspected.
+- [Hillingdon Borough galleries](https://www.pitchero.com/clubs/hillingdonborough/photos) — 2025/26 and 2024/25 squad photo albums, useful for Preko and potentially Coote. Ask media team to identify and license originals.
+- [Egham Town](https://officialeghamtownfcltd.com/articles/egham-town-5-fareham-town-2) — contact for Verrell George's original signing or match portrait.
+
+## Asset acceptance
+
+Record source URL, photographer, written reuse/edit permission, subject confirmation, match date where appropriate, original file, approval date, and derivative file. No synthetic faces, no substitution of another player's portrait, no edited watermark removal. For approved photos only, change the shirt to plain yellow while retaining authentic facial features, hair and proportions; label as digitally edited where appropriate. Produce web-ready WebP plus transparent cutout if source quality permits. Retain existing roster master and publishing process; no unapproved additions to current registered squad.
+
+No outreach has been sent and no AI credits used. 
