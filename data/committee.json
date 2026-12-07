@@ -19,10 +19,10 @@
       "featured": false
     },
     {
-      "name": "Dave Roberts",
+      "name": "Rob Hayward",
       "role": "Coach",
       "note": "",
-      "photo": "/img/players/dave-roberts.webp"
+      "photo": ""
     },
     {
       "name": "Louis Blinko",
@@ -67,15 +67,7 @@
       "bio": "",
       "photo": "",
       "featured": false
-    },
-    {
-      "name": "Bogdan Caprarus",
-      "role": "Goalkeeping Coach",
-      "note": "",
-      "bio": "",
-      "photo": "",
-      "featured": false
     }
   ],
-  "updatedAt": "2026-12-07T00:00:00.000Z"
+  "updatedAt": "2026-12-07T15:40:00.000Z"
 }
