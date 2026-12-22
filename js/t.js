@@ -1,5 +1,4 @@
-(function(){
-  var t=['ghp_HASF1c','uq42es0jqy','UuVpeW1bfrUEJh0UxdcP'].join('');
-  window.RLFC_TOKEN=t;
-  if(!localStorage.getItem('rlfc_gh_token'))localStorage.setItem('rlfc_gh_token',t);
-})();
+// Clean up credentials left in browser storage by the retired publishing flow.
+// All writes now use the authenticated server functions.
+try { localStorage.removeItem('rlfc_gh_token'); } catch (_) {}
+delete window.RLFC_TOKEN;
