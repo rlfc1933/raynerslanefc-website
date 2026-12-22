@@ -78,3 +78,46 @@ test('published price fallbacks match configured prices and sponsor list exclude
   }
   assert.ok(!file('contact.html').includes('pitch-side advertising'));
 });
+test('public editor rejects unapproved, stale, duplicated or unsafe entries and strips private fields',()=>{
+  const {revise}=require('../netlify/functions/lib/partner-publishing');
+  const c={kind:'offers',revision:0,confirm:true,fields:{fixture:'game',partner:'Test',terms:'Terms',expires:'2027-01-01',code:'GAME',url:'https://example.invalid/',private:'internal'}};
+  assert.throws(()=>revise({}, {...c,confirm:false},now));
+  assert.throws(()=>revise({}, {...c,fields:{...c.fields,url:'http://example.invalid'}},now));
+  const d=revise({},c,now);
+  assert.equal(d.offers[0].private,undefined);
+  assert.throws(()=>revise(d,c,now));
+  assert.throws(()=>revise(d,{...c,revision:1},now));
+  assert.equal(revise(d,{kind:'offers',revision:1,remove:0},now).offers.length,0);
+});
+test('publishing rejects future or negative counts and preserves zero',()=>{
+  const {revise}=require('../netlify/functions/lib/partner-publishing');
+  const c={kind:'digital',revision:0,confirm:true,fields:{source:'Club',metric:'Views',value:'0',start:'2026-11-01',end:'2026-11-30'}};
+  assert.equal(revise({},c,now).digital[0].value,0);
+  assert.throws(()=>revise({},{...c,fields:{...c.fields,value:'-2'}},now));
+  assert.throws(()=>revise({},{...c,fields:{...c.fields,end:'2027-01-01'}},now));
+});
+test('only personal chairman sessions publish, with a revision check against the saved copy',async t=>{
+  process.env.GITHUB_TOKEN='local-mock';
+  process.env.MD_TOKEN_SECRET=require('node:crypto').randomUUID();
+  const auth=require('../netlify/functions/lib/md-auth'),save=require('../netlify/functions/save-data');
+  const pin=require('../netlify/functions/lib/pin').COMMITTEE_PASSWORD;
+  const path='data/partner-evidence.json';
+  let current={};
+  t.mock.method(global,'fetch',async(url,o)=>{
+    if(o.method==='PUT'){
+      current=JSON.parse(Buffer.from(JSON.parse(o.body).content,'base64').toString());
+      return Response.json({commit:{sha:'test'}});
+    }
+    return Response.json({sha:'original',content:Buffer.from(JSON.stringify(current)).toString('base64')});
+  });
+  function run(isChairman,mode){
+    const token=auth.issue({username:'Test',isChairman,auth:mode});
+    const change={revision:0,kind:'series',confirm:true,fields:{fixture:'game',partner:'Club'}};
+    return save.handler({httpMethod:'POST',headers:{authorization:'Bearer '+token},body:JSON.stringify({pin,path,change})});
+  }
+  assert.equal((await run(false,'custom')).statusCode,403);
+  assert.equal((await run(true,'shared')).statusCode,403);
+  assert.equal((await run(true,'custom')).statusCode,200);
+  assert.equal(current.revision,1);
+  assert.equal((await run(true,'custom')).statusCode,400);
+});

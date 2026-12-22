@@ -331,6 +331,25 @@ exports.handler = async function (event) {
 
   try {
     if (payload.read === true) return await handleRead(payload, ghHeaders);
+    if(payload.path==='data/partner-evidence.json'||payload.domain==='partner-evidence'){
+      const auth=require('./lib/md-auth');
+      const headers=event.headers||{};
+      const tok=String(headers.authorization||headers.Authorization||'').match(/^Bearer (.+)$/i);
+      const sess=tok&&auth.verify(tok[1]);
+      if(!sess)return resp(401,{error:'Personal sign-in required.'});
+      if(sess.auth!=='custom'||!sess.isChairman)return resp(403,{error:'A personal chairman account is required.'});
+      if(!payload.change||payload.merge)return resp(400,{error:'Use Public partner information in Staff HQ.'});
+      const path='data/partner-evidence.json';
+      const snapshot=await handleRead({path},ghHeaders);
+      if(snapshot.statusCode!==200)return snapshot;
+      const current=JSON.parse(snapshot.body).data;
+      if(!current)return resp(409,{error:'Reload the public information editor.'});
+      let next;
+      try{next=require('./lib/partner-publishing').revise(current,payload.change);}
+      catch(e){return resp(400,{error:e.message});}
+      const content=Buffer.from(JSON.stringify(next,null,2)+'\n').toString('base64');
+      return await handleRaw({path,content,expectRevision:current.revision||0},ghHeaders);
+    }
     return payload.merge === true
       ? await handleMerge(payload, ghHeaders)
       : await handleRaw(payload, ghHeaders);
