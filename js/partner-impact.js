@@ -51,12 +51,20 @@
       for(const r of x.digital||[])if(r.approved===true && r.source && r.metric && Number.isInteger(r.value)&&r.value>=0 && Date.parse(r.start)<=Date.parse(r.end)&&Date.parse(r.end)<=Date.now()){
         add(audience,'p',r.source+' · '+r.metric+' · '+r.value.toLocaleString('en-GB')+' · '+date(r.start)+' – '+date(r.end));audience.hidden=false;
       }
+      for(const r of x.packages||[])if(r.approved===true && r.name && r.range && r.schedule && Date.parse(r.expires)>Date.now()){
+        const panel=by('lane-packages');
+        add(panel,'p',r.name+' · '+r.range+' · '+r.schedule);panel.hidden=false;
+      }
       for(const r of x.testimonials||[])if(approved(r)&&r.quote&&r.outcome){
         add(audience,'blockquote','“'+r.quote+'” — '+r.partner);add(audience,'p',r.outcome);audience.hidden=false;
       }
     });
   }
   const brief=by('lane-brief'),offer=by('lane-offer');
+  if(offer)evidence.then(x=>{
+    const access=(x.access||[]).find(r=>r.approved===true && Date.parse(r.expires)>Date.now());
+    if(access)by('lane-access').textContent=access.route+' '+access.toilets+' '+access.viewing+' ';
+  });
   if((brief||offer)&&window.RLFCFootball){
     RLFCFootball.summary().then(async x=>{
       if(!x)return;

@@ -199,7 +199,7 @@
       var html = '<p class="cos-blurb">' + h(k.blurb) + '</p><div class="cos-actions">' +
         (k.fields ? '<button class="cos-btn cos-btn--primary" data-new>+ New</button>' : '') +
         (cfg.matchday ? '<button class="cos-btn" data-matchday>Create checklist for next home match</button>' : '') +
-        (k.kind==='enquiry'?'<button class="cos-btn" data-recover>Recover missed leads</button><button class="cos-btn" data-audit-review>Review incomplete changes</button>':'') +
+        (k.kind==='enquiry'?'<button class="cos-btn" data-publish-info>Public partner information</button><button class="cos-btn" data-recover>Recover missed leads</button><button class="cos-btn" data-audit-review>Review incomplete changes</button>':'') +
         (k.volunteerIntake ? '<button class="cos-btn" data-collect>Collect offers from the website</button>' : '') +
         (k.seed && !(r.items || []).length ? '<button class="cos-btn" data-seedr>Load starting records</button>' : '') +
         '<label class="cos-toggle"><input type="checkbox" data-closed ' + (showClosed ? 'checked' : '') + '> Show finished (' + closedN + ')</label>' +
@@ -221,6 +221,8 @@
       body.innerHTML = html;
       var nb = body.querySelector('[data-new]'); if (nb) nb.onclick = function () { openEditor(area, k, null); };
       var md = body.querySelector('[data-matchday]'); if (md) md.onclick = function () { matchdayChecklist(area); };
+      const pub=body.querySelector('[data-publish-info]');
+      if(pub)pub.onclick=publishPanel;
       var rec=body.querySelector('[data-recover]');
       if(rec) rec.onclick=async function(){
         rec.disabled=true;
@@ -390,6 +392,68 @@
   }
 
   // ── match analysis: timestamped events ─────────────────────────────────
+  async function publishPanel(){
+    const dl=drawer('<h3 class="cos-h">Public partner information</h3><p class="cos-muted">Only publish confirmed information with permission. Keep personal details and internal notes out of these fields. A personal chairman login is required to publish or withdraw.</p><section data-public></section>');
+    const area=dl.querySelector('[data-public]');
+    const path='data/partner-evidence.json';
+    async function request(body){
+      const opts={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path,pin:global.PIN,...body})};
+      const res=body.read?await fetch('/.netlify/functions/save-data',opts):await global.staffAdminFetch('/.netlify/functions/save-data',opts,'Publish approved club information');
+      if(!res)throw Error('Publication cancelled.');
+      const x=await res.json();
+      if(!x.ok)throw Error(x.error==='stale'?'Reopen the editor to load the latest version.':x.error||'Save failed.');
+      return x;
+    }
+    let doc;
+    try{doc=(await request({read:true})).data||{};}catch(e){area.textContent=e.message;return;}
+    const fields={
+      digital:['Digital performance','source','metric','value','start','end'],
+      testimonials:['Partner testimonial','partner','quote','outcome'],
+      offers:['Matchday offer','partner','fixture','url','code','terms','expires'],
+      series:['Matchweek sponsor','partner','fixture'],
+      packages:['Season offer','name','range','schedule','expires'],
+      access:['Ground access','route','toilets','viewing','expires']
+    };
+    const labels={value:'Verified count',fixture:'Fixture',source:'Channel and source',metric:'Metric',name:'Season and package',range:'Approved price or price range',schedule:'Agreed channels, post count and dates',route:'Step-free route',toilets:'Accessible toilet arrangements',viewing:'Viewing arrangements',url:'Public HTTPS offer link',expires:'Remove at start of date (UTC)',outcome:'Verified result and period'};
+    area.innerHTML='<label class="cos-fl" for="impact-type">Add to the public website</label><select id="impact-type">'+Object.entries(fields).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('')+'</select><form class="cos-form"></form><p role="status"></p><h4>Website entries</h4><div data-entries></div>';
+    const select=area.querySelector('select'),form=area.querySelector('form'),status=area.querySelector('[role=status]');
+    let busy=false;
+    async function save(change){
+      if(busy)return;
+      busy=true;status.textContent='Saving…';
+      try{
+        await request({change:{revision:doc.revision||0,...change}});
+        toast('Saved. The website will update after the deployment checks pass.');
+        if(dl.open)dl.close();
+      }catch(e){status.textContent=e.message;}finally{busy=false;}
+    }
+    select.onchange=async function(){
+      const kind=select.value;
+      form.innerHTML=fields[kind].slice(1).map(k=>fld('pub-'+k,labels[k]||lbl(k),k==='fixture'?'<select id="pub-fixture" required name="fixture"><option value="">Choose a fixture</option></select>':'<input id="pub-'+k+'" name="'+k+'" required maxlength="500" type="'+(['start','end','expires'].includes(k)?'date':k==='value'?'number':k==='url'?'url':'text')+'">')).join('')+
+        '<label><input type="checkbox" required name="approved"> I have verified the facts and have permission to publish this entry now.</label><button class="cos-btn" type="submit">Publish to website</button>';
+      const fixture=form.querySelector('[name=fixture]');
+      if(fixture){
+        try{
+          const feed=await (await fetch('/.netlify/functions/football-data?what=fixtures')).json();
+          (feed.fixtures||[]).filter(f=>f.status==='scheduled' && Date.parse(f.kickoffAt)>Date.now() && (kind!=='offers'||f.isHome)).forEach(f=>fixture.add(new Option(day(f.kickoffAt)+' · '+f.opponent+(f.isHome?' (H)':' (A)'),f.id)));
+        }catch(e){status.textContent='Could not load fixtures. Reopen to try again.';}
+      }
+    };
+    select.onchange();
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const values=Object.fromEntries(new FormData(form));
+      save({kind:select.value,fields:values,confirm:values.approved==='on'});
+    };
+    const entries=area.querySelector('[data-entries]');
+    Object.keys(fields).forEach(kind=>(doc[kind]||[]).forEach((x,i)=>{
+      const p=document.createElement('p');p.textContent=fields[kind][0]+' · '+fields[kind].slice(1).map(k=>x[k]).join(' · ');
+      const btn=document.createElement('button');btn.className='cos-btn';btn.textContent='Withdraw';
+      btn.onclick=()=>{if(confirm('Remove this entry from the public website?'))save({kind,remove:i});};
+      p.appendChild(btn);entries.appendChild(p);
+    }));
+  }
+
   function partnerReport(r){
     var win=window.open('','_blank');
     if(!win)return toast('Allow pop-ups to print the report.',true);
