@@ -9,30 +9,21 @@
   'use strict';
 
   var API = '/.netlify/functions/club-os';
-  var ACTOR_KEY = 'rlfc_actor';
+  // The display name is a hint only. The server signs writes with the verified session.
+  function actor(){var s=global.staffSession && global.staffSession();return s && (s.username||s.role)||'';}
+  function askActor(){if(global.staffAuthenticate)global.staffAuthenticate('Confirm your personal account');}
 
-  // ── who is working (every change is signed) ────────────────────────────
-  function actor() { try { return localStorage.getItem(ACTOR_KEY) || ''; } catch (e) { return ''; } }
-  function askActor(force) {
-    var cur = actor();
-    if (cur && !force) return cur;
-    var n = prompt('Your name — so the club knows who made each change (e.g. "Pete Singh").', cur || '');
-    n = (n || '').trim().slice(0, 80);
-    if (n) { try { localStorage.setItem(ACTOR_KEY, n); } catch (e) {} }
-    paintActor();
-    return n;
-  }
-  function paintActor() { document.querySelectorAll('[data-cos-actor]').forEach(function (el) { el.textContent = actor() || 'Set your name'; }); }
-
-  function call(action, body) {
+  function call(action, body, signed) {
     var b = Object.assign({ action: action, pin: global.PIN || '', actor: actor() }, body || {});
-    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) })
-      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'The server answered with something unreadable (' + r.status + ').' }; }); })
+    var options={ method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b) };
+    var request=signed ? global.staffAdminFetch(API, options, 'Sign this change in Staff HQ') : fetch(API,options);
+    return request.then(function (r) { if(!r)return {ok:false,error:'Sign in to save changes.'}; return r.json().catch(function () { return { ok: false, error: 'The server answered with something unreadable (' + r.status + ').' }; }); })
+      .then(function(r){ if(r.auditWarning)toast(r.auditWarning,true); return r; })
       .catch(function () { return { ok: false, error: 'No connection — nothing was saved. Check signal and try again.', offline: true }; });
   }
   function write(action, body) {
-    if (!actor() && !askActor()) return Promise.resolve({ ok: false, error: 'Add your name first — every change is signed.' });
-    return call(action, body);
+    if(!global.staffAdminFetch) return Promise.resolve({ok:false,error:'Refresh Staff HQ to sign in.'});
+    return call(action,body,true);
   }
 
   // ── helpers ─────────────────────────────────────────────────────────────
@@ -91,11 +82,13 @@
 
   var AREAS = {
     commercial: { kinds: [
-      { kind: 'enquiry', tab: 'Enquiries', blurb: 'Sponsorship enquiries from the website land here automatically, with the 48-hour reply clock running. Give each one an owner.',
-        fields: [F.title, F.owner, F.due, F.next, d('interest', 'Interested in'), d('budget', 'Indicative budget'), d('category', 'Type of enquiry', 'select', ['Business', 'Community', 'School', 'Charity', 'Other']), d('message', 'Their message', 'area'), F.notes] },
+      { kind: 'enquiry', tab: 'Enquiries', blurb: 'Sponsorship enquiries from the website land here automatically, with the 48-hour reply clock running. The chairman is the default owner, with the vice chairman covering.',
+        fields: [F.title, F.owner, F.due, F.next, d('interest', 'Interested in'), d('season','Season'), d('intent','New or renewal'), d('preferred_fixture','Requested fixture'), d('campaign','Campaign'), d('placement','Placement'), d('channel','Source'), d('budget', 'Indicative budget'), d('category', 'Type of enquiry', 'select', ['Business', 'Community', 'School', 'Charity', 'Other']), d('message', 'Their message', 'area'), F.notes] },
       { kind: 'opportunity', tab: 'Pipeline', blurb: 'Every deal from first idea to signed. Compliance (can we contact them?) lives on the organisation, separate from the commercial stage.',
         fields: [F.title, F.owner, F.due, F.next, d('package', 'Package', 'select', 'inventory'), d('season', 'Season', 'text'), F.estimate, F.value, F.inkind,
-          d('renewal_date', 'Renewal date', 'date'), d('meeting_date', 'Meeting / ground visit date', 'date'), d('fixture_label', 'Booked fixture', 'readonly'), d('proposal_link', 'Proposal document (link)'), d('contract_link', 'Contract (link)'), F.notes] },
+          d('renewal_date', 'Renewal date', 'date'), d('meeting_date', 'Meeting / ground visit date', 'date'), d('fixture_label', 'Booked fixture', 'readonly'), d('proposal_link', 'Proposal document (link)'), d('contract_link', 'Contract (link)'),
+          d('preferred_fixture','Original fixture request','readonly'),d('campaign','Lead campaign','readonly'),d('placement','Lead placement','readonly'),d('deliverables','Agreed channels, quantities and dates','area'),d('campaign_code','Campaign code shown at gate'), d('gate_date','Match date','date'),d('gate_visits','Gate tally for this code','number'),d('gate_evidence','Count sheet reference and counter'),
+          d('capture','Published page capture URL'),d('post_url','Public social post URL'),d('results','Dated channel reach, visible placements, clicks and sources','area'),d('response','Partner-confirmed redemptions and outcome','area'),d('permission','Permission to publish feedback and results (reference)'), F.notes] },
       { kind: 'invoice', tab: 'Invoices', blurb: 'Draft → approved by a named person → issued (number assigned) → paid from bank evidence. Nothing is sent or charged from here.',
         fields: [F.title, F.owner, F.due, F.value, d('terms_days', 'Payment terms (days)', 'number'), d('vat', 'VAT treatment'), d('bill_to', 'Bill to (address)', 'area'), F.notes], pay: true },
       { kind: 'fulfilment', tab: 'Fulfilment', blurb: 'Created automatically when a deal is won — what the club promised, and proof it was delivered.',
@@ -185,7 +178,7 @@
     if (cfg.inventory) tabs.push('<button class="cos-tab' + (st.tab === 'inv' ? ' is-on' : '') + '" data-tab="inv">Inventory</button>');
     if (cfg.suppression) tabs.push('<button class="cos-tab' + (st.tab === 'sup' ? ' is-on' : '') + '" data-tab="sup">Do-not-contact</button>');
     el.innerHTML = '<div class="cos-bar"><div class="cos-tabs" role="tablist">' + tabs.join('') + '</div>' +
-      '<button class="cos-who" type="button" title="Change who is working"><span class="cos-who__k">Working as</span> <b data-cos-actor>' + h(actor() || 'Set your name') + '</b></button></div>' +
+      '<button class="cos-who" type="button" title="Confirm staff account"><span class="cos-who__k">Working as</span> <b data-cos-actor>' + h(actor() || 'Sign in') + '</b></button></div>' +
       '<div class="cos-body" aria-live="polite"><div class="cos-loading">Loading…</div></div>';
     el.querySelectorAll('.cos-tab').forEach(function (b) { b.onclick = function () { var t = b.getAttribute('data-tab'); st.tab = /^\d+$/.test(t) ? +t : t; mount(area); }; });
     el.querySelector('.cos-who').onclick = function () { askActor(true); };
@@ -206,6 +199,7 @@
       var html = '<p class="cos-blurb">' + h(k.blurb) + '</p><div class="cos-actions">' +
         (k.fields ? '<button class="cos-btn cos-btn--primary" data-new>+ New</button>' : '') +
         (cfg.matchday ? '<button class="cos-btn" data-matchday>Create checklist for next home match</button>' : '') +
+        (k.kind==='enquiry'?'<button class="cos-btn" data-recover>Recover missed leads</button><button class="cos-btn" data-audit-review>Review incomplete changes</button>':'') +
         (k.volunteerIntake ? '<button class="cos-btn" data-collect>Collect offers from the website</button>' : '') +
         (k.seed && !(r.items || []).length ? '<button class="cos-btn" data-seedr>Load starting records</button>' : '') +
         '<label class="cos-toggle"><input type="checkbox" data-closed ' + (showClosed ? 'checked' : '') + '> Show finished (' + closedN + ')</label>' +
@@ -227,6 +221,19 @@
       body.innerHTML = html;
       var nb = body.querySelector('[data-new]'); if (nb) nb.onclick = function () { openEditor(area, k, null); };
       var md = body.querySelector('[data-matchday]'); if (md) md.onclick = function () { matchdayChecklist(area); };
+      var rec=body.querySelector('[data-recover]');
+      if(rec) rec.onclick=async function(){
+        rec.disabled=true;
+        var x=await write('recoverEnquiries');
+        rec.disabled=false;
+        toast(x.ok?x.linked+' leads recovered from last 100 sponsor submissions. '+x.pending+' pending.':x.error,!x.ok);
+        if(x.ok)mount(area);
+      };
+      var review=body.querySelector('[data-audit-review]');
+      if(review)review.onclick=async function(){
+        var x=await call('auditReview');
+        alert(x.ok?x.outstanding.map(function(v){return v.at+' · '+v.actor+' · '+v.note+' · '+v.entity_id;}).join('\n')||'No incomplete staff requests in the last 500 markers.':x.error);
+      };
       var co = body.querySelector('[data-collect]'); if (co) co.onclick = function () { co.disabled = true; write('collectVolunteerOffers').then(function (x) { co.disabled = false; toast(x.ok ? (x.collected ? x.collected + ' new offer(s) collected' : 'No new offers') : x.error, !x.ok); if (x.ok) mount(area); }); };
       var sr = body.querySelector('[data-seedr]'); if (sr) sr.onclick = function () { sr.disabled = true; write('seedRebirth').then(function (x) { toast(x.ok ? 'Starting records loaded' : x.error, !x.ok); mount(area); }); };
       body.querySelector('[data-closed]').onchange = function (e) { st.showClosed = e.target.checked; renderList(area, body, k, cfg); };
@@ -328,6 +335,7 @@
       var payBtn = it.kind === 'invoice' && ['issued', 'part_paid', 'overdue'].indexOf(it.stage) > -1 ? '<button class="cos-btn" data-pay>Record a payment</button>' : '';
       var sendBtn = it.kind === 'outreach' && it.stage === 'approved' ? '<a class="cos-btn" data-mailto href="#">Open in email</a>' : '';
       sendBtn += journeyButtons(it);
+      if(it.kind==='opportunity' && it.stage==='won')sendBtn+='<button class="cos-btn" data-proof>Print partner report</button>';
       dl.querySelector('.cos-drawer__in').innerHTML = '<button class="cos-x" aria-label="Close" data-close>&times;</button>' +
         '<p class="cos-kicker">' + h(lbl(it.kind)) + '</p><h3 class="cos-h">' + h(it.title) + '</h3><p>' + stageChip(it.stage) + ' ' + dueChip(it.due_date, isClosed(it)) + ' ' + (it.owner ? 'Owner: <b>' + h(it.owner) + '</b>' : '<span class="cos-warn">No owner yet</span>') + '</p>' +
         org + '<dl class="cos-dl">' + rows.join('') + '</dl>' +
@@ -336,6 +344,8 @@
         '<p class="cos-err" role="alert"></p>' + events + kids + hist;
       var err = dl.querySelector('.cos-err');
       dl.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = function () { dl.close(); }; });
+      var print=dl.querySelector('[data-proof]');
+      if(print) print.onclick=function(){partnerReport(r);};
       var eb = dl.querySelector('[data-edit]'); if (eb) eb.onclick = function () { openEditor(area, k, it); };
       var ob = dl.querySelector('[data-org]'); if (ob) ob.onclick = function () { openOrg(area, ob.getAttribute('data-org')); };
       dl.querySelectorAll('[data-to]').forEach(function (b) {
@@ -380,6 +390,18 @@
   }
 
   // ── match analysis: timestamped events ─────────────────────────────────
+  function partnerReport(r){
+    var win=window.open('','_blank');
+    if(!win)return toast('Allow pop-ups to print the report.',true);
+    win.opener=null;
+    var d=r.item.data||{};
+    var rows=[['Fixture or season',d.fixture_label||d.season],['Agreed delivery',d.deliverables],['Programme edition',d.fulfilled_edition],['Page capture',d.capture],['Social post',d.post_url],['Channel results',d.results],['Customer response',d.response],['Renewal review',d.renewal_date]];
+    if(d.gate_evidence && d.campaign_code && d.gate_date && String(d.gate_visits||'').match(/^\d+$/))rows.push(['Gate code uses',d.campaign_code+' · '+d.gate_date+' · '+d.gate_visits]);
+    var tasks=(r.children||[]).filter(function(i){return i.kind==='fulfilment'});
+    win.document.write('<!doctype html><html lang="en"><title>Rayners Lane FC | Partner report</title><style>body{font:16px/1.5 system-ui;color:#063e31;margin:6%;overflow-wrap:anywhere}h1{border-top:10px solid #f1cd18}p{border-bottom:1px solid #ccc;padding-bottom:7px}span{display:block;white-space:pre-line}@media print{button{display:none}}</style><h1>Rayners Lane FC</h1><h2>'+h(r.org && r.org.name || r.item.title)+'</h2><small>Partner report · '+new Date().toLocaleDateString('en-GB')+'</small>'+rows.map(function(row){return '<p><b>'+row[0]+'</b><span>'+h(row[1]||'Awaiting evidence')+'</span></p>';}).join('')+'<h3>Delivery checklist</h3>'+tasks.map(function(t){return '<div>'+h(t.title)+' · '+h(lbl(t.stage))+'</div>';}).join('')+'<button>Print or save PDF</button></html>');
+    win.document.close();
+    win.document.querySelector('button').onclick=function(){win.print();};
+  }
   function renderEvents(it) {
     var ev = ((it.data || {}).events || []);
     return '<h4 class="cos-h4">Tagged events (' + ev.length + ')</h4>' +
@@ -554,7 +576,7 @@
   // ── Command Centre ─────────────────────────────────────────────────────
   function commandCentre() {
     var el = document.querySelector('[data-cos="command"]'); if (!el) return;
-    el.innerHTML = '<div class="cos-bar"><p class="cos-blurb" style="margin:0">What needs a person today — every line opens the real record.</p><button class="cos-who" type="button"><span class="cos-who__k">Working as</span> <b data-cos-actor>' + h(actor() || 'Set your name') + '</b></button></div><div class="cos-body"><div class="cos-loading">Loading…</div></div>';
+    el.innerHTML = '<div class="cos-bar"><p class="cos-blurb" style="margin:0">What needs a person today — every line opens the real record.</p><button class="cos-who" type="button"><span class="cos-who__k">Working as</span> <b data-cos-actor>' + h(actor() || 'Sign in') + '</b></button></div><div class="cos-body"><div class="cos-loading">Loading…</div></div>';
     el.querySelector('.cos-who').onclick = function () { askActor(true); };
     var body = el.querySelector('.cos-body');
     call('summary').then(function (r) {
@@ -653,7 +675,7 @@
     return p.querySelector('[data-cos]');
   }
   function shell(el, intro) {
-    el.innerHTML = '<div class="cos-bar"><p class="cos-blurb cos-blurb--bar">' + intro + '</p><button class="cos-who" type="button" title="Change who is working"><span class="cos-who__k">Working as</span> <b data-cos-actor>' + h(actor() || 'Set your name') + '</b></button></div><div class="cos-body" aria-live="polite"><div class="cos-loading">Loading…</div></div>';
+    el.innerHTML = '<div class="cos-bar"><p class="cos-blurb cos-blurb--bar">' + intro + '</p><button class="cos-who" type="button" title="Confirm staff account"><span class="cos-who__k">Working as</span> <b data-cos-actor>' + h(actor() || 'Sign in') + '</b></button></div><div class="cos-body" aria-live="polite"><div class="cos-loading">Loading…</div></div>';
     el.querySelector('.cos-who').onclick = function () { askActor(true); };
     return el.querySelector('.cos-body');
   }

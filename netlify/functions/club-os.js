@@ -53,9 +53,10 @@ async function sb(method, path, body, prefer) {
   return json;
 }
 const q = encodeURIComponent;
+const auditScope=new (require('node:async_hooks').AsyncLocalStorage)();
 async function audit(actor, action, entity, id, before, after, note) {
   try { await sb('POST', 'hq_audit', { actor, action, entity, entity_id: id == null ? null : String(id), before: before || null, after: after || null, note: note || null }, 'return=minimal'); }
-  catch (e) { /* the write already happened; an audit failure is reported in logs, never silently ignored upstream */ console.error('[club-os] audit failed', e.message); }
+  catch (e) { /* the write already happened; an audit failure is reported in logs, never silently ignored upstream */ const state=auditScope.getStore(); if(state) state.failed=true; console.error('[club-os] audit failed', e.code); }
 }
 async function getItem(id) { const r = await sb('GET', 'hq_items?id=eq.' + q(id) + '&select=*'); return r && r[0]; }
 async function getOrg(id) { const r = await sb('GET', 'hq_orgs?id=eq.' + q(id) + '&select=*'); return r && r[0]; }
@@ -415,13 +416,32 @@ async function intakeEnquiry(sub) {
       orgId = org.id;
     }
   } catch (e) { if (e.notSetUp) return { ok: false, error: 'not-set-up' }; throw e; }
-  const due = new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10);   // the site promises a reply within 48 hours
+  const due = new Date((Date.parse(sub.created_at) || Date.now()) + 2 * 864e5).toISOString().slice(0, 10);   // the site promises a reply within 48 hours
   const r = await A.create({ kind: 'enquiry', title: `Sponsorship enquiry — ${bizName}`, org_id: orgId, due_date: due,
-    next_action: 'Acknowledge and assign an owner (48-hour promise)', source: 'website-form', idempotency_key: 'submission:' + sub.id,
-    data: { interest: str(f.package || f.interest || f.sponsorship, 120), budget: str(f.budget, 60), message: str(sub.message, 4000), submission_id: sub.id } }, 'website');
+    owner: process.env.SPONSOR_OWNER || 'Club Chairman', next_action: 'Reply within 48 hours. Cover: ' + (process.env.SPONSOR_DEPUTY || 'Vice Chairman'), source: 'website-form', idempotency_key: 'submission:' + sub.id,
+    data: { interest: str(f.package || f.interest || f.sponsorship, 120), budget: str(f.budget, 60), message: str(sub.message, 4000), submission_id: sub.id,
+      season: str(f.season, 32), intent: str(f.intent, 40), preferred_fixture: str(f.preferred_fixture, 120),
+      campaign: str(f.utm_campaign, 64), placement: str(f.placement || f.utm_content, 64),
+      channel: [str(f.utm_source,64), str(f.utm_medium,64)].filter(Boolean).join(' / ') } }, 'website');
   return r;
 }
 exports.intakeEnquiry = intakeEnquiry;
+A.recoverEnquiries = async () => {
+  const rows = await sb('GET','submissions?type=eq.sponsor&select=id,created_at,name,email,phone,payload&order=created_at.desc&limit=100');
+  if(!rows.length) return {ok:true,linked:0,pending:0};
+  const existing=await sb('GET','hq_items?select=idempotency_key&idempotency_key=in.('+rows.map(r=>q('submission:'+r.id)).join(',')+')');
+  const keys=new Set(existing.map(x=>x.idempotency_key));
+  let linked=0, pending=0;
+  for(const row of rows) {
+    const key='submission:'+row.id;
+    if(keys.has(key)) continue;
+    if(linked>=5){pending++;continue;}
+    const f=row.payload||{};
+    const r=await intakeEnquiry({...row,fields:f,message:f.message||f.msg||''});
+    if(r.ok) linked++; else pending++;
+  }
+  return {ok:true, linked, pending};
+};
 
 A.history = async (b) => ({ ok: true, audit: await sb('GET', 'hq_audit?select=*&order=at.desc&limit=' + Math.min(500, Number(b.limit) || 100)) });
 
@@ -450,9 +470,16 @@ exports.recordProgrammeFulfilment = async function (fixtureIds, editionId) {
 };
 exports.intakeVolunteer = (sub) => (SB_KEY ? H.intakeVolunteer(sub, 'website') : Promise.resolve({ ok: false, error: 'no-supabase' }));
 
+// A durable request marker precedes every staff change. An unmatched start
+// requires review, never an automatic retry of a payment or other mutation.
+A.auditReview = async () => {
+  const recent=await sb('GET','hq_audit?entity=eq.staff_request&select=at,entity_id,action,actor,note&order=at.desc&limit=500');
+  const finished=new Set(recent.filter(x=>x.action==='finished').map(x=>x.entity_id));
+  return {ok:true, outstanding:recent.filter(x=>x.action==='started' && !finished.has(x.entity_id) && Date.parse(x.at)<Date.now()-120000)};
+};
 const WRITES = new Set(['create', 'update', 'move', 'pay', 'saveOrg', 'suppress', 'redeem', 'seed',
   'importStage', 'checkEmail', 'draftOutreach', 'approvePackage', 'book', 'release', 'convertEnquiry', 'renew', 'submitArtwork', 'approveArtwork', 'recordFulfilment',
-  'recordAttendance', 'verifyAttendance', 'collectVolunteerOffers', 'seedRebirth']);
+  'recordAttendance', 'verifyAttendance', 'collectVolunteerOffers', 'seedRebirth', 'recoverEnquiries']);
 // Finance actions sign with the verified staff identity instead of the typed name.
 const FINANCE = new Set(['finance', 'saveFinanceLine', 'archiveFinanceLine']);
 
@@ -460,17 +487,39 @@ exports.handler = async function (event) {
   if (event.httpMethod === 'OPTIONS') return resp(204, {});
   if (event.httpMethod !== 'POST') return resp(405, { ok: false, error: 'POST only' });
   let b; try { b = JSON.parse(event.body || '{}'); } catch (e) { return resp(200, fail('Bad request.')); }
-  if (!adminOk(b.pin)) return resp(401, { ok: false, error: 'Unauthorized' });
-  const fn = A[b.action]; if (!fn) return resp(200, fail('Unknown action.'));
-  const actor = str(b.actor, 80);
+  if (!b || !adminOk(b.pin)) return resp(401, { ok: false, error: 'Unauthorized' });
+  const fn = Object.hasOwn(A,b.action) && A[b.action]; if (!fn) return resp(200, fail('Unknown action.'));
+  let actor = null;
+  if (WRITES.has(b.action)) {
+    const auth = require('./lib/md-auth');
+    const token = String((event.headers || {}).authorization || (event.headers || {}).Authorization || '').match(/^Bearer (.+)$/i);
+    const session = token && auth.verify(token[1]);
+    if (!session) return resp(401, fail('Confirm who you are with your personal staff password to save changes.'));
+    if (session.auth !== 'custom' || !session.username) return resp(403, fail('A personal staff password is required. Contact the chairman.'));
+    actor = str(session.username,80);
+    b.actor = actor;
+  }
   if (WRITES.has(b.action) && !FINANCE.has(b.action) && !actor) return resp(200, fail('Tell us who you are (top of Staff HQ) — every change is signed.'));
   if (!SB_KEY) return resp(200, fail('The club database is not connected (SUPABASE_SERVICE_KEY not set).', { notSetUp: true }));
-  try { return resp(200, await fn(b, actor, event)); }
+  try {
+    if(!WRITES.has(b.action)) return resp(200, await fn(b, actor, event));
+    const requestId=require('node:crypto').randomUUID();
+    const marker={actor,entity:'staff_request',entity_id:requestId,note:b.action+' '+str(b.id||b.opportunity_id||b.fixture_id||'-',100)};
+    await sb('POST','hq_audit',{...marker,action:'started'},'return=minimal');
+    const state={failed:false};
+    const result=await auditScope.run(state,()=>fn(b,actor,event));
+    if(!state.failed) {
+      try { await sb('POST','hq_audit',{...marker,action:'finished',after:{ok:!!result.ok}},'return=minimal'); }
+      catch (_) { state.failed=true; }
+    }
+    if(state.failed) result.auditWarning='Check the record and audit history before retrying. Reference '+requestId;
+    return resp(200,result);
+  }
   catch (e) {
     if (e.notSetUp) return resp(200, fail('Club OS is not set up yet: run supabase/migrations/20261009120000_club_os.sql and 20261009140000_rebirth_hq.sql once in Supabase → SQL Editor.', { notSetUp: true }));
     if (e.message && !e.status) return resp(200, fail(e.message));       // validation messages from clean*()
     console.error('[club-os]', b.action, e.status, e.message);
-    return resp(200, fail('The database refused that change. Nothing was saved. (' + (e.code || e.status) + ')'));
+    return resp(200, fail('Database error. Check the record before retrying. (' + (e.code || e.status) + ')'));
   }
 };
 exports._test = { A, H, cleanItemFields, cleanOrgFields, seasonOf, LADDER };

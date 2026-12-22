@@ -215,7 +215,9 @@ function install(A, H) {
     const pkg = SJ.FIXTURE_PACKAGES[str(b.package, 40)] ? str(b.package, 40) : null;
     const [opp] = await sb('POST', 'hq_items', { kind: 'opportunity', stage: 'responded', title: (org ? org.name : enq.title) + ' — sponsorship', owner, org_id: orgId, parent_id: enq.id,
       next_action: pkg ? 'Approve the package and book a home fixture' : 'Agree a package and send a proposal', idempotency_key: key, source: 'enquiry', created_by: actor,
-      data: { package: pkg, season: str(b.season, 20) || null, enquiry_interest: (enq.data || {}).interest || null } });
+      data: { package: pkg, season: str(b.season, 20) || (enq.data||{}).season || null,
+        preferred_fixture:(enq.data||{}).preferred_fixture, campaign:(enq.data||{}).campaign,
+        placement:(enq.data||{}).placement, intent:(enq.data||{}).intent, enquiry_interest: (enq.data || {}).interest || null } });
     await audit(actor, 'create', 'item', opp.id, null, { kind: 'opportunity', title: opp.title, stage: opp.stage, from_enquiry: enq.id });
     if (['new', 'acknowledged'].includes(enq.stage)) await A.move({ id: enq.id, to: 'assigned', owner }, actor);
     return { ok: true, item: opp };
@@ -454,7 +456,7 @@ function install(A, H) {
   }
   A.scorecard = async (b, actor, event) => {
     const [items, orgs, att, mem] = await Promise.all([
-      sb('GET', 'hq_items?select=id,kind,title,stage,owner,org_id,value_pence,estimate_pence,paid_pence,in_kind,data,closed_at,created_at,updated_at,source&limit=5000'),
+      sb('GET', 'hq_items?select=id,kind,title,stage,owner,org_id,parent_id,due_date,value_pence,estimate_pence,paid_pence,in_kind,data,closed_at,created_at,updated_at,source&limit=5000'),
       sb('GET', 'hq_orgs?select=id,relationship&limit=5000'), attendanceData(), members()]);
     const f = financeSession(b, event);
     const finance = f.ok ? (await financeModel()).model : { restricted: true };

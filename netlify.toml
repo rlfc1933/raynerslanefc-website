@@ -1,4 +1,5 @@
 [build]
+  command = "node scripts/build-partner-pages.js && node --test tests/club-os.test.js tests/partner-impact.test.js"
   functions = "netlify/functions"
   edge_functions = "netlify/edge-functions"
 

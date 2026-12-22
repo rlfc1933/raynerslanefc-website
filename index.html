@@ -126,6 +126,7 @@
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/lane-campaign.css?v=3">
 <script src="js/lane-motion.js" defer></script>
+<link rel="stylesheet" href="css/partner-impact.css">
 </head>
 <body>
 
@@ -201,6 +202,7 @@
   </a>
 </section>
 
+<div id="lane-brief" hidden></div>
 <!-- ══════════ IN LOVING MEMORY — Grant Nivett ══════════
      Permanent: after the memorial match (31 Oct 2026) this can be reduced to a
      smaller feature; the full story lives in data/news.json. -->
@@ -340,8 +342,8 @@
     <div>
       <p class="kl-back__p">Local businesses keep non-league football going. Sponsor a match ball or a matchday, put your name on the shirt or in the programme, or help in kind with printing, photography or transport. Tell us what suits you and the club will come back to you personally.</p>
       <div class="kl-hero__acts">
-        <a class="kl-btn kl-btn--solid" href="investment.html">Ways to back The Lane</a>
-        <a class="kl-btn kl-btn--line" href="investment.html#in-kind">Offer help in kind</a>
+        <a class="kl-btn kl-btn--solid" href="investment.html?placement=home">Ways to back The Lane</a>
+        <a class="kl-btn kl-btn--line" href="investment.html?placement=in_kind#in-kind">Offer help in kind</a>
       </div>
     </div>
   </div>
@@ -795,7 +797,7 @@
     if (!strip) return;
     try {
       var d = await (await fetch('data/sponsors.json?t=' + Date.now())).json();
-      var list = d.sponsors || [];
+      var list = (d.sponsors || []).filter(function(s){return s.active!==false && !s.unconfirmed;});
       // Kit Partner (Acerbis) leads the grid at principal size, but is NOT put in
       // the "Shirt Partners" hero strip (they're the kit maker, not a shirt sponsor).
       var kit = list.filter(function(s){ return /kit partner/i.test(s.tier||''); });
@@ -948,5 +950,6 @@ document.addEventListener('DOMContentLoaded', checkMatchDay);
 })();
 
 </script>
+<script defer src="js/partner-impact.js"></script>
 </body>
 </html>
