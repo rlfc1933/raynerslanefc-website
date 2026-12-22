@@ -44,12 +44,13 @@ function verifiedFigures(hqRows = [], mdRows = []) {
     const snap = m.fixture_snapshot || {};
     if (snap.isHome === false) continue;
     const date = String(snap.date || '').slice(0, 10); if (!date) continue;
-    out[date] = { date, fixture_id: m.fixture_id, opponent: snap.opponent || null, headcount: m.attendance_official, source: 'Match Day Ops (approved)', verified: true };
+    out[m.fixture_id || 'date:'+date] = { date, fixture_id: m.fixture_id, opponent: snap.opponent || null, headcount: m.attendance_official, source: 'Match Day Ops (approved)', verified: true };
   }
   for (const r of hqRows) {
     const date = String(r.match_date || '').slice(0, 10); if (!date) continue;
-    if (r.verified_by) out[date] = { date, fixture_id: r.fixture_id, opponent: r.opponent, headcount: r.headcount, source: r.method + ' · verified by ' + r.verified_by, verified: true };
-    else if (!out[date]) out[date] = { date, fixture_id: r.fixture_id, opponent: r.opponent, headcount: r.headcount, source: r.method + ' · awaiting confirmation', verified: false, id: r.id, recorded_by: r.recorded_by };
+    const key = r.fixture_id || 'date:'+date;
+    if (r.verified_by) out[key] = { date, fixture_id: r.fixture_id, opponent: r.opponent, headcount: r.headcount, source: r.method + ' · verified by ' + r.verified_by, verified: true };
+    else if (!out[key]) out[key] = { date, fixture_id: r.fixture_id, opponent: r.opponent, headcount: r.headcount, source: r.method + ' · awaiting confirmation', verified: false, id: r.id, recorded_by: r.recorded_by };
   }
   return Object.values(out).sort((a, b) => b.date.localeCompare(a.date));
 }
@@ -104,9 +105,9 @@ function checkins(rows = []) {
 
 /** Home fixtures that have been played and still need a figure. */
 function missingFigures(fixtures, figures, nowMs = Date.now()) {
-  const have = new Set(figures.map((f) => f.date));
+  const have = new Set(figures.map((f) => f.fixture_id || f.date));
   return fixtures.filter((f) => f.isHome !== false && f.syncStatus !== 'superseded' && !['postponed', 'cancelled'].includes(f.status)
-    && f.kickoffAt && Date.parse(f.kickoffAt) < nowMs && !have.has(SJ.londonDate(f.kickoffAt)));
+    && f.kickoffAt && Date.parse(f.kickoffAt) < nowMs && !have.has(f.id || SJ.londonDate(f.kickoffAt)));
 }
 
 module.exports = { MILESTONES, METHODS, BASELINE_MATCHES, recordGuard, verifyGuard, verifiedFigures, progress, checkins, missingFigures };

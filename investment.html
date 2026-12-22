@@ -44,6 +44,7 @@
 <link rel="stylesheet" href="css/kl.css">
 <script src="js/lane-motion.js" defer></script>
 <link rel="stylesheet" href="css/p-investment.css">
+<link rel="stylesheet" href="css/partner-impact.css">
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -80,7 +81,7 @@
       <div class="inv-stat"><dt>Founded</dt><dd>1933</dd></div>
       <div class="inv-stat"><dt>Step of the pyramid</dt><dd>5</dd></div>
       <div class="inv-stat"><dt>Hellenic League champions</dt><dd>1982</dd></div>
-      <div class="inv-stat" id="inv-homecount" hidden><dt>Home fixtures this season</dt><dd></dd></div>
+      <div class="inv-stat" id="inv-homecount" hidden><dt>Home dates remaining</dt><dd></dd></div>
       <div class="inv-stat"><dt>Home</dt><dd>HA2</dd></div>
     </dl>
   </div>
@@ -98,16 +99,16 @@
     </div>
     <ol class="inv-pk__list inv-in__list">
       <li class="inv-row inv-row--lead" data-entry="matchball">
-        <div class="inv-row__id"><h3 class="inv-row__name">Match-ball sponsor</h3><p class="inv-row__term" data-entry-price>Price confirmed by the club on enquiry</p></div>
+        <div class="inv-row__id"><h3 class="inv-row__name">Match-ball sponsor</h3><p class="inv-row__term" data-entry-price>£50 per home match</p></div>
         <ul class="inv-row__in">
           <li>The match ball for a home game of your choice, in your name</li>
-          <li>The club confirms exactly what&rsquo;s included when you enquire</li>
+          <li>We confirm your credit in writing before booking. Ask about an announcement or a match photo, subject to consent.</li>
         </ul>
         <ul class="inv-row__out"><li>Full-season placement</li></ul>
         <a class="kl-btn kl-btn--solid inv-row__go" href="#apply" data-pkg="Match-ball sponsor">Enquire</a>
       </li>
       <li class="inv-row" data-entry="matchday">
-        <div class="inv-row__id"><h3 class="inv-row__name">Matchday sponsor</h3><p class="inv-row__term" data-entry-price>Price confirmed by the club on enquiry</p></div>
+        <div class="inv-row__id"><h3 class="inv-row__name">Matchday sponsor</h3><p class="inv-row__term" data-entry-price>£100 per home match</p></div>
         <ul class="inv-row__in">
           <li>Named sponsor of a chosen home fixture</li>
           <li>Programme advert for that fixture</li>
@@ -117,7 +118,8 @@
         <a class="kl-btn kl-btn--line inv-row__go" href="#apply" data-pkg="Matchday sponsor">Enquire</a>
       </li>
     </ol>
-    <p class="inv-note">Dates go to whoever asks first. The club confirms the fixture with you before anything is invoiced.</p>
+    <div id="lane-dates" class="lane-evidence" aria-live="polite">Ask us about open dates for either package.</div>
+    <p class="inv-note">Dates are subject to availability. The club confirms the fixture with you before anything is invoiced.</p>
   </div>
 </section>
 
@@ -126,6 +128,8 @@
   <div class="kl-wrap">
     <div class="kl-sec__head">
       <h2 class="kl-h2" id="packages">Season<br>packages</h2>
+      <p class="kl-p">Both 2026/27 shirts have partners. For 2027/28, register interest in either shirt or ask about renewal. We confirm availability and fees in writing.</p>
+      <p class="kl-p">For a smaller budget, start with one match ball or matchday. For season coverage, request a quote with a schedule of channels, post counts and delivery dates.</p>
       <p class="inv-pk__lede">Priced on application, built around what your business needs.</p>
     </div>
     <div class="inv-cols" aria-hidden="true">
@@ -217,19 +221,32 @@
     <!-- Live from data/sponsors.json (same source as the homepage strip).
          The markup below is a no-JS fallback that the script replaces. -->
     <ul class="inv-partners" id="inv-sponsors">
-      <li class="inv-partner"><span class="inv-partner__name">Hanlon Dry Lining</span><span class="inv-partner__role">Home Shirt Sponsor</span></li>
-      <li class="inv-partner"><a class="inv-partner__name" href="https://harrow.mccaffertysbars.com/" target="_blank" rel="noopener">McCafferty's Bar</a><span class="inv-partner__role">Away Shirt Sponsor</span></li>
-      <li class="inv-partner"><a class="inv-partner__name" href="https://www.higginson.co.uk/" target="_blank" rel="noopener">Higginson Stairs</a><span class="inv-partner__role">Programme Sponsor</span></li>
+<li class="inv-partner"><a class="inv-partner__name" href="https://www.acerbis.com" target="_blank" rel="noopener">Acerbis</a><span class="inv-partner__role">Official Kit Partner</span></li>
+<li class="inv-partner"><span class="inv-partner__name">Hanlon Dry Lining</span><span class="inv-partner__role">Home Shirt Sponsor</span></li>
+<li class="inv-partner"><a class="inv-partner__name" href="https://harrow.mccaffertysbars.com/" target="_blank" rel="noopener">McCafferty&#x27;s</a><span class="inv-partner__role">Away Shirt Sponsor</span></li>
+<li class="inv-partner"><a class="inv-partner__name" href="https://www.thekingdenham.co.uk/menu-2" target="_blank" rel="noopener">The King, Denham</a><span class="inv-partner__role">Training Wear</span></li>
+<li class="inv-partner"><a class="inv-partner__name" href="https://www.higginson.co.uk/" target="_blank" rel="noopener">Higginson Stairs</a><span class="inv-partner__role">Programme</span></li>
+<li class="inv-partner"><a class="inv-partner__name" href="https://www.ashwoodbm.com/" target="_blank" rel="noopener">Ashwood Builders Merchants</a><span class="inv-partner__role">Training Kit Sponsor</span></li>
+<li class="inv-partner"><a class="inv-partner__name" href="https://wa.me/447534788777" target="_blank" rel="noopener">You-Nique Training</a><span class="inv-partner__role">Inclusive Fitness — All Abilities</span></li>
     </ul>
   </div>
 </section>
 
+<section class="kl-sec" aria-labelledby="evidence-heading"><div class="kl-wrap">
+<h2 class="kl-h2" id="evidence-heading">What your support does</h2>
+<p class="kl-p">One practical way to help Harrow families is to fund places for ten under-16s aged 10 to 15 at one home league game. At the listed £2 rate that costs £20. Ask us to agree a fixture and an allocation with you first. We can record how many places are used.</p>
+<p class="kl-p">Acerbis supplied our 2026/27 playing kit free of charge. The first team now wears that kit, with separate shirt partners on the home and away strips. <a href="acerbis.html">See the kit on the pitch</a>.</p>
+<div class="lane-evidence" id="lane-audience" hidden></div>
+<details class="lane-evidence"><summary>Preview a matchday partner report</summary>
+<p>Example format for a single fixture. Results are added after the game.</p>
+<ol><li>Partner objective, agreed placements and date</li><li>Programme page capture and social post links</li><li>Verified crowd, channel reach and recorded link clicks</li><li>Offer code uses, partner feedback and follow-up date</li></ol>
+</details></div></section>
 <!-- ══ SPONSOR APPLICATION FORM (posts to submit-form via laneSubmit) ══ -->
 <section class="kl-sec kl-sec--green inv-apply" id="apply" aria-labelledby="inv-apply-h">
   <div class="kl-wrap inv-apply__grid">
     <div class="inv-apply__lead">
       <h2 class="kl-h2" id="inv-apply-h">Back<br>The Lane</h2>
-      <p class="kl-p inv-apply__p">Tell us about your business and what you&rsquo;re interested in. A person at the club reads every enquiry and will come back to you personally. Nothing is agreed or invoiced until you and the club have confirmed it.</p>
+      <p class="kl-p inv-apply__p">Tell us about your business and what you&rsquo;re interested in. Address your enquiry to Pete Singh, Club Chairman. Our team aims to reply within 48 hours. Nothing is agreed or invoiced until you and the club have confirmed it.</p>
       <p class="inv-apply__mail">Rather email? <a href="mailto:info@raynerslanefc.co.uk?subject=Sponsorship%20Enquiry">info@raynerslanefc.co.uk</a></p>
     </div>
     <form name="sponsor-enquiry" onsubmit="return laneSubmit(this,'sponsor',{leadType:'sponsor',hubspot:sponsorHS,thanksTitle:'Application received',thanksMsg:'Thank you for wanting to back The Lane. The club has your enquiry and will come back to you personally. Nothing is agreed until you have both confirmed it.'})" class="spon-form">
@@ -258,11 +275,16 @@
         </div>
         <div><label for="inve-f6" class="spon-l">Indicative budget (optional)</label><input id="inve-f6" type="text" name="budget" placeholder="e.g. a match ball, or a figure"></div>
       </div>
+      <div class="spon-row">
+        <div><label for="lane-season" class="spon-l">Season</label><select id="lane-season" name="season"><option>2026/27</option><option>2027/28</option><option>Both seasons</option></select></div>
+        <div><label for="lane-intent" class="spon-l">Interest</label><select id="lane-intent" name="intent"><option>New partnership</option><option>Renewal</option></select></div>
+      </div>
+      <div id="lane-pick" hidden><label for="lane-fixture" class="spon-l">Preferred home fixture (optional)</label><select id="lane-fixture" name="preferred_fixture" disabled></select></div>
       <label for="inve-f7" class="spon-l">Company website (optional)</label><input id="inve-f7" type="text" name="website" placeholder="https://">
       <label for="inve-f8" class="spon-l">Tell us about your business &amp; what you'd like</label>
       <textarea id="inve-f8" name="message" rows="3" placeholder="A bit about you and what you're hoping to get from partnering with The Lane."></textarea>
       <button type="submit" class="kl-btn kl-btn--solid spon-go">Send enquiry</button>
-      <p class="spon-note">Goes privately to the club. No obligation.</p>
+      <p class="spon-note">We use your details to respond to your enquiry. No obligation. <a href="policies.html#privacy">Privacy policy</a></p>
     </form>
   </div>
 </section>
@@ -306,13 +328,6 @@
     });
   }).catch(function () {});
 
-  // Home fixtures this season, counted from the football registry (hidden if unavailable).
-  if (window.RLFCFootball) RLFCFootball.fixtures().then(function (fx) {
-    var n = ((fx && fx.fixtures) || []).filter(function (f) { return f.isHome === true; }).length;
-    var el = document.getElementById('inv-homecount'); if (!el || !n) return;
-    el.querySelector('dd').textContent = n; el.hidden = false;
-  });
-
   // Current sponsors — rendered live from data/sponsors.json so this strip stays
   // in step with the homepage and the admin Sponsors editor. The static boxes in
   // #inv-sponsors are a no-JS fallback and are only replaced on a successful fetch.
@@ -334,12 +349,13 @@
     fetch('data/sponsors.json?t=' + Date.now())
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        var list = (d && d.sponsors) || [];
+        var list = ((d && d.sponsors) || []).filter(function(s){return s.active!==false && !s.unconfirmed;});
         var el = document.getElementById('inv-sponsors');
         if (el && list.length) el.innerHTML = list.map(box).join('');
       })
       .catch(function () { /* keep the static fallback */ });
   })();
 </script>
+<script defer src="js/partner-impact.js"></script>
 </body>
 </html>

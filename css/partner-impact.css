@@ -1,0 +1,11 @@
+.lane-evidence{margin:24px 0;padding:18px 0;border-block:1px solid currentColor;font:500 1rem/1.55 var(--font-body,system-ui);overflow-wrap:anywhere}
+.lane-evidence summary{font-weight:800;cursor:pointer}
+.lane-evidence ol{padding-inline-start:1.5em;list-style:decimal}
+.lane-evidence a,.lane-brief a,.spon-note a{text-decoration:underline;color:inherit;text-underline-offset:3px}
+.lane-evidence p{margin:.65rem 0}
+.lane-brief{background:#063b30;color:#fff;border-top:5px solid #f4d72b;padding:clamp(24px,4vw,56px) max(6%,(100% - 1180px)/2);font:500 1.05rem/1.55 var(--font-body,system-ui)}
+.lane-brief h2{color:#f7df32;font:800 clamp(28px,4vw,50px)/1.1 var(--font-c,system-ui);text-transform:uppercase;margin:0 0 12px}
+.lane-brief p{margin:9px 0}
+.lane-brief a{display:inline-block;padding:10px 0;margin-right:22px}
+#lane-fixture{max-width:100%;min-width:0}
+#lane-pick[hidden],.lane-evidence[hidden],.lane-brief[hidden]{display:none}

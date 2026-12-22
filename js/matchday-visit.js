@@ -47,7 +47,7 @@
   function total() {
     var sum = 0, people = 0, unknown = false;
     document.querySelectorAll('#fv-calc-rows input').forEach(function (i) {
-      var n = Math.max(0, parseInt(i.value, 10) || 0); people += n;
+      var n = Math.min(50,Math.max(0, parseInt(i.value, 10) || 0)); if(i.value!=="" && Number(i.value)!==n)i.value=n; people += n;
       if (!n) return;
       if (i.getAttribute('data-pence') === '') unknown = true; else sum += n * Number(i.getAttribute('data-pence'));
     });

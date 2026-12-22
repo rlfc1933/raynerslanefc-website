@@ -74,6 +74,17 @@ window.laneSubmit = function (form, type, opts) {
   var payload = { type: type, source_page: location.pathname, _elapsed: Date.now() - (window.laneFormStart || Date.now()) };
   new FormData(form).forEach(function (v, k) { payload[k] = v; });
   Object.keys(opts.extra || {}).forEach(function (k) { payload[k] = opts.extra[k]; });
+  if (type === 'sponsor' || (type === 'contact' && payload.subject === 'Sponsorship & Commercial')) {
+    payload.type = 'sponsor';
+    opts.leadType = 'sponsor';
+    if (window.LaneConsent && LaneConsent.analyticsAllowed()) {
+      var query = new URLSearchParams(location.search);
+      ['utm_source','utm_medium','utm_campaign','utm_content','placement'].forEach(function(k) {
+        var v=query.get(k);
+        if(v && /^[a-z0-9_-]{1,64}$/i.test(v)) payload[k]=v;
+      });
+    }
+  }
   // Some forms have no single "name" field — derive it so the record is never blank.
   if (!payload.name) { var nm2 = ((payload.first_name || '') + ' ' + (payload.last_name || '')).trim(); payload.name = nm2 || payload.contact || ''; }
 
@@ -88,7 +99,7 @@ window.laneSubmit = function (form, type, opts) {
     .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
     .then(function (d) {
       if (!d || !d.ok) { fail(); return; }
-      if (window.gtag && opts.leadType) { try { gtag('event', 'generate_lead', { lead_type: opts.leadType }); } catch (e) {} }
+      if (window.gtag && window.LaneConsent && LaneConsent.analyticsAllowed() && opts.leadType) { try { gtag('event', 'generate_lead', { lead_type: opts.leadType, campaign_id: payload.utm_campaign, placement: payload.placement || payload.utm_content }); } catch (e) {} }
       if (opts.hubspot) { try { fetch('/.netlify/functions/hs-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(opts.hubspot(payload)) }).catch(function () {}); } catch (e) {} }
       var nm = String(payload.name || payload.contact || payload.first_name || '').trim().split(' ')[0];
       form.innerHTML =

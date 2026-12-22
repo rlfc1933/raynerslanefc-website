@@ -21,6 +21,17 @@ function scorecard(d, now = new Date()) {
   const items = d.items || [];
   const since = seasonStart(now);
   const won = items.filter((i) => i.kind === 'opportunity' && i.stage === 'won' && day(i.closed_at || i.updated_at) >= since);
+  const eligible=new Map();
+  const today=day(now.toISOString());
+  const dueDates=new Map(items.filter(i=>i.kind==='task' && /^Renewal conversation/.test(i.title||'') && i.parent_id).map(i=>[i.parent_id,i.due_date]));
+  const deals=items.filter(i=>i.kind==='opportunity' && i.stage==='won');
+  for(const i of deals){
+    const due=(i.data||{}).renewal_date||dueDates.get(i.id);
+    if(i.org_id && due && due>=since && due<=today) eligible.set(i.id,i.org_id);
+  }
+  const duePartners=new Set(eligible.values());
+  const renewedPartners=new Set(deals.filter(i=>i.org_id && eligible.get((i.data||{}).renewal_of)===i.org_id).map(i=>i.org_id));
+  const gates=deals.filter(i=>i.data && i.data.campaign_code && i.data.gate_evidence && i.data.gate_date>=since && i.data.gate_date<=today && /^\d+$/.test(String(i.data.gate_visits)));
   const cashWon = won.filter((i) => !i.in_kind);
   const invoices = items.filter((i) => i.kind === 'invoice');
   const payments = invoices.flatMap((i) => ((i.data || {}).payments || []).map((p) => Object.assign({ org_id: i.org_id }, p)));
@@ -39,6 +50,7 @@ function scorecard(d, now = new Date()) {
     metric('owed', 'Invoiced, not yet paid', owed || (invoices.length ? 0 : null), 'money', 'Owed to the club — not cash until it is paid.'),
     metric('in_kind', 'In-kind support (estimated value)', won.filter((i) => i.in_kind).length ? won.filter((i) => i.in_kind).reduce((s, i) => s + (i.estimate_pence || i.value_pence || 0), 0) : null, 'money', 'Estimated value of goods/services — never counted as money.'),
     metric('recurring', 'Recurring partner income', renewals.length ? renewals.reduce((s, i) => s + (i.in_kind ? 0 : i.value_pence || 0), 0) : null, 'money', 'Value of deals that are renewals of an earlier one.', 'Use Renew on a won deal when a sponsor comes back.'),
+    metric('renewal_rate','Partners renewed this season',duePartners.size?Math.round(100*renewedPartners.size/duePartners.size):null,'pct',renewedPartners.size+' of '+duePartners.size+' organisations due this season. Each counts once.','Add renewal dates and link renewed deals.'),
     metric('renewals', 'Sponsor renewals', renewals.length || null, 'count', null, 'Renewals appear when a renewed deal is won.'),
     metric('paying', 'Active paying sponsors', payingOrgs.size || null, 'count', 'Businesses with a payment recorded in the last 12 months.', 'Record payments against invoices.'),
     fin && fin.restricted ? Object.assign(metric('gap', 'Operating funding gap (monthly)', null, 'money'), { restricted: true, note: 'Confidential — visible to finance-authorised users only.' })
@@ -62,7 +74,7 @@ function scorecard(d, now = new Date()) {
     metric('repeat_rate', 'Repeat visit rate (cardholders)', ci.repeatVisitRate, 'pct', 'Share of cardholders who checked in at 2+ home matches.'),
     metric('registrations', 'Valid supporter registrations', d.members && d.members.active != null ? d.members.active : null, 'count',
       d.members && d.members.last30 != null ? `${d.members.last30} joined in the last 30 days.` : null, 'Supporter membership data is not connected.'),
-    metric('campaign_attendance', 'Attendance from campaigns', null, 'people', null, 'Not measurable yet — needs a campaign code at check-in.'),
+    metric('campaign_attendance', 'Attendance from campaigns', gates.length?gates.reduce((s,i)=>s+Number(i.data.gate_visits),0):null, 'people', 'Recorded gate code uses this season, including repeat visits.', 'Enter a gate tally and evidence on each won fixture deal.'),
   ];
 
   const opps = items.filter((i) => i.kind === 'opportunity');

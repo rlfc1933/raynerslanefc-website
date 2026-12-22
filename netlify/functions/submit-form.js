@@ -1,7 +1,7 @@
 // ── ONE DOOR: every public form POSTs here ──────────────────────────────────
 // Writes a real record to Supabase `submissions` using the service_role key
 // (server-side only — never shipped to the browser). No PIN: this is a public
-// endpoint, so it's guarded by a honeypot, a minimum time-on-page check, a
+// endpoint, so it's guarded by a honeypot, a
 // per-IP rate limit, strict validation and length caps. Supabase errors are
 // NEVER leaked to the client. HubSpot stays a client-side bonus (hs-lead.js) for
 // sponsor/trial — if HubSpot fails, this write still succeeds because they're
@@ -52,13 +52,13 @@ exports.handler = async function (event) {
 
   // Honeypot: any of these hidden fields filled → a bot. Pretend success, drop it.
   if (b['bot-field'] || b.company_website || b.hp) return resp(200, { ok: true });
-  // Minimum time on page (client sends _elapsed ms). Submitted in < 2.5s → a bot.
-  if (typeof b._elapsed === 'number' && b._elapsed >= 0 && b._elapsed < 2500) return resp(200, { ok: true });
+  // Autofill can be fast. Keep rate limiting, validation and the honeypot.
 
   const ip = String(event.headers['x-nf-client-connection-ip'] || event.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   if (rateLimited(ip)) return resp(200, { ok: false, error: 'rate' });
 
   let type = clean(b.type, 20).toLowerCase();
+  if (type === 'contact' && /^sponsorship\s*(?:&|and)\s*commercial$/i.test(clean(b.subject,80))) type = 'sponsor';
   if (TYPES.indexOf(type) < 0) type = 'other';
   const name = clean(b.name, 200);
   const email = clean(b.email, 200).toLowerCase();
@@ -118,7 +118,8 @@ exports.handler = async function (event) {
     if (type === 'sponsor') {
       try {
         const saved = (await r.json())[0] || {};
-        await require('./club-os').intakeEnquiry({ id: saved.id, name: name, email: email, phone: phone, message: payload.message || payload.msg || '', fields: payload });
+        const lead = await require('./club-os').intakeEnquiry({ id: saved.id, name: name, email: email, phone: phone, message: payload.message || payload.msg || '', fields: payload });
+        if (!lead.ok) console.error('[submit-form] sponsor intake pending',saved.id);
       } catch (e) { console.error('[submit-form] club-os intake failed', e && e.message); }
     }
     // A volunteer offer becomes something the club can approve in Staff HQ.

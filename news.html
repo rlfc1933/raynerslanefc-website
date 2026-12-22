@@ -44,6 +44,7 @@
 <link rel="stylesheet" href="css/kl.css">
 <script src="js/lane-motion.js" defer></script>
 <link rel="stylesheet" href="css/p-news.css">
+<link rel="stylesheet" href="css/partner-impact.css">
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -60,6 +61,8 @@
   </div>
 </section>
 
+<div id="lane-brief" hidden></div>
+<script src="js/football-data.js"></script>
 <!-- Source filter. Plain words on a hairline — the active one is underlined. -->
 <nav class="nw-tabs" aria-label="Filter news by source">
   <div class="kl-wrap">
@@ -381,5 +384,6 @@ function renderNewsroom() {
   if (moreWrap) moreWrap.style.display = filtered.length > displayCount ? 'block' : 'none';
 }
 </script>
+<script defer src="js/partner-impact.js"></script>
 </body>
 </html>

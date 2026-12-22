@@ -2,7 +2,7 @@
   "sponsors": [
     {
       "name": "Acerbis",
-      "logo": "",
+      "logo": "img/sponsors/band/acerbis.png",
       "_logoNote": "The approved Acerbis mark was already in the repository under a generic filename, which is why the partner pages had been typesetting the name instead. Found by auditing assets before designing. Not sourced from a search engine.",
       "tier": "Kit Partner",
       "role": "Official Kit Partner",
@@ -31,7 +31,7 @@
       "name": "The King, Denham",
       "tier": "Training Wear Sponsor",
       "role": "Training Wear",
-      "url": "http://www.thekingdenham.co.uk/menu",
+      "url": "https://www.thekingdenham.co.uk/menu-2",
       "logo": "img/sponsors/the-king-denham.png",
       "note": "",
       "feature": true
@@ -42,14 +42,15 @@
       "role": "Programme",
       "url": "https://www.higginson.co.uk/",
       "logo": "",
-      "note": ""
+      "note": "",
+      "display": "text"
     },
     {
       "name": "Ashwood Builders Merchants",
       "tier": "Training Kit Sponsor",
       "role": "Training Kit Sponsor",
       "logo": "img/sponsors/band/ashwood.png",
-      "url": "www.ashwoodbm.com",
+      "url": "https://www.ashwoodbm.com/",
       "note": "",
       "feature": false,
       "_logoNote": "Was /img/uploads/1781696501761-998412e9-267c-4580-ac6c-1d9e2516584f.jpeg — an upload path that no longer exists on disk, so the logo silently failed to render. Repointed at the canonical pre-trimmed band asset, which is the same file the SponsorRail uses."
