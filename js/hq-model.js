@@ -28,6 +28,7 @@
   var SECTIONS = [
     { key: 'overview', name: 'Overview', items: [
       { id: 'home', label: 'Command centre', hint: 'Today: the next match and your own jobs' },
+      {id:'gaffer',label:"The Gaffer's Office"}, {id:'chair-office',label:"Chairman's Office"}, {id:'secretary-office',label:"Secretary's Office"},
       { id: 'clubtasks', label: 'Tasks and approvals', hint: 'Every job waiting for a person, with owners' },
       { id: 'command', label: 'Club office', hint: 'Enquiries, deals, grants and the compliance register' },
       { id: 'clubstats', label: 'Club overview', hint: 'Figures from across the club' },

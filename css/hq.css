@@ -302,3 +302,22 @@ button.hq-row:hover { background: var(--hq-s1); }
   color: var(--hq-mute); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; text-align: left; }
 .hq-nav__more:hover { background: var(--hq-s3); color: var(--hq-text); }
 .hq-nav__more:focus-visible { outline: 2px solid var(--hq-y); outline-offset: 2px; }
+
+/* Offices reuse the HQ tokens and button/input components. */
+.hq-office{color:var(--hq-text);max-width:1080px;margin:0 auto;padding:0 0 24px}
+.hq-office-section{margin:0 0 24px;min-width:0}
+.hq-office-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:12px 0}
+.hq-office-links .hq-btn{justify-content:flex-start;text-align:left;white-space:normal;min-height:52px;text-decoration:none}
+.hq-office-heading,.hq-office-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.hq-office-heading .hq-sec__h{flex:1}
+.hq-office-list{display:grid;gap:12px}
+.hq-office-card,.hq-office-form{background:var(--hq-s2);border:1px solid var(--hq-line);border-radius:var(--r-md);padding:16px;min-width:0}
+.hq-office-note-title{font-size:18px;font-weight:800;margin:0 0 6px;overflow-wrap:anywhere}
+.hq-office-meta,.hq-office-status{font-size:14px;color:var(--hq-mute);line-height:1.5;overflow-wrap:anywhere}
+.hq-office-note-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;margin:12px 0}
+.hq-office-form{display:grid;gap:14px;margin:12px 0}
+.hq-office-field{display:grid;gap:6px;font-size:14px;font-weight:700}
+.hq-office .hq-input{min-height:48px;font:inherit}
+.hq-office .hq-office-text{padding:12px;resize:vertical;min-height:120px}
+.hq-office .hq-btn{min-height:44px}
+@media(max-width:599px){.hq-office-card,.hq-office-form{padding:12px}.hq-office-actions .hq-btn{flex:1}.hq-office-heading .hq-btn{width:100%}}

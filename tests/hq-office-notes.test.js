@@ -1,0 +1,10 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const N=require('../netlify/functions/lib/office-notes-core');
+const manager={username:'manager',name:'Manager',role:'Team Manager'},chair={username:'chair',role:'Chairman'},secretary={username:'sec',role:'Club Secretary'},coach={username:'coach',role:'Coach'};
+const input={action:'create',title:'Weekly',body:'Training notes',category:'Weekly report',visibility:'private'};
+test('manager can write private or shared notes; unrelated staff cannot',()=>{assert.ok(N.makeNote(input,manager));assert.equal(N.makeNote(input,coach),null);assert.equal(N.makeNote(input,chair),null);});
+test('private note stays with author and cannot be replied to or edited by leadership',()=>{const p={...N.makeNote(input,manager),id:'x'};assert.equal(N.visible(p,chair),false);assert.equal(N.visible(p,secretary),false);assert.equal(N.makeNote({action:'reply',body:'test'},chair,p),null);assert.equal(N.makeNote({action:'revise',body:'test'},chair,p),null);});
+test('shared notes allow replies by leadership but not edits or unrelated access',()=>{const p={...N.makeNote({...input,visibility:'leadership'},manager),id:'x'};assert.equal(N.visible(p,secretary),true);assert.equal(N.visible(p,coach),false);assert.equal(N.makeNote({action:'reply',body:'OK'},chair,p).author,'chair');assert.equal(N.makeNote({action:'revise',body:'test'},chair,p),null);});
+test('updates append history and sharing is an explicit author action',()=>{const p={...N.makeNote(input,manager),id:'x'};assert.equal(N.makeNote({action:'revise',body:'Updated'},manager,p).parent_id,'x');assert.equal(N.makeNote({action:'share',body:'Approved text'},manager,p).visibility,'leadership');assert.equal(p.visibility,'private');assert.equal(N.makeNote({action:'share',body:'test'},secretary,p),null);});
+test('input validation and actor spoofing',()=>{assert.equal(N.makeNote({...input,body:' '},manager),null);assert.equal(N.makeNote({...input,category:'fake'},manager),null);assert.equal(N.makeNote({...input,author:'chair'},manager).author,'manager');});

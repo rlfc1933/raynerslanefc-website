@@ -28,6 +28,7 @@
   <script src="js/hq-time.js"></script>
   <script src="js/hq-model.js"></script>
   <script src="js/hq-shell.js"></script>
+  <script src="js/hq-offices.js?v=1" defer></script>
   <script src="js/match-officials.js?v=1" defer></script>
   <script src="js/opp-results.js?v=1" defer></script>
   <script src="js/programme-editor.js?v=1" defer></script>
@@ -2781,6 +2782,9 @@ Rayners Lane v [OPPONENT] — 3pm kick-off. Pay on the gate, bar open, all welco
       <aside class="rdr-drawer" id="rdr-drawer"><div class="rdr-drawer-in" id="rdr-drawer-in"></div></aside>
     </div>
 
+    <div class="panel" id="panel-gaffer"><div class="phdr"><button class="pback" onclick="back()">&#8592; Back</button><div class="pttl">The Gaffer's Office</div></div><div class="hq-office" data-office="gaffer"></div></div>
+    <div class="panel" id="panel-chair-office"><div class="phdr"><button class="pback" onclick="back()">&#8592; Back</button><div class="pttl">Chairman's Office</div></div><div class="hq-office" data-office="chair-office"></div></div>
+    <div class="panel" id="panel-secretary-office"><div class="phdr"><button class="pback" onclick="back()">&#8592; Back</button><div class="pttl">Secretary's Office</div></div><div class="hq-office" data-office="secretary-office"></div></div>
     <div class="panel" id="panel-command">
       <div class="phdr"><button class="pback" onclick="back()">&#8592; Back</button><div class="pttl"><i class="ico ico-clipboard-list"></i> Club Office</div></div>
       <div data-cos="command"></div>
@@ -4627,6 +4631,7 @@ function openPanel(name) {
   // Vice Chairman so he can disable a compromised login without waiting for
   // permission from an account that might itself be the problem. What each of
   // them can DO inside is trimmed below, and enforced on the server.
+  if (['gaffer','chair-office','secretary-office'].indexOf(name)>-1 && !PortalTools.canSee(PortalTools.byId(name),(staffSession()||{}).role,staffIsChairman())) { toast('This office is not available to your account',true); return; }
   if (name === 'users' && !staffCanViewStaff()) { toast('Staff access is limited to the Chairman and Vice Chairman', true); return; }
   if (name === 'developer' && !staffIsChairman()) { toast('Chairman access only', true); return; }
   if (name === 'users') { initUsers(); if (window.invList && staffCanManage()) invList(); }
@@ -4636,6 +4641,7 @@ function openPanel(name) {
   document.getElementById('dash-home').style.display = 'none';
   var _ph = document.getElementById('hq-home');
   if (_ph) _ph.hidden = true;
+  document.querySelectorAll('[data-office]').forEach(function(p){p.replaceChildren();});
   document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('on'); });
   var p = document.getElementById('panel-' + name);
   if (p) p.classList.add('on');
@@ -4645,6 +4651,7 @@ function openPanel(name) {
   // Push a history entry so the phone's back gesture (and the browser back
   // button) returns to the dashboard instead of leaving the admin entirely.
   try { if (!(history.state && history.state.panel === name)) history.pushState({ panel: name }, '', '#' + name); } catch (e) {}
+  if (window.HQOffices && HQOffices.ids.indexOf(name)>-1) HQOffices.open(name);
   if (name === 'preparematch') { try { HQShell.renderMatch(); } catch (e) {} }
   if (name === 'brandlibrary') { try { BrandLibrary.init(); } catch (e) {} }
   if (name === 'squad')     renderSquad();
