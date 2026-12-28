@@ -28,21 +28,22 @@
 <link rel="stylesheet" href="css/edition.css">
 <link rel="stylesheet" href="css/kl.css">
 <script src="js/lane-motion.js" defer></script>
-<link rel="stylesheet" href="css/p-news-article.css?v=2">
+<link rel="stylesheet" href="css/p-news-article.css?v=3">
 <link rel="stylesheet" href="css/lane-stories.css">
 </head>
 <body>
 <div id="nav-placeholder"></div>
 
 <main id="main">
-<article class="ar">
+<div class="ar-loading" role="status">Loading the story&hellip;</div>
+<article class="ar" hidden>
   <!-- TITLE CARD. The headline is the hero: set big, on black, with the
        category, date and byline above it in plain words. -->
   <header class="kl-ph kl-ph--short ar-ph">
     <div class="kl-wrap kl-ph__inner">
       <a class="ar-back" href="news.html">Back to News</a>
       <p class="kl-ph__meta ar-meta"><b id="art-cat"></b><time id="art-date"></time><span id="art-author"></span></p>
-      <h1 class="kl-ph__title ar-title" id="art-title"><span class="kl-line"><span>Club news</span></span></h1>
+      <h1 class="kl-ph__title ar-title" id="art-title">Club news</h1>
       <!-- PUBLIC share. Taps out a branded card for THIS story and hands it to
            the phone's share sheet — WhatsApp, Messages, Instagram. No login,
            nothing to design. Every share carries the card and the link back. -->
@@ -64,9 +65,23 @@
     <p class="ar-end"><a class="kl-more" href="news.html">All news</a></p>
   </div>
 </article>
+<section class="ar-follow" aria-labelledby="ar-follow-title">
+  <div class="kl-wrap">
+    <h2 id="ar-follow-title" class="kl-h2">Follow the Lane</h2>
+    <div>
+      <h3>On matchday</h3>
+      <a href="fixtures.html">Fixtures and results</a>
+      <a href="https://twitter.com/RaynersLaneFC" target="_blank" rel="noopener">Updates on X<span aria-hidden="true"> ↗</span></a>
+    </div>
+    <div>
+      <h3>From the touchline</h3>
+      <a href="https://instagram.com/raynerslanefc" target="_blank" rel="noopener">Photos on Instagram<span aria-hidden="true"> ↗</span></a>
+      <a href="https://youtube.com/channel/UCN6SkwSIRK86x9Wk0AFoydA" target="_blank" rel="noopener">Videos on YouTube<span aria-hidden="true"> ↗</span></a>
+    </div>
+  </div>
+</section>
 </main>
 
-<div id="twitter-placeholder"></div>
 <div id="footer-placeholder"></div>
 <script src="js/consent.js?v=1"></script>
 <script src="js/components.js"></script>
@@ -74,7 +89,7 @@
 <script src="js/share-news.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
-  initComponents('news-article.html');
+  initComponents('news.html');
   const id = new URLSearchParams(window.location.search).get('id');
   if (!id) { window.location.href='index.html'; return; }
   try {
@@ -97,12 +112,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         mainEntityOfPage: _aCanon, articleSection: art.category || 'News'
       }
     });
-    // The headline goes inside the title card's line mask, so it arrives the
-    // way every page title on the site does.
-    const t = document.getElementById('art-title');
-    const line = document.createElement('span'); line.className = 'kl-line';
-    const inner = document.createElement('span'); inner.textContent = art.title;
-    line.appendChild(inner); t.replaceChildren(line);
+    document.getElementById('art-title').textContent = art.title;
     document.getElementById('art-cat').textContent = art.category || 'Club News';
     const dt = document.getElementById('art-date');
     const when = art.date ? new Date(/T/.test(art.date) ? art.date : art.date + 'T12:00:00') : null;
@@ -173,6 +183,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   } catch(e) {
     document.getElementById('art-body').innerHTML = '<p>Article not found.</p>';
+  } finally {
+    document.querySelector('.ar-loading').remove();
+    document.querySelector('article.ar').hidden = false;
   }
 });
 </script>

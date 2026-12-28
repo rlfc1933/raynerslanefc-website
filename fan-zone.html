@@ -51,6 +51,8 @@
     .fz-btn{min-height:var(--ctl-min-h);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-family:var(--font-body);font-size:var(--ctl-fs);font-weight:var(--ctl-weight);letter-spacing:var(--ctl-ls);padding:var(--ctl-pad-y) var(--ctl-pad-x);border-radius:var(--ctl-radius);cursor:pointer;border:var(--ctl-border) solid transparent;-webkit-tap-highlight-color:transparent;text-decoration:none}
   </style>
 <link rel="stylesheet" href="css/lane-community.css">
+<link rel="stylesheet" href="css/lane-features.css">
+<script src="js/lane-features.js" defer></script>
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -67,13 +69,26 @@
         <a class="kl-btn kl-btn--line" href="fan-zone-guide.html">How it works</a>
       </div>
     </div>
-    <div class="fz-ph__card" aria-hidden="true">
-      <div class="fz-lanecard" id="kl-lanecard">
-        <img src="img/badge-512.png" width="64" height="64" alt="">
-        <span class="fz-lanecard__club">Rayners Lane FC<br>Est. 1933</span>
-        <span class="fz-lanecard__name">The Lane Card</span>
-        <span class="fz-lanecard__no">No. 1933</span>
-        <span class="fz-lanecard__hearts"><i></i><i></i><i></i><i></i><i></i><i class="off"></i></span>
+    <div class="fz-ph__card">
+      <div class="lf-orbit" data-lf-scene>
+        <div class="lf-handset" aria-hidden="true">
+          <div class="lf-handset__screen">
+            <span>Rayners Lane FC</span>
+            <div class="fz-lanecard" id="kl-lanecard">
+              <img src="img/badge-512.png" width="64" height="64" alt="">
+              <span class="fz-lanecard__name">The Lane Card</span>
+              <span class="fz-lanecard__hearts"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <b>5 visits</b>
+            <span>Sixth game free</span>
+            <small>Example card</small>
+          </div>
+        </div>
+        <nav aria-label="Lane Card shortcuts">
+          <a href="#card-sec"><span>01</span> Open card</a>
+          <a href="#fz-ladder-h"><span>02</span> Collect hearts</a>
+          <a href="#members-sec"><span>03</span> View perks</a>
+        </nav>
       </div>
     </div>
   </div>

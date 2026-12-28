@@ -6,8 +6,9 @@
 // real league clubs because the fixture list is public; dates, scores,
 // owners and amounts are invented for the test and never shown as real.
 'use strict';
-process.env.SUPABASE_URL = process.env.SUPABASE_URL || 'https://fake-supabase.local';
-process.env.SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY || 'test-service-key';
+process.env.SUPABASE_URL = 'https://fake-supabase.local';
+process.env.SUPABASE_SERVICE_KEY = 'test-service-key';
+const { staffRoutes, asActor } = require('./individual-session');
 const { makeDb, install } = require('./fake-supabase');
 
 const DAY = 864e5;
@@ -104,9 +105,10 @@ async function setupHq(page, opts = {}) {
   const restore = install(db);
   for (const k of Object.keys(require.cache)) if (/netlify[\\/]functions/.test(k)) delete require.cache[k];
   const fns = { 'club-os': require('../../../netlify/functions/club-os'), 'football-data': require('../../../netlify/functions/football-data') };
+  await staffRoutes(page);
   await page.route('**/.netlify/functions/admin-pin', (r) => r.fulfill({ json: { ok: JSON.parse(r.request().postData() || '{}').pin === '1933' } }));
   await page.route('**/.netlify/functions/club-os', async (route) => {
-    const res = await fns['club-os'].handler({ httpMethod: 'POST', body: route.request().postData(), headers: {} });
+    const res = await fns['club-os'].handler({ httpMethod: 'POST', body: route.request().postData(), headers: route.request().headers() });
     await route.fulfill({ status: res.statusCode, headers: res.headers, body: res.body });
   });
   await page.route('**/.netlify/functions/football-data*', async (route) => {
@@ -115,13 +117,19 @@ async function setupHq(page, opts = {}) {
     await route.fulfill({ status: res.statusCode, headers: res.headers, body: res.body });
   });
   const rows = opts.mdops === undefined ? mdRows(F) : opts.mdops;
-  await page.route('**/.netlify/functions/matchday-ops', (r) => r.fulfill({ json: rows ? { ok: true, rows } : { ok: false, error: 'no session' } }));
+  const auth = require('../../../netlify/functions/lib/md-auth');
+  await page.route('**/.netlify/functions/matchday-ops', route => {
+    const account = auth.verify(route.request().postDataJSON().token);
+    return route.fulfill({ json: rows && account && account.auth === 'custom'
+      ? { ok: true, rows } : { ok: false, error: 'no session' } });
+  });
   await page.route('**/.netlify/functions/list-members', (r) => r.fulfill({ json: { ok: true, members: opts.members || [] } }));
   await page.route('**/.netlify/functions/list-submissions', (r) => r.fulfill({ json: { ok: true, submissions: opts.submissions || [] } }));
-  if (opts.programme !== undefined) await page.route(/\/data\/programme\.json/, (r) => r.fulfill({ json: opts.programme }));
-  await page.addInitScript((tok) => {
-    try { localStorage.setItem('rlfc_actor', 'Pete Singh'); if (tok) sessionStorage.setItem('rlfc_md_token', 'test-token'); } catch (e) {}
-  }, !!rows);
+  if (opts.programme !== undefined) await page.route('**/.netlify/functions/save-data', route => {
+    const req = route.request().postDataJSON();
+    return req.read && req.path === 'data/programme-draft.json'
+      ? route.fulfill({ json: {ok: true, data: opts.programme} }) : route.fallback();
+  });
   return { db, F, restore, fid };
 }
 
@@ -132,6 +140,7 @@ async function signIn(page, open) {
   await Promise.race([page.locator('#app').waitFor({ state: 'visible' }), temp.waitFor({ state: 'visible' })]).catch(() => {});
   if (await temp.isVisible().catch(() => false)) await temp.click();
   await page.locator('#app').waitFor({ state: 'visible' });
+  await asActor(page, 'Pete Singh');
   await page.locator('#hq-home .hq-pri, #hq-home .hq-empty').first().waitFor({ timeout: 15000 });
 }
 

@@ -85,9 +85,54 @@ test('issue number is unknown rather than guessed', () => {
   assert.strictEqual(E.issueNumber([], { fixtureId: 'a' }), null, 'no fixtures');
   assert.strictEqual(E.issueNumber(FX, { fixtureId: 'c' }), null, 'postponed fixture');
 });
-test('the real fixture list gives the Broadfields edition issue 9', () => {
-  const fixtures = JSON.parse(read('data/fixtures.json')).fixtures;
-  assert.strictEqual(E.issueNumber(fixtures, { fixtureId: 'fwp-578415' }), 9);
+const registry = require('./fixtures/programme/home-2026-12-28.json');
+const local = JSON.parse(read('data/fixtures.json')).fixtures;
+const broadfields = {fixtureId:'fwp-578415', date:'2026-11-28'};
+const amersham = {fixtureId:'fwp-578362', date:'2026-12-01'};
+
+test('the club calendar moved Amersham behind Broadfields, reversing their original positions', () => {
+  // Reproduce the old calendar using its original date, leaving Hilltop postponed.
+  const original = local.map(f => f.id === amersham.fixtureId ? {...f, date:'2026-10-20'} : f);
+  assert.strictEqual(E.issueNumber(original, broadfields), 9);
+  assert.strictEqual(E.issueNumber(local, broadfields), 8);
+  assert.strictEqual(E.issueNumber(local, amersham), 9);
+});
+
+test('drafts count the registry calendar once, including the rearranged Hilltop fixture', () => {
+  // Wokingham was postponed, North Leigh moved to April and a new Hilltop
+  // date replaced the cancelled one. The local roll-up misses these changes.
+  const ordered = ['fwp-578225','favase-1q-new-bradwell-20260815','fwp-578278','fwp-590749',
+    'fwp-578384','fwp-578395','fwp-578415','fwp-578362','fwp-578435','fwp-578445','fwp-578455'];
+  ordered.forEach((fixtureId, i) => {
+    assert.strictEqual(E.issueNumber(local, {fixtureId}, registry), i+1, fixtureId);
+  });
+  for (const fixtureId of ['fwp-578241','fwp-578321','fwp-578349']) {
+    assert.strictEqual(E.issueNumber(local, {fixtureId}, registry), null, fixtureId);
+  }
+  // Even if the read layer repeats a row, it must not add a programme.
+  const noisy = {fixtures: [...registry.fixtures].reverse().concat(registry.fixtures[0],
+    {...registry.fixtures[0], id:'away', isHome:false},
+    {...registry.fixtures[0], id:'old', season:'2025-2026'},
+    {...registry.fixtures[0], id:'superseded', superseded:true})};
+  assert.strictEqual(E.issueNumber(local, broadfields, noisy), 7);
+});
+
+test('publishing freezes the issue number, including an unknown one, across later schedule changes', async () => {
+  const source = admin.match(/async function prFreezeEdition\(base\) \{[\s\S]*?\n\}/)[0];
+  const freeze = require('node:vm').runInNewContext(source + '\nprFreezeEdition', {
+    window:{ProgrammeEdition:E, RLFCFootball:{}}, ProgrammeEdition:E,
+    RLFCFootball:{fixtures:async () => registry},
+    fetch:async url => ({ok:true,json:async () => url.startsWith('data/fixtures') ? {fixtures:local} : {}}),
+  });
+  const published = await freeze({...broadfields});
+  assert.strictEqual(published.published, true);
+  assert.strictEqual(published.issueNumber, 7);
+  assert.strictEqual(E.issueNumber([], published, {fixtures:[]}), 7);
+  const blank = await freeze({fixtureId:'fwp-578321'});
+  assert.strictEqual(blank.issueNumber, null);
+  assert.strictEqual(E.issueNumber(local, blank), null);
+  assert.strictEqual(E.issueNumber(local, {...broadfields, published:true, issueNumber:9}, registry), 9);
+  assert.strictEqual(E.issueNumber(local, {...broadfields, published:true}, registry), 8, 'legacy archive path');
 });
 
 // ── cover photograph ──────────────────────────────────────────────────────
@@ -107,7 +152,7 @@ test('the cover uses only approved club photography', () => {
 test('the cover carries the recurring masthead and issue identity', () => {
   assert.match(print, /<span class="pc__title">The Lane<\/span>/);
   assert.match(print, /Rayners Lane FC &mdash; Official Matchday Programme/);
-  assert.match(print, /ProgrammeEdition\.issueNumber\(fixtures, d\)/);
+  assert.match(print, /ProgrammeEdition\.issueNumber\(fixtures, d, club\.registry\)/);
   assert.match(print, /if \(d\.price\) issueBits\.push/, 'a price line only when the edition has one');
   assert.match(print, /<script src="js\/programme-edition\.js/);
 });

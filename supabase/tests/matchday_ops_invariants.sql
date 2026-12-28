@@ -20,6 +20,7 @@ begin;
 do $$
 declare
   rec_id  bigint;
+  rejected_by text;
   ok      bool;
   n       int;
 begin
@@ -182,7 +183,14 @@ begin
   begin
     delete from public.md_records where id = rec_id;
     raise exception 'FAIL 18: a record with audit history was deleted';
-  exception when foreign_key_violation then
+  -- PostgreSQL may report 23001 (RESTRICT) or 23503 (foreign key).
+  exception when foreign_key_violation or restrict_violation then
+    get stacked diagnostics rejected_by = constraint_name;
+    if rejected_by is distinct from 'md_audit_record_id_fkey' then raise; end if;
+    if not exists (select 1 from public.md_records where id = rec_id)
+       or not exists (select 1 from public.md_audit where record_id = rec_id) then
+      raise exception 'FAIL 18: audit or record missing after rejection';
+    end if;
     raise notice '  ✓ 18 record with audit history cannot be deleted';
   end;
 

@@ -59,21 +59,25 @@ async function json(url) {
   // ── FIXTURES ─────────────────────────────────────────────────────────────
   const uk = (iso, opt) => new Intl.DateTimeFormat('en-GB',
     Object.assign({ timeZone: 'Europe/London' }, opt)).format(new Date(Date.parse(iso)));
-  /* The club's stated pattern: Saturdays 15:00, Tuesdays 19:45.
-     Deliberately NOT applied to every day — the season legitimately contains
-     Bank Holiday Monday fixtures with morning kick-offs (31 August and 28
-     December 2026, both 10:30/11:30). A check that called those wrong would
-     be asserting a rule the club never had, and the real value of this check
-     is catching a hard-coded 15:00 fallback reappearing. */
+  // The 29 September fixture at Harefield had a 19:30 kick-off. Scope
+  // this exception to the verified match and prove its time, including BST.
+  const harefield = fixtures.find(f => f.id === 'fwp-578264' && f.season === '2026-2027');
+  if (fx.body && fx.body.season === '2026-2027') {
+    check('Harefield away was Tuesday 29 September at 19:30 BST',
+      !!harefield && !harefield.isHome && harefield.kickoffTimeConfirmed === true &&
+      Date.parse(harefield.kickoffAt) === Date.parse('2026-09-29T19:30:00+01:00'));
+  }
+  // Bank holidays and other weekdays vary. Do not relax the standard
+  // Tuesday check for any other opponent or date.
   const wrongKo = fixtures.filter((f) => {
     if (!f.kickoffAt) return true;
     const day = uk(f.kickoffAt, { weekday: 'short' });
     const time = uk(f.kickoffAt, { hour: '2-digit', minute: '2-digit', hour12: false });
     if (day === 'Sat') return time !== '15:00';
-    if (day === 'Tue') return time !== '19:45';
+    if (day === 'Tue') return time !== (f === harefield ? '19:30' : '19:45');
     return false;                                   // other days vary, legitimately
   });
-  check('Saturday 15:00 and Tuesday 19:45 hold',
+  check('Saturday and Tuesday kick-offs follow the verified schedule',
     wrongKo.length === 0, wrongKo.map((f) => f.opponent + ' ' + f.kickoffAt).join(', '));
 
   // The specific regression this replaced: every fixture reading 15:00 because
@@ -83,7 +87,9 @@ async function json(url) {
   check('kick-off times are not all the same hard-coded value', distinctTimes.size > 1,
     [...distinctTimes].join(', '));
   check('no fixture is missing a core fact',
-    fixtures.every((f) => f.opponent && f.venue && f.competition && f.status && f.isHome !== undefined));
+    fixtures.every((f) => f.opponent && f.venue && f.competition && f.status && f.isHome !== undefined),
+    fixtures.filter(f => !f.opponent || !f.venue || !f.competition || !f.status || f.isHome === undefined)
+      .map(f => f.id + ' ' + f.opponent).join(', '));
   check('next and current are different questions',
     !(S.next && S.current && S.next.id === S.current.id));
 

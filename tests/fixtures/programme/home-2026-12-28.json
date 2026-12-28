@@ -1,0 +1,137 @@
+{
+  "source": "/.netlify/functions/football-data?what=fixtures",
+  "asOf": "2026-12-28",
+  "scope": "Home fixtures through December, including superseded dates. Only fields relevant to issue numbering are retained.",
+  "fixtures": [
+    {
+      "id": "fwp-578225",
+      "opponent": "Wallingford & Crowmarsh",
+      "season": "2026-2027",
+      "kickoffAt": "2026-08-01T14:00:00+00:00",
+      "status": "played",
+      "superseded": false,
+      "programmeEligible": true,
+      "isHome": true
+    },
+    {
+      "id": "fwp-578241",
+      "opponent": "Hilltop",
+      "season": "2026-2027",
+      "kickoffAt": "2026-08-11T18:45:00+00:00",
+      "status": "postponed",
+      "superseded": true,
+      "programmeEligible": true,
+      "isHome": true
+    },
+    {
+      "id": "favase-1q-new-bradwell-20260815",
+      "opponent": "New Bradwell St Peter",
+      "season": "2026-2027",
+      "kickoffAt": "2026-08-15T14:00:00+00:00",
+      "status": "played",
+      "superseded": false,
+      "programmeEligible": true,
+      "isHome": true
+    },
+    {
+      "id": "fwp-578278",
+      "opponent": "Ardley United",
+      "season": "2026-2027",
+      "kickoffAt": "2026-08-29T14:00:00+00:00",
+      "status": "played",
+      "superseded": false,
+      "programmeEligible": true,
+      "isHome": true
+    },
+    {
+      "id": "fwp-590749",
+      "opponent": "Hilltop",
+      "season": "2026-2027",
+      "kickoffAt": "2026-09-08T11:00:00+00:00",
+      "status": "played",
+      "superseded": false,
+      "programmeEligible": true,
+      "isHome": true
+    },
+    {
+      "id": "fwp-578321",
+      "opponent": "Wokingham Town",
+      "season": "2026-2027",
+      "kickoffAt": "2026-09-19T14:00:00+00:00",
+      "status": "postponed",
+      "superseded": true,
+      "programmeEligible": true,
+      "isHome": true
+    },
+    {
+      "id": "fwp-578384",
+      "opponent": "Thatcham Town",
+      "season": "2026-2027",
+      "kickoffAt": "2026-10-31T15:00:00+00:00",
+      "status": "played",
+      "superseded": false,
+      "programmeEligible": true,
+      "isHome": true
+    },
+    {
+      "id": "fwp-578395",
+      "opponent": "Abingdon United",
+      "season": "2026-2027",
+      "kickoffAt": "2026-11-07T15:00:00+00:00",
+      "status": "played",
+      "superseded": false,
+      "programmeEligible": true,
+      "isHome": true
+    },
+    {
+      "id": "fwp-578415",
+      "opponent": "Broadfields United",
+      "season": "2026-2027",
+      "kickoffAt": "2026-11-28T15:00:00+00:00",
+      "status": "played",
+      "superseded": false,
+      "programmeEligible": true,
+      "isHome": true
+    },
+    {
+      "id": "fwp-578362",
+      "opponent": "Amersham Town",
+      "season": "2026-2027",
+      "kickoffAt": "2026-12-01T19:45:00+00:00",
+      "status": "played",
+      "superseded": false,
+      "programmeEligible": true,
+      "isHome": true
+    },
+    {
+      "id": "fwp-578435",
+      "opponent": "Burnham",
+      "season": "2026-2027",
+      "kickoffAt": "2026-12-12T15:00:00+00:00",
+      "status": "played",
+      "superseded": false,
+      "programmeEligible": true,
+      "isHome": true
+    },
+    {
+      "id": "fwp-578445",
+      "opponent": "Harefield United",
+      "season": "2026-2027",
+      "kickoffAt": "2026-12-19T15:00:00+00:00",
+      "status": "played",
+      "superseded": false,
+      "programmeEligible": true,
+      "isHome": true
+    },
+    {
+      "id": "fwp-578455",
+      "opponent": "North Greenford United",
+      "season": "2026-2027",
+      "kickoffAt": "2026-12-28T15:00:00+00:00",
+      "status": "scheduled",
+      "superseded": false,
+      "programmeEligible": true,
+      "isHome": true
+    }
+  ]
+}

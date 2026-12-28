@@ -15,13 +15,21 @@ process.env.SITE_ORIGIN = 'https://site.local';
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { AsyncLocalStorage } = require('node:async_hooks');
 const { test, expect } = require('@playwright/test');
 const FAKE = require('../../tests/helpers/programme-fake-db');
 const SEASON = require('../../tests/fixtures/programme/season-2026-27');
 const { open } = require('./_helpers');
 
 const PROJECTS = ['desktop-1440', 'phone'];
-let db, restore, F, member;
+let db, restore, F, member, now;
+// Keep programme read, approval and sync calls on the same date as the
+// October registry recording. Never pause the browser test runner's clock.
+const fixtureClock = new AsyncLocalStorage();
+const wallClock = Date.now;
+function invoke(handler, event) {
+  return fixtureClock.run(now, () => handler(event));
+}
 
 function load() {
   for (const k of Object.keys(require.cache)) if (/netlify[\\/]functions/.test(k)) delete require.cache[k];
@@ -38,14 +46,17 @@ function load() {
     admin: require('../../netlify/functions/programme-admin'),
   };
 }
-const sync = (iso) => F.sync.handler({ httpMethod: 'POST', body: '{}', _now: iso ? Date.parse(iso) : SEASON.NOW });
-const admin = (b) => F.admin.handler({ httpMethod: 'POST', body: JSON.stringify(Object.assign({ pin: '1933', by: 'Jenny' }, b)) });
+function sync(iso) {
+  now = iso ? Date.parse(iso) : SEASON.NOW;
+  return invoke(F.sync.handler, { httpMethod: 'POST', body: '{}', _now: now });
+}
+const admin = (b) => invoke(F.admin.handler, { httpMethod: 'POST', body: JSON.stringify(Object.assign({ pin: '1933', by: 'Jenny' }, b)) });
 
 async function wire(page) {
   for (const name of ['programme-data', 'programme-admin']) {
     await page.route('**/.netlify/functions/' + name + '**', async (route) => {
       const u = new URL(route.request().url());
-      const res = await F[name === 'programme-data' ? 'data' : 'admin'].handler({
+      const res = await invoke(F[name === 'programme-data' ? 'data' : 'admin'].handler, {
         httpMethod: route.request().method(), body: route.request().postData(),
         queryStringParameters: Object.fromEntries(u.searchParams), headers: {} });
       await route.fulfill({ status: res.statusCode, headers: res.headers, body: res.body });
@@ -66,14 +77,15 @@ function lineup(fixtureExt, side, prefix) {
 
 test.beforeEach(async ({}, testInfo) => {
   test.skip(!PROJECTS.includes(testInfo.project.name), 'programme journeys run on desktop and phone');
+  Date.now = () => fixtureClock.getStore() ?? wallClock();
   db = FAKE.makeDb();
   FAKE.seedRegistry(db, SEASON.corrected());
-  restore = FAKE.install(db, { passthrough: true });
+  restore = FAKE.install(db);
   member = false;
   F = load();
   await sync();
 });
-test.afterEach(() => { if (restore) restore(); });
+test.afterEach(() => { Date.now = wallClock; if (restore) restore(); });
 
 test('the archive lists every home fixture, cup included, with honest states', async ({ page }) => {
   await admin({ action: 'authorise_retrospective', fixtureId: 'fwp-590749', reason: 'complete the archive' });
@@ -156,11 +168,13 @@ test('Programme HQ: sign in, approve the next edition, authorise an archive edit
   await expect(page.locator('.phq-fixture')).toContainText('Thatcham Town');
 
   await page.getByRole('button', { name: 'Approve editorial edition' }).click();
+  await expect(page.locator('.phq-facts')).toContainText('Approved by Jenny');
   await expect(page.locator('#phq-msg')).toContainText('Approved');
   expect(db.programme_editions.filter((e) => e.external_fixture_id === '578384')[0].editorial_approved_by).toBe('Jenny');
 
   const row = page.locator('.phq-table tr', { hasText: '590749' });
   await row.getByRole('button', { name: 'Authorise archive edition' }).click();
+  await expect(row.getByRole('button', { name: 'Unpublish' })).toBeVisible({ timeout: 20000 });
   await expect(page.locator('#phq-msg')).toContainText('Archive Edition published', { timeout: 20000 });
   const e = db.programme_editions.filter((x) => x.external_fixture_id === '590749')[0];
   expect(e.edition_kind).toBe('retrospective');

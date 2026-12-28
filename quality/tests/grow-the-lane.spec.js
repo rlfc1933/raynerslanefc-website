@@ -45,7 +45,7 @@ test('A supporter bringing four friends finds the next HOME match and the gate p
   await expect(home).toContainText('Kick-off 3pm');
   await expect(page.locator('#kl-prices')).toContainText('£9');
 
-  await page.locator('a[href="matchday.html"]').first().click();
+  await page.locator('a[href="matchday.html"]:visible').first().click();
   await expect(page).toHaveURL(/matchday\.html/);
   await expect(page.locator('#fv-next')).toContainText('Thatcham Town');
   await expect(page.locator('#fv-prices')).toContainText('General Admission');

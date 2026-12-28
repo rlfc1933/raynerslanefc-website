@@ -45,6 +45,8 @@
 <script src="js/lane-motion.js" defer></script>
 <link rel="stylesheet" href="css/p-gallery.css">
 <link rel="stylesheet" href="css/lane-stories.css">
+<link rel="stylesheet" href="css/lane-features.css">
+<script src="js/lane-features.js" defer></script>
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -53,7 +55,7 @@
 <!-- TITLE CARD over Tithe Farm from above. -->
 <section class="kl-ph ga-ph" aria-labelledby="ph-title">
   <div class="kl-ph__media" aria-hidden="true">
-    <img src="img/ground/tithe-farm-aerial-wide-1600.webp" alt="" width="1600" height="898" fetchpriority="high">
+    <img src="img/ground/tithe-farm-aerial-wide-1600.webp" data-no-opt alt="" width="1600" height="898" fetchpriority="high">
   </div>
   <div class="kl-wrap kl-ph__inner">
     <p class="kl-ph__meta">The Lane</p>
@@ -76,6 +78,32 @@
 <section class="ga-wall" aria-label="Photographs">
   <div class="gallery-grid" id="gallery-grid">
     <!-- Items rendered by JS from data/gallery.json -->
+  </div>
+</section>
+
+<section class="kl-sec lf-print" aria-labelledby="lf-print-h">
+  <div class="kl-wrap lf-print__grid">
+    <div>
+      <p class="kl-ph__meta">Behind the artwork</p>
+      <h2 class="kl-h2" id="lf-print-h">From photo<br>to poster</h2>
+      <p class="kl-p">The view from behind the goal at Tithe Farm. See how a club crest, a headline and a wash of green turn it into a matchday poster.</p>
+      <p class="kl-p" id="lf-instructions" hidden>Drag the divider or use the arrow keys to compare the two.</p>
+      <div class="lf-choice" role="group" aria-label="Choose the full image" hidden>
+        <button type="button" data-poster="0" aria-pressed="false">Before &middot; Photo</button>
+        <button type="button" data-poster="100" aria-pressed="false">After &middot; Poster</button>
+      </div>
+    </div>
+    <figure class="lf-proof">
+      <img src="img/ground/tithe-farm-goalmouth-1600.webp" data-no-opt width="800" height="600" alt="The Tithe Farm 3G pitch framed by the goal net" loading="lazy" decoding="async">
+      <figcaption>
+        <img src="img/badge-512.png" width="64" height="64" alt="" loading="lazy">
+        <span>Rayners Lane FC &nbsp; / &nbsp; Est. 1933</span>
+        <strong>Home<br><em>at The Lane</em></strong>
+        <span>Tithe Farm &nbsp; / &nbsp; Harrow</span>
+      </figcaption>
+      <div class="lf-divider" aria-hidden="true" hidden><span>↔</span></div>
+      <input type="range" id="lf-comparison" min="0" max="100" value="74" aria-label="Poster revealed" aria-describedby="lf-instructions" hidden>
+    </figure>
   </div>
 </section>
 
@@ -117,7 +145,7 @@ var activeFilter = "all";
 // portraits. Keep every photographer upload, and leave illustration slots out.
 var DEFAULT_ITEMS = [
   {id:'tithe-aerial-wide', src:'img/ground/tithe-farm-aerial-wide-1600.webp', label:'Tithe Farm among the houses of Harrow', cat:'ground', story:'history.html', title:'How the Lane got its name'},
-  {id:'tithe-clubhouse',src:'img/ground/tithe-farm-aerial-clubhouse-1600.webp',label:'The clubhouse on the touchline',cat:'ground',story:'about.html#ground',title:'Find the ground'},
+  {id:'tithe-clubhouse',src:'img/ground/tithe-farm-aerial-clubhouse-1600.webp',label:'The clubhouse on the touchline',cat:'ground',story:'matchday.html#ground-plan',title:'Explore the ground plan'},
   {id:'tithe-goalmouth',src:'img/ground/tithe-farm-goalmouth-1600.webp',label:'Behind the goal at Tithe Farm',cat:'ground',story:'fixtures.html',title:'See the next fixture'},
   {id:'keiran-barnard-white',src:'img/players/keiran-barnard-white.webp',label:'Keiran Barnard-White',cat:'squad',story:'player.html?id=player-keiran-barnard-white',title:'Read about the equaliser at Hilltop'},
   {id:'ati-diamond',src:'img/players/ati-diamond.webp',label:'Ati Diamond',cat:'squad',story:'player.html?id=player-ati-diamond',title:'View Ati’s profile'},
@@ -170,13 +198,16 @@ function renderGallery() {
   // Thumbnails are used where the archive generated them: a 480px file in a grid
   // cell instead of a 1600px one.
   var esc = function (s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); };
-  grid.innerHTML = filtered.map(function (item) {
+  grid.innerHTML = filtered.map(function (item, index) {
     var thumb = item.thumb || item.src;
+    // Preserve full-size originals for the lightbox. Ground thumbnails have
+    // smaller WebP renditions for the narrow cells on the contact sheet.
+    if ((index > 0 || window.innerWidth < 700) && /^img\/ground\/tithe-farm-/.test(thumb)) thumb = thumb.replace('-1600.webp','-800.webp');
     var label = item.label || "";
     var credit = item.credit ? '<span class="gallery-item-credit">Photo: ' + esc(item.credit) + '</span>' : "";
     // A button, so the wall works from the keyboard as well as the mouse.
     return '<button type="button" class="gallery-item" data-category="' + esc(item.cat) + '">' +
-      '<img src="' + esc(thumb) + '" alt="' + esc(label || "Rayners Lane FC match day photo") + '" loading="lazy" width="800" height="600">' +
+      '<img data-no-opt src="' + esc(thumb) + '" alt="' + esc(label || "Rayners Lane FC match day photo") + '" loading="lazy" width="800" height="600">' +
       '<span class="gallery-item-overlay">' +
         '<span class="gallery-item-label">' + esc(label) + '</span>' + credit +
       '</span></button>';

@@ -25,6 +25,7 @@
        front door (portal-home.js) and the fixtures.json next-match card are
        no longer loaded. -->
   <script src="js/football-data.js"></script>
+  <script src="js/programme-edition.js?v=2"></script>
   <script src="js/hq-time.js"></script>
   <script src="js/hq-model.js"></script>
   <script src="js/hq-shell.js"></script>
@@ -876,6 +877,19 @@
 </div>
 
 <!-- APP -->
+<dialog id="staff-confirm" aria-labelledby="staff-confirm-title">
+  <form method="dialog">
+    <h2 id="staff-confirm-title">Staff sign-in</h2>
+    <p></p>
+    <label>Staff username<input class="hq-input" name="username" autocomplete="username" maxlength="60" required></label>
+    <label>Staff password<input class="hq-input" type="password" name="password" autocomplete="current-password" required></label>
+    <span role="alert"></span>
+    <div>
+      <button type="button" class="hq-btn" onclick="this.closest('dialog').close()">Cancel</button>
+      <button type="submit" class="hq-btn hq-btn--primary">Confirm</button>
+    </div>
+  </form>
+</dialog>
 <div id="app">
   <header class="app-hdr hq-top">
     <a class="hq-top__brand" href="#" data-hq-go="home" aria-label="Lane HQ, Command centre"><img src="img/badge.png" alt="" width="30" height="30"><span>Lane HQ</span></a>
@@ -4061,6 +4075,8 @@ function lock() {
   // Drop the PIN on lock — otherwise "sign out" leaves the credential sitting
   // in the tab and the next person to pick the phone up can still save.
   PIN = '';
+  clearStaffToken();
+  document.getElementById('staff-confirm').close();
   try {
     sessionStorage.removeItem('rlfc_admin_ok');
     sessionStorage.removeItem('rlfc_admin_pin');
@@ -4090,40 +4106,78 @@ var staffUsers = []; // [{username, role, isChairman}] merged defaults + custom
 var STAFF_TOKEN_KEY = 'rlfc_md_token';
 function staffToken() { try { return sessionStorage.getItem(STAFF_TOKEN_KEY) || ''; } catch (e) { return ''; } }
 
-/** Ask for the signer's own password and mint a token. Returns '' if declined. */
-async function staffAuthenticate(why) {
-  var s = staffSession() || {};
-  var who = s.username || s.role || '';
-  var pw = prompt((why || 'Managing staff logins') +
-    '\n\nThis needs your own personal staff password' +
-    (who ? ' (' + who + ')' : '') + '.');
-  if (!pw) return '';
+function clearStaffToken() {
   try {
-    var r = await fetch('/.netlify/functions/md-session', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pin: PIN, username: who, password: pw }),
-    });
-    var j = await r.json();
-    if (j && j.ok && j.token) {
-      try { sessionStorage.setItem(STAFF_TOKEN_KEY, j.token); } catch (e) {}
-      return j.token;
-    }
-    toast(j && j.error === 'account-disabled' ? 'That account has been disabled.'
-      : 'That password was not accepted.', true);
-  } catch (e) { toast('Could not check that password', true); }
-  return '';
+    ['', '_auth', '_caps'].forEach(function (suffix) { sessionStorage.removeItem(STAFF_TOKEN_KEY + suffix); });
+  } catch (e) {}
+}
+
+// A shared tablet starts as Committee. Collect the operator's own username
+// and a masked password, and only use the identity confirmed by md-session.
+function staffAuthenticate(why) {
+  var dlg = document.getElementById('staff-confirm');
+  if (!PIN || dlg.open) return Promise.resolve('');
+  var form = dlg.querySelector('form'), error = form.querySelector('[role=alert]');
+  var submit = form.querySelector('[type=submit]'), s = staffSession() || {};
+  form.reset();
+  form.elements.username.value = s.username && s.username !== 'Committee' ? s.username : '';
+  form.querySelector('p').textContent = why || 'Use your personal staff account to authorise this change.';
+  error.textContent = '';
+  submit.disabled = false;
+  return new Promise(function (resolve) {
+    var request = new AbortController(), token = '';
+    dlg.onclose = function () {
+      request.abort();
+      form.reset();
+      resolve(token);
+    };
+    form.onsubmit = async function (e) {
+      e.preventDefault();
+      if (submit.disabled || !PIN) return;
+      submit.disabled = true;
+      error.textContent = 'Checking your account…';
+      var body = JSON.stringify({pin: PIN, username: form.elements.username.value.trim(), password: form.elements.password.value});
+      form.elements.password.value = '';
+      try {
+        var r = await fetch('/.netlify/functions/md-session', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body,
+          signal: request.signal, cache: 'no-store'
+        });
+        var j = await r.json();
+        if (!dlg.open || request.signal.aborted || !PIN) return;
+        if (!r.ok || !j.ok || !j.token || j.auth !== 'custom' || !j.username) {
+          error.textContent = r.status >= 500 ? 'Sign-in is unavailable. Try again later.' : 'Check your personal staff username and password.';
+          form.elements.password.focus();
+          return;
+        }
+        sessionStorage.setItem(STAFF_TOKEN_KEY, j.token);
+        sessionStorage.setItem(STAFF_TOKEN_KEY + '_auth', j.auth);
+        sessionStorage.setItem(STAFF_TOKEN_KEY + '_caps', JSON.stringify(j.capabilities || []));
+        sessionStorage.setItem('rlfc_staff', JSON.stringify({username: j.username, role: j.role, isChairman: !!j.isChairman, at: Date.now()}));
+        applyStaffIdentity();
+        if (window.HQShell && HQShell.identityChanged) HQShell.identityChanged();
+        token = j.token;
+        dlg.close();
+      } catch (err) {
+        if (!request.signal.aborted) error.textContent = 'Could not sign in. Please try again.';
+      } finally {
+        if (!request.signal.aborted) submit.disabled = false;
+      }
+    };
+    dlg.showModal();
+  });
 }
 
 /** fetch() for staff administration — carries the signed token, mints one if needed. */
 async function staffAdminFetch(url, opts, why) {
   var o = opts || {};
   var tok = staffToken();
-  if (!tok) { tok = await staffAuthenticate(why); if (!tok) return null; }
+  if (!tok || sessionStorage.getItem(STAFF_TOKEN_KEY + '_auth') !== 'custom') { tok = await staffAuthenticate(why); if (!tok) return null; }
   o.headers = Object.assign({}, o.headers || {}, { Authorization: 'Bearer ' + tok });
   var res = await fetch(url, o);
   if (res.status === 401) {
     // Token missing or expired — offer to re-authenticate once.
-    try { sessionStorage.removeItem(STAFF_TOKEN_KEY); } catch (e) {}
+    clearStaffToken();
     tok = await staffAuthenticate(why);
     if (!tok) return null;
     o.headers.Authorization = 'Bearer ' + tok;
@@ -5927,13 +5981,19 @@ async function prFreezeEdition(base) {
     if (tb && tb.table && tb.table.length) doc.leagueTable = tb.table;
   } catch (e) {}
 
+  // Pin the number the print cover shows today, before later fixture
+  // changes can reorder the season. Null explicitly freezes a blank.
+  var registry = window.RLFCFootball ? await RLFCFootball.fixtures().catch(function () { return null; }) : null;
+  if (!doc.published) doc.issueNumber = null;
+
   // WHAT THE NEXT FIXTURE WAS ON THE DAY. An edition printed in August must
   // still say "away at Burnham" even if Burnham is later postponed — the
   // website carries the correction, the programme is the document supporters
   // were handed. Frozen here, read back by the print page when published.
   try {
     var fxAll = (await fetch('data/fixtures.json?t=' + Date.now())
-      .then(function (r) { return r.ok ? r.json() : null; }) || {}).fixtures || [];
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) || {}).fixtures || [];
+    if (window.ProgrammeEdition) doc.issueNumber = ProgrammeEdition.issueNumber(fxAll, doc, registry);
     var cutD = String(doc.date || '').slice(0, 10);
     var up = fxAll.filter(function (f) {
       if (f.us != null && f.them != null) return false;

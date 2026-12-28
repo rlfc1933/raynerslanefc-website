@@ -10,6 +10,7 @@ process.env.SUPABASE_SERVICE_KEY = 'test-service-key';
 const { test, expect } = require('@playwright/test');
 const { makeDb, install } = require('./support/fake-supabase');
 const { open } = require('./_helpers');
+const { staffRoutes, asActor, enterAccount } = require('./support/individual-session');
 
 const HQ_PROJECTS = ['desktop-1440', 'phone'];
 let db, restore;
@@ -22,10 +23,11 @@ test.beforeEach(async ({ page, baseURL }, testInfo) => {
   // fresh module per test so it binds to this test's fake database
   for (const k of Object.keys(require.cache)) if (/netlify[\\/]functions/.test(k)) delete require.cache[k];
   const fns = { 'club-os': require('../../netlify/functions/club-os'), 'submit-form': require('../../netlify/functions/submit-form') };
+  await staffRoutes(page);
   await page.route('**/.netlify/functions/admin-pin', (r) => r.fulfill({ json: { ok: JSON.parse(r.request().postData() || '{}').pin === '1933' } }));
   for (const name of Object.keys(fns)) {
     await page.route('**/.netlify/functions/' + name, async (route) => {
-      const res = await fns[name].handler({ httpMethod: route.request().method(), body: route.request().postData(), headers: { 'user-agent': 'playwright' } });
+      const res = await fns[name].handler({ httpMethod: route.request().method(), body: route.request().postData(), headers: route.request().headers() });
       await route.fulfill({ status: res.statusCode, headers: res.headers, body: res.body });
     });
   }
@@ -37,7 +39,7 @@ async function signIn(page) {
   await open(page, '/admin.html');
   for (const d of '1933') await page.locator('.pin-btn', { hasText: new RegExp(`^${d}$`) }).click();
   await expect(page.locator('#app')).toBeVisible();
-  await page.evaluate(() => { try { localStorage.setItem('rlfc_actor', 'Pete (test)'); } catch (e) {} });
+  await asActor(page);
 }
 const openPanel = (page, id) => page.evaluate((x) => window.openPanel(x), id);
 const answers = (page, ...a) => { page.__answers = a; };
@@ -64,8 +66,15 @@ test('Journey A — a business enquires on the website and lands in HQ with an o
   await signIn(page);
   await openPanel(page, 'commercial');
   await page.getByRole('button', { name: /Sponsorship enquiry — Harrow Test Bakery/ }).click();
-  answers(page, 'Nigel');
-  await page.locator('#cos-drawer').getByRole('button', { name: 'Assigned' }).click();
+  // New leads already have a default owner. Hand the record over before
+  // assigning it, and verify that the generated reply task follows it.
+  const drawer = page.locator('#cos-drawer');
+  await expect(drawer).toContainText('Club Chairman');
+  await drawer.getByRole('button', {name: 'Edit', exact: true}).click();
+  await drawer.getByLabel('Owner (who is responsible)').fill('Nigel');
+  await drawer.getByRole('button', {name: 'Save changes', exact: true}).click();
+  await expect(drawer).toContainText('Owner: Nigel');
+  await drawer.getByRole('button', { name: 'Assigned' }).click();
   await expect(page.locator('#cos-drawer').getByText('Reply to: Sponsorship enquiry')).toBeVisible();
   expect(db.hq_items.find((i) => i.kind === 'task').owner).toBe('Nigel');
   expect(db.hq_audit.some((a) => a.action === 'move' && a.actor === 'Pete (test)')).toBe(true);
@@ -130,10 +139,12 @@ test('Outreach — no self-approval, and no "sent" for a business without a lawf
 
   // Draft as Pete; Pete cannot approve his own draft.
   const org = db.hq_orgs[0];
-  const r = await page.evaluate((id) => fetch('/.netlify/functions/club-os', { method: 'POST', body: JSON.stringify({ pin: '1933', actor: 'Pete (test)', action: 'create', kind: 'outreach', title: 'Intro — Pinner Test Plumbing', org_id: id }) }).then((x) => x.json()), org.id);
+  const call = (actor, body) => page.evaluate(([name, payload]) =>
+    window.ClubOS.write(payload.action, { actor: name, ...payload }), [actor, body]);
+  const r = await call('Pete (test)', {action: 'create', kind: 'outreach', title: 'Intro — Pinner Test Plumbing', org_id: org.id});
   expect(r.ok).toBe(true);
-  const call = (actor, body) => page.evaluate(([a, b]) => fetch('/.netlify/functions/club-os', { method: 'POST', body: JSON.stringify(Object.assign({ pin: '1933', actor: a }, b)) }).then((x) => x.json()), [actor, body]);
   expect((await call('Pete (test)', { action: 'move', id: r.item.id, to: 'approved' })).error).toMatch(/other than/);
+  await asActor(page, 'Nigel');
   expect((await call('Nigel', { action: 'move', id: r.item.id, to: 'approved' })).ok).toBe(true);
   expect((await call('Nigel', { action: 'move', id: r.item.id, to: 'sent' })).error).toMatch(/Not sent: .*consent/);
   // They object → suppressed → still cannot be sent even after a basis is recorded.
@@ -155,9 +166,10 @@ test('Rewards — earned from verified check-ins, redeemable once, refused twice
   await page.getByRole('button', { name: 'Redeem now' }).click();
   await expect(page.locator('[data-cos="rewards"]').getByText('Redeemed', { exact: true })).toBeVisible();
   expect(db.hq_redemptions).toHaveLength(1);
-  const again = await page.evaluate(() => fetch('/.netlify/functions/club-os', { method: 'POST', body: JSON.stringify({ pin: '1933', actor: 'Other phone', action: 'redeem', lane_no: '4242', reward_key: 'home5' }) }).then((x) => x.json()));
+  await asActor(page, 'Nigel');
+  const again = await page.evaluate(() => window.ClubOS.write('redeem', { lane_no: '4242', reward_key: 'home5' }));
   expect(again.ok).toBe(false); expect(again.error).toMatch(/Already redeemed/);
-  const early = await page.evaluate(() => fetch('/.netlify/functions/club-os', { method: 'POST', body: JSON.stringify({ pin: '1933', actor: 'x', action: 'redeem', lane_no: '4242', reward_key: 'home10' }) }).then((x) => x.json()));
+  const early = await page.evaluate(() => window.ClubOS.write('redeem', { lane_no: '4242', reward_key: 'home10' }));
   expect(early.error).toMatch(/Not earned yet/);
 });
 
@@ -165,6 +177,7 @@ test('Club Office — starting records load once, honestly, and the command cent
   await signIn(page);
   await openPanel(page, 'command');
   await page.getByRole('button', { name: 'Load starting records' }).click();
+  await expect.poll(() => db.hq_items.filter((i) => i.kind === 'grant').length).toBeGreaterThan(5);
   await expect(page.locator('[data-cos="command"]').getByText('Nobody owns these')).toBeVisible();
   const grants = db.hq_items.filter((i) => i.kind === 'grant');
   expect(grants.length).toBeGreaterThan(5);
@@ -172,7 +185,7 @@ test('Club Office — starting records load once, honestly, and the command cent
   expect(grants.find((g) => /Movement Fund/.test(g.title)).stage).toBe('ineligible');
   expect(db.hq_items.filter((i) => i.kind === 'compliance').every((c) => !c.due_date)).toBe(true);
   const before = db.hq_items.length;
-  await page.evaluate(() => fetch('/.netlify/functions/club-os', { method: 'POST', body: JSON.stringify({ pin: '1933', actor: 'x', action: 'seed' }) }));
+  expect((await page.evaluate(() => window.ClubOS.write('seed', {}))).ok).toBe(true);
   expect(db.hq_items.length).toBe(before); // re-running creates nothing
 });
 
@@ -428,4 +441,43 @@ test('Lane HQ G — a new version arrives while someone is editing: no forced re
     await ctx.close();
     server.close();
   }
+});
+
+test('A shared tablet asks for a personal account before writing and clears credentials on lock', async ({ page }) => {
+  await open(page, '/admin.html');
+  for (const d of '1933') await page.locator('.pin-btn', { hasText: new RegExp(`^${d}$`) }).click();
+  await expect(page.locator('#app')).toBeVisible();
+  await openPanel(page, 'commercial');
+  await page.getByRole('button', { name: 'Pipeline' }).click();
+  await page.getByRole('button', { name: '+ New' }).click();
+  const drawer = page.locator('#cos-drawer');
+  const create = drawer.getByRole('button', { name: 'Create' });
+  await drawer.getByLabel('Title *').fill('Test tablet matchball');
+  await create.click();
+  const dialog = page.locator('#staff-confirm');
+  await expect(dialog).toBeVisible();
+  await dialog.getByLabel('Staff username').fill('Pete (test)');
+  const password = dialog.getByLabel('Staff password');
+  await expect(password).toHaveAttribute('type', 'password');
+  await password.fill('incorrect-test-password');
+  await dialog.getByRole('button', { name: 'Confirm' }).click();
+  await expect(dialog.getByRole('alert')).toContainText('Check your personal staff');
+  await expect(password).toHaveValue('');
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await expect(drawer.locator('.cos-err')).toContainText('Sign in to save changes');
+  expect(db.hq_items).toHaveLength(0);
+
+  await create.click();
+  await enterAccount(page, 'Pete (test)');
+  await expect(drawer.getByText('Test tablet matchball')).toBeVisible();
+  expect(db.hq_items).toHaveLength(1);
+  expect(db.hq_audit.some(a => a.actor === 'Pete (test)' && a.action === 'create')).toBe(true);
+  const account = page.locator('#hq-account-btn');
+  await expect(account).toHaveAttribute('aria-label', /Pete \(test\)/);
+  await drawer.getByRole('button', { name: 'Close' }).click();
+  await account.click();
+  await page.locator('[data-hq-lock]').click();
+  await expect(page.locator('#pin-screen')).toBeVisible();
+  expect(await page.evaluate(() => Object.keys(sessionStorage).filter(k =>
+    k.startsWith('rlfc_md_token') || k === 'rlfc_staff' || k === 'rlfc_admin_pin'))).toEqual([]);
 });

@@ -5,7 +5,6 @@
 process.env.SUPABASE_URL = 'https://fake-supabase.local';
 process.env.SUPABASE_SERVICE_KEY = 'test-service-key';
 process.env.NODE_ENV = 'test';
-process.env.MD_ALLOW_DEV_SECRET = '1';
 process.env.FWP_SEASON = '2026-2027';
 
 const test = require('node:test');
@@ -13,6 +12,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const clubClient = require('./helpers/club-os-client');
 const { makeDb, install } = require('../quality/tests/support/fake-supabase');
 const CM = require('../netlify/functions/lib/rebirth/commercial');
 
@@ -26,7 +26,7 @@ function fresh(seed = {}) {
   const restore = install(db);
   for (const k of Object.keys(require.cache)) if (/netlify[\\/]functions/.test(k)) delete require.cache[k];
   const fn = require('../netlify/functions/club-os');
-  const call = async (actor, body) => JSON.parse((await fn.handler({ httpMethod: 'POST', headers: {}, body: JSON.stringify(Object.assign({ pin: '1933', actor }, body)) })).body);
+  const call = clubClient(fn);
   return { db, restore, call };
 }
 
@@ -60,6 +60,25 @@ test('fulfilment guard: never for drafts, previews, approvals that have not publ
   assert.match(CM.fulfilmentGuard(won, { editionId: 'e1', published: false }), /not published/);
   assert.match(CM.fulfilmentGuard({ kind: 'opportunity', stage: 'proposal' }, { editionId: 'e1', published: true }), /confirmed/);
   assert.equal(CM.fulfilmentGuard(won, { editionId: 'e1', published: true }), null);
+});
+
+test('enquiry changes require a personal staff session and use its verified name in the audit', async () => {
+  const { db, restore, call } = fresh();
+  try {
+    const create = { action: 'create', kind: 'enquiry', title: 'Test enquiry', actor: 'Claimed' };
+    assert.match((await call('Operator', create, {})).error, /personal staff password/);
+    const auth = require('../netlify/functions/lib/md-auth');
+    const shared = auth.issue({ username: 'Operator', auth: 'shared' });
+    assert.match((await call('Operator', create, { authorization: 'Bearer ' + shared })).error, /personal staff password/);
+    assert.equal(db.hq_items.length, 0);
+    assert.equal(db.hq_audit.length, 0);
+    const result = await call('Operator', create);
+    assert.equal(result.ok, true, result.error);
+    assert.equal(db.hq_items.length, 1);
+    assert.deepEqual(db.hq_audit.map(a => [a.action, a.actor]), [
+      ['started', 'Operator'], ['create', 'Operator'], ['finished', 'Operator']
+    ]);
+  } finally { restore(); }
 });
 
 test('SCENARIO — enquiry reuses the existing organisation (confirmed), books, conflicts, artwork, fulfilment', async () => {

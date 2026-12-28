@@ -29,6 +29,10 @@
       "file": "img/crests/burnham.png"
     },
     {
+      "name": "Camberley Town",
+      "file": "img/crests/camberley-town.png"
+    },
+    {
       "name": "Cockfosters",
       "file": "img/crests/cockfosters.svg"
     },
@@ -101,5 +105,5 @@
       "file": "img/crests/wokingham-town.png"
     }
   ],
-  "updatedAt": "2026-07-15T18:24:07.431Z"
+  "updatedAt": "2026-12-28T06:57:33.287Z"
 }

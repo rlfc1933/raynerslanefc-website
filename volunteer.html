@@ -46,6 +46,8 @@
 <link rel="stylesheet" href="css/p-forms.css">
 <link rel="stylesheet" href="css/p-volunteer.css">
 <link rel="stylesheet" href="css/lane-community.css">
+<link rel="stylesheet" href="css/volunteer-lineup.css">
+<script src="js/volunteer-lineup.js" defer></script>
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -81,8 +83,35 @@
 <section class="kl-sec vo-roles" aria-labelledby="vo-roles-h">
   <div class="kl-wrap">
     <div class="kl-sec__head"><h2 class="kl-h2" id="vo-roles-h">Ways to help</h2></div>
+    <div class="vo-picker" id="vo-picker" hidden>
+      <p class="vo-picker__intro">Choose where you can help or what interests you. Pick a number to see the hours and who you’ll work with.</p>
+      <div class="vo-filters" role="group" aria-label="Filter volunteer roles">
+        <button type="button" data-group="all" aria-pressed="true">All roles</button>
+        <button type="button" data-group="ground" aria-pressed="false">At Tithe Farm</button>
+        <button type="button" data-group="home" aria-pressed="false">From home</button>
+        <button type="button" data-group="local" aria-pressed="false">In the community</button>
+        <button type="button" data-group="media" aria-pressed="false">Media</button>
+      </div>
+      <div class="vo-lineup">
+        <div class="vo-pitch" role="group" aria-label="Pick a volunteer role on the pitch">
+          <svg aria-hidden="true" viewBox="0 0 660 440" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2">
+            <path fill="#236b3c" stroke="none" d="M24 24h51v392H24z M126 24h51v392h-51z M228 24h51v392h-51z M330 24h51v392h-51z M432 24h51v392h-51z M534 24h51v392h-51z"/>
+            <rect x="24" y="24" width="612" height="392"/>
+            <path d="M330 24v392 M24 104h96v232H24 M24 166h32v108H24 M636 104h-96v232h96 M636 166h-32v108h32"/>
+            <circle cx="330" cy="220" r="54"/>
+            <path d="M120 177a54 54 0 0 1 0 86 M540 177a54 54 0 0 0 0 86 M24 199H12v42h12 M636 199h12v42h-12"/>
+            <g fill="currentColor"><circle cx="330" cy="220" r="3"/><circle cx="88" cy="220" r="3"/><circle cx="572" cy="220" r="3"/></g>
+            <path d="M36 24a12 12 0 0 1-12 12 M624 24a12 12 0 0 0 12 12 M36 416a12 12 0 0 0-12-12 M624 416a12 12 0 0 1 12-12"/>
+          </svg>
+        </div>
+        <div class="vo-team">
+          <p class="vo-team__head"><span>Volunteer line-up</span><span role="status" aria-atomic="true" id="vo-count"></span></p>
+          <ul class="vo-shortcuts" aria-label="Matching roles"></ul>
+        </div>
+      </div>
+    </div>
     <ul class="kl-rows vo-list" id="vo-list">
-      <li data-role="Help on one matchday">
+      <li id="vo-gate" tabindex="-1" data-short="Gate" data-groups="ground" data-role="Help on one matchday">
         <h3 class="vo-list__name">Help on one matchday</h3>
         <p class="vo-list__d">Welcome people at the gate, point newcomers in the right direction, help set up and pack away.</p>
         <dl class="vo-facts">
@@ -94,7 +123,7 @@
         </dl>
         <a class="kl-more vo-pick" href="#vol-form" data-pick="Help on one matchday">Offer this</a>
       </li>
-      <li data-role="Take photographs">
+      <li id="vo-photos" tabindex="-1" data-short="Photos" data-groups="ground media" data-role="Take photographs">
         <h3 class="vo-list__name">Take photographs</h3>
         <p class="vo-list__d">Photograph a home match: the team, the ground, the supporters who agree to be in shot. Approved photos are used on the website and socials, credited to you.</p>
         <dl class="vo-facts">
@@ -106,7 +135,7 @@
         </dl>
         <a class="kl-more vo-pick" href="#vol-form" data-pick="Take photographs">Offer this</a>
       </li>
-      <li data-role="Help with programmes">
+      <li id="vo-programmes" tabindex="-1" data-short="Programme" data-groups="ground home media" data-role="Help with programmes">
         <h3 class="vo-list__name">Help with programmes</h3>
         <p class="vo-list__d">Check the team news and names before we publish The Lane. On matchday, help supporters open the digital programme on their phones and save a copy.</p>
         <dl class="vo-facts">
@@ -118,7 +147,7 @@
         </dl>
         <a class="kl-more vo-pick" href="#vol-form" data-pick="Help with programmes">Offer this</a>
       </li>
-      <li data-role="Put up posters">
+      <li id="vo-posters" tabindex="-1" data-short="Posters" data-groups="local" data-role="Put up posters">
         <h3 class="vo-list__name">Put up posters</h3>
         <p class="vo-list__d">Take a few club-approved posters to shops, cafés and noticeboards near you, with the owner&rsquo;s permission.</p>
         <dl class="vo-facts">
@@ -130,7 +159,7 @@
         </dl>
         <a class="kl-more vo-pick" href="#vol-form" data-pick="Put up posters">Offer this</a>
       </li>
-      <li data-role="Help with merchandise">
+      <li id="vo-merchandise" tabindex="-1" data-short="Shop" data-groups="ground" data-role="Help with merchandise">
         <h3 class="vo-list__name">Help with merchandise</h3>
         <p class="vo-list__d">Help a club official run the merchandise table on a matchday: setting out stock, answering questions.</p>
         <dl class="vo-facts">
@@ -142,7 +171,7 @@
         </dl>
         <a class="kl-more vo-pick" href="#vol-form" data-pick="Help with merchandise">Offer this</a>
       </li>
-      <li data-role="Introduce a local business">
+      <li id="vo-introductions" tabindex="-1" data-short="Business" data-groups="home local" data-role="Introduce a local business">
         <h3 class="vo-list__name">Introduce a local business</h3>
         <p class="vo-list__d">Know a business owner who might back The Lane? Tell us who, and the club will make the approach itself.</p>
         <dl class="vo-facts">
@@ -154,7 +183,7 @@
         </dl>
         <a class="kl-more vo-pick" href="#vol-form" data-pick="Introduce a local business">Offer this</a>
       </li>
-      <li data-role="Help with sponsor thank-yous">
+      <li id="vo-thank-yous" tabindex="-1" data-short="Thanks" data-groups="ground home" data-role="Help with sponsor thank-yous">
         <h3 class="vo-list__name">Help with sponsor thank-yous</h3>
         <p class="vo-list__d">Help make sure sponsors get what they were promised: a photo with the match ball, a programme mention checked, a thank-you sent.</p>
         <dl class="vo-facts">
@@ -166,7 +195,7 @@
         </dl>
         <a class="kl-more vo-pick" href="#vol-form" data-pick="Help with sponsor thank-yous">Offer this</a>
       </li>
-      <li data-role="Support a community event">
+      <li id="vo-events" tabindex="-1" data-short="Events" data-groups="ground local" data-role="Support a community event">
         <h3 class="vo-list__name">Support a community event</h3>
         <p class="vo-list__d">When the club runs an approved community day, help it run smoothly: welcoming, setting up, directing people.</p>
         <dl class="vo-facts">

@@ -6,11 +6,11 @@
 process.env.SUPABASE_URL = 'https://fake-supabase.local';
 process.env.SUPABASE_SERVICE_KEY = 'test-service-key';
 process.env.NODE_ENV = 'test';
-process.env.MD_ALLOW_DEV_SECRET = '1';
 process.env.FWP_SEASON = '2026-2027';
 
 const test = require('node:test');
 const assert = require('node:assert');
+const clubClient = require('./helpers/club-os-client');
 const { makeDb, install } = require('../quality/tests/support/fake-supabase');
 
 const DAY = 864e5;
@@ -35,7 +35,7 @@ function fresh(seed = {}) {
   const restore = install(db);
   for (const k of Object.keys(require.cache)) if (/netlify[\\/]functions/.test(k)) delete require.cache[k];
   const fn = require('../netlify/functions/club-os');
-  const call = async (actor, body, headers) => JSON.parse((await fn.handler({ httpMethod: 'POST', headers: headers || {}, body: JSON.stringify(Object.assign({ pin: '1933', actor }, body)) })).body);
+  const call = clubClient(fn);
   return { db, restore, call, fn };
 }
 const fx = (db, id) => db.football_fixtures.find((f) => f.internal_fixture_id === id);
@@ -197,9 +197,9 @@ test('SCENARIO 6 — the chairman reviews the financial position (authorised use
     const chair = AUTH.issue({ username: 'Pete', role: 'Chairman', isChairman: true, auth: 'custom' });
     const shared = AUTH.issue({ username: 'Committee', role: 'Committee', auth: 'shared' });
     const H = (t) => ({ authorization: 'Bearer ' + t });
-    assert.equal((await call('Pete', { action: 'finance' })).restricted, true, 'committee password alone cannot see finances');
+    assert.equal((await call('Pete', { action: 'finance' }, {})).restricted, true, 'committee password alone cannot see finances');
     assert.equal((await call('x', { action: 'finance' }, H(shared))).restricted, true, 'a shared login cannot either');
-    assert.equal((await call('x', { action: 'saveFinanceLine', kind: 'cost', category: 'pitch_and_venue', label: 'Pitch', amount: 100, frequency: 'monthly', basis: 'budget' })).restricted, true);
+    assert.equal((await call('x', { action: 'saveFinanceLine', kind: 'cost', category: 'pitch_and_venue', label: 'Pitch', amount: 100, frequency: 'monthly', basis: 'budget' }, {})).restricted, true);
 
     const empty = await call('x', { action: 'finance' }, H(chair));
     assert.equal(empty.model.empty, true, 'no figures → an honest empty model');
@@ -228,7 +228,9 @@ test('SCENARIO 6 — the chairman reviews the financial position (authorised use
 test('SCENARIO 8 — a legitimate funding opportunity is assessed eligibility-first and appears as eligible funding', async () => {
   const { db, restore, call } = fresh();
   try {
-    await call('Pete', { action: 'seed' });
+    const seed = await call('Pete', { action: 'seed' });
+    assert.equal(seed.ok, true, seed.error);
+    assert.ok(seed.loaded.sponsors > 0, seed.loaded.sponsorsError);
     const fsif = db.hq_items.find((i) => /Stadia Improvement/.test(i.title));
     assert.equal(fsif.stage, 'eligibility_review');
     assert.equal(db.hq_items.find((i) => /Movement Fund/.test(i.title)).stage, 'ineligible', 'ineligible routes rejected early');

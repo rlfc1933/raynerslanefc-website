@@ -53,3 +53,15 @@
 .l100w__town{font-family:var(--font-body);font-size:14px;color:#AAAAAA}
 .l100w > li.l100w__empty{display:block;grid-column:1/-1;font-family:var(--font-body);font-size:17px;line-height:1.55;color:#AAAAAA}
 .l100-join .kf__fine{color:#F5F3ED}
+
+/* Keep the compact progress bar in the home teaser. Use the actual count
+   and target for a single ring on the dedicated page. */
+#l100-count .l100c__bar {display:none}
+#l100-count .l100c__n{display:flex;position:relative;justify-content:center;align-items:center;container-type:inline-size;aspect-ratio:1;max-width:100%;width:clamp(192px,22vw,312px);color:var(--lane-ink)}
+#l100-count .l100c__now{color:inherit;font-size:34cqw}
+#l100-count .l100c__of{font-size:16cqw}
+#l100-count .lane-meter{position:absolute;inset:0;width:100%;height:100%}
+#l100-count:not([data-state=unavailable]){display:flex;align-items:center;flex-wrap:wrap;gap:24px;padding-block:24px}
+#l100-count .l100c__msg{flex:1 1 160px}
+@media(prefers-reduced-motion:no-preference){html:not(.a11y-reduce-motion) .lane-meter circle:last-child{animation:founders .64s ease-out both}}
+@keyframes founders{from{stroke-dashoffset:100}}

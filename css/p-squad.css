@@ -73,3 +73,14 @@
 @media (min-width:900px){.sq-trials__in{grid-template-columns:1.3fr 1fr;gap:64px}.sq-trials .kl-h2{max-width:9ch}}
 
 @media (prefers-reduced-motion: reduce){.sq .player-card__img img{transition:none}.sq .player-card:hover .player-card__img img{transform:none}}
+
+/* The reverse holds one verified moment. It grows with larger text. */
+.sq .squad-row__item { min-width:0;display:flex;flex-direction:column;align-items:stretch }
+.sq .player-card[hidden],.sq .sq-back[hidden]{display:none}
+.sq .sq-turn{margin:16px 0 0;background:var(--yellow);color:var(--lane-night);border:0;padding:8px;min-height:48px;cursor:pointer;font:800 14px/1.35 var(--font-body)}
+.sq .sq-turn:hover{background:var(--lane-page)}
+.sq .sq-back{display:flex;flex-direction:column;align-items:start;background:var(--lane-page);color:var(--lane-ink);padding:clamp(16px,2.4vw,32px);flex:1 0 auto}
+.sq .sq-back strong{font:400 clamp(48px,7vw,112px)/1 var(--font-display)}
+.sq .sq-back p{font:650 clamp(14px,1.2vw,18px)/1.45 var(--font-body);margin:8px 0 16px;overflow-wrap:anywhere}
+.sq .sq-back a{margin-top:auto;display:flex;align-items:center;font:800 14px/1.4 var(--font-body);color:inherit;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.sq .sq-filter .filter-tab[hidden]{display:none}

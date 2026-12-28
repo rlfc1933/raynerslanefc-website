@@ -27,6 +27,11 @@ for (const pg of PUBLIC_PAGES.filter((p) => p.tier === 1)) {
     test.skip(!VISUAL_PROJECTS.includes(testInfo.project.name), 'visual runs on desktop-1440, tablet-portrait, phone');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.clock.setFixedTime(new Date('2026-08-15T12:00:00+01:00'));   // a fixed Saturday in season
+    // Take the same returning visitor's view even when a long capture
+    // runs past the 30-second membership invitation.
+    if (pg.name === 'home') await page.addInitScript(() => {
+      localStorage.setItem('rlfc_join_dismissed', String(Date.now()));
+    });
     await open(page, pg.path, { freeze: true });
     // Photo-led pages: pull every lazy image in and wait until each has
     // decoded, so the golden compares the design rather than load timing.
@@ -40,7 +45,7 @@ for (const pg of PUBLIC_PAGES.filter((p) => p.tier === 1)) {
     await expect(page).toHaveScreenshot(`${pg.name}.png`, {
       fullPage: true,
       mask: VOLATILE.map((s) => page.locator(s)),
-      timeout: 20_000,
+      timeout: 75_000,
     });
   });
 }

@@ -260,16 +260,18 @@ test('no staff function imports Netlify Blobs any more', () => {
   });
 });
 
-test('the only remaining Blobs use is the unrelated sponsor radar', () => {
+test('only sponsor radar and private drafts import Netlify Blobs', () => {
   const dir = path.join(ROOT, 'netlify/functions');
   const hits = [];
   (function walk(d) {
     fs.readdirSync(d, { withFileTypes: true }).forEach((e) => {
       const p = path.join(d, e.name);
       if (e.isDirectory()) return walk(p);
-      if (!e.name.endsWith('.js')) return;
+      if (!/\.[cm]?js$/.test(e.name)) return;
       const code = fs.readFileSync(p, 'utf8').replace(/^\s*(\/\/.*)$/gm, '');
-      if (/getStore\(/.test(code)) hits.push(path.relative(dir, p));
+      // Match the package even when imported under an alias. Node's
+      // AsyncLocalStorage.getStore() is unrelated to Netlify Blobs.
+      if (/['"`]@netlify\/blobs(?:['"`]|\/)/.test(code) || /(?<![.\w])getStore\s*\(/.test(code)) hits.push(path.relative(dir, p));
     });
   }(dir));
   // save-data keeps unpublished drafts out of the public git repository.

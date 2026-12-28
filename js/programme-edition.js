@@ -30,8 +30,35 @@
    * is not in the list, or it is an away match (the club does not issue a
    * programme for those).
    */
-  function issueNumber(fixtures, doc) {
-    if (!doc || !Array.isArray(fixtures) || !fixtures.length) return null;
+  function issueNumber(fixtures, doc, registry) {
+    if (!doc) return null;
+    // A published archive must keep its number, including a deliberately
+    // blank one. Legacy archives without a snapshot retain their old path.
+    if (doc.published && Object.prototype.hasOwnProperty.call(doc, 'issueNumber')) {
+      return Number.isSafeInteger(doc.issueNumber) && doc.issueNumber > 0 ? doc.issueNumber : null;
+    }
+
+    // The registry already contains the whole season. Do not add the old
+    // local rows to it: a rebooking can have a new ID, or a new date under
+    // the old ID. Compare absolute times, independent of the printer's zone.
+    if (!doc.published && doc.fixtureId && registry && Array.isArray(registry.fixtures) && registry.fixtures.length) {
+      var target = registry.fixtures.find(function (f) { return f.id === doc.fixtureId; });
+      if (!target || !Number.isFinite(Date.parse(target.kickoffAt))) return null;
+      var eligible = registry.fixtures.filter(function (f) {
+        return f.isHome === true && f.season === target.season && f.programmeEligible !== false &&
+          !f.superseded && !DEAD.test(String(f.status || ''));
+      });
+      if (!eligible.includes(target)) return null;
+      var instant = Date.parse(target.kickoffAt);
+      var seen = new Set();
+      for (var f of eligible) {
+        var at = Date.parse(f.kickoffAt);
+        if (!f.id || !Number.isFinite(at)) return null;
+        if (at <= instant) seen.add(f.id);
+      }
+      return seen.size;
+    }
+    if (!Array.isArray(fixtures) || !fixtures.length) return null;
     var me = doc.fixtureId ? fixtures.filter(function (f) { return f.id === doc.fixtureId; })[0] : null;
     if (!me && doc.date) {
       me = fixtures.filter(function (f) {

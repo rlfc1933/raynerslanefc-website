@@ -173,12 +173,13 @@
         <div><img src="img/badge-512.png" alt="" width="48" height="48"><img id="issue-away" alt="" width="48" height="48" data-no-opt></div>
         <div>Rayners Lane <b>v</b> <span id="issue-opponent"></span><small id="issue-competition"></small></div>
       </div>
-      <p class="issue-time"><span id="issue-ko"></span> <a href="matchday.html">Tithe Farm, Harrow ↗</a></p>
+      <p class="issue-time"><span id="issue-ko"></span> <a href="matchday.html">Tithe Farm, Harrow <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2H4m10 0v10" stroke="currentColor" stroke-width="2" fill="none"/></svg></a></p>
       <button type="button" class="kl-btn kl-btn--solid" id="issue-go">Check in to Game Day now</button>
+      <span class="issue-notice" role="status" hidden>✓ Checked in</span>
       <p class="issue-sub">Free digital programme. Read online or save the PDF.</p>
     </div>
     <button type="button" id="issue-book" aria-label="Open the matchday programme">
-      <span><img id="issue-cover" data-no-opt alt="The Lane matchday programme"></span>
+      <span><picture><source id="issue-thumb" media="(max-width:860px)"><img id="issue-cover" data-no-opt alt="The Lane matchday programme"></picture></span>
       <strong>The Lane &nbsp; / &nbsp; <span id="issue-size"></span> pages</strong>
     </button>
   </div>
@@ -251,7 +252,7 @@
 <section class="memorial" aria-labelledby="memorial-name">
   <div class="container memorial__inner">
     <figure class="memorial__photo">
-      <img src="img/news/grant-nivett.jpg" width="412" height="387" loading="lazy" decoding="async"
+      <img src="img/news/grant-nivett.jpg" data-no-opt width="412" height="387" loading="lazy" decoding="async"
            alt="Grant Nivett, smiling, wearing glasses and a green and gold Rayners Lane scarf">
     </figure>
     <div class="memorial__text">
@@ -265,17 +266,17 @@
   </div>
 </section>
 <style>
-.memorial{padding:56px 0;background:#0b3d1f;border-top:2px solid var(--yellow);border-bottom:2px solid var(--yellow)}
+.memorial{padding:56px 0;background:var(--lane-ink);border-top:2px solid var(--yellow);border-bottom:2px solid var(--yellow)}
 .memorial__inner{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:48px;align-items:center}
-.memorial__photo{margin:0;border:1px solid rgba(255,209,0,.55);padding:8px;background:#072a15}
+.memorial__photo{margin:0;border:1px solid rgba(255,209,0,.55);padding:8px;background:var(--lane-night)}
 .memorial__photo img{display:block;width:100%;height:auto;filter:saturate(.92)}
 .memorial__kicker{font-family:var(--font-c);font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--yellow);margin:0 0 10px}
 .memorial__name{font-family:var(--font-d);font-size:clamp(48px,7vw,96px);line-height:.9;letter-spacing:.01em;color:#fff;margin:0}
 .memorial__years{font-family:var(--font-d);font-size:clamp(22px,2.6vw,32px);letter-spacing:.08em;color:var(--yellow);margin:8px 0 18px}
 .memorial__motto{font-family:var(--font-c);font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:0 0 18px;padding-top:16px;border-top:1px solid rgba(255,209,0,.4);max-width:520px}
-.memorial__match{font-family:var(--font-b);font-size:16px;line-height:1.6;color:#e8efe9;max-width:560px;margin:0 0 22px}
+.memorial__match{font-family:var(--font-b);font-size:16px;line-height:1.6;color:var(--lane-page);max-width:560px;margin:0 0 22px}
 .memorial .btn-outline{border-color:var(--yellow)}
-@media (max-width:720px){.memorial{padding:40px 0}.memorial__inner{grid-template-columns:1fr;gap:24px}.memorial__photo{max-width:260px}}
+@media (max-width:720px){.memorial{padding:40px 0}.memorial__inner{grid-template-columns:1fr;gap:24px}.memorial__photo{max-width:174px}}
 </style>
 
 <!-- Member welcome (shown only to a recognised Fan Zone member — css switches it) -->
@@ -299,7 +300,8 @@
 <section class="kl-gate lane-gate" aria-labelledby="kl-gate-h">
   <figure class="lane-gate__photo">
     <picture>
-      <source type="image/webp" srcset="img/ground/tithe-farm-goalmouth-800.webp 800w, img/ground/tithe-farm-goalmouth-1600.webp 1600w" sizes="100vw">
+      <source type="image/webp" media="(max-width:760px) and (max-resolution:1dppx)" srcset="img/ground/tithe-farm-goalmouth-800.webp">
+      <source type="image/webp" srcset="img/ground/tithe-farm-goalmouth-1600.webp">
       <img src="img/ground/tithe-farm-goalmouth-1600.jpg" srcset="img/ground/tithe-farm-goalmouth-800.jpg 800w, img/ground/tithe-farm-goalmouth-1600.jpg 1600w"
            sizes="100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="The pitch at Tithe Farm seen through the goal net, with the clubhouse beyond">
     </picture>
@@ -501,6 +503,7 @@
      a tidy white chip around the mark, not the whole tile */
   .ptr-chip{background:#fff;border-radius:var(--r-md);padding:11px 18px;display:inline-flex;align-items:center;justify-content:center}
   .ptr-chip img{filter:none}
+  .ptr-card img[src$="/autohouseiq-wall.webp"]{background:var(--white);padding:8px}
   /* principal partners — the shirt sponsors — get pride of place: bigger tile */
   .ptr-card--principal{flex:0 1 290px;min-height:164px;border-color:rgba(255,209,0,.32);background:linear-gradient(165deg,#16300F 0%,#0B160A 100%)}
   .ptr-card--principal::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--yellow)}
@@ -522,7 +525,7 @@
   @media(max-width:600px){
     .partners{padding:40px 0 36px}
     .ptr-card{flex:1 1 140px;min-height:112px;padding:16px 12px;gap:10px}
-    .ptr-card img{height:46px}
+    .ptr-card img{height:46px;max-width:min(90%,184px)}
     .ptr-card .ptr-txt{font-size:21px}
     .ptr-card--principal{flex:1 1 100%;min-height:132px}
     .ptr-card--principal img{height:64px}
@@ -539,7 +542,7 @@
   .kitp__brand{display:flex;flex-direction:column;gap:12px;min-width:0}
   .kitp__eyebrow{font-family:var(--font-c);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow);display:inline-flex;align-items:center;gap:8px}
   .kitp__eyebrow i{width:7px;height:7px;border-radius:var(--r-circle);background:var(--yellow);font-style:normal}
-  .kitp__logo{height:46px;width:auto;max-width:220px;object-fit:contain;filter:drop-shadow(0 2px 10px rgba(0,0,0,.5))}
+  .kitp__logo{height:44px;width:auto;align-self:flex-start;max-width:220px;object-fit:contain;filter:drop-shadow(0 2px 10px rgba(0,0,0,.5))}
   .kitp__logo-txt{font-family:var(--font-d);font-size:46px;letter-spacing:.08em;color:#fff;line-height:1}
   .kitp__line{font-family:var(--font-b);font-size:14px;line-height:1.65;color:var(--lgrey);max-width:460px}
   .kitp__cta{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
@@ -823,9 +826,27 @@
   // Official Partners — a tight strip of logos sitting directly on the dark
   // brand (no boxes), live from data/sponsors.json. Falls back to the name as
   // text only if a logo file is missing.
-  function ptrEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function ptrEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  // Reserve space for the known artwork while it loads. Uploaded replacements
+  // with new paths are always read straight from the club’s partner record.
+  const partnerArtwork = {
+    "img/sponsors/band/acerbis.png": [672, 412, "img/sponsors/band/acerbis-wall.webp"],
+    "img/sponsors/hanlon-dry-lining.png": [600, 600],
+    "img/sponsors/mccaffertys.png": [500, 124],
+    "img/sponsors/the-king-denham.png": [600, 600],
+    "img/sponsors/band/ashwood.png": [672, 123, "img/sponsors/band/ashwood-wall.webp"],
+    "img/partners/younique-logo.png": [640, 359],
+    "img/sponsors/autohouseiq.png": [672, 116, "img/sponsors/autohouseiq-wall.webp"],
+    "img/sponsors/combined-counties-league.png": [360, 360],
+    "img/sponsors/middlesex-fa.png": [600, 600]
+  };
+  function partnerImage(src) {
+    const shot = partnerArtwork[src];
+    if (!shot) return 'src="'+ptrEsc(src)+'"';
+    return 'src="'+ptrEsc(shot[2] || src)+'" width="'+shot[0]+'" height="'+shot[1]+'" data-no-opt';
+  }
   function ptrCard(s, cls) {
-    var img = '<img src="'+ptrEsc(s.logo)+'" alt="'+ptrEsc(s.name)+'" loading="lazy" onerror="var c=this.closest(\'.ptr-card\');var t=c&&c.querySelector(\'.ptr-txt\');if(t)t.style.display=\'block\';var chip=this.closest(\'.ptr-chip\');(chip||this).remove()">';
+    var img = '<img '+partnerImage(s.logo)+' alt="'+ptrEsc(s.name)+'" loading="lazy" onerror="var c=this.closest(\'.ptr-card\');var t=c&&c.querySelector(\'.ptr-txt\');if(t)t.style.display=\'block\';var chip=this.closest(\'.ptr-chip\');(chip||this).remove()">';
     if (s.feature && s.logo) img = '<span class="ptr-chip">'+img+'</span>';
     var inner = s.logo
       ? img + '<span class="ptr-txt" style="display:none">'+ptrEsc(s.name)+'</span>'
@@ -853,7 +874,7 @@
         var withLogo = principal.filter(function(s){ return s.logo; });
         hs.innerHTML = withLogo.length
           ? '<span class="hs-lbl">Shirt Partners</span>' + withLogo.map(function(s){
-              var img = '<img src="'+ptrEsc(s.logo)+'" alt="'+ptrEsc(s.name)+'">';
+              var img = '<img '+partnerImage(s.logo)+' alt="'+ptrEsc(s.name)+'">';
               return s.url ? '<a href="'+ptrEsc(s.url)+'" target="_blank" rel="noopener" title="'+ptrEsc(s.name)+'">'+img+'</a>' : img;
             }).join('')
           : '';
@@ -868,7 +889,7 @@
         var a = document.getElementById('partners-aff');
         a.style.display = 'flex';
         a.innerHTML = '<span class="ptr-aff__lbl">Proudly affiliated</span>' + aff.map(function(x){
-          var logo = x.logo ? '<img src="'+ptrEsc(x.logo)+'" alt="'+ptrEsc(x.name)+'" loading="lazy" onerror="this.remove()">' : '';
+          var logo = x.logo ? '<img '+partnerImage(x.logo)+' alt="'+ptrEsc(x.name)+'" loading="lazy" onerror="this.remove()">' : '';
           var inner = logo + '<span class="txt">'+ptrEsc(x.name)+'</span>';
           return x.url ? '<a class="ptr-affcard" href="'+ptrEsc(x.url)+'" target="_blank" rel="noopener">'+inner+'</a>' : '<span class="ptr-affcard">'+inner+'</span>';
         }).join('');
@@ -969,6 +990,8 @@ document.addEventListener('DOMContentLoaded', checkMatchDay);
     if (remember) { try { localStorage.setItem('rlfc_join_dismissed', String(Date.now())); } catch (e) {} }
   };
   function showJoin() {
+    // The Programme and check-in have priority throughout a home game.
+    if (document.querySelector('#issue-hero:not([hidden]), .lane-dialog[open]')) return;
     if (isMember() || recentlyDismissed() || document.getElementById('lane-join-pop')) return;
     var d = document.createElement('div');
     d.id = 'lane-join-pop';

@@ -122,7 +122,9 @@
         if (Object.hasOwn(titles, y)) {
           var link = document.createElement('a');
           link.href = '#year-' + i;
-          link.textContent = y + ' · ' + titles[y];
+          var number = document.createElement('strong');
+          number.textContent = y;
+          link.append(number, document.createTextNode(titles[y]));
           chapters.appendChild(link);
           chapters.hidden = false;
         }

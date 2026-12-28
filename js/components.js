@@ -508,7 +508,7 @@ function buildTwitterSection() {
           </div>
 
           <div style="background:var(--black);border:1px solid var(--border);padding:32px;text-align:center">
-            <img src="img/badge-512.png" alt="Rayners Lane FC" width="100" height="100" loading="lazy" style="width:100px;height:100px;object-fit:contain;margin:0 auto 20px;display:block">
+            <img src="img/badge-512.png" alt="Rayners Lane FC" width="100" height="100" data-no-opt loading="lazy" style="width:100px;height:100px;object-fit:contain;margin:0 auto 20px;display:block">
             <div style="font-family:var(--font-d);font-size:32px;letter-spacing:.04em;color:var(--white);margin-bottom:8px">Rayners Lane FC</div>
             <div style="font-family:var(--font-c);font-size:12px;color:var(--grey);letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px">Est. 1933 &middot; Harrow &middot; The Lane</div>
             <div style="display:flex;justify-content:center;gap:16px">
@@ -1247,16 +1247,32 @@ laneOnReady(initLaneCursor);
           var want = String(el.getAttribute('data-sponsor-logo') || '').toLowerCase();
           var s = list.filter(function (x) { return String(x.name || '').toLowerCase() === want; })[0];
           if (!s || !s.logo) return;                       // no artwork -> keep the wordmark
-          var img = new Image();
+          const img = new Image();
+          const variant = el.getAttribute('data-sponsor-class') || '';
+          if (SPONSOR_LOGO_STYLE[variant]) img.style.cssText = SPONSOR_LOGO_STYLE[variant];
+          else img.className = variant;
+          if (variant === 'footer-kitpartner' || variant === 'kitp__logo') img.loading = 'lazy';
+          img.alt = s.name + (s.role ? ' \u2014 ' + s.role : '');
+          // Use the approved mark at a scale suitable for its 42–72px slots.
+          // Fall back to the configured original, then the text wordmark.
+          let compact = s.logo === 'img/sponsors/band/acerbis.png';
+          if (compact) {
+            img.setAttribute('data-no-opt', '');
+            img.width = 192;
+            img.height = 118;
+          }
           img.onload = function () {
-            var variant = el.getAttribute('data-sponsor-class') || '';
-            if (SPONSOR_LOGO_STYLE[variant]) img.style.cssText = SPONSOR_LOGO_STYLE[variant];
-            else img.className = variant;
-            img.alt = s.name + (s.role ? ' \u2014 ' + s.role : '');
-            if (el.parentNode) el.parentNode.replaceChild(img, el);
+            if (!compact) {
+              img.width = img.naturalWidth;
+              img.height = img.naturalHeight;
+            }
           };
-          img.onerror = function () {};                    // broken file -> keep the wordmark
-          img.src = s.logo;
+          img.onerror = function () {
+            if (compact) { compact = false; img.src = s.logo; return; }
+            if (img.parentNode) img.parentNode.replaceChild(el, img);
+          };
+          img.src = compact ? 'img/sponsors/band/acerbis-192.webp' : s.logo;
+          if (el.parentNode) el.parentNode.replaceChild(img, el);
         });
       })
       .catch(function () {});                              // offline -> keep the wordmark

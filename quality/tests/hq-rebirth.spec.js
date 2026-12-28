@@ -6,13 +6,14 @@
 process.env.SUPABASE_URL = 'https://fake-supabase.local';
 process.env.SUPABASE_SERVICE_KEY = 'test-service-key';
 process.env.NODE_ENV = 'test';
-process.env.MD_ALLOW_DEV_SECRET = '1';
 process.env.FWP_SEASON = '2026-2027';
 
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { makeDb, install } = require('./support/fake-supabase');
 const { open } = require('./_helpers');
+const clubClient = require('../../tests/helpers/club-os-client');
+const { staffRoutes, asActor, enterAccount } = require('./support/individual-session');
 
 const HQ_PROJECTS = process.env.REBIRTH_ALL_PROJECTS ? ['desktop-1440', 'laptop-1280', 'tablet-portrait', 'phone', 'phone-small', 'fold-folded'] : ['desktop-1440', 'phone'];
 const SHOTS = process.env.REBIRTH_SHOTS || path.join(__dirname, '..', '.results', 'rebirth');
@@ -41,6 +42,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   restore = install(db);
   for (const k of Object.keys(require.cache)) if (/netlify[\\/]functions/.test(k)) delete require.cache[k];
   const fn = require('../../netlify/functions/club-os');
+  await staffRoutes(page);
   await page.route('**/.netlify/functions/admin-pin', (r) => r.fulfill({ json: { ok: JSON.parse(r.request().postData() || '{}').pin === '1933' } }));
   await page.route('**/.netlify/functions/club-os', async (route) => {
     const res = await fn.handler({ httpMethod: 'POST', body: route.request().postData(), headers: route.request().headers() });
@@ -54,10 +56,9 @@ async function signIn(page, who = 'Pete (test)') {
   await open(page, '/admin.html');
   for (const d of '1933') await page.locator('.pin-btn', { hasText: new RegExp(`^${d}$`) }).click();
   await expect(page.locator('#app')).toBeVisible();
-  await page.evaluate((w) => { try { localStorage.setItem('rlfc_actor', w); } catch (e) {} }, who);
+  if (who) await asActor(page, who);
 }
 const openPanel = (page, id) => page.evaluate((x) => window.openPanel(x), id);
-const asActor = (page, who) => page.evaluate((w) => localStorage.setItem('rlfc_actor', w), who);
 const shot = (page, name, info) => page.screenshot({ path: path.join(SHOTS, `${info.project.name}-${name}.png`), fullPage: true });
 
 test('Today — the three questions, grouped, each line opening its record', async ({ page }, info) => {
@@ -146,14 +147,14 @@ test('Attendance — one person counts, another confirms; milestones are aspirat
 });
 
 test('Club finances — refused on the committee password; a finance sign-in sees an honest model', async ({ page }, info) => {
-  await signIn(page);
+  await signIn(page, null);
   await openPanel(page, 'finance');
   const f = page.locator('[data-cos="finance"]');
-  await expect(f.getByText(/personal staff sign-in/)).toBeVisible();
-  const AUTH = require('../../netlify/functions/lib/md-auth');
-  const tok = AUTH.issue({ username: 'Pete', role: 'Chairman', isChairman: true, auth: 'custom' });
-  await page.evaluate((t) => sessionStorage.setItem('rlfc_md_token', t), tok);
-  await openPanel(page, 'finance');
+  await expect(f.getByText('Confidential.')).toBeVisible();
+  await expect(f.getByRole('button', {name: 'Sign in with your personal password'})).toBeVisible();
+  await expect(f.getByLabel('Amount (£)')).toHaveCount(0);
+  await f.locator('[data-signin]').click();
+  await enterAccount(page, 'Pete (test)');
   await expect(f.getByText('No figures entered yet.')).toBeVisible();
   await f.getByLabel('Description').fill('Pitch hire');
   await f.getByLabel('Amount (£)').fill('600');
@@ -176,7 +177,7 @@ test('Volunteers + scorecard — offer collected, assigned to an approved role; 
   await v.getByRole('button', { name: 'Collect offers from the website' }).click();
   await expect(v.getByRole('button', { name: /Offer — Alex Green/ })).toBeVisible();
   const fn = require('../../netlify/functions/club-os');
-  const call = async (actor, b) => JSON.parse((await fn.handler({ httpMethod: 'POST', body: JSON.stringify(Object.assign({ pin: '1933', actor }, b)) })).body);
+  const call = clubClient(fn);
   const role = (await call('Jenny', { action: 'create', kind: 'volunteer_role', title: 'Programme table — Thatcham', data: { what: 'Hand out programmes', when: 'Sat 2pm', where: 'Gate', commitment: '2 hours', coordinator: 'Jenny' } })).item;
   await call('Pete', { action: 'move', id: role.id, to: 'approved' });
   await v.getByRole('button', { name: /Offer — Alex Green/ }).click();

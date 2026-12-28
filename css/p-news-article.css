@@ -4,6 +4,8 @@
    is set at a reading measure with room to breathe. Nothing boxed.
    ════════════════════════════════════════════════════════════════════════ */
 .ar{background:#080808;color:var(--white)}
+/* Reserve the first screen until we know the headline length and article layout. */
+.ar-loading{display:grid;place-items:center;min-height:100svh;background:#080808;color:#aaa;font:700 14px/1.5 var(--font-body)}
 
 /* Title card — the headline, as large as a long sentence can stand. */
 .ar-ph{min-height:clamp(420px,62svh,720px);border-bottom:1px solid var(--ed-line-2,rgba(245,243,237,.16))}
@@ -16,7 +18,7 @@
 .ar-meta b{color:var(--yellow);font-weight:800}
 .ar-meta time{color:var(--white)}
 .ar-meta:empty,.ar-meta span:empty,.ar-meta b:empty{display:none}
-.ar-title{font-size:clamp(3rem,8.4vw,8.25rem);line-height:.86;max-width:20ch;text-wrap:balance}
+.ar-title{font-size:clamp(3rem,6.4vw,5.5rem);line-height:1;max-width:28ch;text-wrap:balance;text-transform:none;overflow-wrap:anywhere}
 @media (max-width:699px){.ar-title{font-size:clamp(2.75rem,13vw,4.5rem)}}
 
 /* The photograph — full bleed, never boxed. */
@@ -69,3 +71,30 @@
   .ar--memorial .ar-body p{font-size:1.0625rem}
   .ar--memorial .ar-body p:first-child{font-size:1.1875rem}
 }
+
+/* Keep the headline as a single heading, including unusually long team names. */
+@media (prefers-reduced-motion:no-preference){
+  html:not(.a11y-reduce-motion) .ar-title{animation:ar-arrive .4s ease-out both}
+  @keyframes ar-arrive{from{opacity:0;transform:translateY(16px)}}
+}
+
+/* One set of destinations at the end of the story. */
+.ar-follow{background:var(--green,#002e22);color:var(--white);padding:48px 0}
+.ar-follow .kl-wrap{display:grid;gap:32px;grid-template-columns:2fr 1fr 1fr}
+.ar-follow .kl-h2{font-size:clamp(3rem,6vw,5.5rem);max-width:10ch;text-wrap:balance}
+.ar-follow h3{margin:0 0 8px;font:800 16px/1.5 var(--font-body);color:var(--yellow)}
+.ar-follow a{display:flex;align-items:center;gap:8px;min-height:44px;width:fit-content;
+  color:var(--white);font:700 15px/1.5 var(--font-body);text-decoration:underline;text-underline-offset:4px}
+.ar-follow a:hover,.ar-follow a:active{color:var(--yellow)}
+.ar-follow a:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+@media (max-width:900px){
+  .ar-follow .kl-wrap{grid-template-columns:1fr 1fr}
+  .ar-follow .kl-h2{grid-column:1/-1;max-width:none}
+
+}
+@media (max-width:560px){
+  .ar-follow .kl-wrap{grid-template-columns:1fr;gap:24px}
+}
+
+/* Keep attribution and the date readable throughout the headline entrance. */
+html .ar .ar-ph .kl-ph__meta.ar-meta{animation:none;color:var(--lane-page,#f5f3ed)}

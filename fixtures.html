@@ -60,9 +60,7 @@
      ══════════════════════════════════════════════════════════════════════ -->
 <section class="kl-ph fx-ph" aria-labelledby="ph-title">
   <div class="kl-ph__media" aria-hidden="true">
-    <img src="img/ground/tithe-farm-goalmouth-1600.jpg"
-         srcset="img/ground/tithe-farm-goalmouth-800.webp 800w, img/ground/tithe-farm-goalmouth-1600.webp 1600w"
-         sizes="100vw" width="1600" height="1200" alt="" fetchpriority="high" decoding="async">
+    <img src="img/ground/tithe-farm-goalmouth-1600.webp" data-no-opt width="1600" height="1200" alt="" fetchpriority="high" decoding="async">
   </div>
   <div class="kl-wrap kl-ph__inner">
     <p class="kl-ph__meta">2026-27 &middot; Combined Counties Premier Division North &middot; Step 5</p>
@@ -70,7 +68,7 @@
     <p class="kl-ph__line">Pick a Saturday at Tithe Farm or plan an away day. The yellow line marks our home fixtures.</p>
     <!-- The next match, stated plainly. Filled by renderFxSeason() from the
          same "next" the schedule below picks, so the two can never disagree. -->
-    <p class="fx-ph__next" id="fx-ph-next" aria-live="polite" hidden></p>
+    <p class="fx-ph__next" id="fx-ph-next" aria-live="polite" aria-busy="true">Loading the next match&hellip;</p>
     <div class="lane-jump">
       <a href="#fixture-list">See the season</a>
       <a href="#calendar">Add to calendar</a>
@@ -298,6 +296,7 @@ async function loadFixturesData() {
   }
   // FALLBACK: live feed (TheSportsDB) while the club schedule is still empty.
   if (!usedLocal) {
+    fxTitleNext(null);
     try {
       var fx = await (await fetch('/.netlify/functions/fetch-fixtures')).json();
       renderFxResults(fx);
@@ -690,7 +689,7 @@ function fxCard(f) {
       ' fxc--s-' + fxEsc(state) +
       (oppCol ? ' fxc--tinted' : '') + '"' +
       (oppCol ? ' style="--fxc-opp:' + fxEsc(oppCol) + '"' : '') + '>' +
-    (f.oppCrest ? '<img class="fxc__ghost" src="' + fxEsc(f.oppCrest) + '" alt="" aria-hidden="true">' : '') +
+    (f.oppCrest ? '<img class="fxc__ghost" loading="lazy" width="170" height="170" src="' + fxEsc(f.oppCrest) + '" alt="" aria-hidden="true">' : '') +
     fxDateCol(f) +
     '<div class="fxc__main">' +
       fxLock(f) +
@@ -719,7 +718,7 @@ function fxHero(f) {
   return '<div class="fxh fxh--' + fxEsc(treat) + (home ? ' fxh--home' : ' fxh--away') +
       (oppCol ? ' fxh--tinted' : '') + '" data-ko="' + d.getTime() + '" role="region" aria-labelledby="fxh-title"' +
       (oppCol ? ' style="--fxc-opp:' + fxEsc(oppCol) + '"' : '') + '>' +
-    (f.oppCrest ? '<img class="fxc__ghost fxh__ghost" src="' + fxEsc(f.oppCrest) + '" alt="" aria-hidden="true">' : '') +
+    (f.oppCrest ? '<img class="fxc__ghost fxh__ghost" loading="lazy" width="170" height="170" src="' + fxEsc(f.oppCrest) + '" alt="" aria-hidden="true">' : '') +
     '<div class="fxh__head">' +
       '<h2 class="fxh__lbl" id="fxh-title">Next match</h2>' +
       '<div class="fxh__comp">' + fxCompMark(ident) + '<span>' + fxCompText(f) + '</span>' +
@@ -755,6 +754,7 @@ function fxCountdown() {
    no next match the line simply stays hidden. */
 function fxTitleNext(f) {
   var el = document.getElementById('fx-ph-next'); if (!el) return;
+  el.removeAttribute('aria-busy');
   if (!f) { el.hidden = true; el.innerHTML = ''; return; }
   var home = f.isHome !== false;
   var teams = home ? ('Rayners Lane v ' + (f.opponent || 'TBC')) : ((f.opponent || 'TBC') + ' v Rayners Lane');

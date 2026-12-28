@@ -17,7 +17,11 @@
       return r.ok?await r.json():null;
     }catch{return null}
   }
-  function button(){go.textContent=active && pass===active.fixtureId?'Read the programme':'Check in to Game Day now'}
+  function button(){
+    const checked=active && pass===active.fixtureId;
+    go.textContent=checked?'Read the programme':'Check in to Game Day now';
+    $('.issue-notice').hidden=!checked;
+  }
   function restore(next){
     if(active && modal.open)modal.close();
     active=null;
@@ -61,7 +65,14 @@
         $('#issue-opponent').textContent=fixture.opponent;
         if(changed){
           $('#issue-away').src=fixture.oppCrest;
-          $('#issue-cover').src=edition.cover;
+          const cover=$('#issue-cover');
+          const thumb=$('#issue-thumb');
+          thumb.removeAttribute('srcset');
+          if(edition.preview){
+            thumb.srcset=edition.preview;
+            cover.onerror=()=>{cover.onerror=null;thumb.removeAttribute('srcset')};
+          }
+          cover.src=edition.cover;
           $('#issue-size').textContent=edition.pages;
           button();
           get(api+'?fixtureId='+encodeURIComponent(edition.fixtureId)).then(r=>{
@@ -69,9 +80,10 @@
           });
         }
         original.classList.add('issue-off');
+        if (hero.hidden) window.laneJoinClose?.(false);
         hero.hidden=false;
       };
-      const quick=setTimeout(()=>update(null,null),900);
+      const quick=active || closed===today.fixtureId ? null : setTimeout(()=>update(null,null),900);
       try{update(...await Promise.all([score,feed]))}finally{clearTimeout(quick)}
     }catch{restore()}finally{refreshing=false}
   }

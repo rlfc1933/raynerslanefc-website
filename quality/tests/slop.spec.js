@@ -21,6 +21,8 @@ const SLOP_PROJECTS = ['desktop-1440', 'phone'];
 // The approved palette (css/style.css :root) — compared on RGB, any alpha.
 const PALETTE = ['#FFD100', '#C9A200', '#1A5C32', '#236B3C', '#080808', '#0E0E0E', '#141414', '#1A1A1A', '#242424',
   '#F5F3ED', '#8F8F8F', '#AAAAAA', '#9A9A92', '#FFFFFF', '#000000',
+  // The Lane editorial tokens in css/style.css (cream and yellow already above).
+  '#001E17', '#00251C', '#002E22', '#062E23', '#10392D', '#305347', '#E0E8E2',
   // semantic (brand/tokens.css): result + card colours, print ink
   '#777777', '#22C55E', '#EF4444', '#FFCB05', '#E5341F', '#111111', '#555555', '#E2E2E2', '#0D0D0D'];
 const RADII = [0, 4, 6, 10, 14, 20];   // --r-xs … --r-xl ; pill and circle handled separately

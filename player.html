@@ -43,6 +43,7 @@
 <script src="js/consent.js?v=1"></script>
 <script src="js/components.js"></script>
 <script src="js/player-record.js?v=7"></script>
+<script src="js/lane-moments.js"></script>
 <script src="js/squad-review.js?v=2"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -92,12 +93,7 @@ async function loadPlayer() {
 
 // Moments from the club’s published match reports and December programme.
 function playerStory(id) {
-  var moments = {
-    'player-keiran-barnard-white': ['90+2′','Hilltop away','At Camberley, Keiran scored after 18 minutes and the Lane held on to win. Thirteen days later at Silver Jubilee Park, he left Hilltop barely enough time to restart. His equaliser made it 1–1.','fwp-578417'],
-    'player-verrell-george': ['87′','Amersham at home','The score was 1–1 when Verrell came on with half an hour left. With three minutes to play, he gave the Lane all three points at Tithe Farm.','fwp-578362'],
-    'player-jaylen-corbin': ['8′','Amersham at home','Jaylen put the Lane ahead inside eight minutes. Amersham drew level after the break before Verrell George settled it in the 87th.','fwp-578362'],
-    'player-nathan-kpemou': ['21′','Harefield at home','Nathan stepped off the bench in the 19th minute. Two minutes later he had the Lane ahead. Harefield equalised in the 24th and went on to win 3–1.','fwp-578445']
-  };
+  var moments = window.LaneMoments || {};
   if (!Object.hasOwn(moments, id)) return '';
   var m = moments[id];
   return '<section class="story-moment"><div class="kl-wrap"><strong>' + m[0] + '</strong><div><h2>' + m[1] + '</h2><p>' + m[2] +
@@ -127,14 +123,13 @@ function renderPlayer(p, record) {
   var num = Number(p.number) > 0 ? String(p.number) : '';
   var meta = [p.position, p.role && p.role !== p.position ? p.role : '', p.age ? 'Age ' + p.age : '', p.nationality].filter(Boolean).map(esc).join(' &middot; ');
 
-  // Title card: the portrait bleeds off the right edge (full-bleed behind the
-  // type on a phone), the shirt number huge behind it, the name set as large
+  // The portrait sits on the right edge and the player’s name is as large
   // as the screen allows. No photo yet: the yellow field, and the name alone.
   // Long surnames step the title down a size so they never run off a phone.
   var longest = parts.reduce(function (n, w) { return Math.max(n, w.length); }, 0);
   var html = '<section class="kl-ph pl-ph' + (p.photo ? '' : ' kl-ph--yellow pl-ph--type') + (longest > 9 ? ' pl-ph--long' : '') + (num ? ' pl-ph--num' : '') + '" aria-labelledby="ph-title">' +
       (num ? '<span class="pl-ph__num" aria-hidden="true">' + esc(num) + '</span>' : '') +
-      (p.photo ? '<div class="kl-ph__media pl-ph__photo"><img src="' + esc(p.photo) + '" alt="' + esc(p.name || '') + '" width="800" height="1071" fetchpriority="high"></div>' : '') +
+      (p.photo ? '<div class="kl-ph__media pl-ph__photo"><img src="' + esc(p.photo) + '" alt="' + esc(p.name || '') + '" width="800" height="1071" data-no-opt fetchpriority="high"></div>' : '') +
       '<div class="kl-wrap kl-ph__inner">' +
         (meta ? '<p class="kl-ph__meta">' + meta + '</p>' : '') +
         '<h1 class="kl-ph__title" id="ph-title">' +

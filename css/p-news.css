@@ -106,3 +106,13 @@ html.a11y-reduce-motion .nw-lead__link:hover .nw-lead__media img{transform:none}
 }
 @media (min-width:700px) and (max-width:1099px){.nw-ph .kl-ph__title{font-size:min(30vw,24svh)}}
 @media (max-width:380px){.nw-tabs__row{gap:14px}.source-tab{font-size:13.5px}}
+
+/* A portrait sits beside the words, with room for the entire photograph. */
+.nw-lead__link--portrait{display:grid;align-items:center;gap:24px;width:min(100% - 2 * var(--lane-gutter),1360px);margin:auto;padding-top:48px}
+.nw-lead__link--portrait .nw-lead__media{aspect-ratio:412/387;max-width:152px}
+.nw-lead__link--portrait .nw-lead__body{padding:0;margin:0;width:100%}
+@media(min-width:780px){
+ .nw-lead__link--portrait{grid-template-columns:minmax(0,30%) minmax(0,1fr);gap:48px;align-items:end}
+ .nw-lead__link--portrait .nw-lead__media{max-width:408px}
+ .nw-lead__link--portrait .nw-lead__title{font-size:clamp(48px,5.8vw,88px)}
+}

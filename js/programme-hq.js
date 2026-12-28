@@ -194,24 +194,27 @@
       nextPanel(d.next) + table(d.reconciliation) + '<div id="phq-inspector" hidden></div></section>';
   }
 
-  function load() {
+  function load(confirmation) {
     mount.hidden = false;
     mount.innerHTML = '<p class="phq-msg" role="status">Loading Programme HQ…</p>';
-    post({ action: 'status' }).then(function (d) {
+    return post({ action: 'status' }).then(function (d) {
       if (!d || d.ok !== true) {
         if (d && /signed in/i.test(d.error || '')) { S.pin = null; return signIn('That password was not recognised.'); }
         mount.innerHTML = '<section class="phq"><h2 class="phq-h">Programme HQ</h2><p class="phq-msg phq-msg--bad" role="alert">' +
-          esc((d && d.error) || 'Programme HQ could not load.') + '</p><button class="phq-btn" data-act="reload">Try again</button></section>';
+          (confirmation ? esc(confirmation) + ' ' : '') + esc((d && d.error) || 'Programme HQ could not load.') + '</p><button class="phq-btn" data-act="reload">Try again</button></section>';
         return;
       }
       S.data = d;
       paint();
+      if (confirmation) say(confirmation);
     });
   }
 
   function after(r, okMsg) {
-    say(r && r.ok !== false ? (r.message || okMsg || 'Done.') : ((r && r.error) || 'That did not work.'), !(r && r.ok !== false));
-    if (r && r.ok !== false) setTimeout(load, 900);
+    if (!r || r.ok === false) return say((r && r.error) || 'That did not work.', true);
+    // Refresh before showing success so a delayed reload cannot erase the
+    // confirmation or interrupt the next approval.
+    return load(r.message || okMsg || 'Done.');
   }
 
   mount.addEventListener('click', function (e) {

@@ -40,7 +40,10 @@
   function sess() { try { return JSON.parse(sessionStorage.getItem('rlfc_staff') || 'null'); } catch (e) { return null; } }
   function role() { var s = sess(); return (s && (s.role || s.username)) || 'Committee'; }
   function isChair() { var s = sess(); return !!(s && s.isChairman); }
-  function actor() { try { return localStorage.getItem('rlfc_actor') || ''; } catch (e) { return ''; } }
+  function actor() {
+    var s = sess();
+    return s && s.username && s.username !== 'Committee' ? s.username : '';
+  }
   function personName() { var s = sess(); return (s && s.name) || actor() || ''; }
   function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
   function now() { return Date.now(); }
@@ -61,17 +64,10 @@
       .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Unreadable answer (' + r.status + ')' }; }); })
       .catch(function () { return { ok: false, error: 'No connection', offline: true }; });
   }
-  function askName() {
-    var cur = actor();
-    var n = global.prompt ? global.prompt('Your name — every change in HQ is signed (e.g. "Pete Singh").', cur || personName() || '') : '';
-    n = String(n || '').trim().slice(0, 80);
-    if (n) { try { localStorage.setItem('rlfc_actor', n); } catch (e) {} }
-    try { document.querySelectorAll('[data-cos-actor]').forEach(function (el) { el.textContent = n || 'Set your name'; }); } catch (e) {}
-    return n;
-  }
   function write(action, body) {
-    if (!actor() && !askName()) return Promise.resolve({ ok: false, error: 'Add your name first — every change is signed.' });
-    return cos(action, body);
+    // Checklist mutations follow the same verified session as the record editor.
+    if (!global.ClubOS) return Promise.resolve({ ok: false, error: 'Refresh Staff HQ to sign in.' });
+    return global.ClubOS.write(action, body);
   }
   function tool(id) { return global.PortalTools ? global.PortalTools.byId(id) : null; }
   function canSee(id) {
@@ -496,7 +492,7 @@
   function myWork() {
     var me = actor() || personName();
     var d = S.data;
-    if (!me) return '<p class="hq-muted">Set your name to see the work assigned to you.</p><button type="button" class="hq-btn hq-btn--sm" data-hq-name>Set your name</button>';
+    if (!me) return '<p class="hq-muted">Sign in to see the work assigned to you.</p><button type="button" class="hq-btn hq-btn--sm" data-hq-name>Personal sign-in</button>';
     var first = me.split(/\s+/)[0].toLowerCase();
     var all = [];
     KINDS.forEach(function (k) { (d.items[k] || []).forEach(function (i) { all.push(i); }); });
@@ -766,12 +762,27 @@
     var prof = global.PortalTools ? global.PortalTools.profileFor(role()).title : role();
     var P = global.HQPwa, mode = P ? P.installMode() : null;
     m.innerHTML = '<div class="hq-menu__who"><b>' + h(me || 'Signed in') + '</b><span>' + h(prof) + (s ? '' : ' · committee access') + '</span></div>' +
-      '<button type="button" class="hq-menu__item" role="menuitem" data-hq-name>Changes are signed as: ' + h(actor() || 'not set') + '</button>' +
+      '<button type="button" class="hq-menu__item" role="menuitem" data-hq-name>' + (actor() ? 'Switch personal account' : 'Sign in with a personal account') + '</button>' +
       (mode === 'prompt' ? '<button type="button" class="hq-menu__item" role="menuitem" data-hq-install>Install Lane HQ on this device</button>' : '') +
       (mode === 'ios' ? '<p class="hq-menu__note">To install: tap Share, then Add to Home Screen.</p>' : '') +
       '<button type="button" class="hq-menu__item" role="menuitem" data-hq-go="siteguide">Help and guides</button>' +
       '<a class="hq-menu__item" role="menuitem" href="index.html">View the public website</a>' +
       '<button type="button" class="hq-menu__item hq-menu__item--lock" role="menuitem" data-hq-lock>Lock HQ</button>';
+  }
+  function identityChanged() {
+    paintAccount();
+    paintNav();
+    document.querySelectorAll('[data-cos-actor]').forEach(function (el) { el.textContent = actor() || 'Sign in'; });
+    // The dashboard can finish loading before md-session answers. Refresh
+    // the private matchday figures for the newly confirmed account.
+    var current = actor();
+    Promise.all([S.loading, mdopsRows()]).then(function (results) {
+      if (!S.data || !current || current !== actor()) return;
+      S.data.md = results[1];
+      compute();
+      paintBell();
+      if (S.where === 'home') renderHome();
+    });
   }
   function toggleAccount(force) {
     var m = $('hq-account-menu'), b = $('hq-account-btn'); if (!m || !b) return;
@@ -817,7 +828,11 @@
     if (closest(t, '#hq-notes-all')) { markAll(); return; }
     if (closest(t, '#hq-account-btn')) { toggleNotes(false); toggleAccount(); return; }
     if (closest(t, '[data-hq-lock]')) { if (typeof global.lock === 'function') global.lock(); return; }
-    if (closest(t, '[data-hq-name]')) { askName(); paintAccount(); renderHome(); return; }
+    if (closest(t, '[data-hq-name]')) {
+      toggleAccount(false);
+      global.staffAuthenticate('Use your own account to sign changes.');
+      return;
+    }
     if (closest(t, '[data-hq-install]')) { if (global.HQPwa) global.HQPwa.install().then(function () { paintAccount(); renderHome(); }); return; }
     if (closest(t, '[data-hq-hint-x]')) { ls('hq_install_hint', 'dismissed'); var hint = closest(t, '.hq-hint'); if (hint) hint.remove(); return; }
     if (closest(t, '[data-hq-make-list]')) { makeList(); return; }
@@ -859,11 +874,11 @@
   }
 
   global.HQShell = {
-    init: init, onNavigate: onNavigate, refresh: function () { return load().then(function () { renderHome(); paintBell(); }); },
+    init: init, identityChanged: identityChanged, onNavigate: onNavigate, refresh: function () { return load().then(function () { renderHome(); paintBell(); }); },
     refreshNotifications: function () { if (S.data) { compute(); paintBell(); } },
     toggleNotifications: toggleNotes, openMenu: openSheet, renderMatch: renderMatch, _state: S,
     // Signed writes and identity, shared so other panels (meetings, programme)
     // carry the same name into ownership and history.
-    write: write, askName: askName, actor: actor
+    write: write, askName: actor, actor: actor
   };
 }(window));

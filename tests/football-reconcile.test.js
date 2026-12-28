@@ -4,8 +4,8 @@
 // match to the wrong internal fixture puts somebody else's score on the club's
 // website, and it looks perfectly fine until weeks later.
 //
-// Run against the club's REAL season — 40 fixtures from data/fixtures.json and
-// the provider's own list.
+// Compare the two August provider captures against the club's archived
+// August season. Test changes to the deployed fixture list separately.
 
 const test = require('node:test');
 const assert = require('node:assert');
@@ -19,6 +19,8 @@ const FX = path.join(__dirname, 'fixtures', 'fwp');
 const read = (f) => fs.readFileSync(path.join(FX, f), 'utf8');
 const internalFixtures = () =>
   JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'fixtures.json'), 'utf8')).fixtures;
+const augustFixtures = () => JSON.parse(fs.readFileSync(
+  path.join(__dirname, 'fixtures', 'fixtures-2026-08-snapshot.json'), 'utf8')).fixtures;
 const providerFixtures = (file) => F.parseFixtureList(read(file || 'fixtures-results.html')).fixtures;
 
 test('the whole real season reconciles with nothing left over', () => {
@@ -31,20 +33,43 @@ test('the whole real season reconciles with nothing left over', () => {
   assert.ok(r.summary.exactId >= 35, 'most fixtures should match on the provider id, got ' + r.summary.exactId);
 });
 
-test('the current season has no critical conflicts', () => {
-  const r = R.reconcileSeason(providerFixtures(), internalFixtures());
+test('the August full-time capture has no critical conflicts with the August club calendar', () => {
+  const r = R.reconcileSeason(providerFixtures(), augustFixtures());
+  assert.strictEqual(r.summary.matched, 40);
   const critical = r.conflicts.filter((c) => c.severity === 'critical');
   assert.deepStrictEqual(critical, [], 'unexpected disagreement with the provider: ' + JSON.stringify(critical));
+});
+
+test('the August feed detects both subsequent calendar corrections, with no unrelated disagreements', () => {
+  // Compare the whole season, including the two rescheduled matches. The
+  // December registry independently confirms which schedule is now correct.
+  const r = R.reconcileSeason(providerFixtures(), internalFixtures());
+  const critical = r.conflicts.filter(c => c.severity === 'critical');
+  assert.deepStrictEqual(critical, [
+    { fixtureId: 'fwp-578362', field: 'date', internal: '2026-12-01', provider: '2026-10-20', severity: 'critical' },
+    { fixtureId: 'fwp-578455', field: 'kickoff', internal: '15:00', provider: '11:30', severity: 'critical' },
+  ]);
+  const registry = require('./fixtures/programme/home-2026-12-28.json').fixtures;
+  const MT = require('../js/match-time');
+  for (const {fixtureId} of critical) {
+    const current = r.matched.find(m => m.internal.id === fixtureId).internal;
+    const official = registry.find(f => f.id === fixtureId);
+    assert.strictEqual(official.opponent, current.opponent);
+    assert.strictEqual(official.isHome, current.isHome);
+    assert.strictEqual(Date.parse(official.kickoffAt), MT.parseLondonKickoff(current.date, current.kickoff));
+  }
 });
 
 test('a score disagreement IS detected — proved with a mid-match capture', () => {
   // This capture was taken while the match was still 2-1. The club's record now
   // holds the final 3-3. The reconciler must notice, not shrug.
-  const r = R.reconcileSeason(providerFixtures('fixtures-results-midmatch.html'), internalFixtures());
+  const r = R.reconcileSeason(providerFixtures('fixtures-results-midmatch.html'), augustFixtures());
   const critical = r.conflicts.filter((c) => c.severity === 'critical');
   assert.strictEqual(critical.length, 2, 'expected both score fields to conflict');
   assert.deepStrictEqual(critical.map((c) => c.field).sort(), ['them', 'us']);
-  assert.strictEqual(critical[0].fixtureId, 'fwp-578225');
+  assert.deepStrictEqual(critical.map(c => [c.fixtureId, c.field, c.provider, c.internal]), [
+    ['fwp-578225', 'us', '2', '3'], ['fwp-578225', 'them', '1', '3'],
+  ]);
   // Still fully matched — a disagreement is not a failure to identify.
   assert.strictEqual(r.summary.unmatchedProvider, 0);
 });

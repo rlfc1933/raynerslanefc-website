@@ -102,7 +102,7 @@ html.a11y-reduce-motion::view-transition-old(root),html.a11y-reduce-motion::view
 
 /* Shared by all 27 public templates, including the existing home layout. */
 :root{
-  --lane-unit:8px;--lane-ink:#002e22;--lane-night:#001e17;--lane-page:#f5f3ed;
+  --lane-unit:8px;
   --lane-section:64px;--lane-gutter:16px;--lane-cols:4;--lane-gap:16px;
 }
 @media(min-width:700px){:root{--lane-section:80px;--lane-cols:8;--lane-gutter:24px;--lane-gap:24px}}
@@ -119,7 +119,7 @@ html.a11y-reduce-motion::view-transition-old(root),html.a11y-reduce-motion::view
 .kl-ph:not(.kl-ph--yellow){background-color:var(--lane-ink)}
 .kl-ph__media::after{background:linear-gradient(0deg,rgba(0,26,19,.97),rgba(0,32,21,.22) 88%),linear-gradient(100deg,#00251cb0,transparent 78%),radial-gradient(ellipse at 88% 8%,#ffdf7b30,transparent 46%)}
 body .nav{background:rgba(0,30,23,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #ffffff24}
-body main:has(.kl-ph),body:has(.kl-hero){--black:#001e17;--dark:#00251c;--card:#062e23;--card2:#10392d;--border:#305347}
+body main:has(.kl-ph),body:has(.kl-hero){--black:var(--lane-night);--dark:var(--lane-shade);--card:var(--lane-green);--card2:var(--lane-leaf);--border:var(--lane-rule)}
 body:has(.kl-ph),body:has(.kl-hero){background:var(--lane-night)}
 .kl-sec--green{background-color:var(--lane-ink)}
 .kl-btn{min-height:48px;white-space:normal;text-align:center;padding:12px 24px}

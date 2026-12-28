@@ -80,7 +80,8 @@
       <button type="button" class="filter-tab" data-pos="goalkeeper">Goalkeepers</button>
       <button type="button" class="filter-tab" data-pos="defender">Defenders</button>
       <button type="button" class="filter-tab" data-pos="midfielder">Midfielders</button>
-      <button type="button" class="filter-tab" data-pos="forward">Forwards</button>
+      <button type="button" class="filter-tab" data-pos="forward" hidden>Forwards</button>
+      <button type="button" class="filter-tab" data-pos="position pending" hidden>Position pending</button>
     </div>
     <div class="kl-sec__head"><h2 class="kl-h2">Recent first-team match squads</h2></div>
     <p class="kl-p">These profiles draw on match sheets from 14 November to 4 December 2026. The lists show who made each squad. Shirt numbers can change between games.</p>
@@ -125,8 +126,9 @@
 <script src="js/consent.js?v=1"></script>
 <script src="js/components.js"></script>
 <script src="js/player-record.js?v=7"></script>
+<script src="js/lane-moments.js"></script>
 <script src="js/squad-review.js?v=2"></script>
-<script src="js/squad.js?v=9"></script>
+<script src="js/squad.js?v=11"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -134,8 +136,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Position filter tabs
   document.querySelectorAll(".filter-tab[data-pos]").forEach(tab => {
+    tab.setAttribute('aria-pressed',String(tab.classList.contains('active')));
     tab.addEventListener("click", () => {
-      document.querySelectorAll(".filter-tab[data-pos]").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".filter-tab[data-pos]").forEach(t => {
+        t.classList.remove("active");
+        t.setAttribute("aria-pressed", String(tab===t));
+      });
       tab.classList.add("active");
       const pos = tab.dataset.pos;
       // Cards are rendered grouped by position (js/squad.js) — hide whole
@@ -144,6 +150,12 @@ document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll(".squad-group").forEach(group => {
         const gp = (group.dataset.pos || "").toLowerCase();
         group.style.display = (pos === "all" || gp.includes(pos)) ? "" : "none";
+        if(group.style.display!=="none" && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('a11y-reduce-motion')){
+          group.querySelectorAll('.squad-row__item').forEach((tile,n)=>{
+            tile.animate?.([{opacity:0.55,transform:'translateY(12px)'},{opacity:1,transform:'none'}],
+               {duration:280,delay:Math.min(n,6)*32,easing:'ease-out'});
+          });
+        }
       });
       document.querySelectorAll(".player-card").forEach(card => {
         if (card.closest(".squad-group")) return; // handled at the group level

@@ -45,7 +45,7 @@
   .gallery-item:last-child:nth-child(4n+3){grid-column:span 3;aspect-ratio:auto}
   .gallery-item:last-child:nth-child(4n+2):not(:first-child){grid-column:1 / -1;aspect-ratio:21/9}
 }
-.gallery-item-label{font-family:var(--font-display);font-size:clamp(1.3rem,2vw,1.8rem);line-height:.95;text-transform:uppercase;color:var(--white)}
+.gallery-item-label{font-family:var(--font-display);font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.1;text-transform:none;color:var(--white)}
 .gallery-item:first-child .gallery-item-label{font-size:clamp(1.8rem,3.4vw,3.2rem)}
 .gallery-item-credit{font-family:var(--font-body);font-weight:600;font-size:12px;color:#AAAAAA}
 @media (max-width:420px){.gallery-item:not(:first-child) .gallery-item-label{font-size:1.15rem}}
@@ -72,3 +72,13 @@
 
 @media (prefers-reduced-motion:reduce){.gallery-item img{transition:none}.gallery-item:hover img{transform:none}}
 html.a11y-reduce-motion .gallery-item:hover img{transform:none}
+
+/* The six-frame house edit has three ground shots followed by three
+   portrait photographs. Never stretch a portrait across the whole wall. */
+@media(min-width:700px){
+ .gallery-grid:has(> :nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .gallery-grid:has(> :nth-child(6):last-child) .gallery-item:last-child{grid-column:auto;aspect-ratio:4/3}
+}
+@media(max-width:699px){
+ .gallery-grid:has(> :nth-child(6):last-child) .gallery-item:is(:first-child,:last-child){grid-column:auto;aspect-ratio:4/3}
+}

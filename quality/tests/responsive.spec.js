@@ -29,6 +29,12 @@ for (const pg of [...PUBLIC_PAGES, ...STAFF_PAGES]) {
         if (!visible(el, r)) continue;
         if (r.right > vw + 2 && r.left < vw && !inScroller(el) && getComputedStyle(el).position !== 'fixed') out.push(`overflows-right:${label(el)}`);
       }
+      const nav = document.querySelector('.bnav');
+      const launcher = document.getElementById('a11y-fab');
+      if (nav && launcher && nav.offsetHeight && launcher.offsetHeight &&
+          launcher.getBoundingClientRect().bottom > nav.getBoundingClientRect().top) {
+        out.push('accessibility-button-covers-navigation');
+      }
       // Interactive targets.
       if (touch) {
         for (const el of document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, [role=button], [tabindex]:not([tabindex="-1"])')) {

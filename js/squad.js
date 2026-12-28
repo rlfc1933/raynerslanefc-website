@@ -65,6 +65,14 @@ function renderSquad(players) {
     byPos[pos].push(p);
   });
 
+  // Only offer positions supported by the current match sheets.
+  document.querySelectorAll('.sq-filter .filter-tab[data-pos]').forEach(function(tab) {
+    var key = tab.dataset.pos;
+    tab.hidden = key !== 'all' && !POS_ORDER.some(function (pos) {
+      return pos.toLowerCase() === key && byPos[pos].length;
+    });
+  });
+
   POS_ORDER.forEach(function(pos) {
     var group = byPos[pos];
     if (!group || !group.length) return;
@@ -72,7 +80,7 @@ function renderSquad(players) {
     var section = document.createElement('section');
     section.className = 'squad-group';
     section.setAttribute('data-pos', String(pos).toLowerCase()); // for the position filter
-    var hid = 'sq-h-' + String(pos).toLowerCase();
+    var hid = 'sq-h-' + String(pos).toLowerCase().replace(/\s+/g, '-');
     section.setAttribute('aria-labelledby', hid);
 
     // The group is headed by how many there are, set big: a count, not a rank.
@@ -147,6 +155,38 @@ function renderSquad(players) {
       card.appendChild(nameEl);
       card.appendChild(posEl);
       li.appendChild(card);
+      // Only offer a flip when a published match story backs it up.
+      var moment = (window.LaneMoments || {})[id];
+      if (moment && Array.isArray(moment)) {
+        var flip = document.createElement('button');
+        var story = document.createElement('div');
+        var stamp = document.createElement('strong'), text = document.createElement('p');
+        var link = document.createElement('a');
+        flip.type = 'button';
+        flip.className = 'sq-turn';
+        story.className = 'sq-back';
+        stamp.textContent = moment[0];
+        text.textContent = moment[2];
+        link.href = 'player.html?id=' + encodeURIComponent(id);
+        link.textContent = 'Read the profile →';
+        story.append(stamp,text,link);
+        li.append(story,flip);
+        function turn(show) {
+          card.hidden = show;
+          story.hidden = !show;
+          flip.textContent = show ? 'Back to portrait' : moment[0] + ' · Match story';
+          flip.setAttribute('aria-expanded',String(show));
+          flip.setAttribute('aria-label',flip.textContent + ' · ' + name);
+        }
+        turn(false);
+        flip.addEventListener('click',function(){
+          var show = story.hidden;
+          turn(show);
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('a11y-reduce-motion')) {
+            (show ? story : card).animate?.([{transform:'perspective(800px) rotateY('+(show?75:-75)+'deg)'},{transform:'none'}],{duration:330,easing:'ease-out'});
+          }
+        });
+      }
       row.appendChild(li);
     });
 

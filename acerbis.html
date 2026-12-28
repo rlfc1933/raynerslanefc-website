@@ -87,6 +87,8 @@
 <link rel="stylesheet" href="css/p-acerbis.css">
 <link rel="stylesheet" href="css/partner-impact.css">
 <link rel="stylesheet" href="css/lane-community.css">
+<link rel="stylesheet" href="css/lane-features.css">
+<script src="js/lane-features.js" defer></script>
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -153,7 +155,30 @@
 <!-- ══ STORY ══ -->
 <section class="kl-sec acb-story-sec" id="story" aria-labelledby="acb-story-h">
   <div class="kl-wrap acb-story">
-    <h2 class="kl-h2" id="acb-story-h">From Bergamo<br>to The Lane</h2>
+    <div class="lf-origin">
+      <div class="lf-origin__words">
+        <h2 class="kl-h2" id="acb-story-h">From Bergamo<br>to The Lane</h2>
+        <div class="lf-choice" role="group" aria-label="Follow the shirt from Italy to Harrow" hidden>
+          <button type="button" aria-pressed="false" data-place="italy">1973 &middot; Albino</button>
+          <button type="button" aria-pressed="true" data-place="harrow">2026 &middot; Harrow</button>
+        </div>
+        <p class="kl-p" aria-live="polite" id="lf-place">In Harrow, the Lane run out in yellow and green. Acerbis supplied the 2026/27 playing kit free of charge.</p>
+      </div>
+      <figure class="lf-globe" data-place="harrow" data-lf-scene>
+        <svg viewBox="0 0 600 424" role="img" aria-label="The link between the home of Acerbis in Albino, Italy and Rayners Lane FC in Harrow, England">
+          <path stroke="#001c15" stroke-width="9" opacity=".5" fill="none" d="M370 278 Q396 89 230 156"/>
+          <path class="lf-arc" stroke="#ffd100" stroke-width="5" fill="none" pathLength="1" d="M370 278 Q396 89 230 156"/>
+          <g fill="#ffd100" stroke="#002e22" stroke-width="4">
+            <circle cx="230" cy="156" r="9"/><circle cx="370" cy="278" r="9"/>
+          </g>
+          <g fill="none" stroke="#ffd100" stroke-width="2">
+            <circle class="lf-here" cx="230" cy="156" r="18"/><path d="M212 156H64"/>
+            <circle class="lf-there" cx="370" cy="278" r="18"/><path d="M388 278H536"/>
+          </g>
+        </svg>
+        <figcaption><span>Harrow</span><span>Albino</span></figcaption>
+      </figure>
+    </div>
     <div class="acb-story__body">
       <p><strong>Acerbis was founded in 1973 by Franco Acerbis</strong> in Albino, in the province of Bergamo, Italy. It began by making motocross fenders and plastic parts, and grew, over half a century, into a global sporting-goods company.</p>
       <p>In 2023 the company celebrated <strong>50 years</strong>. It remains <strong>family-run</strong>, today led by CEO <strong>Guido Acerbis</strong>, with its headquarters still in Albino, more than 260 employees, distribution in the UK and the USA, and a production unit in the Czech Republic.</p>

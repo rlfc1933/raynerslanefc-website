@@ -36,8 +36,11 @@
     var msg = n === 0 ? 'Nobody has a number yet. Be one of the first.'
       : n >= target ? 'All 100 founding numbers have been taken.'
       : (n === 1 ? 'One supporter has joined' : n + ' supporters have joined') + '. ' + left + ' founding number' + (left === 1 ? '' : 's') + ' left.';
+    var gauge = el.id === 'l100-count' ?
+      '<svg class="lane-meter" viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="58" fill="none" stroke="currentColor" stroke-width="9" opacity=".18"/>' +
+      '<circle cx="64" cy="64" r="58" fill="none" stroke="currentColor" stroke-width="9" pathLength="100" transform="rotate(-90 64 64)" stroke-dasharray="100" stroke-dashoffset="'+(100-100*n/target)+'"/></svg>' : '';
     el.innerHTML =
-      '<p class="l100c__n" aria-hidden="true"><span class="l100c__now">' + n + '</span><span class="l100c__of">/' + target + '</span></p>' +
+      '<p class="l100c__n" aria-hidden="true">' + gauge + '<span class="l100c__now">' + n + '</span><span class="l100c__of">/' + target + '</span></p>' +
       '<div class="l100c__bar" aria-hidden="true"><i style="transform:scaleX(' + (n / target) + ')"></i></div>' +
       '<p class="l100c__msg">' + esc(msg) + '</p>' +
       '<p class="sr-only" role="status">' + n + ' of ' + target + ' founding supporters. ' + esc(msg) + '</p>';

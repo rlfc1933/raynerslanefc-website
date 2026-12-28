@@ -315,3 +315,12 @@ button.hq-row:hover { background: var(--hq-s1); }
 #gd-results .gd-email { font: inherit; font-size: 14px; color: inherit; min-height: 44px; overflow-wrap: anywhere; text-align: left; background: transparent; border: none; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 #gd-results .gd-email:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 #gd-results .gd-email[aria-pressed=true] { text-decoration: none; font-weight: 700; }
+
+#staff-confirm { margin: auto; padding: 24px; color: var(--hq-text); background: var(--hq-s2); border: 1px solid var(--hq-line); width: min(408px,92vw); overflow: auto; border-radius: var(--r-lg); }
+#staff-confirm::backdrop { background: #001b14bf; backdrop-filter: blur(8px); }
+#staff-confirm form, #staff-confirm label { display: grid; gap: 16px; font: 600 15px/1.5 var(--font-body); }
+#staff-confirm label { gap: 8px; }
+#staff-confirm input { min-height: 48px; font-size: 16px; }
+#staff-confirm [role=alert]:empty { display: none; }
+#staff-confirm form>div { display: flex; gap: 16px; justify-content: end; }
+#staff-confirm :focus-visible { outline: 2px solid var(--hq-y); outline-offset: 3px; }

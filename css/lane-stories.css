@@ -4,7 +4,7 @@ p .story-link {display:inline;min-height:0}
 .story-link:focus-visible,.story-years a:focus-visible,.story-notes a:focus-visible {outline:3px solid currentColor;outline-offset:4px}
 .story-link:hover,.story-years a:hover {text-decoration-thickness:3px}
 .story-voice {margin:0;padding:clamp(24px,4vw,64px) 0;border-block:1px solid currentColor;color:var(--white)}
-.story-voice blockquote {margin:0;font:italic clamp(1.55rem,3vw,3.5rem)/1.24 Georgia,serif;text-wrap:balance}
+.story-voice blockquote {margin:0;font:650 clamp(1.5rem,2.7vw,3rem)/1.45 var(--font-body);letter-spacing:-.025em;text-wrap:balance}
 .story-voice figcaption {margin-top:24px;font:700 14px/1.5 var(--font-body);color:var(--yellow)}
 .story-years:not([hidden]) {display:flex;gap:8px 32px;flex-wrap:wrap;padding-block:16px;border-bottom:1px solid #ffffff44}
 .story-years a {color:var(--white);text-decoration-color:var(--yellow)}

@@ -116,12 +116,25 @@ function handle(db, method, urlStr, body, prefer = '') {
   return { status: 405, json: { message: 'method' } };
 }
 
-// Install as global.fetch for the Supabase host only; everything else passes through.
+// These tests run server functions locally in a worker. Page routes don't
+// intercept Node fetch, so serve seed data from the checked-out site and
+// refuse any other outbound request (including email and webhook calls).
 function install(db, host = 'fake-supabase.local') {
   const real = global.fetch;
   global.fetch = async (url, opts = {}) => {
     const s = String(url);
-    if (!s.includes(host)) return real(url, opts);
+    const target = new URL(s);
+    if (target.hostname !== host) {
+      const local = /\/data\/([\w-]+\.json)$/.exec(target.pathname);
+      if (local && (opts.method || 'GET').toUpperCase() === 'GET') {
+        const fs = require('node:fs');
+        const file = require('node:path').join(__dirname, '../../../data', local[1]);
+        return fs.existsSync(file)
+          ? new Response(fs.readFileSync(file), { headers: { 'Content-Type': 'application/json' } })
+          : new Response('not found', { status: 404 });
+      }
+      throw new Error('Quality test blocked an external request to ' + target.hostname);
+    }
     const body = opts.body ? JSON.parse(opts.body) : undefined;
     const prefer = (opts.headers && (opts.headers.Prefer || opts.headers.prefer)) || '';
     const r = handle(db, (opts.method || 'GET').toUpperCase(), s, body, prefer);

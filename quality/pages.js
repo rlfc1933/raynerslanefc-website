@@ -29,8 +29,8 @@ const PUBLIC_PAGES = [
   { path: '/media.html',          name: 'media',          tier: 2 },
   { path: '/policies.html',       name: 'policies',       tier: 2 },
   { path: '/programme.html',      name: 'programme',      tier: 2 },
-  { path: '/news-article.html',   name: 'news-article',   tier: 2 },
-  { path: '/player.html',         name: 'player',         tier: 2 },
+  { path: '/news-article.html?id=article-hilltop-postponed-fa-vase-2026',   name: 'news-article',   tier: 2 },
+  { path: '/player.html?id=player-keiran-barnard-white',         name: 'player',         tier: 2 },
   { path: '/404.html',            name: '404',            tier: 2 },
 ];
 

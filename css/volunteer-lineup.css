@@ -1,0 +1,45 @@
+/* Volunteer line-up. Filtered role descriptions retain the original offer links. */
+.vo-picker{margin-bottom:48px;color:var(--lane-page);font-family:var(--font-body)}
+.vo-picker__intro{font:500 clamp(16px,1.6vw,20px)/1.55 var(--font-body);max-width:60ch;margin:0 0 16px}
+.vo-filters{display:flex;gap:8px 24px;flex-wrap:wrap;margin-bottom:24px}
+.vo-filters button{appearance:none;border:0;background:none;border-bottom:2px solid #ffffff38;min-height:48px;font:800 16px/1.35 var(--font-body);color:var(--lane-page);min-width:48px;cursor:pointer;padding:8px 0}
+.vo-filters button:is(:hover,[aria-pressed=true]){color:var(--yellow);border-color:currentColor}
+.vo-filters button:active,.vo-marker:active b{translate:0 2px}
+.vo-picker a:focus-visible,.vo-filters button:focus-visible,.vo-return:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+.vo-lineup{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--lane-page)}
+.vo-pitch{position:relative;overflow:hidden;min-height:320px;aspect-ratio:1.5;width:100%;align-self:stretch;background:#1a5c32}
+.vo-pitch svg{display:block;position:absolute;inset:0;width:100%;height:100%;color:#f5f3ed91}
+.vo-marker{position:absolute;z-index:1;display:grid;justify-items:center;gap:4px;text-decoration:none;min-width:48px;transform:translate(-50%,-50%)}
+.vo-marker b{display:grid;place-items:center;width:clamp(44px,4.2vw,56px);aspect-ratio:1;border:2px solid var(--lane-page);border-radius:var(--r-circle);background:var(--yellow);color:var(--lane-night);font:400 clamp(24px,2.4vw,32px)/1 var(--font-display)}
+.vo-marker span{background:#001e17f5;color:var(--lane-page);font:800 clamp(12px,1.1vw,15px)/1.35 var(--font-body);padding:4px 8px;white-space:nowrap}
+.vo-marker.vo-highlight{z-index:2}
+.vo-marker.vo-highlight b{background:var(--lane-page);border-color:#fff;outline:3px solid var(--yellow);outline-offset:2px}
+.vo-marker.vo-highlight span{color:var(--yellow)}
+.vo-marker.vo-off{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-50%) scale(.4)}
+.vo-team{color:var(--lane-ink);padding:24px 32px;align-self:center}
+.vo-team__head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:16px;margin:0;border-bottom:2px solid;font:800 13px/1.4 var(--font-body);text-transform:uppercase;letter-spacing:.08em}
+.vo-shortcuts{padding:0;margin:0;list-style:none}
+.vo-shortcuts li{border-bottom:1px solid #002e2233}
+.vo-shortcuts a{display:grid;grid-template-columns:32px minmax(0,1fr) 16px;gap:8px;align-items:center;min-height:48px;color:inherit;font:800 clamp(14px,1.15vw,17px)/1.4 var(--font-body);text-decoration:none;padding:8px 0}
+.vo-shortcuts a small{display:none;color:#305347;font:600 14px/1.5 var(--font-body);margin-top:4px}
+.vo-shortcuts.vo-times a small{display:block}
+.vo-shortcuts a span{font:400 24px/1 var(--font-display);color:#305347;text-align:center}
+.vo-shortcuts a::after{content:'↓';font-size:19px}
+.vo-shortcuts a.vo-highlight{background:#ffd10070}
+.vo-shortcuts a:focus-visible{outline-color:var(--lane-ink);outline-offset:0}
+.vo-list > li[hidden],.vo-shortcuts li[hidden]{display:none}
+.vo-list > li{scroll-margin-top:104px}
+.vo-list > li:target .vo-list__name{color:var(--yellow)}
+.vo-list > li:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
+.vo-list a.vo-return{color:var(--lane-page);background:none;display:inline-flex;align-items:center;justify-self:start;min-height:44px;font:700 14px/1.4 var(--font-body);text-decoration:underline;text-underline-offset:4px}
+.vo-list a.vo-return:is(:hover,:focus-visible){color:var(--yellow)}
+@media(min-width:821px){.vo-pitch{min-height:480px}}
+@media(min-width:900px){.vo-return{grid-column:2}}
+@media(min-width:821px) and (max-width:1040px){.vo-pitch{min-height:464px}}
+@media(max-width:1040px){.vo-team{padding:16px}.vo-lineup{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+@media(max-width:820px){.vo-lineup{grid-template-columns:minmax(0,1fr)}.vo-team{padding:24px}.vo-pitch{min-height:304px}}
+@media(max-width:540px){.vo-filters{gap:8px 16px}.vo-filters button{font-size:14px}.vo-team{padding:16px}.vo-team__head{font-size:12px}.vo-shortcuts a{grid-template-columns:24px minmax(0,1fr) 16px}.vo-marker span{padding-inline:4px}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.a11y-reduce-motion) .vo-marker{transition:top .5s cubic-bezier(.22,.78,.22,1),left .5s cubic-bezier(.22,.78,.22,1),transform .4s,opacity .24s}
+ html:not(.a11y-reduce-motion) .vo-marker.vo-off{transition:top .36s,left .36s,transform .32s,opacity .25s,visibility 0s .36s}
+}

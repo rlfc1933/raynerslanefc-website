@@ -51,7 +51,7 @@
 .acb-rail:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
 .acb-shot{flex:0 0 min(78vw,var(--shot-cap),340px);scroll-snap-align:start;margin:0}
 .acb-shot img{display:block;width:100%;height:auto;aspect-ratio:800/1071;object-fit:cover;border-radius:var(--r-md);background:#141414}
-.acb-shot__cap{font-family:var(--font-body);font-size:14px;line-height:1.45;color:var(--ed-text-2);margin:12px 0 0}
+.acb-shot__cap{padding:16px;background:var(--lane-ink);border-radius:var(--r-md);font-family:var(--font-body);font-size:14px;line-height:1.45;color:var(--ed-text-2);margin:12px 0 0}
 .acb-shot__cap b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.7rem;line-height:1;text-transform:uppercase;color:var(--white);margin-bottom:4px}
 
 /* Story */

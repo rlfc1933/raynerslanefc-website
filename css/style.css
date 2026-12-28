@@ -8,6 +8,15 @@
 
 /* ── TOKENS ── */
 :root {
+  /* Matchday editorial palette, shared by the website and programme. */
+  --lane-night: #001E17;
+  --lane-shade: #00251C;
+  --lane-ink:   #002E22;
+  --lane-green: #062E23;
+  --lane-leaf:  #10392D;
+  --lane-rule:  #305347;
+  --lane-page:  #F5F3ED;
+  --lane-mist:  #E0E8E2;
   --yellow:     #FFD100;
   --yellow-dim: #C9A200;
   --green:      #1A5C32;
@@ -415,8 +424,8 @@ h1,h2,h3,h4{font-family:var(--font-d);line-height:.95;letter-spacing:.03em}
 
 /* A sentence, set as one. No boxes to imply five controls, and no hover state
    on text that was never clickable. */
-.affils{padding:28px 0 4px;border-top:1px solid var(--border);font-family:var(--font-c);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--grey);line-height:1.7;max-width:64ch}
-.affils__lbl{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-right:8px}
+.affils{padding:28px 0 4px;border-top:1px solid var(--border);font-family:var(--font-c);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--grey);line-height:1.7;max-width:52ch}
+.affils__lbl{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-right:8px}
 
 /* ── FOOTER ── */
 .footer{background:var(--dark);border-top:1px solid var(--border);padding:64px 0 32px}
@@ -597,6 +606,9 @@ body > *:not(:where(#bg-imagery,#lane-menu,#nav-placeholder,#a11y-fab,#a11y-pane
   .nav__title-main,.nav__title-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .nav__i{gap:12px;padding:0 14px}
   .nav__cta{display:none}
+  /* Leave room for the fixed navigation and the device's safe area. */
+  body:not(.has-cookie-banner) #a11y-fab{bottom:calc(80px + env(safe-area-inset-bottom))}
+  body:not(.has-cookie-banner) #a11y-panel{bottom:calc(144px + env(safe-area-inset-bottom));max-height:calc(100svh - 160px - env(safe-area-inset-bottom))}
   .bnav{
     display:flex;
     position:fixed;bottom:0;left:0;right:0;
@@ -621,7 +633,7 @@ body > *:not(:where(#bg-imagery,#lane-menu,#nav-placeholder,#a11y-fab,#a11y-pane
   .bnav__item:active,.bnav__item--active{color:#FFD100}
   .bnav__icon{font-size:20px;line-height:1;margin-bottom:3px;display:flex;align-items:center;justify-content:center;height:22px}
   .bnav__icon svg{width:22px;height:22px}
-  .bnav__label{font-family:var(--font-c);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bnav__label{font-family:var(--font-c);font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .bnav{max-width:100vw;overflow:hidden}
   .bnav__more{background:none;border:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .nav__menu-btn{display:inline-flex}

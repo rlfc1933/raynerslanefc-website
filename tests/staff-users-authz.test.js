@@ -21,8 +21,12 @@ const ROOT = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/^\s*\/\/.*$/gm, ' ');
 
-// A signing key so md-auth will actually mint and verify tokens under test.
-process.env.MD_TOKEN_SECRET = process.env.MD_TOKEN_SECRET || 'test-secret-at-least-16-chars-long';
+// Keep all staff lookup, role and audit activity local to this test process.
+process.env.MD_TOKEN_SECRET = require('node:crypto').randomBytes(32).toString('hex');
+process.env.SUPABASE_URL = 'https://fake-supabase.local';
+for (const key of ['SUPABASE_SERVICE_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_SECRET_KEY']) delete process.env[key];
+const staff = require('../netlify/functions/lib/staff-store.js');
+staff._setDriver(require('./helpers/staff-store-driver').makeDriver());
 process.env.ADMIN_PIN = '1933';   // the committee password (lib/pin.js)
 
 const AUTH = require('../netlify/functions/lib/md-auth.js');
@@ -329,9 +333,13 @@ test('NO SECRET LEAVES THE FUNCTION, AND NO ROLE IS INVENTED', async (t) => {
   });
 
   await t.test('an unknown role is refused', async () => {
-    const r = await call('POST', { pin: PIN, action: 'setrole', username: 'x', role: 'Superuser' },
+    await staff.createUser({ username: 'Test User', role: 'Committee' });
+    const r = await call('POST', { pin: PIN, action: 'setrole', username: 'Test User', role: 'Superuser' },
       tokenFor('Pete', 'Chairman', true));
+    assert.strictEqual(r.statusCode, 400);
     assert.strictEqual(parse(r).ok, false);
+    assert.match(parse(r).error, /not a role/);
+    assert.strictEqual((await staff.getUser('Test User')).role, 'Committee');
   });
 
   await t.test('the audit writer never receives a secret', () => {

@@ -317,10 +317,17 @@ function makeLead(a) {
   if (photo) {
     var fig = el('div', 'nw-lead__media');
     var img = document.createElement('img');
+    // The club archive has a single 412 × 387 portrait. Honour its native
+    // frame instead of stretching and cropping it across a widescreen lead.
+    const portrait = a.image === 'img/news/grant-nivett.jpg';
+    if (portrait) {
+      link.classList.add('nw-lead__link--portrait');
+      img.setAttribute('data-no-opt', '');
+    }
     img.src = a.image; img.alt = '';
-    img.width = 1600; img.height = 900;
+    img.width = portrait ? 412 : 1600; img.height = portrait ? 387 : 900;
     img.decoding = 'async';
-    img.onerror = function(){ fig.remove(); art.className = 'nw-lead__story is-type'; };
+    img.onerror = function(){ fig.remove(); link.classList.remove('nw-lead__link--portrait'); art.className = 'nw-lead__story is-type'; };
     fig.appendChild(img);
     link.appendChild(fig);
   }

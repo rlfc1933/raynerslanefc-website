@@ -4,7 +4,7 @@
    the inline script in player.html (renderPlayer / statBlock / matchBlock).
    ════════════════════════════════════════════════════════════════════════ */
 .pl{background:#080808}
-.pl-loading{min-height:70svh;display:grid;place-items:center;font-family:var(--font-body);font-weight:700;font-size:14px;color:#AAAAAA}
+.pl-loading{min-height:100svh;display:grid;place-items:center;font-family:var(--font-body);font-weight:700;font-size:14px;color:#AAAAAA}
 
 /* ── Title card ──────────────────────────────────────────────────────── */
 .pl-ph{min-height:clamp(560px,88svh,920px)}
@@ -60,3 +60,12 @@
 @media (max-width:640px){.pl .match-row{grid-template-columns:1fr}.pl .mr-what{text-align:left}}
 
 .pl-back{padding:28px 0 clamp(48px,7vw,88px);border-top:1px solid rgba(245,243,237,.14)}
+
+/* On dense mobile displays, keep the portrait at source resolution.
+   The club fabric carries the background to the edges of the screen. */
+@media (max-width:699px) {
+ .pl-ph__photo{background:linear-gradient(#001e174d,#001e17),url('../img/campaign/lane-fabric-768.webp') center/cover}
+ .pl-ph__photo img{width:min(100%,296px);height:auto;max-height:100%;inset:0 0 auto auto;mask-image:linear-gradient(to right,transparent,#000 26%),linear-gradient(to top,transparent,#000 28%);mask-composite:intersect}
+ .pl-ph__photo::after{background:linear-gradient(to top,var(--lane-night),transparent 64%)}
+ .pl-ph:has(.pl-ph__photo){min-height:clamp(476px,124vw,544px)}
+}

@@ -1,0 +1,110 @@
+/* Club stories use the same keyboard controls, scale and ink on each page. */
+.lf-choice:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px}
+.lf-choice button,.lf-orbit a{font:800 14px/1.4 var(--font-body);min-height:48px;cursor:pointer}
+.lf-choice button{color:var(--white);padding:8px 0;background:transparent;border:0;border-bottom:2px solid #ffffff44}
+.lf-choice button:is(:hover,[aria-pressed=true]){color:var(--yellow);border-color:currentColor;text-decoration:none}
+.lf-choice button:focus-visible,.lf-orbit a:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+.lf-choice button:active,.lf-orbit a:active{translate:0 2px}
+.lf-globe,.lf-plan,.lf-proof{margin:0}
+.lf-origin,.lf-print__grid{display:grid;align-items:center;gap:var(--lane-gap)}
+.lf-origin{grid-column:1/-1;border-bottom:1px solid #ffffff36;padding-bottom:32px}
+.lf-origin__words .kl-h2{margin-bottom:24px}
+.lf-origin__words .kl-p{margin:16px 0 0;color:var(--ed-text-2);max-width:46ch;min-height:4.8em}
+.lf-globe{position:relative;width:min(100%,688px);margin:auto;background:url(lane-europe.svg) center/contain no-repeat}
+.lf-globe svg,.lf-plan svg{width:100%;height:auto;display:block}
+.lf-globe figcaption span,.lf-label{background:var(--lane-ink);color:var(--white);font:800 clamp(12px,1.36vw,20px)/1.3 var(--font-body);position:absolute;translate:0 -50%;padding:8px 16px}
+.lf-globe figcaption span:first-child{left:4%;top:36.8%}
+.lf-globe figcaption span+span{right:4%;top:65.6%}
+.lf-globe[data-place=harrow] .lf-there,.lf-globe[data-place=italy] .lf-here{opacity:0}
+.lf-globe[data-place=harrow] span:first-child,.lf-globe[data-place=italy] span+span,.lf-plan[data-spot=pitch] .lf-label--pitch,.lf-plan[data-spot=clubhouse] .lf-label--clubhouse{background:var(--yellow);color:var(--lane-ink)}
+@media(min-width:960px){
+ .lf-origin,.lf-print__grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+ .lf-origin__words .kl-h2,.lf-print .kl-h2{font-size:clamp(48px,6.3vw,88px)}
+}
+@media(max-width:460px){.lf-globe figcaption span,.lf-label{padding:8px}}
+/* The five hearts are an illustration on a handset. The fan's actual
+   ticket and QR code are outside this scene and always stay still. */
+.fz-ph{background-image:radial-gradient(ellipse at 80% 50%,#0e583d,transparent 60%)}
+.lf-orbit{position:relative;isolation:isolate;width:min(100%,560px);margin:24px auto;display:grid;place-items:center;padding-block:24px;perspective:1200px}
+.lf-orbit::before,.lf-orbit::after{content:"";position:absolute;inset:27% 3%;border:1px solid #e6ffed80;transform:rotate(-21deg);border-radius:var(--r-circle);z-index:-1}
+.lf-orbit::after{transform:rotate(20deg);border-color:#ffd10059}
+.lf-handset{width:clamp(200px,19vw,256px);aspect-ratio:.53;background:linear-gradient(115deg,#cfdecc 0,#5d685e 24%,#cfd7c6 48%,#73796b 72%,#e1eff2);padding:3px;border-radius:var(--r-xl);transform:rotateY(-14deg) rotateZ(6deg);box-shadow:5px 2px #1d3027,9px 19px 48px #0007}
+.lf-handset__screen{background:linear-gradient(#001f17ce,#00291fe6),url(../img/campaign/lane-fabric-768.webp) center/cover;color:white;border:5px solid var(--black);height:100%;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:var(--r-xl);font:800 12px/1.3 var(--font-body);letter-spacing:.06em;text-transform:uppercase}
+.lf-handset__screen::before,.lf-handset__screen::after{content:"";background:var(--black);position:absolute;top:8px;width:30%;height:12px;border-radius:var(--r-pill)}
+.lf-handset__screen::after{top:auto;bottom:8px;height:3px;width:36%;background:#fff9}
+.lf-handset__screen b{font:400 40px/1 var(--font-display);color:var(--yellow)}
+.lf-handset__screen small{font:700 12px var(--font-body);color:var(--white);position:absolute;bottom:24px}
+.lf-handset__screen .fz-lanecard{box-shadow:none;width:88%;padding:12px;gap:8px;grid-template-rows:auto auto auto;border-radius:var(--r-md);margin:24px auto}
+.lf-handset__screen .fz-lanecard img{width:32px}
+.lf-handset__screen .fz-lanecard__name{font-size:26px;grid-row:2}
+.lf-handset__screen .fz-lanecard__hearts{grid-column:1/-1;grid-row:3;justify-self:start}
+.lf-orbit a{color:#f5f3ed;position:absolute;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;border:1px solid #ffffff66;background:color-mix(in srgb,var(--lane-night) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:var(--r-pill);text-decoration:none;box-shadow:none}
+.lf-orbit a span{color:var(--yellow);font:400 22px/1 var(--font-display);letter-spacing:.02em}
+.lf-orbit a:is(:focus-visible,:hover){background:var(--lane-ink);border-color:var(--yellow)}
+.lf-orbit a:nth-child(1){top:20%;left:0}
+.lf-orbit a:nth-child(2){right:0;top:55%}
+.lf-orbit a:nth-child(3){bottom:16%;left:4%}
+#card-sec,#members-sec,#fz-ladder-h{scroll-margin-top:104px}
+@media(max-width:540px){
+ .lf-orbit{margin:0 auto}
+ .lf-orbit a{font-size:12px;padding:8px;gap:6px}
+ .lf-orbit a:nth-child(1){top:7%}
+ .lf-orbit a:nth-child(2){top:54%}
+ .lf-orbit a:nth-child(3){bottom:7%;left:0}
+}
+/* The lines are registered to the actual aerial image. Keep its 800:449
+   aspect ratio across viewports, including when a larger source loads. */
+.lf-plan{background:var(--lane-ink);scroll-margin-top:104px}
+.lf-walk{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:16px var(--lane-gutter);font:700 14px/1.4 var(--font-body);color:var(--white);border-top:1px solid #ffffff2e;background:var(--lane-night)}
+.lf-walk a{margin-left:auto}
+@media(max-width:640px){.lf-walk{gap:8px 16px}.lf-walk a{margin-left:0;width:100%}}
+.lf-plan__scene{position:relative;isolation:isolate;aspect-ratio:800/449;overflow:hidden}
+.lf-plan__scene img,.lf-plan__scene svg,.lf-plan__scene::after{position:absolute;inset:0;display:block;width:100%;height:100%}
+.lf-plan__scene::after{content:'';background:linear-gradient(90deg,#ffffff19 1px,transparent 1px) 0 0/32px 32px,linear-gradient(#ffffff19 1px,transparent 1px) 0 0/32px 32px,#001e176b;z-index:-1}
+.lf-plan img{z-index:-2}
+.lf-plan svg{stroke:#fff;filter:drop-shadow(0 1px 3px #00120d)}
+.lf-plan[data-spot=pitch] .lf-plan__pitch,.lf-plan[data-spot=clubhouse] .lf-plan__clubhouse{stroke:#ffd100;stroke-width:4}
+.lf-label--pitch{left:64%;top:32%}
+.lf-label--clubhouse{right:70%;top:72%}
+.lf-plan figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:16px 48px;padding:24px var(--lane-gutter)}
+.lf-plan figcaption p{flex:1 1 32ch;margin:0;color:var(--white);font:500 16px/1.5 var(--font-body);max-width:64ch}
+@media(max-width:460px){.lf-label--clubhouse{right:66%;top:80%}.lf-label--pitch{top:25%}}
+/* A supporter can scrub between the original photograph and a finished
+   poster with touch, mouse, keyboard or the two buttons. */
+.lf-print{background:var(--lane-ink);color:var(--white)}
+.lf-print h2{margin:16px 0 24px}
+.lf-print .kl-p{max-width:39ch}
+.lf-proof{position:relative;aspect-ratio:4/3;container-type:inline-size;isolation:isolate;overflow:hidden;background:var(--lane-night)}
+.lf-proof>img,.lf-proof figcaption{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.lf-proof figcaption{clip-path:inset(0 calc(100% - var(--proof,100%)) 0 0);display:flex;flex-direction:column;justify-content:flex-end;gap:2cqw;padding:5cqw;background:linear-gradient(20deg,#001811 0%,#003126db 33%,#00312633 88%),linear-gradient(160deg,#002e22b3,transparent 32%);font:800 max(12px,2.1cqw)/1.4 var(--font-body);text-transform:none;letter-spacing:.02em}
+.lf-proof figcaption img{width:11cqw;height:auto;margin-bottom:auto}
+.lf-proof strong{text-transform:uppercase;font:400 18cqw/.84 var(--font-display);letter-spacing:-.01em}
+.lf-proof em{font-style:normal;color:var(--yellow)}
+.lf-divider{position:absolute;top:0;bottom:0;left:var(--proof);width:3px;background:#fff;translate:-50% 0}
+.lf-divider span{display:grid;place-items:center;position:absolute;top:50%;translate:-50% -50%;border-radius:var(--r-circle);height:48px;width:48px;color:var(--lane-ink);background:#ffd100;font:700 24px var(--font-body);box-shadow:0 6px 20px #0003}
+.lf-proof input[type=range]{color:var(--white);position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize;touch-action:pan-y;box-sizing:border-box;padding:0;margin:0}
+.lf-proof:focus-within{outline:3px solid var(--yellow);outline-offset:4px}
+.lf-proof:has(:active) .lf-divider span{background:#fff}
+.lf-divider[hidden],.lf-proof input[hidden],.lf-choice[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.a11y-reduce-motion) .lf-in .lf-arc,
+ html:not(.a11y-reduce-motion) .lf-plan.lf-in path{stroke-dasharray:1;animation:lf-draw .64s cubic-bezier(.16,.7,.3,1) both}
+ html:not(.a11y-reduce-motion) .lf-plan.lf-in path+path{animation-delay:.22s}
+ html:not(.a11y-reduce-motion) .lf-orbit.lf-in a{animation:lf-arrive .58s cubic-bezier(.16,.7,.3,1) both}
+ html:not(.a11y-reduce-motion) .lf-orbit.lf-in a:nth-child(2){animation-delay:.12s;animation-name:lf-arrive-right}
+ html:not(.a11y-reduce-motion) .lf-orbit.lf-in a:nth-child(3){animation-delay:.24s}
+ html:not(.a11y-reduce-motion) .lf-orbit.lf-in .lf-handset{animation:lf-turn .65s cubic-bezier(.16,.7,.3,1);transition:transform .5s}
+ html:not(.a11y-reduce-motion) .lf-orbit.lf-in:has(a:is(:focus-visible,:hover)) .lf-handset{transform:rotateY(14deg) rotateZ(-3deg)}
+}
+@keyframes lf-arrive{
+ 0%{transform:translate3d(50%,56px,-144px) rotate(-16deg);opacity:.3}
+ 58%{transform:translate3d(-12%,16px,-40px) rotate(-4deg)}
+ 100%{transform:translate3d(0,0,0) rotate(0)}
+}
+@keyframes lf-arrive-right{
+ 0%{transform:translate3d(-50%,-56px,-144px) rotate(-16deg);opacity:.3}
+ 58%{transform:translate3d(12%,-16px,-40px) rotate(-4deg)}
+ 100%{transform:translate3d(0,0,0) rotate(0)}
+}
+@keyframes lf-turn{from{transform:rotateY(-52deg) rotateZ(-8deg)}}
+@keyframes lf-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}

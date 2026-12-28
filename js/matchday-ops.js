@@ -105,10 +105,14 @@
 
   /** Called by admin.html after a successful role login. Best-effort. */
   function mintSession(pin, username, password) {
+    // A slow committee sign-in must never resurrect a locked session or
+    // overwrite a personal account confirmed while this request was pending.
+    var session = sessionStorage.getItem('rlfc_staff');
     return fetch(SESSION_FN, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ pin: pin, username: username, password: password })
     }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!session || session !== sessionStorage.getItem('rlfc_staff') || !global.PIN) return null;
       if (j && j.ok && j.token) {
         try {
           sessionStorage.setItem(TOKEN_KEY, j.token);

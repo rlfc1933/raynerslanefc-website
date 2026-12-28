@@ -22,7 +22,7 @@
 .ab-legal__details > div{border-top:1px solid var(--ed-line);padding-top:10px}
 .ab-legal__details dt{font-weight:800}
 .ab-legal__details dd{margin:2px 0 0}
-.ab-legal__link{color:var(--yellow);text-decoration:underline}
+.ab-legal__link{display:inline-flex;align-items:center;min-height:44px;color:var(--yellow);text-decoration:underline}
 
 /* Shared splits (the .bio-split class is kept as the structural hook; Kit
    Launch sets its own proportions here) */

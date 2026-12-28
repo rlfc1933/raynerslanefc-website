@@ -125,9 +125,11 @@
     if (!list.length) { el.innerHTML = '<li class="kl-squad__item"><a href="squad.html"><span class="kl-squad__name">Meet the squad</span></a></li>'; return; }
     list.sort(function (a, b) { return (a.no || 99) - (b.no || 99); });
     el.innerHTML = list.map(function (p) {
-      var thumb = String(p.photo).replace(/\.(webp|jpg)$/i, '-thumb.$1');
+      // 300px thumbnails suit the desktop rail. On high-density devices,
+      // use the full portrait to preserve detail at the 190–240px slot width.
+      var thumb = (window.devicePixelRatio || 1) > 1.25 ? p.photo : String(p.photo).replace(/\.(webp|jpg)$/i, '-thumb.$1');
       return '<li class="kl-squad__item"><a href="player.html?id=' + encodeURIComponent(p.id || '') + '">' +
-        '<span class="kl-squad__ph"><img src="' + esc(thumb) + '" alt="' + esc(p.name) + '" width="400" height="533" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + esc(p.photo) + '\'">' +
+        '<span class="kl-squad__ph"><img src="' + esc(thumb) + '" data-no-opt alt="' + esc(p.name) + '" width="400" height="533" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + esc(p.photo) + '\'">' +
         (p.no ? '<span class="kl-squad__no" aria-hidden="true">' + esc(p.no) + '</span>' : '') + '</span>' +
         '<span class="kl-squad__name">' + esc(p.name) + '</span><span class="kl-squad__pos">' + esc(p.role || p.pos || '') + (p.no ? ' &middot; No. ' + esc(p.no) : '') + '</span></a></li>';
     }).join('');

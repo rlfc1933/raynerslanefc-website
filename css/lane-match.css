@@ -15,10 +15,10 @@
 .lane-chapter__portrait,.lane-arrival{margin:0;position:relative}
 .lane-chapter__portrait img,.lane-arrival img{width:100%;display:block;object-fit:cover}
 .lane-chapter__portrait img{height:clamp(448px,42vw,600px);object-position:center 18%}
-.lane-chapter__portrait figcaption,.lane-arrival figcaption{position:absolute;bottom:24px;left:24px;max-width:calc(100% - 48px);margin:0;background:rgba(0,34,25,.9);color:#f5f3ed;padding:16px 24px;font:700 14px/1.4 var(--font-body);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #ffffff33}
+.lane-chapter__portrait figcaption,.lane-arrival figcaption{position:absolute;bottom:24px;left:24px;max-width:calc(100% - 48px);margin:0;background:rgba(0,46,34,.9);color:#f5f3ed;padding:16px 24px;font:700 14px/1.4 var(--font-body);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #ffffff33}
 .lane-chapter h2,.lane-endpaper h2{margin:0;font:400 clamp(48px,6vw,88px)/.96 var(--font-display);color:#002e22}
 .lane-chapter p,.lane-endpaper p{font:500 clamp(16px,1.25vw,20px)/1.6 var(--font-body);margin:16px 0 32px;max-width:58ch;color:#002e22}
-.lane-chapter p.lane-chapter__date{font:800 12px/1.5 var(--font-body);letter-spacing:.08em;text-transform:uppercase;margin:0 0 24px}
+.lane-chapter p.lane-chapter__date{font:800 14px/1.5 var(--font-body);letter-spacing:.03em;margin:0 0 24px}
 .lane-moment{display:grid;grid-template-columns:1.85em minmax(0,1fr) auto;align-items:center;gap:16px;padding:24px 0;color:#002e22;font:400 clamp(40px,4.5vw,64px)/1 var(--font-display);text-decoration:none;border-top:1px solid #002e2255}
 .lane-moment b{font-weight:400}
 .lane-moment strong{display:block;margin-bottom:4px;font-weight:800}
@@ -48,3 +48,8 @@
  .pg-ph.kl-ph{background-image:linear-gradient(90deg,#001e16ed,#001e16aa),url('../img/campaign/lane-fabric-768.webp')}
 }
 @media print{.lane-jump,.lane-endpaper{display:none}}
+
+@media(max-width:699px){
+ .lane-chapter__portrait{width:min(100%,296px);margin-inline:auto}
+ .lane-chapter__portrait img{height:auto}
+}

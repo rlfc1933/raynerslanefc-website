@@ -16,8 +16,11 @@
 .fx-ph__next{margin:10px 0 0;padding-top:18px;border-top:1px solid rgba(245,243,237,.28);max-width:780px;
   display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-family:var(--font-body);color:#F5F3ED}
 .fx-ph__next[hidden]{display:none}
+/* Keep the title in place while the next opponent and venue load. */
+.fx-ph__next[aria-busy]{min-height:96px;font-weight:700;font-size:14px}
+@media (max-width:699px){.fx-ph__next[aria-busy]{min-height:144px}}
 .fx-ph__k{font-family:var(--font-body);font-weight:800;font-size:14px;color:#FFD100}
-.fx-ph__next a{font-family:var(--font-display);font-size:clamp(1.9rem,3.6vw,3rem);line-height:1;text-transform:uppercase;
+.fx-ph__next a{font-family:var(--font-display);font-size:clamp(1.9rem,3.6vw,3rem);line-height:1;text-transform:none;
   color:#F5F3ED;text-decoration:none;letter-spacing:.005em}
 .fx-ph__next a:hover{color:#FFD100}
 .fx-ph__next a:focus-visible{outline:3px solid #FFD100;outline-offset:3px}
@@ -52,7 +55,7 @@
 /* ── Month groups ──────────────────────────────────────────────────────── */
 .fxm{margin-top:clamp(52px,7vw,96px)}
 .fxm:first-child{margin-top:0}
-.fxm__h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:2px solid #F5F3ED}
+.fxm__h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:2px solid #F5F3ED}
 .fxm__m{font-family:var(--font-display);font-weight:400;font-size:clamp(3rem,7.4vw,6.5rem);line-height:.84;letter-spacing:-.005em;
   text-transform:uppercase;color:#F5F3ED;margin:0}
 .fxm__y{color:#8F8F8F}

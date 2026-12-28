@@ -31,13 +31,13 @@ function run(name, cmd, args, cwd, judge) {
 // 1 · unit tests. Pre-existing failures are listed, with a reason, in
 // known-failures.json; anything else failing blocks the release. Fixing one of
 // the listed tests and leaving it listed is reported so the list only shrinks.
-run('unit + contract tests', process.platform === 'win32' ? 'npm.cmd' : 'npm', ['test'], ROOT, (out) => {
-  const failing = [...out.matchAll(/^not ok \d+ - (.+)$/gm)].map((m) => m[1].trim());
+run('unit + contract tests', process.platform === 'win32' ? 'npm.cmd' : 'npm', ['test'], ROOT, (out, code) => {
+  const failing = [...out.matchAll(/^(?:not ok \d+ - |✖ )(.+)$/gm)].map((m) => m[1].trim());
   const known = new Set(KNOWN.unitTests.map((k) => k.name));
   const fresh = failing.filter((f) => !known.has(f));
   const healed = [...known].filter((k) => !failing.includes(k));
   return {
-    ok: fresh.length === 0,
+    ok: fresh.length === 0 && code === 0,
     note: (fresh.length ? `NEW failures: ${fresh.join(' | ')}` : `${failing.length} known failure(s) only`) +
           (healed.length ? ` · now passing, remove from known-failures.json: ${healed.join(' | ')}` : ''),
   };

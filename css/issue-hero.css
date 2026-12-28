@@ -1,5 +1,6 @@
 .lane-hero.issue-off,#issue-hero[hidden],.lane-dialog:not([open]){display:none!important}
-#issue-hero{background:linear-gradient(0deg,#001911f5,transparent 64%),linear-gradient(90deg,#001c17fa,#002119c9 38%,#00211950 84%),radial-gradient(ellipse at 86% 12%,#ffe16944,transparent 48%),url(../img/ground/tithe-farm-aerial-clubhouse-1600.webp) center/cover;color:#f5f3ed;overflow:hidden}
+#issue-hero{isolation:isolate;position:relative;background-color:var(--lane-night);color:#f5f3ed;overflow:hidden}
+#issue-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#001911f5,transparent 64%),linear-gradient(90deg,#001c17fa,#002119da 48%,#00211950 84%),linear-gradient(240deg,#ffe1693b 0%,transparent 30%),url(../img/ground/tithe-farm-aerial-clubhouse-1600.webp) center/cover}
 .issue-layout{display:grid;grid-template-columns:58% 42%;align-items:center;min-height:clamp(584px,86svh,912px);padding-block:64px;max-width:1280px}
 #issue-title,.lane-dialog h2,.issue-row strong{font:400 min(14.5vw,216px)/.9 var(--font-display);letter-spacing:-.028em;color:inherit;margin:24px 0}
 #issue-title em,.issue-teams b{font-style:normal;color:#ffd100}
@@ -10,15 +11,15 @@
 .issue-teams img{width:48px;height:48px;object-fit:contain}
 .issue-teams small,.issue-sub{display:block;font:500 14px/1.55 var(--font-body);color:#e0e8e2;margin:8px 0 0}
 .issue-time{margin:24px 0 32px;font-size:16px}
-.issue-time a{color:inherit;padding-left:16px;border-left:1px solid #ffffff70}
+.issue-time a{display:inline-flex;min-height:44px;align-items:center;gap:6px;color:inherit;padding-left:16px;border-left:1px solid #ffffff70}
 #issue-go{min-height:56px;gap:24px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
 #issue-go:after{content:'→';font-size:22px}
 #issue-book{background:none;border:0;position:relative;display:grid;justify-items:center;padding:8px 0 16px;perspective:1200px;cursor:pointer;color:inherit}
 #issue-book>span{position:relative;width:min(24vw,360px);transform:rotate(7deg) rotateY(-9deg);box-shadow:8px 28px 52px #0008;isolation:isolate}
-#issue-cover{display:block;width:100%;aspect-ratio:436/612;border-radius:var(--r-xs);box-shadow:2px 1px #e2dfce,4px 3px #b1ae98,0 6px 22px #0007}
+#issue-cover{display:block;width:100%;aspect-ratio:1084/1520;object-fit:contain;border-radius:var(--r-xs);box-shadow:2px 1px #e2dfce,4px 3px #b1ae98,0 6px 22px #0007}
 #issue-book>span:before,#issue-book>span:after{content:'';position:absolute;inset:0;background:#f5f3ed;transform:rotate(-8deg);transform-origin:50% 90%;transition:transform .35s;z-index:-2;box-shadow:0 6px 16px #0007}
 #issue-book>span:after{background:#003523;transform:rotate(-4deg);z-index:-1}
-#issue-book strong{position:absolute;bottom:0;background:#08261fdb;backdrop-filter:blur(16px);border:1px solid #ffffff55;border-radius:var(--r-pill);padding:12px 24px;line-height:1.5}
+#issue-book strong{position:absolute;bottom:0;background:rgba(0,46,34,.89);backdrop-filter:blur(16px);border:1px solid #ffffff55;border-radius:var(--r-pill);padding:12px 24px;line-height:1.5}
 .lane-dialog{padding:0;margin:auto;border:0;background:#f5f3ed;color:#002e22;width:min(456px,94vw);max-height:94dvh;overscroll-behavior:contain;border-radius:var(--r-lg);font:500 15px/1.5 var(--font-body)}
 .lane-dialog::backdrop{background:#001710ba;backdrop-filter:blur(12px)}
 body:has(.lane-dialog[open]){overflow:hidden}
@@ -60,10 +61,10 @@ body:has(.lane-dialog[open]){overflow:hidden}
  .issue-time{font-size:14px;gap:12px;margin:16px 0 24px}
  #issue-go{width:100%;padding:12px;font-size:clamp(12px,3.5vw,15px);gap:12px}
  .issue-sub{font-size:13px}
- #issue-hero{background-image:linear-gradient(0deg,#001b15 3%,#001b15dc 54%,#001b1560),linear-gradient(90deg,#001b1570,transparent),url(../img/ground/tithe-farm-aerial-clubhouse-800.webp)}
+ #issue-hero::before{background-image:linear-gradient(0deg,#001b15 3%,#001b15dc 54%,#001b1560),linear-gradient(90deg,#001b1570,transparent),url(../img/ground/tithe-farm-aerial-clubhouse-800.webp)}
  #issue-book{display:flex;align-items:center;gap:24px;margin:0 0 0 8px;padding:0}
  #issue-book>span{width:64px}
- #issue-book strong{position:static;font-size:10px;padding:12px 16px}
+ #issue-book strong{position:static;font-size:12px;padding:12px 16px}
  .issue-row{padding:0 8px;gap:8px}.lane-dialog form{padding:24px}.lane-dialog h2{font-size:34px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -72,3 +73,5 @@ body:has(.lane-dialog[open]){overflow:hidden}
  html:not(.a11y-reduce-motion) #issue-book:is(:hover,:focus-visible)>span:after{transform:rotate(-8deg)}
 }
 @keyframes issue-in{from{opacity:0;transform:translateY(16px)}}
+.issue-notice:not([hidden]){display:inline-flex;align-items:center;padding:8px 16px;margin:8px 0 0 8px;background:var(--lane-page);color:var(--lane-ink);border-radius:var(--r-pill);font:800 14px/1.4 var(--font-body)}
+@media(prefers-reduced-motion:no-preference){html:not(.a11y-reduce-motion) .issue-notice:not([hidden]){animation:issue-in .32s ease-out both}}

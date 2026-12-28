@@ -20,7 +20,8 @@
      printed a black page with a badge on it for every fixture of the season. -->
 <script src="js/competition-brand.js?v=1"></script>
 <script src="js/brand-palette.js"></script>
-<script src="js/programme-edition.js?v=1"></script>
+<script src="js/football-data.js"></script>
+<script src="js/programme-edition.js?v=2"></script>
 <link rel="stylesheet" href="brand/tokens.css">
 <link rel="stylesheet" href="css/programme-export.css?v=1">
 <script src="js/programme-export.js?v=4" defer></script>
@@ -965,7 +966,12 @@
       assets:(res[11]&&res[11].assets)||[]
     };
     // The embedded cover needs no player figures.
-    return (EMBED ? Promise.resolve(null) : loadSeasonStats(d)).then(function(ps){
+    return Promise.all([
+      EMBED ? null : loadSeasonStats(d),
+      !d.published && d.fixtureId && window.RLFCFootball ? RLFCFootball.fixtures() : null
+    ]).then(function(parts){
+      var ps = parts[0];
+      club.registry = parts[1];
       // Overwrite on a draft. `!d.playerStats` was the same truthiness trap:
       // a draft carrying a stale empty snapshot would discard the figures we
       // had just gone and fetched.
@@ -1103,7 +1109,7 @@
     /* Issue identity: the same masthead every issue, the number counted from
        the fixture list (home fixtures this season up to and including this
        one). Unknown stays unknown: no number is printed rather than a guess. */
-    var issueNo = (window.ProgrammeEdition && ProgrammeEdition.issueNumber(fixtures, d)) || null;
+    var issueNo = (window.ProgrammeEdition && ProgrammeEdition.issueNumber(fixtures, d, club.registry)) || null;
     var photo = window.ProgrammeEdition ? ProgrammeEdition.coverPhoto(d, club.assets) : null;
     var issueBits = [];
     if (issueNo) issueBits.push('Issue No. ' + issueNo);

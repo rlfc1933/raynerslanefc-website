@@ -47,6 +47,8 @@
 <link rel="stylesheet" href="css/p-matchday.css">
 <link rel="stylesheet" href="css/partner-impact.css">
 <link rel="stylesheet" href="css/lane-match.css?v=1">
+<link rel="stylesheet" href="css/lane-features.css">
+<script src="js/lane-features.js" defer></script>
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -59,9 +61,10 @@
      "ask us" instead of guessing. No account or phone is ever required. -->
 <section class="kl-ph kl-ph--yellow kl-ph--short fv-ph kl-ph--weave kl-ph--photo" aria-labelledby="ph-title">
   <div class="lane-weave lane-weave--photo" aria-hidden="true">
-    <img src="img/campaign/lane-fabric-768.webp" width="768" height="512" alt="" decoding="async" style="object-position:40% 60%">
+    <img src="img/campaign/lane-fabric-1536.webp" data-no-opt width="1536" height="1024" alt="" decoding="async" style="object-position:40% 60%">
     <picture class="lane-weave__pic">
-      <source type="image/webp" srcset="img/ground/tithe-farm-aerial-wide-800.webp 800w, img/ground/tithe-farm-aerial-wide-1600.webp 1600w" sizes="(min-width:700px) 46vw, 100vw">
+      <source type="image/webp" media="(max-resolution:1dppx)" srcset="img/ground/tithe-farm-aerial-wide-800.webp">
+      <source type="image/webp" srcset="img/ground/tithe-farm-aerial-wide-1600.webp">
       <img src="img/ground/tithe-farm-aerial-wide-800.jpg" width="800" height="450" alt="" decoding="async">
     </picture>
   </div>
@@ -116,24 +119,45 @@
 <section class="kl-sec fv-here" aria-labelledby="fv-here-h">
   <div class="kl-wrap">
     <div class="kl-sec__head"><h2 class="kl-h2" id="fv-here-h">Getting here</h2></div>
-    <figure class="lane-arrival">
-      <img src="img/ground/tithe-farm-aerial-clubhouse-800.webp"
-           srcset="img/ground/tithe-farm-aerial-clubhouse-800.webp 800w, img/ground/tithe-farm-aerial-clubhouse-1600.webp 1600w"
-           sizes="100vw" alt="The Tithe Farm clubhouse and pitch among the houses of Rayners Lane" loading="lazy" decoding="async">
+    <figure class="lf-plan" id="ground-plan" data-spot="clubhouse" data-lf-scene>
+      <div class="lf-plan__scene">
+        <img src="img/ground/tithe-farm-aerial-wide-1600.webp" data-no-opt width="800" height="449" alt="The clubhouse beside the long touchline of Tithe Farm’s 3G pitch" loading="lazy" decoding="async">
+        <svg viewBox="0 0 800 449" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-width="2.4">
+          <path stroke="#f5f3ed" stroke-width="1.6" pathLength="1" d="M520 145L460 169M240 322L289 303"/>
+          <g class="lf-plan__pitch">
+            <path pathLength="1" d="M262 166L376 130L548 235L421 297Z"/>
+            <path pathLength="1" d="M333 224L454 177M380 201C374 187 418 173 428 187C438 199 390 214 380 201Z"/>
+            <path pathLength="1" d="M288 158L309 175L376 153L353 137M448 284L422 255L493 219L522 248"/>
+          </g>
+          <g class="lf-plan__clubhouse">
+            <path pathLength="1" d="M263 260L278 242L305 235L327 241L383 291L386 309L344 324L333 342L264 279Z"/>
+            <path pathLength="1" d="M278 242L354 306L383 291M354 306L333 342"/>
+          </g>
+        </svg>
+        <span class="lf-label lf-label--pitch">3G pitch</span>
+        <span class="lf-label lf-label--clubhouse">Clubhouse</span>
+      </div>
       <figcaption>
-        <span>Rayners Lane station</span><span class="lane-walk">12 min walk</span><span>Tithe Farm</span>
-        <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Rayners+Lane+Underground+Station&amp;destination=Tithe+Farm+Social+Club+HA2+0XH&amp;travelmode=walking" target="_blank" rel="noopener">Walking directions &nearr;</a>
+        <div class="lf-choice" role="group" aria-label="Highlight an area of Tithe Farm" hidden>
+          <button type="button" data-spot="clubhouse" aria-pressed="true">Clubhouse</button>
+          <button type="button" data-spot="pitch" aria-pressed="false">3G pitch</button>
+        </div>
+        <p id="lf-spot" aria-live="polite">Meeting friends before kick-off? Look for the long building beside the pitch. The bar is open to supporters on matchdays.</p>
       </figcaption>
     </figure>
-    <ul class="kl-rows fv-rows">
-      <li><h3>Address</h3><p><strong>Tithe Farm Social Club, 151 Rayners Lane, Harrow HA2 0XH.</strong></p></li>
-      <li><h3>By Tube</h3><p><strong>Rayners Lane</strong> station (Piccadilly and Metropolitan lines) is a 12-minute walk.</p></li>
-      <li><h3>By bus</h3><p>Routes <strong>H13</strong> and <strong>398</strong> stop nearby, at the Rayners Lane station stop.</p></li>
-      <li><h3>By car</h3><p>Postcode HA2 0XH. Street parking on Tithe Farm Road and surrounding streets.</p></li>
-      <li><h3>On the day</h3><p>Meet your mates in the clubhouse before kick-off. The bar is open to supporters on matchdays.</p></li>
-      <li><h3>Match programme</h3><p>On selected home matchdays, open <a href="index.html">Game Day on the homepage</a> and check in to read the free digital issue or save the PDF. You can always come through the turnstiles without checking in online.</p></li>
-      <li><h3>Access needs</h3><p><span id="lane-access">Before travelling, ask us to confirm the step-free route from the gate, accessible toilet arrangements and a suitable viewing position. Include your fixture date in your message to </span> <a href="mailto:info@raynerslanefc.co.uk?subject=Access%20at%20Tithe%20Farm&amp;body=Match%20date%3A%20%0APlease%20confirm%20step-free%20entry%2C%20accessible%20toilets%20and%20viewing%20positions.">info@raynerslanefc.co.uk</a> or the <a href="contact.html">contact page</a>.</p></li>
-    </ul>
+    <aside class="lane-arrival lf-walk" aria-label="Walking to Tithe Farm">
+        <span>Rayners Lane station</span><span class="lane-walk">12 min walk</span><span>Tithe Farm</span>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Rayners+Lane+Underground+Station&amp;destination=Tithe+Farm+Social+Club+HA2+0XH&amp;travelmode=walking" target="_blank" rel="noopener">Walking directions &nearr;</a>
+    </aside>
+    <dl class="kl-rows fv-rows">
+      <div><dt>Address</dt><dd><strong>Tithe Farm Social Club, 151 Rayners Lane, Harrow HA2 0XH.</strong></dd></div>
+      <div><dt>By Tube</dt><dd><strong>Rayners Lane</strong> station (Piccadilly and Metropolitan lines) is a 12-minute walk.</dd></div>
+      <div><dt>By bus</dt><dd>Routes <strong>H13</strong> and <strong>398</strong> stop nearby, at the Rayners Lane station stop.</dd></div>
+      <div><dt>By car</dt><dd>Postcode HA2 0XH. Street parking on Tithe Farm Road and surrounding streets.</dd></div>
+      <div><dt>On the day</dt><dd>Meet your mates in the clubhouse before kick-off. The bar is open to supporters on matchdays.</dd></div>
+      <div><dt>Match programme</dt><dd>On selected home matchdays, open <a href="index.html">Game Day on the homepage</a> and check in to read the free digital issue or save the PDF. You can always come through the turnstiles without checking in online.</dd></div>
+      <div><dt>Access needs</dt><dd><span id="lane-access">Before travelling, ask us to confirm the step-free route from the gate, accessible toilet arrangements and a suitable viewing position. Include your fixture date in your message to </span> <a href="mailto:info@raynerslanefc.co.uk?subject=Access%20at%20Tithe%20Farm&amp;body=Match%20date%3A%20%0APlease%20confirm%20step-free%20entry%2C%20accessible%20toilets%20and%20viewing%20positions.">info@raynerslanefc.co.uk</a> or the <a href="contact.html">contact page</a>.</dd></div>
+    </dl>
   </div>
 </section>
 

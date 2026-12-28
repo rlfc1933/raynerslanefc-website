@@ -14,7 +14,19 @@ const S = require('./store');
 const N = require('../fwp/normalise');
 const PF = require('../fwp/parse-fixtures');
 
+const CRESTS = require('./crests');
+const { crests } = require('../../../../data/crests.json');
+const { reviewFixture } = require('./reviewed-fixtures');
 const CLUB = 'Rayners Lane';
+
+// A new cup opponent can arrive before the next scheduled crest backfill.
+// Resolve a blank from the same club library without changing registry rows.
+const bundledCrests = Object.fromEntries(crests.map(c => [N.clubKey(c.name), c.file]));
+function crest(team) {
+  if (!team) return null;
+  return CRESTS.patchFor(team.crest_asset_path, team.canonical_name).keep
+    ? team.crest_asset_path : CRESTS.forName(bundledCrests, team.canonical_name);
+}
 
 /** Shape one registry fixture into the record every consumer uses. */
 function shapeFixture(f, teams) {
@@ -22,7 +34,7 @@ function shapeFixture(f, teams) {
   const away = teams[f.away_team_id] || null;
   const isHome = f.is_home_fixture !== false;
   const opponent = isHome ? (away && away.canonical_name) : (home && home.canonical_name);
-  return {
+  return reviewFixture({
     id: f.internal_fixture_id || ('fwp-' + f.external_fixture_id),
     externalId: f.external_fixture_id,
     season: f.season,
@@ -34,8 +46,8 @@ function shapeFixture(f, teams) {
     clubTimezone: f.club_timezone || 'Europe/London',
     homeTeam: home && home.canonical_name,
     awayTeam: away && away.canonical_name,
-    homeCrest: home && home.crest_asset_path,
-    awayCrest: away && away.crest_asset_path,
+    homeCrest: crest(home),
+    awayCrest: crest(away),
     isHome,
     opponent,
     competition: f.competition_id ? null : null,   // filled by caller from the map
@@ -50,7 +62,7 @@ function shapeFixture(f, teams) {
     // kick-off cell, which becomes "(1) 2 - 2 (1)" once a match is played.
     // Turned into home-away order; see providerScore().
     _providerScore: f.fixture_status === 'played' ? providerScore(f.original_provider_time, isHome) : null,
-  };
+  });
 }
 
 /**

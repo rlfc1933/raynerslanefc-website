@@ -10,7 +10,7 @@
    membership: a narrow selvedge of the same cloth, a different crop.
    Static by default; js/lane-motion.js may add small scrubbed movement.
    ════════════════════════════════════════════════════════════════════════ */
-:root{--lane-bottle:#0e3320;--lane-ink:#0a0a0a;--lane-warm:#f5f1e6;--lane-cut:14%}
+:root{--lane-bottle:var(--lane-ink);--lane-warm:var(--lane-page);--lane-cut:14%}
 
 /* ── HOME TITLE CARD ─────────────────────────────────────────────────── */
 .lane-hero{background:var(--lane-bottle);color:var(--lane-warm)}
