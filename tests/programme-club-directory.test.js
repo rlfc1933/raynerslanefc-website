@@ -127,7 +127,9 @@ test('an unrecognised role still appears rather than vanishing', () => {
 test('the real club structure renders into its sections', () => {
   const { grouped } = buildDirectory(OFFICIALS, COMMITTEE);
   assert.ok(grouped[0].length >= 3, 'leadership: chairman, vice chairman, president');
-  assert.ok(grouped[1].length >= 4, 'football: manager, coaches, physio');
+  for (const role of ['First Team Manager', 'Coach', 'Physio']) {
+    assert.ok(grouped[1].some(person => person.role === role), role + ' missing from Football');
+  }
   assert.ok(grouped[2].length >= 3, 'operations: secretary, treasurer, programme');
   // Safeguarding is EMPTY here, and correctly so: Emma Galloway is both Club
   // Secretary and Welfare Officer, and one person gets one entry under their

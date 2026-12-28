@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="css/kl.css">
 <link rel="stylesheet" href="css/p-player.css">
 <script src="js/lane-motion.js" defer></script>
+<link rel="stylesheet" href="css/lane-stories.css">
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -89,6 +90,20 @@ async function loadPlayer() {
   } catch(e) { window.location.href = 'squad.html'; }
 }
 
+// Moments from the club’s published match reports and December programme.
+function playerStory(id) {
+  var moments = {
+    'player-keiran-barnard-white': ['90+2′','Hilltop away','At Camberley, Keiran scored after 18 minutes and the Lane held on to win. Thirteen days later at Silver Jubilee Park, he left Hilltop barely enough time to restart. His equaliser made it 1–1.','fwp-578417'],
+    'player-verrell-george': ['87′','Amersham at home','The score was 1–1 when Verrell came on with half an hour left. With three minutes to play, he gave the Lane all three points at Tithe Farm.','fwp-578362'],
+    'player-jaylen-corbin': ['8′','Amersham at home','Jaylen put the Lane ahead inside eight minutes. Amersham drew level after the break before Verrell George settled it in the 87th.','fwp-578362'],
+    'player-nathan-kpemou': ['21′','Harefield at home','Nathan stepped off the bench in the 19th minute. Two minutes later he had the Lane ahead. Harefield equalised in the 24th and went on to win 3–1.','fwp-578445']
+  };
+  if (!Object.hasOwn(moments, id)) return '';
+  var m = moments[id];
+  return '<section class="story-moment"><div class="kl-wrap"><strong>' + m[0] + '</strong><div><h2>' + m[1] + '</h2><p>' + m[2] +
+    '</p><a class="story-link" href="match-centre.html?id=' + m[3] + '">See the match record</a></div></div></section>';
+}
+
 function renderPlayer(p, record) {
   var _pImg = p.photo ? (/^https?:/.test(p.photo) ? p.photo : 'https://raynerslanefc.co.uk/' + p.photo.replace(/^\//, '')) : 'https://raynerslanefc.co.uk/img/og-card.jpg';
   // One canonical URL per player. The roster id is the primary form because
@@ -128,6 +143,7 @@ function renderPlayer(p, record) {
         (p.nickname ? '<p class="kl-ph__line pl-ph__nick">&ldquo;' + esc(p.nickname) + '&rdquo;</p>' : '') +
       '</div>' +
     '</section>' +
+    playerStory(p.id) +
     '<section class="kl-sec pl-season" aria-labelledby="pl-season-h">' +
       '<div class="kl-wrap pl-season__in">' +
         '<h2 class="kl-h2" id="pl-season-h">This season</h2>' +
@@ -182,7 +198,7 @@ function statBlock(p, record) {
   if (!has) {
     // Nothing recorded yet. Say that, in the club's voice, rather than printing
     // four noughts that read as "this player has done nothing".
-    return '<div class="stat-empty">Appearances and goals start counting from the first game of the season.</div>';
+    return '<div class="stat-empty">Season totals will appear here once the club has confirmed them.</div>';
   }
   return '<div class="stat-grid">' +
     statCard(statVal(p.apps), 'Appearances') +

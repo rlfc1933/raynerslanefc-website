@@ -47,6 +47,7 @@
       { id: 'scanner', label: 'Check-in scanner', more: true } ] },
     { key: 'community', name: 'Club and community', items: [
       { id: 'supporters', label: 'Members and supporters' },
+      { id: 'gamedaysignups', label: 'Game Day sign-ups' },
       { id: 'volunteers', label: 'Volunteers' },
       { id: 'lane100', label: 'The Lane 100' },
       { id: 'records', label: 'Website enquiries' },

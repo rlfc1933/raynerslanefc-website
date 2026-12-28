@@ -302,3 +302,16 @@ button.hq-row:hover { background: var(--hq-s1); }
   color: var(--hq-mute); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; text-align: left; }
 .hq-nav__more:hover { background: var(--hq-s3); color: var(--hq-text); }
 .hq-nav__more:focus-visible { outline: 2px solid var(--hq-y); outline-offset: 2px; }
+
+/* Game Day sign-ups */
+#panel-gamedaysignups [hidden] { display: none; }
+.hq-gd-fields { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin: 16px 0; }
+.hq-gd-fields label { display: grid; gap: 6px; min-width: 0; flex: 1 1 220px; font: 600 14px var(--font-body); }
+.hq-gd-fields .hq-input { min-width: 0; min-height: 44px; }
+#gd-login p, #gd-summary { font: 600 14px/1.5 var(--font-body); color: var(--hq-text); }
+#gd-results .hq-row { padding: 16px 0; flex-wrap: wrap; overflow-wrap: anywhere; }
+#gd-results .hq-row__l { flex: 1 1 240px; }
+#gd-status { margin: 16px 0 8px; }
+#gd-results .gd-email { font: inherit; font-size: 14px; color: inherit; min-height: 44px; overflow-wrap: anywhere; text-align: left; background: transparent; border: none; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+#gd-results .gd-email:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+#gd-results .gd-email[aria-pressed=true] { text-decoration: none; font-weight: 700; }

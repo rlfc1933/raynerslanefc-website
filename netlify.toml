@@ -276,3 +276,6 @@
 # goes through fan-admin.js, which is PIN-gated.
 [functions."fan-notify"]
   schedule = "*/5 * * * *"
+
+[functions."game-day-file"]
+  included_files = ["netlify/editions/**"]

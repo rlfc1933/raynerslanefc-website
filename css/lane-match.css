@@ -1,0 +1,50 @@
+/* Links follow the same hierarchy as the official programme. The glass
+   caption sits on the ground photograph, never over a live score. */
+.lane-jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.lane-jump a,.lane-arrival a{display:inline-flex;align-items:center;min-height:48px;font:800 14px/1.4 var(--font-body);color:var(--white);text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffd100;text-decoration-thickness:2px}
+.lane-jump a:hover,.lane-arrival a:hover{color:#ffd100}
+.lane-jump a:first-child{background:#ffd100;color:#002e22;text-decoration:none;padding:8px 24px;border-radius:var(--r-sm,4px)}
+.lane-jump a:first-child:hover{background:#ffe56b}
+.lane-jump a:active{transform:translateY(1px)}
+#fixture-list,#programme-library,#programme-ledger,#programme-reader,#calendar{scroll-margin-top:104px}
+.pg-ph.kl-ph{background:linear-gradient(90deg,rgba(0,30,22,.98),rgba(0,30,22,.78) 58%,rgba(0,30,22,.3)),url('../img/campaign/lane-fabric-1536.webp') center/cover}
+.lane-issue-note{max-width:64ch;padding-top:16px;margin:0;border-top:1px solid #ffffff40;font:600 14px/1.6 var(--font-body);color:#f5f3ed}
+.lane-issue-note a{color:#ffd100}
+.lane-endpaper,.lane-chapter{background:#f5f3ed;color:#002e22;padding:64px 0}
+.lane-chapter__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.lane-chapter__portrait,.lane-arrival{margin:0;position:relative}
+.lane-chapter__portrait img,.lane-arrival img{width:100%;display:block;object-fit:cover}
+.lane-chapter__portrait img{height:clamp(448px,42vw,600px);object-position:center 18%}
+.lane-chapter__portrait figcaption,.lane-arrival figcaption{position:absolute;bottom:24px;left:24px;max-width:calc(100% - 48px);margin:0;background:rgba(0,34,25,.9);color:#f5f3ed;padding:16px 24px;font:700 14px/1.4 var(--font-body);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #ffffff33}
+.lane-chapter h2,.lane-endpaper h2{margin:0;font:400 clamp(48px,6vw,88px)/.96 var(--font-display);color:#002e22}
+.lane-chapter p,.lane-endpaper p{font:500 clamp(16px,1.25vw,20px)/1.6 var(--font-body);margin:16px 0 32px;max-width:58ch;color:#002e22}
+.lane-chapter p.lane-chapter__date{font:800 12px/1.5 var(--font-body);letter-spacing:.08em;text-transform:uppercase;margin:0 0 24px}
+.lane-moment{display:grid;grid-template-columns:1.85em minmax(0,1fr) auto;align-items:center;gap:16px;padding:24px 0;color:#002e22;font:400 clamp(40px,4.5vw,64px)/1 var(--font-display);text-decoration:none;border-top:1px solid #002e2255}
+.lane-moment b{font-weight:400}
+.lane-moment strong{display:block;margin-bottom:4px;font-weight:800}
+.lane-moment span{font:500 16px/1.5 var(--font-body)}
+.lane-moment span[aria-hidden]{font-size:24px}
+.lane-moment:hover strong{text-decoration:underline;text-underline-offset:4px}
+.lane-moment:last-child{border-bottom:1px solid #002e2255}
+.lane-endpaper .lane-jump a{color:#002e22}
+.lane-endpaper a:focus-visible,.lane-chapter a:focus-visible{outline:3px solid #002e22;outline-offset:4px}
+.lane-arrival{margin:0 0 32px}
+.lane-arrival img{height:clamp(320px,34vw,496px);object-position:center 28%}
+.lane-arrival figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:8px 24px}
+.lane-walk{color:#ffd100;display:inline-flex;align-items:center;gap:8px}
+.lane-walk:before,.lane-walk:after{content:'';width:32px;border-top:2px dotted currentColor}
+@media(max-width:800px){
+ .lane-chapter,.lane-endpaper{padding:40px 0}
+ .lane-chapter__grid{grid-template-columns:minmax(0,1fr);gap:32px}
+ .lane-chapter__portrait img{height:clamp(320px,88vw,440px);object-position:center 10%}
+ .lane-chapter__portrait figcaption,.lane-arrival figcaption{bottom:16px;left:16px;max-width:calc(100% - 32px);padding:8px 16px}
+ .lane-moment{gap:8px;padding:16px 0}
+ .lane-moment span[aria-hidden]{display:none}
+ .lane-moment span{grid-column:2/-1;font-size:15px}
+ .lane-arrival figcaption{flex-direction:column;align-items:start;gap:4px}
+ .lane-walk:before{display:none}
+ .lane-jump{gap:8px 16px}
+ .lane-jump a:first-child{padding-inline:16px}
+ .pg-ph.kl-ph{background-image:linear-gradient(90deg,#001e16ed,#001e16aa),url('../img/campaign/lane-fabric-768.webp')}
+}
+@media print{.lane-jump,.lane-endpaper{display:none}}

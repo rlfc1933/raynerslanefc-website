@@ -44,6 +44,7 @@
 <link rel="stylesheet" href="css/kl.css">
 <script src="js/lane-motion.js" defer></script>
 <link rel="stylesheet" href="css/p-gallery.css">
+<link rel="stylesheet" href="css/lane-stories.css">
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -57,7 +58,7 @@
   <div class="kl-wrap kl-ph__inner">
     <p class="kl-ph__meta">The Lane</p>
     <h1 class="kl-ph__title" id="ph-title"><span class="kl-line"><span>Gallery</span></span></h1>
-    <p class="kl-ph__line">Matchday. Ground. Squad. All things The Lane.</p>
+    <p class="kl-ph__line">From the rooftops of Harrow to the view through the net. Open a frame to see the ground and meet the players who call it home.</p>
   </div>
 </section>
 
@@ -83,7 +84,7 @@
   <div class="kl-wrap ga-send__grid">
     <h2 class="kl-h2" id="ga-send-h">Got photos from match day?</h2>
     <div>
-      <p class="kl-p ga-send__p">Send them to us and we'll add them to the gallery.</p>
+      <p class="kl-p ga-send__p">Tell us who was playing, where you stood and who took the shot. Please send only photos you have permission to share.</p>
       <a class="kl-btn kl-btn--ink" href="mailto:info@raynerslanefc.co.uk?subject=Gallery%20Photos">Send photos</a>
     </div>
   </div>
@@ -112,17 +113,15 @@ document.addEventListener("DOMContentLoaded", function() {
 var galleryItems = [];
 var activeFilter = "all";
 
-// Placeholder items using our editorial images until real photos are uploaded
+// The club archive opens with three views of the ground and first-team
+// portraits. Keep every photographer upload, and leave illustration slots out.
 var DEFAULT_ITEMS = [
-  { id:1, src:"img/news/news-matchday.svg",   label:"Match Day at Tithe Farm",  cat:"matchday" },
-  { id:2, src:"img/players/player-forward-1.svg", label:"The Lane Attack",     cat:"squad"    },
-  { id:3, src:"img/news/news-trials.svg",    label:"Summer Trials 2026",        cat:"squad"    },
-  { id:4, src:"img/players/player-gk-1.svg",label:"Shot Stopping",             cat:"squad"    },
-  { id:5, src:"img/news/news-signing.svg",   label:"New Signing",               cat:"squad"    },
-  { id:6, src:"img/players/player-def-1.svg",label:"Defensive Unit",           cat:"squad"    },
-  { id:7, src:"img/news/news-league.svg",    label:"League Football",           cat:"matchday" },
-  { id:8, src:"img/players/player-mid-1.svg",label:"Midfield Magic",           cat:"squad"    },
-  { id:9, src:"img/news/news-commercial.svg",label:"2026-27 Campaign",         cat:"ground"   },
+  {id:'tithe-aerial-wide', src:'img/ground/tithe-farm-aerial-wide-1600.webp', label:'Tithe Farm among the houses of Harrow', cat:'ground', story:'history.html', title:'How the Lane got its name'},
+  {id:'tithe-clubhouse',src:'img/ground/tithe-farm-aerial-clubhouse-1600.webp',label:'The clubhouse on the touchline',cat:'ground',story:'about.html#ground',title:'Find the ground'},
+  {id:'tithe-goalmouth',src:'img/ground/tithe-farm-goalmouth-1600.webp',label:'Behind the goal at Tithe Farm',cat:'ground',story:'fixtures.html',title:'See the next fixture'},
+  {id:'keiran-barnard-white',src:'img/players/keiran-barnard-white.webp',label:'Keiran Barnard-White',cat:'squad',story:'player.html?id=player-keiran-barnard-white',title:'Read about the equaliser at Hilltop'},
+  {id:'ati-diamond',src:'img/players/ati-diamond.webp',label:'Ati Diamond',cat:'squad',story:'player.html?id=player-ati-diamond',title:'View Ati’s profile'},
+  {id:'jaycob-campbell',src:'img/players/jaycob-campbell.webp',label:'Jaycob Campbell',cat:'squad',story:'player.html?id=player-jaycob-campbell',title:'View Jaycob’s profile'}
 ];
 
 async function loadGallery() {
@@ -130,7 +129,18 @@ async function loadGallery() {
     var r = await fetch("data/gallery.json?t=" + Date.now());
     if (r.ok) {
       var d = await r.json();
-      if (d.items && d.items.length) { galleryItems = d.items; renderGallery(); return; }
+      if (Array.isArray(d.items)) {
+        var incoming = d.items.filter(i => i.src && !/\.svg$/i.test(i.src));
+        galleryItems = incoming.map(i => {
+          var original = DEFAULT_ITEMS.find(frame => frame.id === i.id);
+          return original && !i.credit && i.src === original.src.replace('-1600.webp','-800.jpg') ? original : i;
+        });
+        DEFAULT_ITEMS.forEach(frame => {
+          if (!galleryItems.some(i => i.id === frame.id || i.src === frame.src)) galleryItems.push(frame);
+        });
+        renderGallery();
+        return;
+      }
     }
   } catch(e) {}
   galleryItems = DEFAULT_ITEMS;
@@ -161,25 +171,35 @@ function renderGallery() {
   // cell instead of a 1600px one.
   var esc = function (s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); };
   grid.innerHTML = filtered.map(function (item) {
-    var full  = item.src;
     var thumb = item.thumb || item.src;
     var label = item.label || "";
     var credit = item.credit ? '<span class="gallery-item-credit">Photo: ' + esc(item.credit) + '</span>' : "";
     // A button, so the wall works from the keyboard as well as the mouse.
-    return '<button type="button" class="gallery-item" onclick="openLightbox(' + JSON.stringify(full).replace(/"/g,"&quot;") + ',' + JSON.stringify(label).replace(/"/g,"&quot;") + ',this)">' +
+    return '<button type="button" class="gallery-item" data-category="' + esc(item.cat) + '">' +
       '<img src="' + esc(thumb) + '" alt="' + esc(label || "Rayners Lane FC match day photo") + '" loading="lazy" width="800" height="600">' +
       '<span class="gallery-item-overlay">' +
         '<span class="gallery-item-label">' + esc(label) + '</span>' + credit +
       '</span></button>';
   }).join("");
+  grid.querySelectorAll('.gallery-item').forEach((button, index) => {
+    const item = filtered[index];
+    button.onclick = () => openLightbox(item.src, item.label, button, item);
+  });
 }
 
 var lbReturn = null;
-function openLightbox(src, label, from) {
+function openLightbox(src, label, from, item) {
   var img = document.getElementById("lb-img");
   img.src = src; img.alt = label || "Rayners Lane FC photograph";
   var cap = document.getElementById("lb-cap");
-  if (cap) cap.textContent = label || "";
+  cap.textContent = (label || "") + (item.credit ? ' · Photo by ' + item.credit : '');
+  if (DEFAULT_ITEMS.includes(item)) {
+    const link = document.createElement('a');
+    link.href = item.story;
+    link.textContent = item.title;
+    link.className = 'kl-more';
+    cap.appendChild(link);
+  }
   lbReturn = from || null;
   document.getElementById("lightbox").classList.add("open");
   document.body.style.overflow = "hidden";
@@ -192,7 +212,20 @@ function closeLightbox() {
   lbReturn = null;
 }
 document.addEventListener("keydown", function (e) {
-  if (e.key === "Escape" && document.getElementById("lightbox").classList.contains("open")) closeLightbox();
+  const box = document.getElementById("lightbox");
+  if (!box.classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "Tab") {
+    const link = box.querySelector('a');
+    const close = document.getElementById('lb-close');
+    e.preventDefault();
+    (link && document.activeElement === close ? link : close).focus();
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    const items = Array.from(document.querySelectorAll('#gallery-grid .gallery-item'));
+    const offset = e.key === 'ArrowLeft' ? -1 : 1;
+    if (items.length) items[(items.indexOf(lbReturn) + items.length + offset) % items.length].click();
+  }
 });
 document.getElementById("lightbox").addEventListener("click", function(e) {
   if (e.target === this) closeLightbox();

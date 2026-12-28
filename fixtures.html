@@ -45,6 +45,7 @@
 <link rel="stylesheet" href="css/kl.css">
 <link rel="stylesheet" href="css/p-fixtures.css">
 <script src="js/lane-motion.js" defer></script>
+<link rel="stylesheet" href="css/lane-match.css?v=1">
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -66,14 +67,19 @@
   <div class="kl-wrap kl-ph__inner">
     <p class="kl-ph__meta">2026-27 &middot; Combined Counties Premier Division North &middot; Step 5</p>
     <h1 class="kl-ph__title" id="ph-title"><span class="kl-line"><span>Fixtures</span></span></h1>
-    <p class="kl-ph__line">Every Rayners Lane game this season, league and cup, with the results as they come in.</p>
+    <p class="kl-ph__line">Pick a Saturday at Tithe Farm or plan an away day. The yellow line marks our home fixtures.</p>
     <!-- The next match, stated plainly. Filled by renderFxSeason() from the
          same "next" the schedule below picks, so the two can never disagree. -->
     <p class="fx-ph__next" id="fx-ph-next" aria-live="polite" hidden></p>
+    <div class="lane-jump">
+      <a href="#fixture-list">See the season</a>
+      <a href="#calendar">Add to calendar</a>
+      <a href="matchday.html">First visit</a>
+    </div>
   </div>
 </section>
 
-<section class="fx-sched" aria-label="Fixtures, results and league table">
+<section id="fixture-list" class="fx-sched" aria-label="Fixtures, results and league table">
   <div class="kl-wrap">
 
     <!-- One plain segmented underline. Same three panels, same data-tab hooks. -->
@@ -115,7 +121,7 @@
   <div class="kl-wrap fx-cal__grid">
     <div>
       <h2 class="kl-h2" id="cal-title">Get fixtures on your phone</h2>
-      <p class="kl-p fx-cal__sub">One tap. All fixtures sync automatically — every postponement, rescheduled game and new cup tie updates itself.</p>
+      <p class="kl-p fx-cal__sub">Subscribe for new cup ties and rearranged kick-offs. Downloading the .ics gives you a one-off copy of the fixture list.</p>
       <div class="fx-cal__btns">
         <a class="kl-btn kl-btn--solid" href="webcal://raynerslanefc.co.uk/.netlify/functions/fixtures-ics">iPhone / Apple Calendar</a>
         <a class="kl-btn kl-btn--line" href="https://calendar.google.com/calendar/r?cid=webcal://raynerslanefc.co.uk/.netlify/functions/fixtures-ics" target="_blank" rel="noopener">Android / Google Calendar</a>

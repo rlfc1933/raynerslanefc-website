@@ -44,6 +44,7 @@
 <link rel="stylesheet" href="css/kl.css">
 <link rel="stylesheet" href="css/p-history.css">
 <script src="js/lane-motion.js" defer></script>
+<link rel="stylesheet" href="css/lane-stories.css">
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -57,7 +58,7 @@
   <div class="kl-wrap kl-ph__inner">
     <p class="kl-ph__meta">Club history &middot; Est. 1933</p>
     <h1 class="kl-ph__title" id="ph-title"><span class="kl-line"><span>Since</span></span><span class="kl-line"><span><em>1933</em></span></span></h1>
-    <p class="kl-ph__line">Founded in 1933 and playing at Tithe Farm ever since. The honours, the seasons and the milestones below come from the club&rsquo;s own records.</p>
+    <p class="kl-ph__line">In 1992/93 the Lane reached the second qualifying round of the FA Cup. By 1994, what mattered most was whether we could play after dark.</p>
   </div>
 </section>
 
@@ -67,6 +68,7 @@
      here and legible. -->
 <section class="hs-read" aria-label="The club's story, year by year">
   <div class="kl-wrap">
+    <nav class="story-years" aria-label="Jump to a chapter" hidden></nav>
     <div class="timeline">
       <!-- Timeline renders from data/honours.json — the single source for the
            club's history. It used to be ten hand-written blocks here, a second
@@ -113,14 +115,25 @@
     .then(function (d) {
       var list = (d && d.timeline) || [];
       if (!list.length) return;
-      el.innerHTML = list.map(function (e) {
+      var chapters = document.querySelector('.story-years');
+      var titles = {'1933':'The name', '1982':'Champions', '1994':'Floodlights', '2026':'The team'};
+      el.innerHTML = list.map(function (e,i) {
         var y = String(e.year || '');
-        return '<li class="tl-item' + (e.honour ? ' is-honour' : '') + '">' +
+        if (Object.hasOwn(titles, y)) {
+          var link = document.createElement('a');
+          link.href = '#year-' + i;
+          link.textContent = y + ' · ' + titles[y];
+          chapters.appendChild(link);
+          chapters.hidden = false;
+        }
+        return '<li id="year-' + i + '" class="tl-item' + (e.honour ? ' is-honour' : '') + '">' +
           '<div class="tl-left"><p class="tl-year' + (y.length > 5 ? ' tl-year--long' : '') + '">' + esc(y) + '</p></div>' +
           '<div class="tl-right">' +
             (e.tag ? '<p class="tl-badge">' + esc(e.tag) + '</p>' : '') +
             '<h2 class="tl-title">' + esc(e.title) + '</h2>' +
             '<p class="tl-body">' + esc(e.body) + '</p>' +
+            (y === '1994' ? '<a class="kl-more" href="gallery.html">See Tithe Farm today</a>' : '') +
+            (y === '2026' ? '<a class="kl-more" href="about.html#manager">Meet Shaine Thomson</a>' : '') +
           '</div></li>';
       }).join('');
     })

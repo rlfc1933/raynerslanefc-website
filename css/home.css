@@ -90,7 +90,7 @@ body .kl-centre__cn .cn__head{background:#0E0E0E!important}
 .kl-run__flag{display:none;font-family:var(--font-body);font-weight:800;font-size:12px;background:#080808;color:var(--yellow)!important;padding:3px 7px;border-radius:var(--r-xs);align-self:flex-start}
 
 /* ④ MATCHDAY POSTER — drenched yellow */
-.kl-gate{background:var(--yellow);color:#080808;padding:clamp(64px,9vw,128px) 0;position:relative}
+.kl-gate{background:var(--white);color:#080808;padding:clamp(64px,9vw,128px) 0;position:relative}
 .kl-gate::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;
   background:repeating-linear-gradient(90deg,#080808 0 56px,var(--yellow) 56px 112px,#1A5C32 112px 168px,var(--yellow) 168px 224px)}
 .kl-gate__grid{display:grid;gap:44px;align-items:end}
@@ -107,7 +107,7 @@ body .kl-centre__cn .cn__head{background:#0E0E0E!important}
 .kl-gate__price dd{margin:0;font-family:var(--font-display);font-size:clamp(4rem,8vw,7rem);line-height:.85;font-variant-numeric:tabular-nums}
 
 /* ⑤ NEWS FRONT on the new ground */
-.kl-news{padding:clamp(56px,8vw,104px) 0;background:#080808}
+.kl-news{padding:var(--lane-section) 0;background:#001e17}
 .kl-news .news-grid{gap:16px}
 body .kl-news .news-card{background:transparent!important;border:0!important;border-radius:0}
 .kl-news .news-card__img{border-radius:var(--r-md);overflow:hidden}
@@ -131,7 +131,7 @@ body .kl-news .news-card{background:transparent!important;border:0!important;bor
 .kl-squad__pos{display:block;font-family:var(--font-body);font-weight:700;font-size:13px;color:#AAAAAA;margin-top:4px}
 
 /* ⑦ THE LANE CARD — drenched heritage green */
-.kl-card{background:#1A5C32;padding:clamp(64px,9vw,120px) 0;overflow:hidden}
+.kl-card{background:#002e22;padding:clamp(64px,9vw,120px) 0;overflow:hidden}
 .kl-card__grid{display:grid;gap:48px;align-items:center}
 @media (min-width:900px){.kl-card__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .kl-card__p{font-family:var(--font-body);font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.55;color:rgba(245,243,237,.92);max-width:42ch;margin:22px 0 26px}
@@ -155,7 +155,7 @@ body .kl-news .news-card{background:transparent!important;border:0!important;bor
 .kl-voice__who a{color:var(--white);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--yellow)}
 
 /* ⑨ BACK THE LANE */
-.kl-back{background:#080808;padding:clamp(64px,9vw,120px) 0}
+.kl-back{background:#f5f3ed;color:#002e22;padding:clamp(64px,9vw,120px) 0}
 .kl-back__grid{display:grid;gap:28px;align-items:end}
 @media (min-width:900px){.kl-back__grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
 .kl-back__p{font-family:var(--font-body);font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.55;color:var(--ed-text-2);margin:0 0 24px;max-width:46ch}
@@ -247,3 +247,10 @@ body .notify-bar__sub{margin:0}
 .kl-join__rows a{background:none}
 .kl-join__rows a:hover b,.kl-join__rows a:focus-visible b{color:var(--yellow);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .kl-hero__media img{object-position:50% 55%}
+/* The pitch, then the people. The memorial keeps its original treatment. */
+.kl-centre,.kl-run,.kl-l100,.kl-squad{background:var(--lane-night);padding-block:var(--lane-section)}
+.kl-back .kl-h2,.kl-back .kl-back__p,.kl-back .kl-btn--line{color:var(--lane-ink)}
+.kl-back .kl-btn--line{border-color:var(--lane-ink)}
+.kl-back .kl-btn--line:hover{background:var(--lane-ink);color:var(--white)}
+.kl-back__grid,.kl-card__grid{gap:var(--lane-gap)}
+.kl-hero .kl-bug{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}

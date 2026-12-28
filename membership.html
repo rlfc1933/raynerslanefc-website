@@ -45,6 +45,7 @@
 <link rel="stylesheet" href="css/lane-campaign.css?v=3">
 <script src="js/lane-motion.js" defer></script>
 <link rel="stylesheet" href="css/p-membership.css">
+<link rel="stylesheet" href="css/lane-community.css">
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -55,7 +56,7 @@
   <div class="kl-wrap kl-ph__inner">
     <p class="kl-ph__meta">2026-27 Season</p>
     <h1 class="kl-ph__title" id="ph-title"><span class="kl-line"><span>Become</span></span><span class="kl-line"><span>a member</span></span></h1>
-    <p class="kl-ph__line">Back The Lane for a full season. Save money, get exclusive benefits and be part of something special at Tithe Farm.</p>
+    <p class="kl-ph__line">If you have a favourite spot along the rail at Tithe Farm, start here. Compare a discount at the gate with entry to every home league game.</p>
     <div class="kl-ph__acts">
       <a class="kl-btn kl-btn--solid" href="#register">Register interest</a>
       <a class="kl-btn kl-btn--line" href="#tiers">Compare the tiers</a>
@@ -81,9 +82,9 @@
         <a class="kl-btn kl-btn--line mb-col__btn" href="#register">Register interest</a>
       </li>
       <li class="mb-col mb-col--pick">
-        <h3 class="mb-col__name">Season Ticket <span class="mb-col__pop">Most popular</span></h3>
+        <h3 class="mb-col__name">Season Ticket <span class="mb-col__pop">Home league games</span></h3>
         <p class="mb-col__price"><small>&pound;</small>120</p>
-        <p class="mb-col__per">per season &middot; Save &pound;70+</p>
+        <p class="mb-col__per">per season &middot; Home league entry included</p>
         <ul class="mb-col__list">
           <li>All home league admissions included</li>
           <li>Priority seating</li>
@@ -117,7 +118,7 @@
   <div class="kl-wrap mb-reg__grid">
     <div>
       <h2 class="kl-h2" id="mb-reg-h">Register your<br>interest</h2>
-      <p class="kl-p mb-reg__p">2026-27 memberships open soon. Register now and you'll be first to know when they go on sale.</p>
+      <p class="kl-p mb-reg__p">Choose a tier and we&rsquo;ll let you know when it goes on sale. Just want to collect hearts at home games? <a class="lane-path" href="fan-zone.html">Get the free Lane Card</a>.</p>
     </div>
     <form name="membership" class="mb-form" onsubmit="return laneSubmit(this,'membership',{leadType:'membership',thanksMsg:'Welcome to The Lane — we’ll be in touch about your membership. Up the Lane.'})">
       <div class="mb-form__row">
@@ -150,5 +151,16 @@
 <script src="js/consent.js?v=1"></script>
 <script src="js/components.js"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>initComponents("membership.html"));</script>
+<script>
+  // Carry the tier the supporter chose into the existing enquiry form.
+  document.querySelectorAll('.mb-col__btn').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var name = link.closest('.mb-col').querySelector('.mb-col__name').firstChild.textContent.trim();
+      var select = document.getElementById('memb-f3');
+      var choice = Array.from(select.options).find(function (option) { return option.textContent.startsWith(name + ' ('); });
+      if (choice) select.value = choice.value;
+    });
+  });
+</script>
 </body>
 </html>

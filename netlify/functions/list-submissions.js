@@ -32,7 +32,7 @@ exports.handler = async function (event) {
 
   try {
     const headers = { apikey: KEY, Authorization: 'Bearer ' + KEY };
-    const r = await fetch(URL + '/rest/v1/submissions?select=*&order=created_at.desc&limit=1000', { headers: headers, signal: AbortSignal.timeout(9000) });
+    const r = await fetch(URL + '/rest/v1/submissions?or=(source_page.is.null,source_page.not.like.game-day-*)&select=*&order=created_at.desc&limit=1000', { headers: headers, signal: AbortSignal.timeout(9000) });
     if (!r.ok) return resp(200, { ok: false, error: 'read-failed', submissions: [] });
     const rows = await r.json();
     const list = Array.isArray(rows) ? rows : [];

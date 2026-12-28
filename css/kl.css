@@ -1,16 +1,6 @@
-/* ════════════════════════════════════════════════════════════════════════
-   KIT LAUNCH — the 2026/27 public-site vocabulary, shared by every page.
-   Read DESIGN.md first. The rules, in one breath:
-     · Photography full-bleed, the page's name set as large as the screen
-       allows (Bebas, uppercase by the face itself), one line of plain copy.
-     · Colour by the FIELD: yellow owns whole sections, bottle green owns
-       membership, black carries photography. Never yellow as sprinkles.
-     · Structure is hairlines and type. No boxed cards, no pills, no glow,
-       no gradient text, no icon-in-a-circle, no "eyebrow" kickers.
-     · Numbers are tabular and big — football is numbers.
-     · Motion: a CSS title-card arrival only; GSAP scroll work lives in
-       js/lane-motion.js. Everything is still under reduced motion.
-   ════════════════════════════════════════════════════════════════════════ */
+/* Public editorial system. Type and radii inherit the club's fonts.css scale.
+   Club green leads. Warm paper separates reading sections. Yellow marks action.
+   Keep the fixture, result and editorial forms legible without animation. */
 .kl-wrap{width:min(100% - 32px,1360px);margin-inline:auto}
 @media (min-width:900px){.kl-wrap{width:min(100% - 80px,1360px)}}
 
@@ -109,3 +99,38 @@ html.a11y-reduce-motion::view-transition-old(root),html.a11y-reduce-motion::view
 .kl-rows a:hover,.kl-rows a:focus-visible{background-size:100% 2px}
 .kl-btn:active{transform:translateY(1px) scale(.99)}
 .kl-w{transition:none}
+
+/* Shared by all 27 public templates, including the existing home layout. */
+:root{
+  --lane-unit:8px;--lane-ink:#002e22;--lane-night:#001e17;--lane-page:#f5f3ed;
+  --lane-section:64px;--lane-gutter:16px;--lane-cols:4;--lane-gap:16px;
+}
+@media(min-width:700px){:root{--lane-section:80px;--lane-cols:8;--lane-gutter:24px;--lane-gap:24px}}
+@media(min-width:1000px){:root{--lane-section:96px;--lane-cols:12;--lane-gutter:40px;--lane-gap:32px}}
+.kl-wrap{width:min(100% - 2 * var(--lane-gutter),1360px)}
+.kl-sec{padding-block:var(--lane-section)}
+.kl-sec__head{margin-bottom:calc(4 * var(--lane-unit));gap:var(--lane-gap)}
+.kl-ph__inner{gap:calc(2 * var(--lane-unit))}
+.kl-ph__acts,.kl-hero .kl-hero__acts{gap:16px}
+.kl-ph__meta{font-size:var(--fs-small);letter-spacing:.035em}
+.kl-ph__line{font-size:var(--fs-sub);text-wrap:pretty;max-width:52ch}
+.kl-p{font-size:var(--fs-body);text-wrap:pretty}
+.kl-h2{font-size:clamp(3rem,6.6vw,6rem);line-height:.94;text-wrap:balance}
+.kl-ph:not(.kl-ph--yellow){background-color:var(--lane-ink)}
+.kl-ph__media::after{background:linear-gradient(0deg,rgba(0,26,19,.97),rgba(0,32,21,.22) 88%),linear-gradient(100deg,#00251cb0,transparent 78%),radial-gradient(ellipse at 88% 8%,#ffdf7b30,transparent 46%)}
+body .nav{background:rgba(0,30,23,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #ffffff24}
+body main:has(.kl-ph),body:has(.kl-hero){--black:#001e17;--dark:#00251c;--card:#062e23;--card2:#10392d;--border:#305347}
+body:has(.kl-ph),body:has(.kl-hero){background:var(--lane-night)}
+.kl-sec--green{background-color:var(--lane-ink)}
+.kl-btn{min-height:48px;white-space:normal;text-align:center;padding:12px 24px}
+:where(main,.lane-dialog,.nav) :is(button,a,select,input,summary):focus-visible{outline:3px solid #328aea;outline-offset:4px;box-shadow:0 0 0 2px #fff}
+:where(main,.lane-dialog) :is(button,.kl-btn):is(:disabled,[aria-disabled=true]){opacity:.48;cursor:not-allowed;transform:none}
+:where(main,.lane-dialog) button:is([aria-busy=true],[data-busy="1"]){cursor:progress;opacity:.85}
+:where(main,.nav) :is(a[aria-current=page],button[aria-pressed=true],button[aria-selected=true]){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+:where(main,.nav) button[aria-expanded=true],main details[open]>summary{font-weight:800}
+:where(main,.lane-dialog) button:enabled:active{translate:0 1px}
+:where(main,.lane-dialog) [role=status]{font-variant-numeric:tabular-nums}
+:where(main,.lane-dialog) :is(.is-success,[data-state=success]){border-inline-start:4px solid currentColor}
+:where(main,.lane-dialog) :is(.is-dragging,[aria-grabbed=true]){opacity:.68;cursor:grabbing}
+:where(main,.lane-dialog) progress{accent-color:var(--yellow)}
+@media(prefers-reduced-motion:reduce){.kl-btn:active,main button:enabled:active{transform:none;translate:none}}

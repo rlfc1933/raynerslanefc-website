@@ -39,6 +39,16 @@
     el.setAttribute('aria-label', (live ? 'Live: ' : 'Next match: ') + m.opponent + (m.isHome ? ' at home, ' : ' away, ') + fmt(m.kickoffAt, m.kickoffTimeConfirmed === false ? { weekday: 'long', day: 'numeric', month: 'long' } : { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '. Open match centre.');
     if (!live && m.kickoffTimeConfirmed !== false) tick(Date.parse(m.kickoffAt));
   }
+  // A confirmed whistle can reach us before the registry summary refreshes.
+  document.addEventListener('lane:next-after-issue', function (e) {
+    const next = e.detail;
+    if (!$('kl-bug') || !next) return;
+    $('kl-bug').dataset.rollover = next.id;
+    bug({next: Object.assign({}, next, {
+      kickoffAt:new Date(MatchTime.kickoffEpoch(next)).toISOString(),
+      homeCrest:next.homeCrest || next.oppCrest, awayCrest:next.awayCrest || next.oppCrest
+    })});
+  });
   function tick(t) {
     var c = $('kl-count'); if (!c || !isFinite(t)) return;
     clearInterval(countTimer);
@@ -141,7 +151,7 @@
     video();
     var F = window.RLFCFootball;
     if (F) {
-      F.summary().then(bug);
+      F.summary().then(function(summary){ if (!$('kl-bug')?.dataset.rollover) bug(summary); });
       F.table().then(table);
       Promise.all([F.fixtures(), F.results()]).then(function (r) { run(r[0], r[1]); nextHome(r[0]); });
     } else { bug(null); run(null, null); nextHome(null); }

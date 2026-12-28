@@ -127,6 +127,7 @@
 <link rel="stylesheet" href="css/lane-campaign.css?v=3">
 <script src="js/lane-motion.js" defer></script>
 <link rel="stylesheet" href="css/partner-impact.css">
+<link rel="stylesheet" href="css/issue-hero.css">
 </head>
 <body>
 
@@ -163,6 +164,47 @@
 <!-- "The fabric of The Lane": three layers, each with one job. The woven sash
      (abstract campaign artwork, not kit or crowd) carries the colours; the
      photograph is the real Tithe Farm; the name sits across both. -->
+<section id="issue-hero" aria-labelledby="issue-title" hidden>
+  <div class="kl-wrap issue-layout">
+    <div class="issue-copy">
+      <p class="issue-date"></p>
+      <div id="issue-title" role="heading" aria-level="1">Game <em>Day</em></div>
+      <div class="issue-teams">
+        <div><img src="img/badge-512.png" alt="" width="48" height="48"><img id="issue-away" alt="" width="48" height="48" data-no-opt></div>
+        <div>Rayners Lane <b>v</b> <span id="issue-opponent"></span><small id="issue-competition"></small></div>
+      </div>
+      <p class="issue-time"><span id="issue-ko"></span> <a href="matchday.html">Tithe Farm, Harrow ↗</a></p>
+      <button type="button" class="kl-btn kl-btn--solid" id="issue-go">Check in to Game Day now</button>
+      <p class="issue-sub">Free digital programme. Read online or save the PDF.</p>
+    </div>
+    <button type="button" id="issue-book" aria-label="Open the matchday programme">
+      <span><img id="issue-cover" data-no-opt alt="The Lane matchday programme"></span>
+      <strong>The Lane &nbsp; / &nbsp; <span id="issue-size"></span> pages</strong>
+    </button>
+  </div>
+</section>
+<dialog id="issue-form" class="lane-dialog" aria-labelledby="issue-heading">
+  <form method="dialog">
+    <button type="button" data-dismiss aria-label="Close check-in">×</button>
+    <h2 id="issue-heading">Game Day check-in</h2>
+    <p>Enter your name and email to read this issue of The Lane. No password needed.</p>
+    <label>Your name<input autocomplete="name" name="fan" required maxlength="90" pattern=".*\S.*"></label>
+    <label>Email address<input autocomplete="email" type="email" name="email" required maxlength="254"></label>
+    <input name="hp" tabindex="-1" hidden autocomplete="off" aria-hidden="true">
+    <label class="issue-opt"><input type="checkbox" name="updates"><span>Yes, email me Rayners Lane FC news and fixture reminders. I can unsubscribe at any time.</span></label>
+    <small>Optional. Your programme opens either way. If you’re under 16, ask a parent or guardian to check in for you.</small>
+    <button class="kl-btn kl-btn--solid" type="submit">Open the programme →</button>
+    <p role="alert"></p>
+    <small>We keep your sign-up for 90 days and set a 24-hour access cookie for this issue. This doesn’t count as gate entry. <a href="policies.html#game-day-privacy" target="_blank" rel="noopener">How we use your details</a></small>
+  </form>
+</dialog>
+<dialog id="issue-reader" class="lane-dialog" aria-label="The Lane matchday programme">
+  <div class="issue-row"><button type="button" data-dismiss aria-label="Close programme">×</button><strong>The Lane</strong><button id="issue-save" type="button">Save PDF ↓</button></div>
+  <div id="issue-sheet"><img data-no-opt alt=""><p role="status"></p></div>
+  <div class="issue-row"><select aria-label="Jump to page"></select><button type="button" id="issue-prev" aria-label="Previous page">←</button><output></output><button type="button" id="issue-next" aria-label="Next page">→</button></div>
+  <progress aria-label="Programme progress" value="1" max="40"></progress>
+</dialog>
+
 <section class="kl-hero lane-hero" aria-labelledby="kl-hero-title">
   <div class="lane-hero__weave" aria-hidden="true">
     <img src="img/campaign/lane-fabric-768.webp" srcset="img/campaign/lane-fabric-768.webp 768w, img/campaign/lane-fabric-1536.webp 1536w"
@@ -326,7 +368,7 @@
     </div>
     <div>
       <h2 class="kl-h2" id="kl-card-h">Join<br>The Lane.</h2>
-      <p class="kl-card__p">The Lane is your club too. Your free Lane Card is entirely optional: you never need it to get in. Scan in at the gate, collect a yellow heart every home game, and the rewards come to you: your sixth home game is on us, then a drink on the house, then matchday VIP.</p>
+      <p class="kl-card__p">One yellow heart for every home game you come to. Scan your free Lane Card at the gate and watch those Saturdays add up. The card is optional. Here’s what you can earn: your sixth home game is on us, then a drink on the house, then matchday VIP.</p>
       <div class="kl-hero__acts">
         <a class="kl-btn kl-btn--solid" href="fan-zone.html?join=1">Get your free card</a>
         <a class="kl-btn kl-btn--line" href="fan-zone.html">How it works</a>
@@ -340,7 +382,7 @@
   <div class="kl-wrap kl-back__grid">
     <h2 class="kl-h2" id="kl-back-h">Back<br>The Lane.</h2>
     <div>
-      <p class="kl-back__p">Local businesses keep non-league football going. Sponsor a match ball or a matchday, put your name on the shirt or in the programme, or help in kind with printing, photography or transport. Tell us what suits you and the club will come back to you personally.</p>
+      <p class="kl-back__p">Look at the home shirt and you’ll see Hanlon Dry Lining. Open The Lane and you’ll find Higginson Stairs. There’s room for your business here too, from sponsoring a match ball to helping with photography or transport. Tell us what suits you and the club will come back to you personally.</p>
       <div class="kl-hero__acts">
         <a class="kl-btn kl-btn--solid" href="investment.html?placement=home">Ways to back The Lane</a>
         <a class="kl-btn kl-btn--line" href="investment.html?placement=in_kind#in-kind">Offer help in kind</a>
@@ -670,7 +712,7 @@
 <script src="js/next-home.js"></script>
 <script src="js/lane-100.js" defer></script>
 <script src="js/squad-review.js?v=2"></script>
-<script src="js/home.js?v=9" defer></script>
+<script src="js/home.js?v=10" defer></script>
 <script src="js/match-time.js"></script>
 <script src="js/main.js"></script>
 <script src="js/club-now.js?v=9" defer></script>
@@ -681,6 +723,8 @@
 <script src="js/brand-palette.js" defer></script>
 <script src="js/creative-campaign.js" defer></script>
 <script src="js/game-day.js" defer></script>
+<script src="js/edition-state.js" defer></script>
+<script src="js/issue-hero.js" defer></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     renderLatestNews();

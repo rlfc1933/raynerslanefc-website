@@ -57,6 +57,8 @@ exports.handler = async function (event) {
   const ip = String(event.headers['x-nf-client-connection-ip'] || event.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   if (rateLimited(ip)) return resp(200, { ok: false, error: 'rate' });
 
+  // Game Day has its own encrypted, fixture-scoped submission path.
+  if (/^game-day-/i.test(clean(b.source_page, 200))) return resp(400, { ok: false, error: 'bad-source' });
   let type = clean(b.type, 20).toLowerCase();
   if (type === 'contact' && /^sponsorship\s*(?:&|and)\s*commercial$/i.test(clean(b.subject,80))) type = 'sponsor';
   if (TYPES.indexOf(type) < 0) type = 'other';

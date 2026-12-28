@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="css/kl.css">
 <script src="js/lane-motion.js" defer></script>
 <link rel="stylesheet" href="css/p-news-article.css?v=2">
+<link rel="stylesheet" href="css/lane-stories.css">
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -142,6 +143,18 @@ document.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('art-close').hidden = false;
     }
 
+    // Give readers a route back to the people or match behind this story.
+    // A memorial ends with the family’s own closing words.
+    if (art.variant !== 'memorial') {
+      const match = /^match-\w+-(fwp-\d+)$/.exec(art.id);
+      const next = match ? ['match-centre.html?id=' + match[1], 'See how the match finished']
+        : art.category === 'Community' ? ['about.html#community-partner', 'Meet our community partner']
+        : /^(Match|Pre-Season)$/.test(art.category) ? ['fixtures.html', 'Results and upcoming matches']
+        : ['about.html#chairman', 'From the chairman'];
+      const link = document.createElement('a');
+      link.href = next[0]; link.textContent = next[1]; link.className = 'kl-more';
+      document.querySelector('.ar-end').prepend(link);
+    }
     // Only show Share once we actually have an article to share.
     const sb = document.getElementById('art-share');
     if (sb && window.rlShareArticle) {

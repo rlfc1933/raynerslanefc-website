@@ -1,0 +1,49 @@
+/* Reader routes within the existing community pages. */
+.lane-path {
+  color: inherit;
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+.lane-path:hover, .lane-path:focus-visible { text-decoration-thickness: 3px; }
+.lane-path:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+:is(#ct-form-h, #ct-who-h, #shop-kit-h, #shop-size-h, #l100-wall-h, #vo-roles-h, #evidence-heading, #register) {
+  scroll-margin-top: 104px;
+}
+
+/* Each notch represents one founding place. Keep the database-driven fill
+   and existing accessible count, including the unknown state. */
+.l100-count-sec .l100c__bar {
+  height: 24px;
+  -webkit-mask: repeating-linear-gradient(to right, #000 0 calc(1% - 1px), transparent calc(1% - 1px) 1%);
+  mask: repeating-linear-gradient(to right, #000 0 calc(1% - 1px), transparent calc(1% - 1px) 1%);
+}
+.l100-count-sec .l100c__bar i { background: #002e22; }
+.l100w__name, .l100w__town { overflow-wrap: anywhere; }
+.l100w > li:not(.l100w__empty) { grid-template-columns: 3.2ch minmax(0,1fr) minmax(0,auto); }
+.l100w__town { max-width: 14ch; }
+
+/* Let the supporter see the choice they made before reaching the form. */
+.mb-col:focus-within .mb-col__name, .vo-list li:focus-within .vo-list__name {
+  color: var(--yellow);
+}
+.acb-shot__cap b { text-wrap: balance; overflow-wrap: anywhere; }
+.ct-where__acts .kl-btn:focus-visible, .shop-ph .kl-btn:focus-visible { outline-color: #080808; }
+.inv-reach__p, .fz-give__p, .kl-ph__line { text-wrap: pretty; }
+
+/* Move only the example in the hero. The QR code at the gate stays still. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html:not(.a11y-reduce-motion) .fz-ph__card .fz-lanecard {
+    transition: rotate .32s var(--ease-out), box-shadow .32s var(--ease-out);
+  }
+  html:not(.a11y-reduce-motion) .fz-ph__card:hover .fz-lanecard {
+    rotate: y -8deg;
+    box-shadow: 12px 32px 64px -20px rgba(0,0,0,.63);
+  }
+}
+@media (prefers-reduced-motion: reduce), (hover:none) {
+  .fz-ph__card .fz-lanecard:hover { transform: rotate(-5deg); }
+}
+html.a11y-reduce-motion .fz-ph__card .fz-lanecard:hover { transform: rotate(-5deg); }

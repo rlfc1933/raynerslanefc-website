@@ -65,6 +65,14 @@
       "feature": false
     },
     {
+      "name": "AUTOHOUSEiQ",
+      "tier": "Club Sponsor",
+      "role": "Club Sponsor",
+      "url": "https://www.autohouseiq.com/",
+      "logo": "img/sponsors/autohouseiq.png",
+      "feature": false
+    },
+    {
       "name": "MJM Sports",
       "tier": "",
       "logo": "img/sponsors/mjm-sports.png",
@@ -86,5 +94,5 @@
       "url": "https://www.middlesexfa.com/"
     }
   ],
-  "updatedAt": "2026-07-27T12:00:00.000Z"
+  "updatedAt": "2026-12-28T06:42:58.833Z"
 }

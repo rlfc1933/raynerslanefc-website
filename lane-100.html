@@ -45,6 +45,7 @@
 <script src="js/lane-motion.js" defer></script>
 <link rel="stylesheet" href="css/p-forms.css">
 <link rel="stylesheet" href="css/p-lane-100.css">
+<link rel="stylesheet" href="css/lane-community.css">
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -65,7 +66,7 @@
   <div class="kl-wrap kl-ph__inner">
     <p class="kl-ph__meta">Founding supporters &middot; Harrow since 1933</p>
     <h1 class="kl-ph__title" id="ph-title"><span class="kl-line"><span>The Lane</span></span><span class="kl-line"><span><em>100</em></span></span></h1>
-    <p class="kl-ph__line">The first hundred supporters to put their name to the club&rsquo;s next chapter. Free to join. Your own supporter number, given in the order people sign up.</p>
+    <p class="kl-ph__line">Rayners Lane took its name from a neighbourhood in 1933. Now there&rsquo;s room for a hundred supporters&rsquo; names on our wall. Join for free, get your number and choose whether to appear.</p>
     <div class="kl-ph__acts">
       <a class="kl-btn kl-btn--solid" href="#l100-join">Join The Lane 100</a>
       <a class="kl-btn kl-btn--line" href="#l100-what">What it is</a>
@@ -76,7 +77,7 @@
 <!-- The count — live from the database -->
 <section class="kl-sec kl-sec--yellow l100-count-sec" aria-labelledby="l100-count-h">
   <div class="kl-wrap l100-count-grid">
-    <h2 class="kl-h2" id="l100-count-h">So far</h2>
+    <h2 class="kl-h2" id="l100-count-h">Places taken</h2>
     <div class="l100c" id="l100-count" aria-live="polite">
       <p class="l100c__msg">Loading the count&hellip;</p>
     </div>
@@ -92,7 +93,7 @@
         <h3 class="l100-what__h">You get</h3>
         <ul class="kl-rows l100-what__list">
           <li>A Lane 100 supporter number, from 1 to 100, in the order people join. Numbers are never reused.</li>
-          <li>Your first name on the founding supporters&rsquo; wall, only if you tick the box.</li>
+          <li>Your first name, initial and town if given on the <a href="#l100-wall-h">supporters&rsquo; wall</a>, only if you opt in.</li>
           <li>Club updates by email, only if you ask for them.</li>
           <li>First word on ways to help: matchdays, bringing friends, <a href="volunteer.html">small volunteer jobs</a>.</li>
         </ul>
@@ -139,7 +140,7 @@
       <p class="l100f__err" role="alert" hidden></p>
       <div class="kf__submit">
         <button class="kl-btn kl-btn--solid" type="submit">Join The Lane 100</button>
-        <p class="kf__fine">Your number is given by the club&rsquo;s database at the moment you join.</p>
+        <p class="kf__fine">We assign numbers in joining order. You can keep yours private.</p>
       </div>
     </form>
   </div>
@@ -148,7 +149,7 @@
 <!-- The wall — opted-in founding supporters only -->
 <section class="kl-sec l100-wall-sec" aria-labelledby="l100-wall-h">
   <div class="kl-wrap">
-    <div class="kl-sec__head"><h2 class="kl-h2" id="l100-wall-h">The wall</h2></div>
+    <div class="kl-sec__head"><h2 class="kl-h2" id="l100-wall-h">The wall</h2><a class="kl-more" href="#l100-join">Join The Lane 100</a></div>
     <ol class="l100w" id="l100-wall" aria-live="polite"><li class="l100w__empty">Loading&hellip;</li></ol>
   </div>
 </section>

@@ -457,7 +457,7 @@
     {
       "id": "fwp-578455",
       "date": "2026-12-28",
-      "kickoff": "11:30",
+      "kickoff": "15:00",
       "opponent": "North Greenford United",
       "oppCrest": "img/crests/north-greenford-united.png",
       "isHome": true,
@@ -725,5 +725,5 @@
       "competitionId": "ccl-prem-north"
     }
   ],
-  "updatedAt": "2026-12-19T16:56:07.431Z"
+  "updatedAt": "2026-12-28T06:42:58.833Z"
 }

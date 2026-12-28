@@ -1,0 +1,34 @@
+/* Editorial connections within the public club pages. */
+.story-link,.story-years a {display:inline-flex;align-items:center;min-height:48px;color:inherit;font:800 15px/1.4 var(--font-body);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+p .story-link {display:inline;min-height:0}
+.story-link:focus-visible,.story-years a:focus-visible,.story-notes a:focus-visible {outline:3px solid currentColor;outline-offset:4px}
+.story-link:hover,.story-years a:hover {text-decoration-thickness:3px}
+.story-voice {margin:0;padding:clamp(24px,4vw,64px) 0;border-block:1px solid currentColor;color:var(--white)}
+.story-voice blockquote {margin:0;font:italic clamp(1.55rem,3vw,3.5rem)/1.24 Georgia,serif;text-wrap:balance}
+.story-voice figcaption {margin-top:24px;font:700 14px/1.5 var(--font-body);color:var(--yellow)}
+.story-years:not([hidden]) {display:flex;gap:8px 32px;flex-wrap:wrap;padding-block:16px;border-bottom:1px solid #ffffff44}
+.story-years a {color:var(--white);text-decoration-color:var(--yellow)}
+.hs-list .tl-item {scroll-margin-top:var(--nav-h,96px)}
+.hs-list .tl-right a {margin-top:16px}
+.story-sources {margin-bottom:40px}
+.story-sources summary {cursor:pointer;min-height:48px;font:800 15px/1.5 var(--font-body);padding-block:12px}
+.story-sources a {text-decoration:underline;text-underline-offset:4px}
+.story-moment {background:var(--white);color:#002e22}
+.story-moment .kl-wrap {display:grid;gap:24px;align-items:center;padding-block:clamp(40px,6vw,96px)}
+.story-moment strong {font:400 clamp(6rem,14vw,14rem)/.85 var(--font-display);letter-spacing:-.02em}
+.story-moment h2 {margin:0;font:400 clamp(2.5rem,4vw,4rem)/1 var(--font-display);color:inherit}
+.story-moment p {max-width:52ch;margin:16px 0 8px;font:500 clamp(1rem,1.4vw,1.25rem)/1.6 var(--font-body)}
+.story-notes {background:#002e22;padding-block:40px}
+.story-notes .kl-wrap {display:grid;gap:24px}
+.story-notes a {display:grid;grid-template-columns:minmax(0,25%) minmax(0,1fr);gap:24px;align-items:center;font:400 clamp(1.65rem,2.6vw,3rem)/1 var(--font-display);color:var(--white)}
+.story-notes img {width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
+.story-notes small {display:block;font:750 13px/1.45 var(--font-body);color:var(--yellow);margin-bottom:8px}
+.story-notes a:hover span {color:var(--yellow)}
+.ar-end {display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+#lb-cap a {display:flex;justify-content:center;text-transform:none}
+#lightbox .lb-fig img {max-height:calc(100svh - 240px)}
+.gallery-item[data-category="squad"] img {object-position:center 16%}
+@media(min-width:840px){
+  .story-notes .kl-wrap {grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+  .story-moment .kl-wrap {grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+}

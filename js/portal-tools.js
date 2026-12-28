@@ -87,7 +87,7 @@
     { key: 'committee', name: 'Reports and Committee',
       ask: 'Are you managing internal club records?',
       likely: 'Most often: write up a meeting, or read enquiries sent through the website.',
-      ids: ['command', 'clubtasks', 'funding', 'compliance', 'meetings', 'committee', 'staff', 'records', 'supporters', 'clubstats',
+      ids: ['command', 'clubtasks', 'funding', 'compliance', 'meetings', 'committee', 'staff', 'records', 'supporters', 'gamedaysignups', 'clubstats',
             'swot', 'playbook', 'analytics', 'users', 'scorecard', 'attendance', 'volunteers', 'finance', 'future', 'lane100'] },
 
     { key: 'help', name: 'Help',
@@ -287,6 +287,10 @@
     { id: 'supporters', name: 'Supporters', effect: 'internal',
       desc: 'Every Fan Zone member, how they found the club, and whether the club is being told when somebody joins. Read-only.',
       roles: ['Committee', 'Chairman'] },
+
+    { id: 'gamedaysignups', name: 'Game Day sign-ups', effect: 'internal',
+      desc: 'Find programme readers and email requests by home fixture. Personal staff sign-in required.',
+      roles: ['Chairman', 'V Chairman', 'Club Secretary', 'Marketing/Media', 'System Maintainer'] },
 
     { id: 'fanclub', name: 'Fan Club', effect: 'public',
       desc: 'Champion your supporters on the public Fan Zone wall, and award loyalty hearts.',

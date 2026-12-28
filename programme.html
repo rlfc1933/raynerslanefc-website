@@ -48,6 +48,7 @@
 <link rel="stylesheet" href="css/p-programme.css?v=2">
 <!-- The A4 print edition: the PDF is this page through this stylesheet. -->
 <link rel="stylesheet" href="css/p-programme-print.css?v=1" media="print">
+<link rel="stylesheet" href="css/lane-match.css?v=1">
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -59,11 +60,15 @@
       <img src="img/ground/tithe-farm-goalmouth-1600.webp" alt="" width="1600" height="1200" fetchpriority="high">
     </div>
     <div class="kl-wrap kl-ph__inner">
-      <p class="kl-ph__meta">Free digital edition</p>
+      <p class="kl-ph__meta">The Lane &nbsp; / &nbsp; Free digital edition</p>
       <!-- A real heading in the served HTML, not one written by JavaScript.
            Crawlers and screen readers get the page's identity immediately; the
            reader replaces the text once the edition loads. -->
       <h1 class="kl-ph__title pg1-title" id="pr-title"><span class="kl-line"><span>Matchday</span></span><span class="kl-line"><span>Programme</span></span></h1>
+      <div class="lane-jump">
+        <a href="#programme-reader">Open this edition</a>
+        <a href="programmes.html">Programme archive</a>
+      </div>
     </div>
   </header>
 
@@ -72,6 +77,16 @@
       <div class="pl-empty"><div class="pl-empty__h">Opening the programme…</div></div>
     </div>
   </div>
+  <aside class="lane-endpaper" aria-labelledby="endpaper-heading">
+    <div class="kl-wrap">
+      <h2 id="endpaper-heading">After the whistle</h2>
+      <p>Trace the season one game at a time. Find the result, then see who’s coming to Tithe Farm next.</p>
+      <div class="lane-jump">
+        <a href="fixtures.html">Fixtures &amp; results</a>
+        <a href="matchday.html">Plan a visit</a>
+      </div>
+    </div>
+  </aside>
 </main>
 
 <div id="footer-placeholder"></div>

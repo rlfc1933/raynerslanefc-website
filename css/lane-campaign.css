@@ -62,7 +62,7 @@
 .lane-gate__photo{position:relative;margin:0;height:clamp(240px,34vw,460px);overflow:hidden;background:var(--lane-bottle)}
 .lane-gate__photo img{display:block;width:100%;height:112%;margin-top:-6%;object-fit:cover;object-position:50% 58%}
 .lane-gate__photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,51,32,0) 40%,rgba(14,51,32,.82) 100%)}
-.lane-gate__photo::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:-1px;height:clamp(36px,6vw,84px);background:var(--yellow);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.lane-gate__photo::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:-1px;height:clamp(36px,6vw,84px);background:var(--white);clip-path:polygon(0 100%,100% 0,100% 100%)}
 .lane-gate .kl-gate__grid{position:relative;z-index:3;padding-top:clamp(8px,2vw,24px)}
 /* "Next at" sits on the photograph in warm white; "Tithe Farm" lands on the yellow. */
 .lane-gate .kl-gate__h{margin-top:calc(-.82em - clamp(8px,2vw,24px));position:relative}

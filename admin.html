@@ -28,6 +28,7 @@
   <script src="js/hq-time.js"></script>
   <script src="js/hq-model.js"></script>
   <script src="js/hq-shell.js"></script>
+  <script defer src="js/hq-game-day.js"></script>
   <script src="js/match-officials.js?v=1" defer></script>
   <script src="js/opp-results.js?v=1" defer></script>
   <script src="js/programme-editor.js?v=1" defer></script>
@@ -1565,7 +1566,7 @@
       <div id="pr-roster" class="pr-roster"></div>
       <div class="field"><label class="fl">Rayners Lane — Starting XI</label><textarea id="pr-xi" rows="6" placeholder="1. Keeper&#10;2. Right back&#10;..."></textarea></div>
       <div class="field"><label class="fl">Rayners Lane — Substitutes</label><textarea id="pr-subs" rows="3" placeholder="Subs..."></textarea></div>
-      <div class="field"><label class="fl">Manager &amp; coaching staff</label><input type="text" id="pr-staff" placeholder="Manager: Gary Pitt · Assistant: …"></div>
+      <div class="field"><label class="fl">Manager &amp; coaching staff</label><input type="text" id="pr-staff" placeholder="Manager: Shaine Thomson · Assistant: …"></div>
       <div class="field"><label class="fl">Opposition line-up (if known)</label><textarea id="pr-away" rows="4" placeholder="Away XI / subs — optional"></textarea></div>
 
 
@@ -1771,7 +1772,7 @@
       <div class="phdr"><button class="pback" onclick="back()">&#8592; Back</button><div class="pttl"><i class="ico ico-users"></i> Club Roles &amp; Staff</div></div>
       <div class="snote" style="border-color:rgba(20,184,166,.3);background:rgba(20,184,166,.06)"><p>Anyone the club lists publicly — <strong style="color:var(--w)">board, committee, management, coaches, medical</strong>. Change a name or title here and the <strong>About page</strong> updates in ~30 seconds. (Private emergency &amp; medical details live in the separate "Staff &amp; Management" tab.)</p></div>
       <div class="slbl">Add or Update a Role</div>
-      <div class="field"><label class="fl">Full Name</label><input type="text" id="cm-name" placeholder="Jenny Pitt"></div>
+      <div class="field"><label class="fl">Full Name</label><input type="text" id="cm-name" placeholder="Emma Galloway"></div>
       <div class="field"><label class="fl">Role / Title</label>
         <input type="text" id="cm-role" list="cm-roles" placeholder="Start typing a role…">
         <datalist id="cm-roles">
@@ -1801,7 +1802,7 @@
       <div class="div"></div>
       <div class="slbl"><i class="ico ico-scale"></i> Key Officials <span style="color:var(--gr);font-weight:400;font-family:var(--fb)">— auto-named across the Policies page</span></div>
       <div class="snote"><p>These three names are <strong style="color:var(--w)">legally important</strong> (safeguarding &amp; complaints). Set them once and every mention on the <strong>Policies page</strong> updates automatically — Welfare Officer, Chairman &amp; Secretary.</p></div>
-      <div class="field"><label class="fl">Club Welfare Officer (Safeguarding)</label><input type="text" id="of-welfare" placeholder="Jenny Pitt"></div>
+      <div class="field"><label class="fl">Club Welfare Officer (Safeguarding)</label><input type="text" id="of-welfare" placeholder="Emma Galloway"></div>
       <div class="field"><label class="fl">Club Chairman</label><input type="text" id="of-chairman" placeholder="Pete Singh"></div>
       <div class="field"><label class="fl">Club Secretary</label><input type="text" id="of-secretary" placeholder="Emma Galloway"></div>
       <button class="save" style="margin-top:6px" onclick="saveOfficials()">&#10003; Update Policy Names</button>
@@ -2068,7 +2069,7 @@
       </div>
 
       <div class="slbl" style="margin-top:16px">Season Plan — Jun 2026 to May 2027</div>
-      <div class="soc-month"><b>June</b><span>Build</span><p>Pre-season hype. New manager Gary Pitt intro reel. "The Lane is back" teaser. Push trials &amp; recruitment. Launch the new site.</p></div>
+      <div class="soc-month"><b>June</b><span>Build</span><p>Pre-season hype. Manager’s season preview. "The Lane is back" teaser. Push trials &amp; recruitment. Launch the new site.</p></div>
       <div class="soc-month"><b>July</b><span>Squad</span><p>Player announcement series (one a day). Kit reveal. Friendly fixtures. Behind-the-scenes pre-season training clips.</p></div>
       <div class="soc-month"><b>August</b><span>Kick-Off</span><p>Season opener countdown. First league line-up graphic. Establish the live matchday format. Season-ticket / membership push.</p></div>
       <div class="soc-month"><b>Sept–Oct</b><span>Momentum</span><p>Lock the weekly rhythm. Goal-of-the-month, player ratings, sponsor spotlights. Start a recurring fan content slot.</p></div>
@@ -2233,7 +2234,7 @@ Rayners Lane v [OPPONENT] — 3pm kick-off. Pay on the gate, bar open, all welco
 <li>The pitch and pre-match scene, panning to the clubhouse.</li>
 <li>Slow-mo warm-up — boots, the ball, the badge.</li>
 <li>Goal celebration filmed from the side or behind the net.</li>
-<li>Manager Gary Pitt giving his pre-match team talk (if he's happy to).</li>
+<li>Manager Shaine Thomson giving his pre-match team talk (if he's happy to).</li>
 <li>Fans arriving, scarves and shirts, the Yellow Army turning up.</li>
 <li>"A day in the life" of a matchday from setup to lock-up.</li>
 <li>Kit being laid out in the dressing room before kick-off.</li>
@@ -2429,6 +2430,34 @@ Rayners Lane v [OPPONENT] — 3pm kick-off. Pay on the gate, bar open, all welco
       <button class="save" style="margin-top:14px" onclick="saveAnalytics()">Archived &mdash; read-only</button>
       <button class="save sec" style="margin-top:8px" onclick="changeAnalyticsPassword()"><i class="ico ico-key"></i> About the Analytics Password</button>
       <div class="dep" id="dep-analytics"></div>
+    </div>
+
+    <div class="panel" id="panel-gamedaysignups">
+      <div class="phdr"><button class="pback" onclick="back()">&#8592; Back</button><div class="pttl">Game Day sign-ups</div></div>
+      <div class="snote"><p>Each email counts once per programme. The list covers the last 90 days. A sign-up does not confirm attendance or authorise marketing. Email requests still need verification.</p></div>
+      <div class="hq-gd-fields">
+        <label>Home fixture<select class="hq-input" id="gd-fixture"></select></label>
+        <button type="button" class="hq-btn" id="gd-refresh">Refresh</button>
+      </div>
+      <form id="gd-login" hidden>
+        <p>Use your personal staff account to view supporter details. The shared committee login cannot open this list.</p>
+        <div class="hq-gd-fields">
+          <label>Staff username<input class="hq-input" id="gd-user" autocomplete="username" required maxlength="60"></label>
+          <label>Staff password<input class="hq-input" id="gd-pass" type="password" autocomplete="current-password" required></label>
+          <button type="submit" class="hq-btn hq-btn--primary" id="gd-submit">View sign-ups</button>
+        </div>
+      </form>
+      <div id="gd-controls" hidden>
+        <div id="gd-summary" class="hq-hint"></div>
+        <p class="hq-hint">Hold to see one email at a time, or tap twice to show it for 15 seconds.</p>
+        <div class="hq-gd-fields">
+          <label>Search<input class="hq-input" id="gd-search" type="search" placeholder="Name or email" autocomplete="off"></label>
+          <label>Email preference<select class="hq-input" id="gd-filter"><option value="">All sign-ups</option><option value="only">Programme only</option><option value="pending">Pending verification</option></select></label>
+          <button class="hq-btn" id="gd-hide" type="button">Lock list</button>
+        </div>
+      </div>
+      <p class="hq-row__n" id="gd-status" role="status"></p>
+      <ul class="hq-rows" id="gd-results" aria-label="Programme sign-ups"></ul>
     </div>
 
     <!-- FAN CLUB -->
@@ -2876,10 +2905,10 @@ Rayners Lane v [OPPONENT] — 3pm kick-off. Pay on the gate, bar open, all welco
         <div class="field"><label class="fl">Date</label><input type="date" id="mt-date"></div>
         <div class="field"><label class="fl">Title</label><input type="text" id="mt-title" placeholder="June Committee Meeting"></div>
       </div>
-      <div class="field"><label class="fl">Who attended</label><input type="text" id="mt-att" placeholder="Pete, Nigel, Jenny, Gary…"></div>
+      <div class="field"><label class="fl">Who attended</label><input type="text" id="mt-att" placeholder="Pete, Nigel, Emma…"></div>
       <div class="field"><label class="fl">Subjects covered</label><textarea id="mt-subj" rows="3" placeholder="One per line — e.g.&#10;Pre-season sponsorship push&#10;100 Club launch&#10;Matchday roles for game one"></textarea></div>
       <div class="field"><label class="fl">Decisions / outcomes</label><textarea id="mt-out" rows="3" placeholder="What did we agree? e.g.&#10;Agreed to print 15 advertising boards&#10;Quiz night booked for 12 July"></textarea></div>
-      <div class="field"><label class="fl">Next steps — who does what</label><textarea id="mt-next" rows="3" placeholder="One per line: Name — what they will do&#10;e.g. Nigel — approach 5 firms for boards&#10;Jenny — start Football Foundation grant 2026-12-01"></textarea><p class="pr-muted" style="margin:6px 2px 0">Each line written as <b>Name — action</b> becomes a task for that person in Tasks, linked to this meeting. Add a date as 2026-12-01 to set a deadline.</p></div>
+      <div class="field"><label class="fl">Next steps — who does what</label><textarea id="mt-next" rows="3" placeholder="One per line: Name — what they will do&#10;e.g. Nigel — approach 5 firms for boards&#10;Emma — start Football Foundation grant 2026-12-01"></textarea><p class="pr-muted" style="margin:6px 2px 0">Each line written as <b>Name — action</b> becomes a task for that person in Tasks, linked to this meeting. Add a date as 2026-12-01 to set a deadline.</p></div>
       <button class="save sec" onclick="addMeeting()">+ Save this meeting</button>
       <p style="font-family:var(--fc);font-size:11px;color:var(--gr);margin:8px 2px 0"><i class="ico ico-circle-check"></i> Saves to the club's shared records (live in ~30s) and appears under "Saved meetings" below — every staff member can read it.</p>
       <div class="dep" id="dep-meetings"></div>
@@ -3341,9 +3370,9 @@ Rayners Lane v [OPPONENT] — 3pm kick-off. Pay on the gate, bar open, all welco
 
       <div class="ld-card"><h4>The People</h4>
         <div class="ld-fact"><i class="ico ico-crown"></i> <span><b>Pete Singh</b> — Chairman, driving the new era.</span></div>
-        <div class="ld-fact"><i class="ico ico-clipboard-list"></i> <span><b>Gary Pitt</b> — First Team Manager, building the 2026-27 squad.</span></div>
+        <div class="ld-fact"><i class="ico ico-clipboard-list"></i> <span><b>Shaine Thomson</b> — First Team Manager, building the 2026-27 squad.</span></div>
         <div class="ld-fact"><i class="ico ico-handshake"></i> <span><b>Nigel Hanlon</b> — Vice Chairman (Hanlon Dry Lining, home shirt sponsor).</span></div>
-        <div class="ld-fact"><i class="ico ico-square-pen"></i> <span><b>Jenny Pitt</b> — Club Secretary &amp; Welfare Officer.</span></div>
+        <div class="ld-fact"><i class="ico ico-square-pen"></i> <span><b>Emma Galloway</b> — Club Secretary &amp; Welfare Officer.</span></div>
       </div>
 
       <div class="ld-card"><h4>Conversation Starters</h4>
@@ -3426,7 +3455,7 @@ Rayners Lane v [OPPONENT] — 3pm kick-off. Pay on the gate, bar open, all welco
         <tr><td><b>Data breach</b><br>(fan/staff personal info)</td><td><span class="rl rl-h">High</span></td><td>PII kept private (Netlify Forms, not the public site), GDPR basics, clear consent, limited access.</td></tr>
         <tr><td><b>Financial shortfall</b></td><td><span class="rl rl-m">Medium</span></td><td>Track takings in Analytics, grow membership income, control costs, build a small reserve.</td></tr>
         <tr><td><b>On-pitch underperformance</b></td><td><span class="rl rl-m">Medium</span></td><td>Manage expectations; keep fans engaged off the pitch via content &amp; community.</td></tr>
-        <tr><td><b>Safeguarding incident</b></td><td><span class="rl rl-h">High</span></td><td>Welfare Officer (Jenny Pitt), FA Charter Standard policies, DBS checks, clear reporting.</td></tr>
+        <tr><td><b>Safeguarding incident</b></td><td><span class="rl rl-h">High</span></td><td>Welfare Officer (Emma Galloway), FA Charter Standard policies, DBS checks, clear reporting.</td></tr>
         <tr><td><b>Website / hosting failure</b></td><td><span class="rl rl-l">Low</span></td><td>Auto-deploys with full history, offline-capable app, documented one-time setup.</td></tr>
         <tr><td><b>Weather / ground availability</b></td><td><span class="rl rl-m">Medium</span></td><td>Communicate early on socials, flexible rescheduling, alternative income streams.</td></tr>
       </table>
@@ -3455,8 +3484,8 @@ Rayners Lane v [OPPONENT] — 3pm kick-off. Pay on the gate, bar open, all welco
         password — nobody at the club ever sees it, including you.</p>
       </div>
       <div class="row2">
-        <div class="field"><label class="fl">Their name</label><input type="text" id="inv-name" placeholder="Jenny Pitt"></div>
-        <div class="field"><label class="fl">Username</label><input type="text" id="inv-user" placeholder="jenny"></div>
+        <div class="field"><label class="fl">Their name</label><input type="text" id="inv-name" placeholder="Emma Galloway"></div>
+        <div class="field"><label class="fl">Username</label><input type="text" id="inv-user" placeholder="staff username"></div>
       </div>
       <div class="row2">
         <div class="field"><label class="fl">Club title</label><input type="text" id="inv-title" placeholder="Secretary"></div>
@@ -4618,6 +4647,7 @@ function toggleAllTools() {
 })();
 
 function openPanel(name) {
+  if (window.HQGameDay) HQGameDay.close();
   // Asset Studio is a full-screen workspace layer, not a panel.
   if (name === 'assetstudio') {
     if (window.StudioApp && typeof window.StudioApp.open === 'function') { window.StudioApp.open(); return; }
@@ -4662,6 +4692,7 @@ function openPanel(name) {
   if (name === 'social')    renderSocial();
   if (name === 'motm')      renderMotm();
   if (name === 'signing')   renderSigning();
+  if (name === 'gamedaysignups' && window.HQGameDay) HQGameDay.open();
   if (name === 'supporters') supInit();
   if (name === 'fanclub')   { renderPatrons(); renderAttendance(); loadFanSignups(); loadLiveAttendance(); }
   if (name === 'perks')     loadPerks();
@@ -4703,6 +4734,7 @@ function paintCrumb(name, panel) {
 
 // Show the dashboard without touching history (used by popstate + lock).
 function showDash() {
+  if (window.HQGameDay) HQGameDay.close();
   document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('on'); });
   // The classic tile list is retired from navigation: every tool is in the
   // HQ navigation (js/hq-model.js SECTIONS). Its markup stays, hidden.
@@ -6379,7 +6411,7 @@ function loadOfficials() {
 }
 function saveOfficials() {
   var data = {
-    welfareOfficer: gv('of-welfare') || 'Jenny Pitt',
+    welfareOfficer: gv('of-welfare') || 'Emma Galloway',
     chairman: gv('of-chairman') || 'Pete Singh',
     secretary: gv('of-secretary') || 'Emma Galloway',
     updatedAt: new Date().toISOString()
@@ -9220,7 +9252,7 @@ function addMeeting() {
    its line number — so editing the meeting, reordering lines or inserting one
    and saving again never creates a duplicate or moves a task to someone else.
    OWNERS ARE NEVER GUESSED: a name must match exactly one committee member
-   (full name, or a first name only one member has). "Nigel & Jenny", unknown
+   (full name, or a first name only one member has). "Nigel & Emma", unknown
    names and lines with no name become a task with NO owner and a note
    "owner unclear: <text>". */
 function mtNorm(t) { return String(t || '').toLowerCase().replace(/\s+/g, ' ').trim(); }

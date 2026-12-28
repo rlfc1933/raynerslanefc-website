@@ -57,7 +57,8 @@
 }
 
 /* How to order + sizing */
-.shop-order__grid{display:grid;gap:48px}
+.shop-order__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+.shop-order__grid>*,.shop-end__grid>*{min-width:0;overflow-wrap:anywhere}
 @media (min-width:1000px){.shop-order__grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:start}}
 .shop-how__p{color:var(--ed-text-2);margin-top:20px}
 .shop-mail{display:inline-flex;align-items:center;min-height:48px;font-family:var(--font-display);font-size:clamp(1.6rem,6.4vw,3rem);line-height:1;color:var(--yellow);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;overflow-wrap:anywhere}

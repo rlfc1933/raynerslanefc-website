@@ -32,7 +32,7 @@ exports.handler = async function (event) {
   if (!URL || !KEY) return resp(200, { ok: false, error: 'no-supabase' });
   if (!b.id || !UUID.test(String(b.id))) return resp(200, { ok: false, error: 'bad-id' });
 
-  const base = URL + '/rest/v1/submissions?id=eq.' + encodeURIComponent(b.id);
+  const base = URL + '/rest/v1/submissions?or=(source_page.is.null,source_page.not.like.game-day-*)&id=eq.' + encodeURIComponent(b.id);
   const headers = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' };
 
   try {
