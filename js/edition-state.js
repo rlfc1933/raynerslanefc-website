@@ -5,7 +5,6 @@
   else root.LaneEditionState = factory(root.MatchTime);
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (mt) {
   'use strict';
-  const HOUR = 3600000;
   const day = new Intl.DateTimeFormat('en-GB', {
     timeZone: mt.CLUB_TZ, year: 'numeric', month: '2-digit', day: '2-digit',
   });
@@ -21,9 +20,18 @@
       (report.isHome == null || report.isHome === fx.isHome);
   }
 
+  function calledOff(status) {
+    return mt.isCalledOff({status}) || /^(?:canceled|ppd)$/i.test(status || '');
+  }
+
   function ended(status) {
-    return mt.isCalledOff({status}) ||
-      /^(?:ft|full[ _-]?time|played|final|finished|complete|completed|result|canceled|ppd|aet)$/i.test(status || '');
+    return calledOff(status) ||
+      /^(?:ft|full[ _-]?time|played|final|finished|complete|completed|result|aet)$/i.test(status || '');
+  }
+
+  function cancelled(report) {
+    const row = report._row || report;
+    return [row.period, row.status, report._state, report.state, report.status].some(calledOff);
   }
 
   function terminal(report) {
@@ -52,7 +60,7 @@
     if (Array.isArray(rows)) for (const row of rows) {
       if (!row || !row.id) continue;
       const fx = merged.get(row.id);
-      if (fx && (!mt.isPlayable(fx) || ended(fx.status))) continue;
+      if (fx && (calledOff(fx.status) || fx.superseded)) continue;
       const entry = {...fx, ...row};
       if (row.status === 'played' && !row._providerScore && row.us == null && row.them == null &&
           fx && fx.status === 'scheduled') entry.status = 'scheduled';
@@ -78,19 +86,23 @@
     const today = day.format(now);
     let nextAt = Infinity;
     for (const fx of list) {
-      if (!mt.isPlayable(fx) || ended(fx.status) || fx.superseded || fx.kickoffTimeConfirmed === false) continue;
+      if (!fx || calledOff(fx.status) || fx.superseded || fx.kickoffTimeConfirmed === false) continue;
       if (!fx.kickoff && !fx.kickoffAt && !fx.kickoff_time && !fx.scheduled_kickoff && fx.kickoffEpoch == null) continue;
       const ko = mt.kickoffEpoch(fx);
       if (!Number.isFinite(ko)) continue;
       const match = reports.filter(report => sameMatch(fx, report));
-      if (match.some(terminal)) continue;
+      // The provider may mark the first live score as a result. A score or
+      // full-time signal must never withdraw today's published home edition.
+      // Still exclude finished fixtures from "next" and honour call-offs.
+      if (match.some(cancelled)) continue;
+      if (ko > now && (!mt.isPlayable(fx) || ended(fx.status) || match.some(terminal))) continue;
       const playing = match.some(report => stillPlaying(report, now));
       if (ko > now && ko < nextAt && !playing && fx.status !== 'delayed') {
         nextAt = ko;
         result.next = fx;
       }
       if (fx.isHome !== true || !fx.id || !fx.date || day.format(ko) !== today ||
-          !Array.isArray(issues) || (now >= ko + 2 * HOUR && !playing)) continue;
+          !Array.isArray(issues)) continue;
       const issue = issues.find(item => item && item.published === true &&
         item.fixtureId === fx.id && item.date === fx.date && normal(item.opponent) === normal(fx.opponent));
       if (issue && (!result.edition || result.kickoff < ko && now >= ko)) {

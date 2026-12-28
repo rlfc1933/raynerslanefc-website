@@ -11,14 +11,15 @@ const issue = {fixtureId:home.id, published:true, date:home.date, opponent:home.
 const run = (time, live = null, fx = home, edition = issue) =>
   resolve({fixtures:[away,fx]}, {editions:[edition]}, live, Date.parse(time + 'Z'));
 
-test('London matchday opens at midnight and ends two hours after kick-off absent a live update', () => {
+test('London matchday stays open through the final whistle until local midnight', () => {
   const before = run('2026-12-27T23:59:59');
   assert.equal(before.edition, null);
   assert.equal(before.next, home);
   assert.equal(before.kickoff, Date.parse('2026-12-28T15:00Z'));
   assert.equal(run('2026-12-28T00:00').edition, issue);
   assert.equal(run('2026-12-28T16:59:59').fixture, home);
-  const after = run('2026-12-28T17:00');
+  assert.equal(run('2026-12-28T23:59:59').edition, issue);
+  const after = run('2026-12-29T00:00');
   assert.equal(after.edition, null);
   assert.equal(after.next, away);
   assert.equal(after.kickoff, Date.parse('2027-01-02T15:00Z'));
@@ -30,7 +31,8 @@ test('British Summer Time moves both boundaries irrespective of viewer timezone'
   assert.equal(check('2026-07-31T22:59:59'), null);
   assert.ok(check('2026-07-31T23:00'));
   assert.ok(check('2026-08-01T15:59'));
-  assert.equal(check('2026-08-01T16:00'), null);
+  assert.ok(check('2026-08-01T22:59:59'));
+  assert.equal(check('2026-08-01T23:00'), null);
 });
 
 test('unpublished, wrong opponent and rearranged issues do not activate', () => {
@@ -46,26 +48,27 @@ test('unpublished, wrong opponent and rearranged issues do not activate', () => 
   assert.equal(matchAway.next, away);
 });
 
-test('result and call-off override a published issue, even if another source still says live', () => {
-  for (const change of [{us:0,them:0}, {status:'played'}, {status:'postponed'},
-    {status:'cancelled'}, {status:'abandoned'}]) {
-    const state = run('2026-12-28T10:00', null, {...home,...change});
-    assert.equal(state.edition, null);
+test('in-progress scores and full time leave the published issue open, call-offs do not', () => {
+  for (const change of [{us:0,them:2}, {status:'played'}, {status:'full_time'}]) {
+    const state = run('2026-12-28T16:48', null, {...home,...change});
+    assert.equal(state.edition, issue);
     assert.equal(state.next, away);
   }
   for (const report of [{fixture_id:home.id,is_final:true}, {_row:{fixture_id:home.id,period:'full_time'}},
-    {...home,state:'ft'}, {...home,_state:'cancelled'}, {...home,status:'Full Time'}]) {
-    const state = run('2026-12-28T16:51', [{...home,isLive:true}, report]);
-    assert.equal(state.edition, null);
-    assert.equal(state.next, away);
+    {...home,state:'ft'}, {...home,status:'Full Time'}]) {
+    assert.equal(run('2026-12-28T16:51',report).edition, issue);
+  }
+  for (const status of ['postponed','cancelled','abandoned','void','ppd','canceled']) {
+    assert.equal(run('2026-12-28T16:48',null,{...home,status}).edition, null);
+    assert.equal(run('2026-12-28T16:48',[{...home,isLive:true},{fixture_id:home.id,period:status}]).edition, null);
   }
 });
 
-test('delayed kick-off and extra time survive the cut-off, stale live flags do not', () => {
+test('delays, extra time and stale live flags cannot change the matchday boundary', () => {
   const live = {fixture_id:home.id, period:'extra_time', is_live:true, last_synced_at:'2026-12-28T17:09Z'};
   assert.equal(run('2026-12-28T17:10', live).edition, issue);
   assert.equal(run('2026-12-28T17:10', {...home,state:'delayed'}).edition, issue);
-  assert.equal(run('2026-12-28T17:13', live).edition, null);
+  assert.equal(run('2026-12-28T17:13', live).edition, issue);
   assert.equal(run('2026-12-29T00:00', {...home,isLive:true}).edition, null);
 });
 
@@ -87,5 +90,5 @@ test('registry corrects timing and can cancel the fixture, local veto also wins'
   assert.equal(check({...home, status:'cancelled'}, reg), null);
   assert.equal(check(home, {...reg, kickoffAt:'2027-01-03T15:00:00Z'}), null);
   assert.equal(check(home, {...reg, status:'played',_providerScore:null}), issue);
-  assert.equal(check(home, {...reg, status:'played',_providerScore:{home:0,away:0}}), null);
+  assert.equal(check(home, {...reg, status:'played',_providerScore:{home:0,away:0}}), issue);
 });

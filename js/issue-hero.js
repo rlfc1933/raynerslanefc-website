@@ -52,7 +52,7 @@
         if(latest?.ok){registry=latest; registryAt=Date.now()}
         const solved=state.resolve(state.withRegistry(fixtures,registry),editions,[live,matchday]);
         const {fixture,edition,kickoff,next}=solved;
-        if(live?.is_final||/^(full_time|abandoned|postponed|cancelled)$/.test(live?.period))closed=today.fixtureId;
+        if(live?.fixture_id===today.fixtureId && /^(abandoned|postponed|cancelled|canceled|void|ppd)$/i.test(live.period))closed=today.fixtureId;
         if(!edition || closed===today.fixtureId){
           // A cancellation can be confirmed before the scheduled kick-off.
           return restore(next && next.id!==today.fixtureId?next:null);
