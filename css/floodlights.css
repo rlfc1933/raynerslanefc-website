@@ -340,3 +340,8 @@
  html body #kl-run .run-line:last-child>span{overflow-wrap:normal}
  html body .kl-ph[class].shop-ph .shop-ph__inner{order:initial}
 }
+/* Match the lead story's footprint during the async news fetch. */
+@media screen{
+ #featured-wrap:has(.nw-loading){min-height:clamp(480px,65svh,700px)}
+ #featured-wrap .nw-loading{padding-block:48px;border-top:1px solid #91a89b}
+}
