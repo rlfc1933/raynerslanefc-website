@@ -33,7 +33,7 @@
   <!-- Self-hosted type: Bebas Neue (display) + Manrope (everything else). No Google Fonts request. -->
   <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="img/campaign/lane-fabric-1536.webp" imagesrcset="img/campaign/lane-fabric-768.webp 768w, img/campaign/lane-fabric-1536.webp 1536w" imagesizes="100vw" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="img/terrace/rail-0.webp" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/fan-zone.css?v=1">
@@ -201,27 +201,15 @@
 </dialog>
 
 <section class="kl-hero lane-hero" aria-label="Rayners Lane FC">
-  <div class="poster-switch" role="group" aria-label="Cover stories" hidden>
-    <button type="button" data-story="match" hidden>Match</button>
-    <button type="button" data-story="club" aria-pressed="true">Club</button>
-    <button type="button" data-story="ground">Ground</button>
-  </div>
-  <div class="poster-art" aria-hidden="true">
-    <div class="poster-duel"><img src="img/badge-512.png" width="512" height="512" alt=""><div class="rival"></div></div>
-  </div>
-  <div class="lane-flag kl-hero__media" aria-hidden="true">
-    <img src="img/campaign/lane-fabric-1536.webp" data-no-opt srcset="img/campaign/lane-fabric-768.webp 768w, img/campaign/lane-fabric-1536.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high">
-    <div class="lane-patch"><img src="img/badge-512.png" data-no-opt width="512" height="512" alt=""></div>
+  <div class="rail-photo kl-hero__media" aria-hidden="true">
+    <img src="img/terrace/rail-0.webp" width="1760" height="990" data-no-opt alt="" fetchpriority="high">
   </div>
   <div class="kl-hero__inner">
-    <p class="lane-local"><b aria-hidden="true"></b> Rayners Lane FC <span>/</span> Est. 1933</p>
+    <p class="lane-local"><b aria-hidden="true"></b> Tithe Farm <span>/</span> Harrow <span>/</span> 1933</p>
     <h1 class="kl-hero__word" id="kl-hero-title" aria-label="Up the Lane">
       <span>Up the</span>
       <em>Lane<span>.</span></em>
     </h1>
-    <div class="poster-text" hidden aria-live="polite">
-      <p class="poster-tag"></p><h1></h1><p class="poster-time"></p>
-    </div>
     <div class="kl-hero__foot">
       <div class="kl-hero__acts">
         <a class="kl-btn kl-btn--solid" href="fixtures.html">Fixtures &amp; results</a>
@@ -237,7 +225,7 @@
   </a>
 </section>
 
-<div id="lane-brief" hidden></div>
+
 <!-- ══════════ IN LOVING MEMORY — Grant Nivett ══════════
      Permanent: after the memorial match (31 Oct 2026) this can be reduced to a
      smaller feature; the full story lives in data/news.json. -->
@@ -375,18 +363,19 @@
 <section class="strip-book kl-wrap" id="kits" aria-labelledby="strip-title">
   <div class="strip-copy">
     <h2 id="strip-title" class="kl-h2">Home &amp; away</h2>
-    <p>Yellow and green at Tithe Farm. Blue on the road.</p>
+    <p>Yellow and green at home. Blue on the road. Open either photo to see both shirts.</p>
   </div>
-  <figure>
-    <img loading="lazy" width="1200" height="1600" src="img/terrace/home.webp" data-no-opt alt="Yellow and green home shirt and purple goalkeeper shirt hanging above the bench">
-    <figcaption>Home <span>Hanlon Dry Lining</span></figcaption>
-  </figure>
-  <figure>
-    <img loading="lazy" width="1200" height="1600" src="img/terrace/away.webp" data-no-opt alt="Blue away shirt and green goalkeeper shirt on the changing-room hooks">
-    <figcaption>Away <span>McCafferty’s</span></figcaption>
-  </figure>
+  <a class="kit-link" href="img/terrace/home.webp" aria-label="See the original home and goalkeeper shirts"><figure>
+      <img loading="lazy" width="1540" height="866" src="img/terrace/keeper-0.webp" data-no-opt alt="The purple goalkeeper shirt and gloves on the changing room bench">
+      <figcaption>Home <span>Hanlon Dry Lining ↗</span></figcaption>
+    </figure></a>
+  <a class="kit-link" href="img/terrace/away.webp" aria-label="See the original away and goalkeeper shirts"><figure>
+      <img loading="lazy" width="1540" height="866" src="img/terrace/keeper-1.webp" data-no-opt alt="Green and yellow goalkeeper shirt, gloves and wrist tape">
+      <figcaption>Away <span>McCafferty’s ↗</span></figcaption>
+    </figure></a>
 </section>
 
+<div id="lane-brief" hidden></div>
 <section class="kl-back" aria-labelledby="kl-back-h">
   <div class="kl-wrap kl-back__grid">
     <h2 class="kl-h2" id="kl-back-h">Back<br>The Lane.</h2>
@@ -783,7 +772,7 @@
       var cat = a.category || 'Club';
       var arrow = '<div class="news-card__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>';
       return '<a class="news-card' + (i === 0 ? ' news-card--featured' : '') + '" href="' + esc(href) + '"' + tgt + '>' +
-        '<div class="news-card__img"><img src="' + esc(img) + '" alt="' + esc(a.title) + '" style="width:100%;height:100%;object-fit:cover" loading="lazy"></div>' +
+        '<div class="news-card__img"><img src="' + esc(img) + '" alt="" style="width:100%;height:100%;object-fit:cover" loading="lazy" onerror="this.onerror=null;this.src=&quot;img/ground/tithe-farm-goalmouth-1600.webp&quot;"></div>' +
         '<div class="news-card__content">' +
           '<span class="news-card__cat ' + (CAT[cat] || '') + '">' + esc(cat) + '</span>' +
           '<h3 class="news-card__title">' + esc(a.title) + '</h3>' +

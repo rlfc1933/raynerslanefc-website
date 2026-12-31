@@ -118,51 +118,7 @@ body .kl-voice{background:linear-gradient(90deg,#001e17fa,#001e17ca 58%,#001e176
  .lane-hero .lane-flag:after{background:linear-gradient(0deg,#00170f 0%,#00170fd4 32%,transparent 69%),linear-gradient(130deg,#00170fb3,transparent 40%)}
 }
 @media(max-height:550px) and (orientation:landscape){.lane-hero .kl-hero__word{margin:0}.lane-hero .lane-patch{width:34vw}}
-/* The match poster. One source for the poster and the lower third. */
 .lane-hero [hidden],.strip-book [hidden]{display:none!important}
-.lane-hero .poster-switch{position:absolute;inset:24px auto auto 6%;z-index:5;display:flex;background:var(--rl-glass);border:1px solid #fff5;backdrop-filter:blur(20px);border-radius:var(--rl-edge);box-shadow:var(--rl-light);padding:4px;gap:4px}
-.poster-switch button{font:var(--rl-label);text-transform:uppercase;letter-spacing:.1em;padding:0 16px;border:0;background:none;border-radius:2px}
-.poster-switch button:last-child{border-top-right-radius:9px}
-.lane-hero .kl-hero__inner{padding-top:112px;gap:32px}
-.poster-art{position:absolute;grid-row:1;inset:0;z-index:-1;overflow:hidden;display:none}
-[data-cover=ground] .poster-art{display:block;background:linear-gradient(90deg,#001810f0,transparent 90%),linear-gradient(0deg,#00181097,transparent 70%),url(../img/ground/tithe-farm-goalmouth-1600.webp) center/cover}
-.lane-hero:is([data-cover=ground],[data-cover=match]) .lane-patch{display:none}
-[data-cover=match] .poster-art{display:block;background:linear-gradient(105deg,#001811fa 8%,#042b21e8 45%,transparent 78%)}
-[data-cover=match] .poster-art:before{content:'';position:absolute;inset:0 0 0 49%;background:repeating-linear-gradient(110deg,transparent 0 14px,#00291a30 14px 18px,transparent 18px 25px);clip-path:polygon(45% 0,100% 0,100% 100%,0 100%)}
-.poster-duel{display:none}
-[data-cover=match] .poster-duel{display:block;width:min(46vw,78svh);aspect-ratio:1.13;position:absolute;right:4%;top:50%;transform:translateY(-50%);filter:drop-shadow(5px 13px 6px #0013078c)}
-.poster-duel>img,.rival{position:absolute;width:64%;aspect-ratio:1;height:auto}
-.poster-duel>img{left:0;top:0;transform:rotate(-13deg);border-radius:50%;box-shadow:0 0 0 5px var(--rl-paper)}
-.rival{bottom:0;right:0;transform:rotate(12deg);display:grid;place-items:center;font:var(--rl-display);background:var(--rl-paper);color:var(--rl-ink);border-radius:50%;box-shadow:-6px -4px 0 #001e17aa}
-.rival img{width:95%;height:95%;object-fit:contain;position:absolute}
-.poster-tag,.poster-time{font:var(--rl-button);margin:0}
-.poster-tag{display:inline-block;letter-spacing:.12em;text-transform:uppercase;font-size:13px;background:var(--rl-accent);color:var(--rl-shadow);padding:8px 16px;transform:skew(-7deg)}
-.poster-text h1{font:var(--rl-cover);letter-spacing:-.015em;margin:24px 0;color:#fff}
-.poster-text h1>*{display:block;overflow-wrap:anywhere}
-.poster-text h1 em{font-style:normal;color:var(--rl-accent)}
-[data-cover=match] .poster-text{max-width:52%}
-[data-cover=match] .poster-text h1{font-size:min(9.2vw,15svh)}
-[data-cover=match] .poster-text h1>:nth-child(2){font-size:.46em;display:flex;align-items:center;gap:16px;margin-block:8px;font-style:italic}
-[data-cover=match] .poster-text h1>:nth-child(2):after{content:'';height:2px;background:#fff7;width:68%}
-.poster-time{font-size:clamp(15px,1.6vw,23px)}
-.lane-hero .kl-hero__foot{display:block}
-@media(max-width:819px),(max-aspect-ratio:4/5){
- .lane-hero .poster-switch{top:12px;left:16px}
- .poster-switch button{font-size:11px;min-height:44px;padding:0 12px}
- .lane-hero .kl-hero__inner{padding:88px 0 24px;gap:20px}
- .lane-hero .lane-local{position:static;margin-bottom:auto}
- .lane-hero .lane-patch{top:116px;width:min(40vw,25svh)}
- [data-cover=match] .poster-duel{width:min(54vw,28svh);top:80px;transform:none;right:8%}
- [data-cover=match] .poster-text{max-width:100%;margin-top:min(48vw,26svh)}
- [data-cover=match] .poster-art{background:linear-gradient(0deg,#001610 0%,#001810cf 50%,transparent 80%)}
- [data-cover=match] .poster-text h1{font-size:min(16vw,9svh);margin:12px 0}
- .poster-text h1{font-size:25vw}
- .poster-tag{padding:6px 12px;font-size:11px}
-}
-@media(prefers-reduced-motion:no-preference){
- html:not(.a11y-reduce-motion) :is(.poster-text:not([hidden]),.poster-duel,.lane-patch,.poster-switch:not([hidden])){animation:unfold var(--rl-enter) var(--rl-ease) both}
- @keyframes unfold{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}}
-}
 .kl-card .kl-card__visual{padding:40px 24px;gap:16px;perspective:1000px}
 .reward-status{font:var(--rl-button);color:#fff;z-index:1;text-align:center}
 .reward-demo{position:relative;color:var(--rl-paper);background:var(--rl-glass);padding:0 24px;border:1px solid #fff9;border-radius:var(--rl-edge);box-shadow:var(--rl-light);backdrop-filter:blur(16px)}
@@ -171,32 +127,6 @@ body .kl-voice{background:linear-gradient(90deg,#001e17fa,#001e17ca 58%,#001e176
 .kl-lanecard__hearts i.off{scale:.72}
 .kl-card .kl-lanecard{max-width:100%;min-width:0}
 @media(max-width:460px){.kl-card__grid{grid-template-columns:minmax(0,1fr)}.kl-card .kl-card__visual{padding:24px 12px}.kl-card .kl-lanecard{padding:16px;gap:8px}.kl-lanecard__hearts{gap:4px}}
-.strip-book[data-shirt]{--shirt:#ffd100;grid-template-columns:4fr 5fr;width:100%;align-items:center;background:#021e16;padding:var(--rl-frame);gap:var(--rl-frame);overflow:hidden}
-.strip-book[data-shirt="1"]{--shirt:#c3a2fa;background:#211538}
-.strip-book[data-shirt="2"]{--shirt:#9fceff;background:#0a233d}
-.strip-book[data-shirt="3"]{--shirt:#94f5a9;background:#003524}
-.strip-book[data-shirt] .strip-copy{grid-column:auto;display:block;min-width:0}
-.strip-book[data-shirt] h2{color:var(--shirt);font:var(--rl-cover);max-width:3.4em;margin:0 0 24px}
-.strip-book[data-shirt] p{font:var(--rl-body);margin:0}
-.strip-options{display:grid;grid-template-columns:1fr 1fr;margin:32px 0 16px;gap:4px}
-.strip-options button{background:#0003;border:1px solid #fff5;font-size:14px}
-.strip-options button[aria-pressed=true]{background:var(--shirt)}
-.strip-stage{position:relative;min-width:0;aspect-ratio:1;overflow:hidden;background:var(--shirt);clip-path:polygon(8% 0,100% 0,100% 92%,92% 100%,0 100%,0 8%)}
-.strip-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:9% 31%;scale:1.6;transform-origin:24% 29%;transition:transform-origin var(--rl-enter) var(--rl-ease)}
-.strip-book:is([data-shirt="1"],[data-shirt="3"]) img{transform-origin:100% 29%}
-.strip-book:is([data-shirt="2"],[data-shirt="3"]) img{object-position:9% 52%}
-.strip-stage b{position:absolute;bottom:0;right:0;z-index:1;font:var(--rl-number);background:var(--shirt);color:#031c16;padding:12px 32px 12px 16px}
-@media(max-width:720px){.strip-book[data-shirt]{grid-template-columns:1fr;padding-block:40px}.strip-book[data-shirt] h2{max-width:none;font-size:16vw;margin-bottom:8px}.strip-options{margin-block:16px}.strip-stage{aspect-ratio:1.1}}
-.lane-hero .lane-flag{z-index:-2}
-.lane-hero:not([data-cover]) .lane-local,.lane-hero[data-cover=club] .lane-local{display:flex}
-.strip-stage img{object-position:9% 0%;scale:1.82;transform-origin:4% 5%}
-.strip-book:is([data-shirt="1"],[data-shirt="3"]) .strip-stage img{transform-origin:96% 5%}
-.strip-book:is([data-shirt="2"],[data-shirt="3"]) .strip-stage img{object-position:9% 42%}
-.strip-stage b{padding-right:48px}
-.poster-duel>img{box-shadow:none}
-.kl-hero .poster-text h1{font-weight:400}
-.strip-stage{clip-path:polygon(8% 0,100% 0,100% 100%,0 100%,0 8%)}
-.strip-stage b{padding:12px 16px}
 
 /* Fixture strip. Keep both teams in home / away order, including past scores. */
 #kl-run{gap:16px}

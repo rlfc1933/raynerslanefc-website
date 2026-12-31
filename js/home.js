@@ -27,7 +27,6 @@
     var m = sum.current || sum.next;
     if (!m) { body.innerHTML = '<span class="kl-bug__none">No fixture scheduled yet. The full list is on the fixtures page.</span>'; el.href = 'fixtures.html'; return; }
     var live = !!sum.current;
-    document.dispatchEvent(new CustomEvent('lane:poster', {detail:{fixture:m,live:live}}));
     label.textContent = live ? 'Live' : 'Next match';
     var crest = m.isHome ? m.awayCrest : m.homeCrest;
     var where = m.isHome ? 'Tithe Farm' : (m.venue || 'Away');
