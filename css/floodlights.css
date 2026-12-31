@@ -131,3 +131,8 @@
   background-size:var(--orb) var(--orb),26px 31px,19px 2px,11px 2px,100% 100%;
  }
 }
+@media screen {
+ .bar:has(.lane-print){background:#03251ee6;-webkit-backdrop-filter:var(--rl-frost);backdrop-filter:var(--rl-frost);border-bottom:1px solid #ecffe555}
+ .bar .lane-print{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding-inline:16px;clip-path:var(--lane-cut,polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)))}
+ .bar .lane-print:focus-visible{clip-path:none}
+}
