@@ -187,11 +187,6 @@ body .kl-voice{background:linear-gradient(90deg,#001e17fa,#001e17ca 58%,#001e176
 .strip-book:is([data-shirt="2"],[data-shirt="3"]) img{object-position:9% 52%}
 .strip-stage b{position:absolute;bottom:0;right:0;z-index:1;font:var(--rl-number);background:var(--shirt);color:#031c16;padding:12px 32px 12px 16px}
 @media(max-width:720px){.strip-book[data-shirt]{grid-template-columns:1fr;padding-block:40px}.strip-book[data-shirt] h2{max-width:none;font-size:16vw;margin-bottom:8px}.strip-options{margin-block:16px}.strip-stage{aspect-ratio:1.1}}
-.kl-run .kl-run__item{position:relative;padding:24px;min-height:248px;border:1px solid #ffffff50;border-top:4px solid #83b5a6;background:#09271f;clip-path:polygon(0 0,100% 0,100% 92%,92% 100%,0 100%)}
-.kl-run .kl-run__item.is-next{background:var(--rl-accent);border-color:var(--rl-accent)}
-.kl-run .kl-run__rail{gap:8px}
-.kl-run .kl-run__opp{font-size:2rem}
-.kl-run .kl-run__item :is(.kl-run__score,.kl-run__ko,.kl-run__tbc){border-top:1px dashed currentColor;padding-top:16px}
 .lane-hero .lane-flag{z-index:-2}
 .lane-hero:not([data-cover]) .lane-local,.lane-hero[data-cover=club] .lane-local{display:flex}
 .strip-stage img{object-position:9% 0%;scale:1.82;transform-origin:4% 5%}
@@ -202,3 +197,61 @@ body .kl-voice{background:linear-gradient(90deg,#001e17fa,#001e17ca 58%,#001e176
 .kl-hero .poster-text h1{font-weight:400}
 .strip-stage{clip-path:polygon(8% 0,100% 0,100% 100%,0 100%,0 8%)}
 .strip-stage b{padding:12px 16px}
+
+/* Fixture strip. Keep both teams in home / away order, including past scores. */
+#kl-run{gap:16px}
+#kl-run .kl-run__item{
+  flex:0 0 min(86vw,384px);padding:0 16px;gap:0;isolation:isolate;position:relative;
+  color:#fff;background:#062f25;border:1px solid #ffffff35;min-height:0;
+}
+#kl-run .kl-run__item:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:url(../img/campaign/lane-fabric-768.webp) center/cover;opacity:.19;mix-blend-mode:luminosity
+}
+#kl-run .is-next{background:#ffda12;border-color:#ffda12;color:#001e17}
+#kl-run .is-next:before{mix-blend-mode:multiply;opacity:.1}
+#kl-run .is-next *{color:inherit}
+.run-line{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;font:800 12px/1.35 var(--font-body)}
+.run-line:first-child{text-transform:uppercase;letter-spacing:.09em;border-bottom:1px solid #ffffff42}
+.run-line:last-child{border-top:1px solid #ffffff42;margin-top:auto;min-height:56px}
+#kl-run .is-next .run-line{border-color:#001e1744}
+.run-duel{display:grid;grid-template-columns:1fr 28% 1fr;text-align:center;gap:4px;padding:24px 0 16px}
+.run-club{display:flex;align-items:center;flex-direction:column;gap:12px}
+.run-club b{font:400 clamp(20px,5.6vw,24px)/1 var(--font-display);text-transform:uppercase;overflow-wrap:anywhere}
+.run-duel strong{font:400 clamp(32px,10vw,46px)/1 var(--font-display);margin-top:8px}
+.run-duel small{display:block;text-transform:uppercase;letter-spacing:.06em;font:800 10px/1.7 var(--font-body)}
+.run-badge,.run-mono{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 5px 5px #00151040)}
+.run-mono{display:grid;place-items:center;border:2px solid;font:400 28px var(--font-display);clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%)}
+#kl-run button{display:flex;align-items:center;gap:8px;white-space:nowrap;font:inherit;color:#ffda12;background:none;border:none;cursor:pointer;padding:0 4px;min-height:44px}
+#kl-run .is-next button{color:#001e17}
+#kl-run button span{font-size:20px}
+#kl-run button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+#kl-run button:hover{text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+ #kl-run button span,.run-badge{transition:transform .24s ease}
+ #kl-run button:hover span{transform:translate(2px,-2px)}
+ #kl-run li:focus-within .run-badge,#kl-run li:hover .run-badge{transform:translateY(-4px)}
+}
+
+/* Match and squad rails share a tactile scrub control with discrete arrow steps. */
+.kl-run__rail.is-scrubbing,.kl-squad__rail.is-scrubbing{scroll-snap-type:none;scroll-behavior:auto}
+body .terrace-controls:not([hidden]){align-items:center;gap:0;background:#00150f;border:1px solid #ffffff45;padding:3px}
+body .terrace-controls button{display:grid;place-items:center;min-width:48px;border-radius:0}
+body .terrace-controls button:not(:focus-visible){clip-path:var(--lane-cut)}
+body .terrace-controls button+input{width:clamp(102px,14vw,200px);margin:0 12px;cursor:grab;accent-color:#ffda12;appearance:none;border:0;padding:0;height:44px;
+ border-radius:0;background:linear-gradient(90deg,#ffda12 var(--fill),#ffffff45 var(--fill)) center/100% 2px no-repeat,repeating-linear-gradient(90deg,#ffffff73 0 1px,transparent 1px 10px) center/100% 10px no-repeat}
+.terrace-controls input::-webkit-slider-thumb{appearance:none;height:32px;width:24px;border-radius:0;background:#ffda12 repeating-linear-gradient(90deg,#032017 0 2px,transparent 2px 4px) center/10px 16px no-repeat;box-shadow:inset 0 2px #fff9,inset 0 -3px #b48b00}
+.terrace-controls input::-moz-range-thumb{height:32px;width:24px;border:0;border-radius:0;background:#ffda12 repeating-linear-gradient(90deg,#032017 0 2px,transparent 2px 4px) center/10px 16px no-repeat}
+.terrace-controls input:active{cursor:grabbing}
+.terrace-controls input:focus-visible{outline:2px solid white}
+#kl-run .kl-run__item{mask:radial-gradient(circle at 0 calc(100% - 56px),transparent 7px,black 8px) left/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - 56px),transparent 7px,black 8px) right/51% 100% no-repeat}
+#kl-run .run-line:last-child{border-top-style:dashed}
+#kl-run .run-line button{min-height:44px;padding:0 12px 0 18px;background:#ffd600;color:#001e17;clip-path:var(--lane-cut);border-radius:0;box-shadow:inset 0 1px #fff9,inset 0 -3px #001e1738}
+#kl-run .is-next .run-line button{background:#00291d;color:#ffdc00}
+#kl-run .run-line button:focus-visible{clip-path:none;outline-offset:2px}
+#kl-run .run-line button span{display:grid;place-items:center}
+#kl-run .run-line button:active{transform:translateY(2px)}
+@media(max-width:580px){
+ body .kl-run__head:has(.terrace-controls) .terrace-controls:not([hidden]){width:100%}
+ body .terrace-controls button+input{flex:1;min-width:0}
+}

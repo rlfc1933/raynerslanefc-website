@@ -43,7 +43,7 @@
   <!-- lane-schema:end -->
 <link rel="stylesheet" href="css/edition.css">
 <link rel="stylesheet" href="css/kl.css">
-<link rel="stylesheet" href="css/p-fixtures.css">
+<link rel="stylesheet" href="css/p-fixtures.css?v=11">
 <script src="js/lane-motion.js" defer></script>
 <link rel="stylesheet" href="css/lane-match.css?v=1">
 </head>
@@ -219,6 +219,7 @@ function fxEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</
    "15:00", which is a claim — and for a Tuesday night game it was a wrong one
    printed with total confidence. Where the time is genuinely unknown, say so. */
 function fxKOText(f) {
+  if (f.kickoffTimeConfirmed === false) return "Kick-off TBC";
   if (f && f.kickoff) return f.kickoff;
   var ms = (typeof MatchTime !== 'undefined') ? MatchTime.kickoffEpoch(f) : NaN;
   if (isFinite(ms)) {
@@ -514,7 +515,7 @@ function fxActs(f) {
   }
   rows += '<div class="fxc__acts">' +
     '<a class="fxc__b" href="/.netlify/functions/fixtures-ics"><i class="ico ico-calendar"></i> Calendar</a>' +
-    '<button class="fxc__b" data-fxshare="' + fxEsc(f.id) + '" onpointerenter="fxWarmShare(\'' + fxEsc(f.id) + '\')" ontouchstart="fxWarmShare(\'' + fxEsc(f.id) + '\')" onclick="fxShare(\'' + fxEsc(f.id) + '\')">↗ Share</button>' +
+    '<button class="fxc__b" data-fxshare="' + fxEsc(f.id) + '" onpointerenter="fxWarmShare(\'' + fxEsc(f.id) + '\')" ontouchstart="fxWarmShare(\'' + fxEsc(f.id) + '\')" onclick="fxShare(\'' + fxEsc(f.id) + '\')"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13v8h16v-8M12 16V3M5 10l7-7 7 7"/></svg> Share</button>' +
   '</div>' +
   // The matchday graphic: both crests, date, venue, two themes, #UpTheLane.
   '<div class="fxc__acts"><button class="fxc__b fxc__b--mc" onclick="fxMatchCard(\'' + fxEsc(f.id) + '\')"><i class="ico ico-image"></i> Match Card</button></div>';
@@ -633,14 +634,14 @@ function fxPanel(f, state) {
   if (state === 'upcoming') {
     util += '<a class="fxc__b" href="/.netlify/functions/fixtures-ics"><i class="ico ico-calendar"></i> Calendar</a>';
   }
-  util += '<button class="fxc__b" data-fxshare="' + fxEsc(f.id) + '" onpointerenter="fxWarmShare(\'' + fxEsc(f.id) + '\')" ontouchstart="fxWarmShare(\'' + fxEsc(f.id) + '\')" onclick="fxShare(\'' + fxEsc(f.id) + '\')">↗ Share</button>' +
+  util += '<button class="fxc__b" data-fxshare="' + fxEsc(f.id) + '" onpointerenter="fxWarmShare(\'' + fxEsc(f.id) + '\')" ontouchstart="fxWarmShare(\'' + fxEsc(f.id) + '\')" onclick="fxShare(\'' + fxEsc(f.id) + '\')"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13v8h16v-8M12 16V3M5 10l7-7 7 7"/></svg> Share</button>' +
     '<button class="fxc__b fxc__b--mc" onclick="fxMatchCard(\'' + fxEsc(f.id) + '\')"><i class="ico ico-image"></i> Match Card</button>' +
   '</div></div>';
   rows += util;
 
-  return '<details class="fxx"><summary class="fxx__s">' +
+  return '<details class="fxx"><summary class="fxx__s"><span class="fxx__handle" aria-hidden="true"><svg viewBox="0 0 32 20" width="32" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 4v12m5-12v12m5-12v12M19 3l8 7-8 7"/></svg></span>' +
       '<span class="fxx__st">' + (state === 'finished' ? 'Match details' : 'Details &amp; travel') + '</span>' +
-      '<span class="fxx__chev" aria-hidden="true"></span>' +
+      '<span class="fxx__tear" aria-hidden="true"></span>' +
     '</summary><div class="fxx__p">' + rows + '</div></details>';
 }
 
@@ -895,6 +896,7 @@ function fxFromRegistry(fixtures, results) {
       date: londonDate(f.kickoffAt),
       // A date-only fixture (re-arranged, first seen after it was played) has
       // no confirmed time: show none rather than the stored placeholder.
+      kickoffTimeConfirmed: f.kickoffTimeConfirmed,
       kickoff: f.kickoffTimeConfirmed === false ? '' : londonTime(f.kickoffAt),
       rearrangedDate: f.rearrangedTo ? f.rearrangedTo.kickoffAt : null,
       rearrangedPlayed: !!(f.rearrangedTo && f.rearrangedTo.status === 'played'),
@@ -914,6 +916,40 @@ function fxFromRegistry(fixtures, results) {
     };
   });
 }
+
+// A short horizontal pull flips the native disclosure. Plain click, Enter and
+// Space work without JS. Vertical gestures belong to the page.
+(function () {
+  var list = document.getElementById('fx-results');
+  var grip = null;
+  list.addEventListener('pointerdown', function (e) {
+    var tab = e.target.closest('.fxx__s');
+    if (!tab || !e.isPrimary || e.button !== 0 || grip) return;
+    grip = {tab:tab,id:e.pointerId,start:e.clientX,distance:0,sign:tab.parentNode.open?-1:1};
+    tab.setPointerCapture(e.pointerId);
+  });
+  list.addEventListener('pointermove',function(e){
+    if(!grip || e.pointerId!==grip.id) return;
+    var tab=grip.tab, dx=(e.clientX-grip.start)*grip.sign;
+    if(Math.abs(dx)<6 && !tab.hasAttribute('data-pulling'))return;
+    grip.distance=Math.max(0,dx);
+    tab.dataset.pulling=dx>=48?'ready':'drag';
+    tab.style.setProperty('--slide',Math.min(64,grip.distance)+'px');
+  });
+  function release(e) {
+    if(!grip || e.pointerId!==grip.id)return;
+    var tab=grip.tab, drag=tab.hasAttribute('data-pulling');
+    if(drag && e.type==='pointerup'){
+      if(grip.distance>=48)tab.parentNode.open=!tab.parentNode.open;
+      // Suppress the compatibility click after dragging, never a keyboard click.
+      var stop=function(ev){if(ev.detail){ev.preventDefault();ev.stopPropagation();}};
+      tab.addEventListener('click',stop,{once:true,capture:true});
+      setTimeout(function(){tab.removeEventListener('click',stop,true);},120);
+    }
+    tab.removeAttribute('data-pulling');tab.style.removeProperty('--slide');grip=null;
+  }
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(type){list.addEventListener(type,release);});
+})();
 
 // Keep the featured next game and all postponement notices visible.
 function updateVenues() {
@@ -1303,6 +1339,6 @@ function renderCompetitions() {
   }
 </style>
   <script src="js/sponsor-rail.js"></script>
-<script src="js/share-news.js"></script>
+<script src="js/share-news.js?v=11"></script>
 </body>
 </html>

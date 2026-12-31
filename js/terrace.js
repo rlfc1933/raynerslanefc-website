@@ -20,9 +20,37 @@
       controls.appendChild(b);
       return b;
     });
+    // The ribbed slider scrubs the full season, including variable-width rails.
+    const scrub=document.createElement('input');
+    scrub.type='range';
+    scrub.min='0';scrub.max='100';scrub.step='1';
+    scrub.setAttribute('aria-label','Position in '+name);
+    scrub.setAttribute('aria-controls',rail.id);
+    controls.insertBefore(scrub,buttons[1]);
+    function scrubbing(on){
+      rail.classList.toggle('is-scrubbing',on);
+    }
+    scrub.addEventListener('keydown',function(e){
+      if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Home','End','PageDown','PageUp'].includes(e.key))return;
+      e.preventDefault();
+      const step=rail.children[1]?rail.children[1].offsetLeft-rail.children[0].offsetLeft:rail.clientWidth;
+      if(e.key==='Home'||e.key==='End')rail.scrollLeft=e.key==='Home'?0:rail.scrollWidth;
+      else rail.scrollLeft+=step*(['ArrowLeft','ArrowDown','PageDown'].includes(e.key)?-1:1);
+    });
+    scrub.addEventListener('input',function(){
+      scrubbing(true);
+      const end=rail.scrollWidth-rail.clientWidth;
+      rail.scrollLeft=end*scrub.valueAsNumber/100;
+    });
+    ['change','blur','pointercancel','pointerup'].forEach(function(type){
+      scrub.addEventListener(type,function(){scrubbing(false);});
+    });
     function update() {
       const end = rail.scrollWidth - rail.clientWidth;
       controls.hidden = end < 2;
+      const pos=end>0 ? Math.round(100*rail.scrollLeft/end) : 0;
+      scrub.value=String(pos);
+      scrub.style.setProperty('--fill',pos+'%');
       buttons[0].disabled = rail.scrollLeft <= 1;
       buttons[1].disabled = rail.scrollLeft >= end - 1;
     }

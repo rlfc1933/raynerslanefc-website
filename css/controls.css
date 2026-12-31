@@ -103,3 +103,67 @@
  body #fz-member :is(#fzj-submit,#fzn-submit)[data-state=retry]{background:#492914;color:#fff3ed;border-color:#ffb58e}
  body #fz-member :is(#fzj-submit,#fzn-submit)[aria-busy=true]{cursor:progress;opacity:1}
 }
+
+/* The same two shoulder cuts as the shirt. Mask the edge, never the type. */
+@media screen{
+ :root{
+   --lane-cut:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+   --lane-stub:radial-gradient(circle at 0 50%,transparent 5px,#000 5.75px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 5px,#000 5.75px) right/51% 100% no-repeat;
+ }
+ html body :is(a.kl-btn,button.kl-btn,.nav__cta,.hq-btn,.touchline button,.pin-btn,#fz-member .btn,#rl-mc-share,.fxc__b--mc):not(:focus-visible){
+   border-radius:0!important;mask:var(--lane-stub)
+ }
+ html body :is(a.kl-btn,button.kl-btn,.hq-btn,.touchline button,.pin-btn,#rl-mc-share,.fxc__b--mc):focus-visible{
+   outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #006249
+ }
+ html body :is(.lane-hero,.kl-ph) a.kl-btn--solid:not(:has(svg))::after,html body #issue-go.kl-btn::after{
+   width:28px;height:28px;padding-left:14px;border-left:1px dashed #102a1c99;
+   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24'%3E%3Cpath stroke='%23072116' stroke-width='2.8' fill='none' d='M2 4l7 8-7 8M10 4l7 8-7 8M18 4l7 8-7 8'/%3E%3C/svg%3E");
+   background-size:26px;transition:background-position var(--rl-move) var(--rl-ease)
+ }
+ @media(min-width:600px){
+  html body :is(.lane-hero,.kl-ph) a.kl-btn--solid:hover::after,html body #issue-go.kl-btn:enabled:hover::after{background-position:calc(100% + 5px) center}
+ }
+ @media(max-width:520px){
+  html body .lane-hero a.kl-btn--solid:not(:has(svg))::after{width:18px;padding-left:6px;background-size:17px}
+  html body .lane-hero a.kl-btn{padding-inline:12px}
+ }
+ /* Sliding cover plate. */
+ html body .lane-hero .poster-switch:not([hidden]){
+   display:grid;grid-template-columns:repeat(3,1fr);padding:4px;gap:0;
+   border-radius:0;box-shadow:inset 0 1px #fffa,inset 0 -3px #00110ca8;
+ }
+ html body .lane-hero .poster-switch:before{
+   content:"";position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/3);
+   background:#ffda12;transform:translateX(var(--story-at,0%)) skew(-10deg);
+   transition:transform var(--rl-move) var(--rl-ease);pointer-events:none
+ }
+ [data-cover=club] .poster-switch{--story-at:100%}
+ [data-cover=ground] .poster-switch{--story-at:200%}
+ html body .poster-switch button{position:relative;background:transparent;border:0;border-radius:0;min-height:44px;transition:color var(--rl-press)}
+ html body .poster-switch button[aria-pressed=true]{background:none;color:#001e17}
+ html body .poster-switch button:not([aria-pressed=true]):hover{color:#ffda12;background:none}
+ html body :is(#lane-venues,.rl-tools,.strip-options) button:not(:focus-visible){
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);border:0;border-radius:0;
+  box-shadow:inset 0 1px #ffffff5c,inset 0 -3px #00140f3a;padding-inline:18px
+ }
+ html body :is(#lane-venues,.rl-tools,.strip-options) button[aria-pressed=false]{background:#154538;color:white}
+ html body :is(#lane-venues,.rl-tools,.strip-options) button[aria-pressed=false]:hover{background:#276354}
+ html body :is(#lane-venues,.rl-tools,.strip-options) button[aria-pressed=true]{background:var(--shirt,#ffda12);color:#001e17}
+ html body #lane-venues button:focus-visible{outline-offset:0}
+ html body #lane-venues:not([hidden]){column-gap:2px}
+ html body #app .touchline button{padding-inline:16px;min-height:52px}
+ html body #app .touchline button:hover{background-color:#164c3a}
+ html body #rl-mc-box .rl-mc-th{display:flex;justify-content:center;align-items:center;gap:8px}
+ #rl-mc-box .rl-mc-th:before{content:"";width:16px;height:20px;transform:skew(-15deg);background:var(--ink,#0d7046);border:1px solid #fff7;box-shadow:inset 4px 0 #fff4}
+ .rl-mc-th[data-t=blue]{--ink:#3084da}.rl-mc-th[data-t=night]{--ink:#080808}.rl-mc-th[data-t=acerbis]{--ink:#b7ef2d}
+ #rl-mc-box .rl-mc-th[aria-pressed=true]:after{content:"";width:6px;height:12px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+ #rl-mc-box button:focus-visible{outline:3px solid white;outline-offset:2px}
+ #rl-mc-box button:active{transform:translateY(2px)}
+ #rl-mc-box #rl-mc-share:disabled{cursor:progress;opacity:.55}
+}
+@media screen{
+ html body .lane-hero .poster-switch:has([data-story=match][hidden]){grid-template-columns:repeat(2,1fr);--story-at:0%}
+ html body .lane-hero .poster-switch:has([data-story=match][hidden]):before{width:calc((100% - 8px)/2)}
+ html body .lane-hero .poster-switch:has([data-story=match][hidden]):has([data-story=ground][aria-pressed=true]){--story-at:100%}
+}
