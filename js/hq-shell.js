@@ -317,7 +317,7 @@
     var sub = today + (nx && nx.fixture ? ' · next match ' + M.relDay(nx.fixture.kickoffAt, now()) : '');
     el.innerHTML =
       '<header class="hq-page">' +
-        '<div><h1 class="hq-page__h">Command centre</h1><p class="hq-page__sub">' + h(sub) + '</p></div>' +
+        '<div><h1 class="hq-page__h">Staff HQ</h1><p class="hq-page__sub">' + h(sub) + '</p></div>' +
         '<button type="button" class="hq-btn hq-btn--ghost hq-btn--sm" data-hq-refresh aria-live="polite"' + (d ? '>Refresh' : ' disabled aria-busy="true">Loading…') + '</button>' +
       '</header>' +
       (d ? matchStrip(nx) : '<div class="hq-skel" aria-hidden="true"></div>') +
@@ -369,13 +369,20 @@
       ? '<span class="job-ring" aria-hidden="true" style="--jobs:' + percent + '%"><b>' + percent + '%</b></span>' +
         '<span class="hq-match__jobs">' + done + ' of ' + tasks.length + ' jobs done</span>'
       : '<span class="hq-match__jobs">No checklist yet</span>';
+    var away = f.isHome === false;
+    var club = crest('img/badge-512.png', 'Rayners Lane'), rival = crest(oppCrest(f), f.opponent);
+    var kickoff = new Date(f.kickoffAt);
+    var confirmed = !!f.kickoffAt && f.kickoffTimeConfirmed !== false && Number.isFinite(kickoff.getTime());
+    var clock = confirmed ? kickoff.toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'}) : '';
     return '<section class="hq-match" aria-labelledby="hq-match-h">' +
-      '<div class="hq-match__id"><div class="hq-duel" aria-hidden="true">' +
-          crest('img/badge-512.png', 'Rayners Lane') + crest(oppCrest(f), f.opponent) + '</div>' +
-        '<div><p class="hq-match__k">' + (nx.state === 'live' ? '<span class="hq-live">Live now</span>' : 'Next match') + '</p>' +
-        '<h2 class="hq-match__h" id="hq-match-h">' + h(matchLine(f)) + '</h2>' +
-        '<p class="hq-match__m">' + h(T.kickoffLabel(f, now())) + ' · ' + (f.isHome === false ? 'Away' : 'Home') +
-          (f.competition ? ' · ' + h(f.competition) : '') + (f.venue ? ' · ' + h(f.venue) : '') + '</p></div></div>' +
+      '<div class="hq-match__id lane-board__photo"><div class="lane-board__date"><span>' +
+      (nx.state === 'live' ? 'Live now' : 'Next match') + ' · ' + (away ? 'Away' : 'Home') +
+      '</span><b>' + h(confirmed ? kickoff.toLocaleDateString('en-GB',{timeZone:'Europe/London',weekday:'short',day:'numeric',month:'short'}) : T.kickoffLabel(f, now())) + '</b></div>' +
+      '<h2 id="hq-match-h" class="hq-match__h" aria-label="' + h(matchLine(f)) + '">' +
+      '<span>' + (away ? rival : club) + h(away ? f.opponent || 'TBC' : 'Rayners Lane') + '</span><em>v</em>' +
+      '<span>' + (away ? club : rival) + h(away ? 'Rayners Lane' : f.opponent || 'TBC') + '</span></h2></div>' +
+      '<div class="hq-board__info">' + (clock ? '<span class="hq-board__ko"><b>' + h(clock) + '</b>Kick-off · UK</span>' : '') +
+      '<p class="hq-match__m">' + h(f.venue || '') + (f.competition ? '<small>' + h(f.competition) + '</small>' : '') + '</p></div>' +
       '<div class="hq-match__prep">' + prog + '</div>' +
       '<div class="hq-match__go"><button type="button" class="hq-btn hq-btn--primary" data-hq-go="preparematch" data-hq-fx="' + h(f.id) + '">Matchday preparation</button></div>' +
       (nh && nh.id !== f.id ? '<p class="hq-match__home">Next home match: <b>' + h(nh.opponent) + '</b>, ' + h(T.kickoffLabel(nh, now())) + '</p>' : '') +

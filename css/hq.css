@@ -1,3 +1,4 @@
+@import url("scoreboard.css");
 @import url("controls.css");
 /* ════════════════════════════════════════════════════════════════════════
    LANE HQ — the operating shell (header, navigation, Command Centre,
@@ -482,4 +483,117 @@ button.hq-row:hover { background: var(--hq-s1); }
  #hq-sheet .hq-nav__search{background-color:#04251b}
  #app .hq-pinned a:hover,#hq-sheet .hq-pinned a:hover{color:#ffda12}
  #app .hq-pinned a:after,#hq-sheet .hq-pinned a:after{flex:none}
+}
+@media(max-width:480px){
+ #app .hq-top{gap:8px;padding-inline:12px}
+ #app .hq-top .bell-btn{flex:none}
+ #app .hq-top #hq-account-btn{max-width:clamp(82px,100vw - 220px,160px)}
+}
+
+/* The stadium fascia surrounds staff tools. Keep print, artwork and the
+   programme canvas independent of the control surfaces. */
+@media screen {
+ #app,#hq-sheet,#pin-screen,#staff-confirm,.cos-drawer{
+  --lane-net:radial-gradient(#8fc4a724 1px,transparent 1.35px) 0 0/5px 5px;
+  --lane-fascia:linear-gradient(96deg,#001712 5%,#00251ee8 54%,#00251e85),url(../img/ground/tithe-farm-goalmouth-1600.webp) center 54%/cover;
+  --lane-rule:1px solid #b9dfce42;
+  --lane-mark:repeating-linear-gradient(108deg,#ffda19 0 4px,transparent 4px 7px)
+ }
+ #app .panel>:is(.phdr,.ph),#app .hq-page{
+  background:var(--lane-fascia);border:0;border-bottom:3px solid #ffda19;
+  padding:clamp(16px,3vw,32px) 16px;margin:0 0 16px;color:#fff;min-height:88px;
+  border-radius:0;flex-wrap:wrap
+ }
+ #app .panel>.phdr .pttl,#app .panel>.ph{
+  font:400 clamp(30px,4vw,56px)/1.04 var(--font-display);
+  letter-spacing:.018em;min-width:min(148px,100%);overflow-wrap:anywhere
+ }
+ #app .panel>.phdr .pttl>.ico{color:#ffda19;font-size:.78em}
+ #app .panel>.phdr .pback,#app .hq-page [data-hq-refresh]{
+  background:#082e26bc;color:white;box-shadow:inset 0 1px #ffffff40;
+  border:1px solid #cde8d872;backdrop-filter:blur(12px);min-height:44px
+ }
+ #app .hq-page>div:first-child{flex:1;min-width:128px}
+ #app .hq-page__sub{color:#e0efe8}
+ #app .panel .ph-crumb{padding:0 8px;border-bottom:var(--lane-rule);margin:-16px 0 24px;background:var(--lane-net),#021c16;overflow-wrap:anywhere}
+ #app .panel .ph-crumb button{min-height:44px;color:#ffda19}
+ #app .panel :is(.slbl,.pr-side-lbl,.nm-form-ttl),#app .hq-sec__h{
+  font:400 clamp(21px,2vw,28px)/1.1 var(--font-display);letter-spacing:.034em;color:#fffdf1
+ }
+ #app .panel .slbl:before,#app .hq-sec__h:before{
+  content:"";display:inline-block;width:21px;height:16px;flex:none;vertical-align:baseline;
+  background:var(--lane-mark);margin:0 8px 0 0;transform:none
+ }
+ #app .panel :is(.li,.hq-row,.pb-sec,.soc-card,.sg-card,.cos-cc),
+ #app :is(.hq-row,.hq-pri__row,.hq-note,.hq-empty,.hq-menu),
+ .cos-drawer .cos-drawer__in{border-radius:0;border-bottom:var(--lane-rule);background-color:#04271f}
+ #app .panel :is(.cos-chip,.soc-pill,.cos-tab,.cos-count,.pr-sw,.nm-ha-btn),
+ #app :is(.hq-nav__item,.hq-nav__more,.hq-tab,.hq-input,.hq-pin,.hq-btn,.hq-link){border-radius:0}
+ #app .panel :is(.cos-count,.li-num),#app .hq-nav__count{
+  background-image:var(--lane-net);font-variant-numeric:tabular-nums
+ }
+ #app .panel :is(.hq-gd-fields,.cos-bar,.cos-tabs),#hq-sheet .hq-nav__search{
+  padding:12px;background:var(--lane-net),#002019;border-bottom:var(--lane-rule)
+ }
+ #app .panel :is(.cos-tab.is-on,.nm-ha-btn.on,[role=tab][aria-selected=true]),#app .hq-tab.is-here{
+  color:#ffda19;background-color:#0b382c;box-shadow:inset 0 -3px #ffda19
+ }
+ #app .panel .fl{font:700 12px/1.4 var(--font-body);color:#c3dbd1;letter-spacing:.06em}
+ #app .panel :is(.field,.cos-form,.hq-gd-fields) :is(textarea,select,input:not([type=checkbox],[type=radio],[type=color],[type=file],[type=range],[type=hidden])),
+ .cos-drawer :is(.cos-input,.cos-select){
+  border:1px solid #87aa9b93;background-color:#001b15;color:#fffdf1;
+  min-height:48px;border-radius:0;font-size:16px;max-width:100%;min-width:0;box-sizing:border-box
+ }
+ #app .panel :is(.field,.hq-gd-fields,.hq-gd-fields label){min-width:0}
+ #app .panel :is(.save:not(.sec,.danger,.del),.cos-btn--primary,.hq-btn--primary,.nm-save):not(:disabled,[aria-busy=true],[data-state=error],[data-state=success]){
+  color:#001b15;background-color:#ffda19;box-shadow:inset 0 -3px #0003;min-height:48px
+ }
+ #app .panel :is(.save.sec,.cos-btn--ghost,.nm-ghost,.gd-email){
+  background-color:#10382e;color:#f9fff9;border:var(--lane-rule);border-radius:0;min-height:44px
+ }
+ #app .panel .gd-email[aria-pressed=true]{color:#ffda19;overflow-wrap:anywhere}
+ :is(#app,#hq-sheet,#pin-screen,#staff-confirm,.cos-drawer) :is(button,a,input,textarea,select):focus-visible{
+  outline:3px solid #ffda19;outline-offset:2px
+ }
+ @media(hover:hover){
+  #app :is(.panel .pback,.hq-page [data-hq-refresh],.panel .save.sec,.hq-row:is(button),.panel .cos-tab):enabled:hover{
+   background-color:#155340;box-shadow:inset 3px 0 #ffda19
+  }
+ }
+ @media(prefers-reduced-motion:no-preference){
+  html:not(.a11y-reduce-motion) #app .panel.on>:is(.phdr,.ph){animation:lane-arrive .24s cubic-bezier(.22,.7,.2,1)}
+ }
+ @keyframes lane-arrive{from{opacity:.7;transform:translateY(5px)}}
+ @media(max-width:540px){
+  #app .panel>.phdr{gap:12px;padding:16px 12px}
+  #app .panel .row2{grid-template-columns:minmax(0,1fr)}
+  #app .panel .hq-gd-fields{grid-template-columns:minmax(0,1fr)}
+  #app .hq-page{padding:16px 12px}
+ }
+}
+@media screen{
+ #app .panel .slbl>span[style*="var(--gr)"]{display:block;font:400 14px/1.5 var(--font-body);text-transform:none;letter-spacing:normal;margin-top:6px}
+ #app .panel :is(.pr-fx,.pr-fx__s,.pr-save-state,.pr-step,.pr-step b,.pr-stats-status,.phq-card,.phq-btn,.phq-st,.cs-chart-wrap,.risk-tbl,.rl,.ha-btn){border-radius:0}
+ #app .panel .pr-fx{background:var(--lane-net),#001b15;border:var(--lane-rule);border-left:4px solid #ffda19}
+ #app .panel .pr-step.is-on{box-shadow:inset 0 -3px #ffda19;background:#123b2f}
+ #app .panel .li-main{min-width:0;overflow-wrap:anywhere}
+ #app .panel .cs-chart-wrap canvas{max-width:100%;height:auto}
+ #app .panel .sg-w{grid-template-columns:64px minmax(0,1fr);overflow-wrap:anywhere}
+ #app .panel .risk-tbl :is(th,td){overflow-wrap:anywhere}
+ @media(max-width:420px){
+  #app .panel .risk-tbl :is(th,td){padding:8px 4px}
+  #app .panel .li{flex-wrap:wrap;gap:8px;padding:12px 8px}
+  #app .panel .li-main{flex:1 1 112px}
+ }
+}
+@media screen{
+ #app .panel :is(.cos-row,.cos-who,.cos-stage,.cos-empty,.cos-drawer,.cos-x,.cos-kids li),
+ #staff-confirm,#staff-confirm .hq-input,#staff-confirm .hq-btn,
+ .cos-drawer :is(.cos-btn,.cos-chip,.cos-stage,.cos-x,.cos-row,.cos-empty){border-radius:0}
+ #app .panel .cos-row{border-width:0 0 1px;background-color:#04271f}
+ #app .panel .cos-row:is(:hover,:focus-visible){background-color:#103b30;box-shadow:inset 3px 0 #ffda19}
+ #staff-confirm{background:#04271f;border:1px solid #adc6b747;border-top:3px solid #ffda19}
+ #staff-confirm #staff-confirm-title{font:400 34px/1.05 var(--font-display);letter-spacing:.025em;padding:16px;background:var(--lane-fascia)}
+ #staff-confirm .hq-input{font-size:16px;min-height:48px;background:#001b15}
+ #staff-confirm .hq-btn{min-height:44px}
 }

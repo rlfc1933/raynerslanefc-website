@@ -1,6 +1,6 @@
 'use strict';
 // Only the approved preview gets a disposable issue. Never read a live key or overwrite a live edition.
-if (process.env.CONTEXT !== 'deploy-preview' || (process.env.REVIEW_ID !== '46' && process.env.HEAD !== 'design/one-lane-shirt-rail')) process.exit(0);
+if (process.env.CONTEXT !== 'deploy-preview' || (process.env.REVIEW_ID !== '46' && process.env.REVIEW_ID !== '48' && process.env.HEAD !== 'design/one-lane-shirt-rail')) process.exit(0);
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const zlib = require('node:zlib');
