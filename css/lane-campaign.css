@@ -101,3 +101,51 @@ html.a11y-reduce-motion .tl-progress{display:none}
   .lane-gate__photo::after{height:56px}
   .lane-gate .kl-gate__h{line-height:.92;margin-top:calc(-1.06em - clamp(8px,2vw,24px))}
 }
+
+/* Before kick-off. The image can move independently of the match strip. */
+.lane-hero .lane-hero__photo{inset:0 0 0 auto;width:83%;height:100%;clip-path:none}
+.lane-hero .lane-hero__photo img{object-position:40% 54%}
+.lane-hero .lane-hero__photo:after{background:linear-gradient(90deg,#002e22,rgba(0,46,34,.92) 16%,rgba(0,36,26,.76) 28%,transparent 60%),linear-gradient(0deg,#001e17aa,transparent 28%)}
+.lane-hero .lane-hero__weave{inset:0 auto 0 0;width:55%;height:100%;clip-path:none;opacity:.13;z-index:-1;mask-image:linear-gradient(90deg,black,transparent)}
+.lane-hero .kl-hero__inner{justify-content:center;gap:clamp(20px,3.6vh,44px)}
+.lane-hero .kl-hero__word{margin:0;font-size:min(15.2vw,25svh);line-height:.82;letter-spacing:-.018em;text-shadow:none}
+.lane-hero .kl-hero__word em{color:var(--yellow)}
+.lane-hero .kl-hero__meta{font-size:12px;text-transform:uppercase;letter-spacing:.14em;line-height:1.6}
+.lane-hero .kl-hero__crest{width:48px;height:48px}
+.lane-hero .kl-hero__line{max-width:37ch;font-size:1rem}
+.lane-hero .kl-hero__foot{gap:16px}
+.lane-hero .kl-bug{z-index:2;border-top:2px solid var(--yellow);background:#071812}
+.lane-hero .kl-bug__label{padding-inline:clamp(16px,4vw,64px);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+@media(max-width:899px){
+ .lane-hero .kl-hero__inner{padding:clamp(160px,48vw,340px) 0 24px;gap:16px;justify-content:flex-end}
+ .lane-hero .kl-hero__word{font-size:min(26vw,18svh);line-height:.82}
+ .lane-hero .kl-hero__top{position:absolute;top:12px;left:0}
+ .lane-hero .kl-hero__meta{display:none}
+ .lane-hero .kl-hero__line{max-width:46ch}
+ .lane-hero .kl-hero__acts .kl-btn{padding:12px;flex:auto;font-size:14px}
+ .lane-hero .lane-hero__photo{inset:0 0 auto;width:100%;height:clamp(290px,78vw,540px)}
+ .lane-hero .lane-hero__photo:after{background:linear-gradient(0deg,#002e22,transparent 42%)}
+ .lane-hero .lane-hero__photo img{object-position:51% 52%}
+ .lane-hero .kl-hero__inner{padding-top:clamp(210px,58vw,390px)}
+}
+@media(min-width:900px) and (max-width:1100px){
+ .lane-hero .kl-hero__foot{max-width:40%}
+ .lane-hero .kl-hero__acts .kl-btn{padding-inline:12px}
+}
+
+.strip-book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-block:clamp(40px,6vw,88px);color:#f5f3ed}
+.strip-book .strip-copy{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.strip-book figure{margin:0}
+.strip-book img{display:block;width:100%;height:auto;aspect-ratio:3/4}
+.strip-book figcaption{display:flex;align-items:center;justify-content:space-between;font:400 2rem/1 var(--font-display);padding-top:16px;border-top:5px solid #ffd100}
+.strip-book figure:last-child figcaption{border-color:#8bbfee}
+.strip-book span{font:700 15px var(--font-body)}
+@media(max-width:620px){.strip-book{grid-template-columns:1fr;gap:32px}}
+@media(max-width:899px){
+ .lane-hero .kl-hero__top{display:none}
+ .lane-hero .kl-hero__inner{justify-content:center}
+}
+/* The chairman's words over the actual Tithe Farm goalmouth. */
+body .kl-voice{background:linear-gradient(90deg,#001e17fa,#001e17ca 58%,#001e1766),url(../img/ground/tithe-farm-goalmouth-1600.webp) 50% 55%/cover}
+.kl-voice .kl-voice__who{color:#f5f3ed}
+@media(max-width:740px){body .kl-voice{background-image:linear-gradient(#001e17cf,#001e17e6),url(../img/ground/tithe-farm-goalmouth-1600.webp)}}

@@ -274,6 +274,21 @@
   // ── COMMAND CENTRE ──────────────────────────────────────────────────────
   function sevLabel(s) { return s === 'critical' ? 'Critical' : s === 'high' ? 'Urgent' : s === 'normal' ? 'Soon' : 'Later'; }
 
+  // Navigation only. Use the same permissions and handler as the main menu.
+  function touchline() {
+    var links = [
+      ['fixtures', 'Fixtures', 'M3 5h18v16H3zM7 2v6m10-6v6M3 11h18M7 16h4'],
+      ['programme', 'Programme', 'M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15'],
+      ['gamedaysignups', 'Game Day sign-ups', 'M2 6h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4zM15 6v3m0 2v2m0 2v3'],
+      ['matchday', 'Live scoreboard', 'M2 4h20v14H2zM8 21h8M12 4v14M6 9h1v4m9-4h2v4h-2z'],
+      ['news', 'Club news', 'M5 3h16v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8h3zm3 5h10M8 12h10M8 16h6']
+    ].filter(function(item) { return canSee(item[0]); });
+    if (!links.length) return '';
+    return '<nav class="touchline" aria-label="Football shortcuts">' + links.map(function(item) {
+      return '<button type="button" data-hq-go="' + item[0] + '"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + item[2] + '"/></svg>' + item[1] + '</button>';
+    }).join('') + '</nav>';
+  }
+
   function renderHome() {
     var el = $('hq-home'); if (!el) return;
     var d = S.data;
@@ -286,6 +301,7 @@
         '<button type="button" class="hq-btn hq-btn--ghost hq-btn--sm" data-hq-refresh>' + (d ? 'Refresh' : 'Loading…') + '</button>' +
       '</header>' +
       (d ? matchStrip(nx) : '<div class="hq-skel" aria-hidden="true"></div>') +
+      touchline() +
       '<div class="hq-cols">' +
         '<div class="hq-cols__main">' +
           section('hq-s-work', 'Needs doing', d ? workList() : loadingLine(), 'hq-sec--work') +

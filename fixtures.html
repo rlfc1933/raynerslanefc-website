@@ -91,6 +91,13 @@
       <div id="fx-next"></div>
       <p class="fx-gate__where">Home games at Tithe Farm &mdash; away grounds set their own prices.</p>
       <div data-at-the-gate class="fx-gate"></div>
+      <div id="lane-venues" role="group" aria-label="Filter the rest of the schedule and results by venue" hidden>
+        <strong>Season list</strong>
+        <button type="button" data-venue="all" aria-pressed="true">All</button>
+        <button type="button" data-venue="home" aria-pressed="false">Home</button>
+        <button type="button" data-venue="away" aria-pressed="false">Away</button>
+        <output aria-live="polite"></output>
+      </div>
       <div id="fx-results"><div class="fx-loading">Loading fixtures&hellip;</div></div>
       <!-- Every competition we're in, and where each one stands. A cup with no
            fixtures listed is not a gap in the data — it's a draw that hasn't
@@ -908,6 +915,38 @@ function fxFromRegistry(fixtures, results) {
   });
 }
 
+// Keep the featured next game and all postponement notices visible.
+function updateVenues() {
+  var bar = document.getElementById('lane-venues');
+  var list = document.getElementById('fx-results');
+  if (!bar || !list) return;
+  bar.hidden = !list.querySelector('.fxc');
+  var choice = bar.querySelector('[aria-pressed="true"]').dataset.venue;
+  var total = 0;
+  list.querySelectorAll('.fxm').forEach(function(group) {
+    var games = group.querySelectorAll('.fxc');
+    if (!games.length) return;
+    var count = 0;
+    games.forEach(function(game) {
+      game.hidden = choice !== 'all' && !game.classList.contains('fxc--' + choice);
+      if (!game.hidden) count++;
+    });
+    group.hidden = !count;
+    group.querySelector('.fxm__c').textContent = count + (count === 1 ? ' game' : ' games');
+    total += count;
+  });
+  bar.querySelector('output').textContent = total ? total + ' shown' : 'No games here. Try All.';
+}
+var previousVenue = history.state && history.state.laneVenue;
+document.querySelectorAll('#lane-venues button').forEach(function(btn) {
+  if (previousVenue === "home" || previousVenue === "away") btn.setAttribute("aria-pressed", String(btn.dataset.venue === previousVenue));
+  btn.addEventListener('click', function() {
+    btn.parentNode.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed','false');
+    btn.setAttribute('aria-pressed','true');
+    try { history.replaceState(Object.assign({}, history.state, {laneVenue:btn.dataset.venue}), ''); } catch (_) {}
+    updateVenues();
+  });
+});
 function renderFxSeason(list) {
   // Kept so the palette can trigger one repaint when it lands. The registry is
   // a separate fetch and usually resolves AFTER first paint, which is why the
@@ -995,6 +1034,7 @@ function renderFxSeason(list) {
   }
   document.getElementById('fx-results').innerHTML = html || '<div class="fx-empty">Fixtures are released soon — check back.</div>';
 
+  updateVenues();
   window._fxAll = sorted;          // so the competitions block can count per competition
   renderCompetitions();
   renderFxForm({ results: played.slice().reverse() });
