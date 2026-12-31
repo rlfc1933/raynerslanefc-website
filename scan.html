@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Match-Day Scanner | Rayners Lane FC</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" href="img/badge.png">
@@ -44,7 +44,19 @@
   .muted{font-family:var(--fb);font-size:13px;color:var(--gr);line-height:1.5}
   a.home{display:inline-block;margin-top:18px;font-family:var(--fc);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gr);text-decoration:none}
 </style>
-</head>
+<link rel="stylesheet" href="css/stand.css">
+<script defer src="js/floodlights.js"></script>
+<style>
+body{--bg:var(--rl-ink);--card:#082d23;--bd:#527967;--gr:var(--rl-muted)}
+.gate{background:linear-gradient(110deg,#031c16ed,#031c165e),url(img/campaign/lane-fabric-1536.webp) center/cover;overflow:auto}
+.gate .card{margin:auto;background:var(--rl-glass);border:1px solid #fff5;border-top:4px solid var(--rl-accent);padding:32px 24px;backdrop-filter:blur(18px);box-shadow:var(--rl-light)}
+.gate .card h1{font:400 40px/1 var(--font-display)!important}
+body .btn{min-height:48px;border-radius:var(--rl-edge);box-shadow:var(--rl-light)}
+body .btn.red{background:#9f2d2b}
+body :is(.btn,input,select):focus-visible{outline:3px solid white;outline-offset:3px}
+body .btn:active{box-shadow:inset 0 3px 4px #0005}
+body .btn:disabled{opacity:.6;cursor:wait}
+</style></head>
 <body>
 
 <!-- PIN gate -->
@@ -53,9 +65,9 @@
     <img src="img/badge.png" style="width:54px;height:54px;border-radius:50%;margin:0 auto 12px;display:block">
     <h1 style="font-family:var(--fd);font-size:26px;letter-spacing:1px;margin-bottom:4px">Match-Day Scanner</h1>
     <p class="muted" style="margin-bottom:16px">Staff only — enter the club PIN.</p>
-    <input type="password" inputmode="numeric" id="pin" placeholder="PIN" autocomplete="off">
+    <input type="password" inputmode="numeric" id="pin" aria-label="Club PIN" placeholder="PIN" autocomplete="off">
     <button class="btn" onclick="unlock()">Unlock</button>
-    <div id="gate-err" style="color:var(--re);font-family:var(--fc);font-size:13px;font-weight:700;margin-top:10px;min-height:18px"></div>
+    <div id="gate-err" role="alert" style="color:var(--re);font-family:var(--fc);font-size:13px;font-weight:700;margin-top:10px;min-height:18px"></div>
     <a class="home" href="admin.html">&larr; Back to admin</a>
   </div>
 </div>

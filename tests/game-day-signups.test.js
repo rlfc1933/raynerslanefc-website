@@ -130,3 +130,24 @@ test('rate limit blocks a burst even when the supplied details are invalid',asyn
   for(let n=0;n<40;n++) await post({email:''},headers);
   assert.equal((await post({},headers)).statusCode,429);
 });
+
+test('readiness identifies only the failed component and fails closed',async()=>{
+  const old=S.rest, configured=S.configured, key=process.env.LANE_EDITION_KEY;
+  async function check(component){
+    const r=await get({health:'1'});
+    assert.equal(r.statusCode,503);
+    assert.equal(JSON.parse(r.body).component,component);
+    assert.doesNotMatch(r.body,/private|token|key|supabase/i);
+    assert.equal(r.headers['Set-Cookie'],undefined);
+  }
+  try {
+    S.rest=async()=>{throw new Error('private token');};
+    await check('submissions');
+    S.configured=()=>false;
+    await check('storage');
+    delete process.env.LANE_EDITION_KEY;
+    await check('programme-and-storage');
+    S.configured=()=>true;
+    await check('programme');
+  } finally {S.rest=old;S.configured=configured;process.env.LANE_EDITION_KEY=key;}
+});

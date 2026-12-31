@@ -80,6 +80,13 @@
   function panelHtml() {
     var ret = wantedReturn();
     var joining = panelMode === 'join';
+    // Email callbacks only work on an approved origin. Never collect details
+    // on a preview that cannot complete the sign-in.
+    if (/^deploy-preview-\d+--raynerslanefc\.netlify\.app$/.test(location.hostname)) {
+      return '<div class="fz-join"><h2 class="fz-join__h">Fan Zone</h2>' +
+        '<p class="fz-join__p">Sign-in links work on the official club site. This is a design preview.</p>' +
+        '<a class="kl-btn kl-btn--solid" href="https://raynerslanefc.co.uk/fan-zone.html?signin=1#fz-member">Open live Fan Zone</a></div>';
+    }
     return '<div class="fz-join">' +
       '<p class="fz-join__eyebrow">' + (joining ? 'Free — always' : 'Welcome back') + '</p>' +
       '<h2 class="fz-join__h">' + (joining
@@ -102,7 +109,7 @@
           '<input type="checkbox" id="fzj-marketing" name="marketing">' +
           '<span>Email me occasional club news and matchday updates. Optional — your programme access does not depend on it, and you can change your mind any time.</span>' +
         '</label>' : '') +
-        '<button type="submit" class="btn btn-primary" id="fzj-submit">' +
+        '<button type="submit" class="btn btn-primary kl-btn kl-btn--solid" id="fzj-submit">' +
           (joining ? 'Email me my sign-in link' : 'Send me a sign-in link') + '</button>' +
       '</form>' +
       (joining ? '<p class="fz-join__legal">By joining you agree to our ' +
@@ -125,6 +132,7 @@
   async function submitJoin(e) {
     e.preventDefault();
     var btn = document.getElementById('fzj-submit');
+    if (!btn || btn.disabled) return;
     var email = (document.getElementById('fzj-email') || {}).value || '';
     var first = (document.getElementById('fzj-first') || {}).value || '';
     var last = (document.getElementById('fzj-last') || {}).value || '';
@@ -135,26 +143,44 @@
       return msg('err', 'Please tell us your first name so we know who to welcome.');
     }
     btn.disabled = true;
-    var was = btn.textContent;
+    btn.setAttribute('aria-busy','true');
+    delete btn.dataset.state;
+    document.getElementById('fzj-msg').textContent = '';
     btn.textContent = 'Sending…';
 
-    var out = await LaneFan.sendMagicLink({
-      email: email,
-      firstName: first,
-      lastName: last,
-      returnPath: ret,
-      // Attribution: how they came to us, and which edition did it.
-      source: Q.get('source') || (ret ? 'programme:' + (fixtureFromReturn(ret) || 'unknown') : 'fan-zone'),
-      fixtureId: fixtureFromReturn(ret),
-      // Marketing is only ever sent when the box was on the form at all.
-      // A sign-in has no marketing question, so it makes no marketing claim.
-      marketing: (panelMode === 'join' && mk) ? !!mk.checked : null,
-    });
-
-    btn.disabled = false;
-    btn.textContent = was;
-
-    if (out && out.error) return msg('err', esc(out.error));
+    var out;
+    try {
+      out = await LaneFan.sendMagicLink({
+        email: email,
+        firstName: first,
+        lastName: last,
+        returnPath: ret,
+        // Attribution: how they came to us, and which edition did it.
+        source: Q.get('source') || (ret ? 'programme:' + (fixtureFromReturn(ret) || 'unknown') : 'fan-zone'),
+        fixtureId: fixtureFromReturn(ret),
+        // Marketing is only ever sent when the box was on the form at all.
+        // A sign-in has no marketing question, so it makes no marketing claim.
+        marketing: (panelMode === 'join' && mk) ? !!mk.checked : null,
+      });
+    } catch (_) {
+      out = {error: 'Check your connection and try again.'};
+    }
+    if (!btn.isConnected) return;
+    btn.removeAttribute('aria-busy');
+    if (!out || !out.ok) {
+      btn.disabled = false;
+      btn.dataset.state = 'retry';
+      btn.textContent = 'Try again';
+      return msg('err', esc((out && out.error) || 'Please try again.'));
+    }
+    btn.dataset.state = 'success';
+    btn.textContent = 'Link sent ✓';
+    setTimeout(function () {
+      if (!btn.isConnected) return;
+      btn.disabled = false;
+      delete btn.dataset.state;
+      btn.textContent = 'Send another link';
+    }, 30000);
     msg('ok', 'Check your inbox — we have sent a sign-in link to <b>' + esc(email.trim()) +
       '</b>. It works once and lasts an hour. If it is not there in a minute, check your spam folder.');
   }
@@ -179,8 +205,8 @@
     return '<div class="fz-join">' +
       '<p class="fz-join__eyebrow">Nearly there</p>' +
       '<h2 class="fz-join__h">What should we call you?</h2>' +
-      '<p class="fz-join__p">Your email is verified. We just need a name for your Lane Card — ' +
-        'this happens when the link is opened on a different device to the one you started on.</p>' +
+      '<p class="fz-join__p">Your email is verified. Add a first name for your Lane Card.' +
+        '</p>' +
       '<form id="fz-name-form" novalidate>' +
         '<div class="fz-join__row">' +
           '<div class="fz-join__field"><label for="fzn-first">First name</label>' +
@@ -188,7 +214,7 @@
           '<div class="fz-join__field"><label for="fzn-last">Last name</label>' +
             '<input type="text" id="fzn-last" autocomplete="family-name"></div>' +
         '</div>' +
-        '<button type="submit" class="btn btn-primary" id="fzn-submit">Finish and open Fan Zone</button>' +
+        '<button type="submit" class="btn btn-primary kl-btn kl-btn--solid" id="fzn-submit">Finish and open Fan Zone</button>' +
       '</form><div id="fzj-msg"></div></div>';
   }
 
@@ -406,14 +432,33 @@
       if (f) f.addEventListener('submit', async function (e) {
         e.preventDefault();
         var b = document.getElementById('fzn-submit');
+        if (!b || b.disabled) return;
+        var first = document.getElementById('fzn-first');
+        if (!first.value.trim()) {
+          first.focus();
+          return msg('err','Enter your first name to finish.');
+        }
         b.disabled = true;
-        var out = await LaneFan.updateProfile({
-          firstName: (document.getElementById('fzn-first') || {}).value,
-          lastName: (document.getElementById('fzn-last') || {}).value,
-        });
-        b.disabled = false;
-        if (out && out.error) return msg('err', esc(out.error));
-        await afterSignIn();
+        b.setAttribute('aria-busy','true');
+        b.textContent = 'Saving…';
+        delete b.dataset.state;
+        try {
+          var out = await LaneFan.updateProfile({
+            firstName: first.value.trim(),
+            lastName: document.getElementById('fzn-last').value.trim(),
+          });
+          if (!out || !out.ok) return msg('err', esc((out && out.error) || 'Please try again.'));
+          await afterSignIn();
+        } catch (_) {
+          msg('err','Could not confirm your details. Check your connection and try again.');
+        } finally {
+          if (b.isConnected) {
+            b.disabled = false;
+            b.removeAttribute('aria-busy');
+            b.dataset.state = 'retry';
+            b.textContent = 'Try again';
+          }
+        }
       });
       return;
     }

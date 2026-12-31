@@ -12,6 +12,10 @@ const {shapeFixture} = require('./football/read');
 // Never trust an edition, clock or match state supplied by a supporter.
 async function currentEdition(fixtureId) {
   if (!fixtureId || config.gameDay?.enabled === false) return null;
+  if (editions.rehearsal) {
+    if (fixtureId !== editions.rehearsal.id) return null;
+    return resolve([editions.rehearsal],editions,[]).edition;
+  }
   const fixture = fixtures.fixtures.find(fx => fx.id === fixtureId);
   if (!fixture || !fixture.isHome || !editions.editions.some(issue =>
     issue.published === true && issue.fixtureId === fixtureId && issue.date === fixture.date)) return null;

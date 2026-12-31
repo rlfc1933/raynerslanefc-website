@@ -1,3 +1,4 @@
+@import url("controls.css");
 /* ════════════════════════════════════════════════════════════════════════
    LANE HQ — the operating shell (header, navigation, Command Centre,
    matchday preparation, notifications, update bar).
@@ -324,3 +325,161 @@ button.hq-row:hover { background: var(--hq-s1); }
 #staff-confirm [role=alert]:empty { display: none; }
 #staff-confirm form>div { display: flex; gap: 16px; justify-content: end; }
 #staff-confirm :focus-visible { outline: 2px solid var(--hq-y); outline-offset: 3px; }
+
+/* Touchline — operational contrast, club colours, no poster effects on records. */
+@media screen {
+ :root,body #app {
+  --hq-bg:#061b16;--hq-s1:#09251e;--hq-s2:#0d3026;--hq-s3:#174435;--hq-line:#35594b;
+  --hq-mute:#c0d2ca;--hq-dim:#a1bbb0;--hq-red:#ff9088;--hq-ok:#71e0af;
+  --bk:var(--hq-bg);--dk:var(--hq-s1);--c:var(--hq-s2);--c2:var(--hq-s3);--br:var(--hq-line);--gr:var(--hq-mute)
+ }
+ html,body #app,body #app .hq-frame{background:var(--hq-bg)}
+ body #pin-screen,body #role-screen{
+   background:linear-gradient(90deg,#001e17ed,#001e17e8),url(../img/campaign/lane-fabric-768.webp) center/cover!important;
+   border-top:5px solid var(--hq-y);gap:16px}
+ #pin-screen .pin-title{color:var(--hq-y);font:400 clamp(36px,6vw,54px)/1 var(--font-display)}
+ #pin-screen .pin-sub{color:var(--hq-mute);margin-top:8px;letter-spacing:.02em}
+ #pin-screen .pin-btn{background:#0d3026df;border:1px solid #6a8a7d;border-radius:2px}
+ #pin-screen .pin-btn:is(:hover,:active,:focus-visible){background:var(--hq-y);color:#061b16}
+ #pin-screen .pin-dot:not(.filled){border-color:#9eafa6}
+ body #app .app-hdr.hq-top{background:#001e17;border-bottom:1px solid var(--hq-line)}
+ #app .hq-top__brand span{font:400 25px/1 var(--font-display);letter-spacing:.04em;color:var(--hq-y)}
+ #app .hq-nav{background:#051712}
+ #app .hq-nav__head .ico,#app .pttl .ico{color:#9fd4bd}
+ #app .hq-nav__item.is-here,.hq-tab.is-here{background:var(--hq-s3);box-shadow:inset 3px 0 var(--hq-y)}
+ #app .hq-tab.is-here{box-shadow:inset 0 3px var(--hq-y)}
+ #app .hq-page{align-items:center;flex-wrap:wrap}
+ #app .hq-page__h{font-size:clamp(22px,2.4vw,36px);letter-spacing:-.035em}
+ #app .hq-match{background:linear-gradient(100deg,#103d30 34%,#06291fe6 80%),url(../img/campaign/lane-fabric-768.webp) center 56%/cover;
+   border-radius:2px;border-left:5px solid var(--hq-y);padding:20px;margin-bottom:12px}
+ #app .hq-match__h{font-size:clamp(18px,1.65vw,26px);letter-spacing:-.025em;overflow-wrap:anywhere}
+ #app .hq-match__k{letter-spacing:.04em}
+ #app .hq-prog{height:8px;border-radius:1px;background:#001e17;outline:1px solid #78968b}
+ #app .hq-prog span{border-radius:0}
+ .touchline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(136px,100%),1fr));gap:1px;margin-bottom:28px;background:var(--hq-line);border:1px solid var(--hq-line)}
+ .touchline button{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:12px;min-height:56px;background:var(--hq-s1);color:var(--hq-text);font:750 14px/1.3 var(--font-body);border:0;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+ .touchline svg{flex:none;width:22px;fill:none;stroke:#9bdfc1;stroke-width:1.65;stroke-linejoin:round}
+ .touchline button:is(:hover,:focus-visible),#app .hq-row:hover{background:var(--hq-s3)}
+ #app .touchline button:focus-visible{outline-offset:-3px}
+ .touchline button:active{background:#285842}
+ #app .hq-sec__h,#app .panel>.phdr{display:flex;align-items:center;gap:12px;padding-block:12px;border-bottom:1px solid var(--hq-line)}
+ #app .hq-sec__h{font-size:17px;letter-spacing:-.015em}
+ #app .hq-sec__h::before{content:"";width:11px;height:18px;flex:none;margin-left:3px;transform:skew(-13deg);background:linear-gradient(90deg,#9fd4bd 48%,transparent 48% 68%,#9fd4bd 68%)}
+ #app .hq-sec--work .hq-sec__h:before{background-color:#ffd100;background-image:none;width:5px}
+ #app .panel>.phdr{flex-wrap:wrap;border-top:3px solid #619781}
+ #app .panel>.phdr .pttl{font:800 clamp(19px,2vw,26px)/1.2 var(--font-body);letter-spacing:-.015em;overflow-wrap:anywhere}
+ #app .panel .pback,#app .hq-btn{border-radius:2px;min-height:44px}
+ #app .hq-table,#app .hq-row__v{font-variant-numeric:tabular-nums}
+ #app .hq-btn--primary{box-shadow:inset 0 -4px #0002}
+ #app :is(.hq-btn,.touchline button):disabled{cursor:not-allowed;opacity:.6}
+ @media(max-width:600px){
+  .touchline{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .touchline button:last-child:nth-child(odd){grid-column:1/-1}
+  .touchline button{padding:8px;gap:8px;min-height:48px}
+  #app .hq-match{padding:14px}
+  #app .hq-page{gap:8px}
+ }
+}
+
+/* Shared editors, including news, live match and fixture forms. */
+@media screen {
+ #app .panel .field .fl{font-size:13px;letter-spacing:.02em;line-height:1.45;text-transform:none;color:var(--hq-mute)}
+ #app .panel .slbl{font-size:12px;line-height:1.4;letter-spacing:.09em}
+ #app .panel .field :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden]),select,textarea){
+   border-radius:2px;border-color:#618478;min-height:46px;max-width:100%;font-size:16px}
+ #app .panel .field :is(input,textarea,select):focus-visible{border-color:var(--hq-y);outline-offset:2px}
+ #app .panel .save{border-radius:2px;min-height:48px;letter-spacing:.035em}
+ #app .panel .save:disabled{cursor:not-allowed;opacity:.56}
+ #app .panel .save[aria-busy=true]{cursor:progress}
+ #app .panel .row2>*{min-width:0}
+ #app .panel .li-del{min-height:44px}
+ @media(max-width:500px){#app .panel .row2{grid-template-columns:minmax(0,1fr)}}
+}
+/* The full-size card lives inside a scaled preview. Keep export dimensions. */
+#app #fwp-grid > div {min-width:0}
+#app :is(#panel-mail,#panel-developer) {overflow-wrap:anywhere}
+#app :is(#mail-list > a > div,#em-list .li-main,#panel-developer .field){min-width:0}
+#app #panel-developer :is(pre,table){max-width:100%;overflow:auto;display:block}
+@media screen {
+ #app .hq-page__h{font:400 clamp(34px,4vw,64px)/1 var(--font-display);letter-spacing:.005em}
+ #app .hq-match:not(.hq-match--none){background:linear-gradient(105deg,#011f18 12%,#05271fea 56%,#021f18ac),url(../img/ground/tithe-farm-goalmouth-1600.webp) center 45%/cover;padding:24px;border:1px solid #8bb4a345;border-left:6px solid var(--rl-accent);gap:16px}
+ #app .hq-match__id{gap:24px}
+ #app .hq-match__h{font:400 clamp(28px,2.85vw,48px)/1.04 var(--font-display);margin:8px 0;letter-spacing:.005em}
+ #app .hq-match__k{font:var(--rl-label);color:var(--rl-accent);letter-spacing:.15em;text-transform:uppercase}
+ #app .hq-match__m,#app .hq-match__jobs,#app .hq-match__home{color:#d7e7df;line-height:1.45;white-space:normal}
+ .hq-duel{position:relative;flex:none;width:100px;height:96px}
+ #app .hq-duel .hq-crest{position:absolute;inset:0 auto auto 0;width:68px;height:68px;filter:drop-shadow(1px 3px 4px #00140f80);transform:rotate(-10deg)}
+ #app .hq-duel :nth-child(2){inset:auto 0 0 auto;transform:rotate(10deg)}
+ #app .hq-match__prep{flex-direction:column;text-align:center;max-width:138px;justify-self:center}
+ #app .job-ring{display:grid;place-items:center;width:68px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--rl-accent) var(--jobs),#417461 0)}
+ .job-ring b{display:grid;place-items:center;width:54px;aspect-ratio:1;border-radius:50%;background:var(--rl-ink);font:var(--rl-button);color:#fff}
+ #app .hq-sec__h{font:400 29px/1 var(--font-display);letter-spacing:.02em}
+ #app .hq-sec--work{background:#0a3026;padding:0 16px 16px;border-top:4px solid var(--rl-accent)}
+ #app .hq-sec--work .hq-pri__row[hidden]{display:none}
+ #app .hq-pri__btn{min-height:56px}
+ #app .rl-tools{display:flex;gap:4px;margin:8px 0}
+ #app .rl-tools button{border:1px solid #639183;padding:0 16px;background:transparent;font-size:14px;border-radius:2px}
+ #app .rl-tools button[aria-pressed=true]{background:var(--rl-paper);color:var(--rl-ink)}
+ #app .touchline .rl-icon{width:26px;height:26px;stroke-width:1.75}
+ #app .panel .save.red{background:#812b22;color:#fff;border:1px solid #e79a8b}
+ #app .panel .save.red:enabled:hover{background:#9d3629}
+ @media(max-width:1250px){
+  #app .hq-match:not(.hq-match--none){grid-template-columns:minmax(0,1fr) auto}
+  #app .hq-match__id{grid-column:1/-1}
+  #app .hq-match__prep{flex-direction:row;justify-self:start;max-width:none;text-align:left}
+  #app .job-ring{flex:none}
+ }
+ @media(max-width:590px){
+  #app .hq-match:not(.hq-match--none){grid-template-columns:minmax(0,1fr);padding:16px}
+  #app .hq-match__id{display:block;position:relative}
+  #app .hq-match__k,#app .hq-match__h{padding-right:76px}
+  #app .hq-match__h{min-height:52px}
+  .hq-duel{width:72px;height:72px;position:absolute;top:0;right:0}
+  #app .hq-duel .hq-crest{width:48px;height:48px}
+  #app .hq-page{flex-wrap:wrap}
+ }
+}
+
+/* The same ticket edge on staff navigation and editor actions. */
+@media screen{
+ :is(#app,#hq-sheet) .hq-nav__list .hq-tool-line{display:flex;align-items:center;gap:4px;border-bottom:1px solid #dae9df13}
+ :is(#app,#hq-sheet) .hq-tool-line .hq-nav__item{flex:1;min-width:0;min-height:44px;overflow-wrap:anywhere;border-radius:0}
+ :is(#app,#hq-sheet) .hq-tool-line .hq-nav__item.is-here{background:#17503f;color:#ffda12;border-left:3px solid #ffda12}
+ :is(#app,#hq-sheet) .hq-pin{display:grid;place-items:center;flex:0 0 44px;min-height:44px;cursor:pointer;background:none;color:#a6c4b8;border:0;padding:0}
+ :is(#app,#hq-sheet) .hq-pin svg{fill:none;stroke:currentColor;stroke-width:1.8;transform:rotate(32deg);transition:transform var(--rl-move) var(--rl-ease)}
+ :is(#app,#hq-sheet) .hq-pin[aria-pressed=true] svg{transform:rotate(0deg);fill:#ffda12}
+ :is(#app,#hq-sheet) .hq-pin:is(:hover,[aria-pressed=true]){color:#ffda12;background:#0d372c}
+ :is(#app,#hq-sheet) .hq-pinned{background:#113d31;border-top:3px solid #ffda12;padding:12px 16px;margin-bottom:16px}
+ :is(#app,#hq-sheet) .hq-pinned strong{display:block;color:#ffda12;font:var(--rl-label);letter-spacing:.07em;text-transform:uppercase}
+ :is(#app,#hq-sheet) .hq-pinned a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;color:#fff;font:700 14px/1.25 var(--font-body);border-bottom:1px dashed #ffffff40}
+ :is(#app,#hq-sheet) :is(.hq-pin,.hq-pinned a):focus-visible{outline:2px solid #ffda12;outline-offset:-2px}
+ :is(#app,#hq-sheet) .hq-nav__head,:is(#app,#hq-sheet) .hq-sec__h,:is(#app,#hq-sheet) .hq-page__h{font-family:var(--font-display);font-weight:400;letter-spacing:.025em}
+ :is(#app,#hq-sheet) .hq-nav__head{font-size:21px;min-height:48px;border-radius:0;border-bottom:1px solid #adc6b747}
+ :is(#app,#hq-sheet) .hq-nav__head[aria-expanded=true]{background:#104032;color:#ffda12}
+ :is(#app,#hq-sheet) :is(.hq-nav__search,.hq-nav__search .hq-input){border-radius:0}
+ :is(#app,#hq-sheet) .hq-nav__search .hq-input{background-color:#021b15;border:1px solid #aecbbd80;min-height:48px;color:white;font-size:16px}
+ :is(#app,#hq-sheet) .panel>.phdr{padding:16px;background:#0a352b;border-top:3px solid #ffd100;gap:12px}
+ :is(#app,#hq-sheet) .panel>.phdr .pttl{font:400 clamp(26px,3vw,44px)/1 var(--font-display);color:white}
+ :is(#app,#hq-sheet) .panel>.phdr .pback{background:#001912;color:white;border:1px solid #ffffff60;border-radius:0}
+ :is(#app,#hq-sheet) :is(.panel .save,.panel .pback,.cos-btn,.cos-tab,.nm-save,.nm-ghost,.hq-nav__more,.hq-menu__item,.hq-pri__btn,.hq-row,.hq-link){min-height:44px;border-radius:0;transition:background-color var(--rl-press),transform var(--rl-press)}
+ :is(#app,#hq-sheet) :is(.panel .save,.cos-btn--primary,.nm-save):not(:focus-visible){mask:var(--lane-stub);padding-inline:16px}
+ :is(#app,#hq-sheet) :is(.panel .save,.cos-btn,.nm-save,.nm-ghost,.hq-nav__more,.hq-menu__item):active{transform:translateY(2px)}
+ :is(#app,#hq-sheet) :is(.hq-pri__btn,.hq-row:is(button),.hq-menu__item):hover{background-color:#124235}
+ :is(#app,#hq-sheet) .hq-pri__row{border-bottom:1px dashed #bbd6c648}
+ :is(#app,#hq-sheet) .hq-pri__btn[aria-expanded=true]{background:#17503f;box-shadow:inset 4px 0 #ffda12}
+ :is(#app,#hq-sheet) .panel :is(.field,.cos-form) :is(textarea,select,input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=hidden])):focus{border-color:#ffd100;box-shadow:inset 4px 0 #ffd100}
+ :is(#app,#hq-sheet) .panel :is(.cos-table,.hq-table) th{background:#09372b;color:#ffe269;border-bottom:2px solid #fdda20;font:var(--rl-label);letter-spacing:.045em}
+ :is(#app,#hq-sheet) .panel :is(.cos-table,.hq-table) td{font-variant-numeric:tabular-nums}
+ :is(#app,#hq-sheet) .panel :is(.cos-table,.hq-table) tr:focus-within td{background:#144437}
+ #pin-screen{background:linear-gradient(105deg,#001610e8,#00291ed9),url(../img/campaign/lane-fabric-768.webp) center/cover}
+ #pin-screen .pin-btn{background-color:#103a2f;border-color:#7aab9866;color:white;font:400 30px/1 var(--font-display)}
+ #pin-screen .pin-btn:hover{background:#ffda12;color:#001d17}
+ #pin-screen .pin-title{font:400 clamp(40px,6vw,68px)/1 var(--font-display);letter-spacing:0}
+}
+@media screen{
+ #hq-sheet .hq-tool-line{display:flex;align-items:center}
+ #hq-sheet .hq-pinned a{display:flex;align-items:center;min-height:48px}
+ #hq-sheet .hq-nav__search{background-color:#04251b}
+ #app .hq-pinned a:hover,#hq-sheet .hq-pinned a:hover{color:#ffda12}
+ #app .hq-pinned a:after,#hq-sheet .hq-pinned a:after{flex:none}
+}

@@ -68,8 +68,12 @@ window.laneSubmit = function (form, type, opts) {
   var CLUB = 'info@raynerslanefc.co.uk';
   var btn = form.querySelector('button[type="submit"], input[type="submit"], .lane-form-submit');
   if (!btn) { var bs = form.querySelectorAll('button'); btn = bs[bs.length - 1]; }
+  if (form.getAttribute('aria-busy') === 'true') return false;
+  form.setAttribute('aria-busy','true');
+  var previous = form.querySelector('.lane-form-err');
+  if (previous) previous.remove();
   var origBtn = btn ? btn.innerHTML : '';
-  if (btn) { btn.disabled = true; btn.dataset.busy = '1'; btn.innerHTML = 'Sending…'; }
+  if (btn) { btn.disabled = true; btn.dataset.busy = '1'; btn.setAttribute('aria-busy','true'); delete btn.dataset.state; btn.innerHTML = 'Sending…'; }
 
   var payload = { type: type, source_page: location.pathname, _elapsed: Date.now() - (window.laneFormStart || Date.now()) };
   new FormData(form).forEach(function (v, k) { payload[k] = v; });
@@ -89,26 +93,33 @@ window.laneSubmit = function (form, type, opts) {
   if (!payload.name) { var nm2 = ((payload.first_name || '') + ' ' + (payload.last_name || '')).trim(); payload.name = nm2 || payload.contact || ''; }
 
   function fail() {
-    if (btn) { btn.disabled = false; btn.innerHTML = origBtn; delete btn.dataset.busy; }
+    form.removeAttribute('aria-busy');
+    if (btn) {
+      btn.disabled = false; btn.innerHTML = origBtn; delete btn.dataset.busy;
+      btn.removeAttribute('aria-busy'); btn.dataset.state = 'retry';
+    }
     var e = form.querySelector('.lane-form-err');
     if (!e) { e = document.createElement('div'); e.className = 'lane-form-err'; e.setAttribute('role', 'alert'); e.style.cssText = 'font-family:var(--font-b);font-size:13px;color:#ff6b6b;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.35);border-radius:8px;padding:11px 13px;margin-top:12px;line-height:1.6'; if (btn && btn.parentNode) btn.parentNode.insertBefore(e, btn); else form.appendChild(e); }
-    e.innerHTML = 'Sorry — that didn’t send. Please email us at <a href="mailto:' + CLUB + '" style="color:var(--yellow);text-decoration:underline">' + CLUB + '</a> and we’ll pick it up straight away.';
+    e.innerHTML = 'We couldn’t confirm delivery. Try again or email <a href="mailto:' + CLUB + '" style="color:var(--yellow);text-decoration:underline">' + CLUB + '</a>';
   }
 
   fetch('/.netlify/functions/submit-form', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-    .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+    .then(function (r) { return r.ok ? r.json() : {ok:false}; })
     .then(function (d) {
       if (!d || !d.ok) { fail(); return; }
       if (window.gtag && window.LaneConsent && LaneConsent.analyticsAllowed() && opts.leadType) { try { gtag('event', 'generate_lead', { lead_type: opts.leadType, campaign_id: payload.utm_campaign, placement: payload.placement || payload.utm_content }); } catch (e) {} }
       if (opts.hubspot) { try { fetch('/.netlify/functions/hs-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(opts.hubspot(payload)) }).catch(function () {}); } catch (e) {} }
       var nm = String(payload.name || payload.contact || payload.first_name || '').trim().split(' ')[0];
+      form.removeAttribute('aria-busy');
       form.innerHTML =
-        '<div style="text-align:center;padding:26px 12px">' +
+        '<div class="rl-delivered" tabindex="-1" role="status">' +
           '<div style="font-family:var(--font-d);font-size:clamp(30px,5vw,40px);letter-spacing:.02em;color:var(--yellow);line-height:1;margin-bottom:12px">' +
             (opts.thanksTitle || ('Thanks' + (nm ? ', ' + laneEsc(nm) : '') + ' — we’ve got it')) + '</div>' +
           '<p style="font-family:var(--font-b);font-size:15px;color:var(--lgrey);line-height:1.7;max-width:460px;margin:0 auto">' +
             (opts.thanksMsg || 'Someone from the club will be in touch. Up the Lane.') + '</p>' +
         '</div>';
+      var delivered = form.querySelector('.rl-delivered');
+      if (delivered) delivered.focus();
     })
     .catch(fail);
   return false;
@@ -311,6 +322,7 @@ function buildNav(currentPage) {
     squad:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5M20.5 20a5.5 5.5 0 0 0-4-5.3"/></svg>',
     more:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
   };
+  if (window.laneIcon) Object.keys(ico).forEach(key => { ico[key] = window.laneIcon(key) || ico[key]; });
   const bottomPrimary = [
     { label:'Home',     href:'index.html',    icon:ico.home  },
     { label:'News',     href:'news.html',     icon:ico.news  },
@@ -323,10 +335,10 @@ function buildNav(currentPage) {
   // Full mobile menu sheet — grouped links to EVERY page. Both the top ☰ and the
   // bottom "More" open this same sheet, so no page is unreachable on a phone.
   const menuGroups = [
-    { h:'Matchday',     items:[['Your First Visit','matchday.html'],['Fixtures & Results','fixtures.html'],['Match Programme','programme.html'],['The Squad','squad.html'],['Gallery','gallery.html']] },
-    { h:'The Club',     items:[['About The Club','about.html'],['Our History','history.html'],['Technology & The Lane','innovation.html'],['News','news.html'],['Contact','contact.html']] },
+    { h:'Matchday',     items:[['Your First Visit','matchday.html'],['Fixtures & Results','fixtures.html'],['Match Centre','match-centre.html'],['Match Programme','programme.html'],['Programme archive','programmes.html'],['The Squad','squad.html'],['Gallery','gallery.html']] },
+    { h:'The Club',     items:[['About The Club','about.html'],['Our History','history.html'],['Technology & The Lane','innovation.html'],['Club policies','policies.html'],['Media','media.html'],['News','news.html'],['Contact','contact.html']] },
     { h:'Get Involved', items:[['Membership','membership.html'],['Season Tickets','season-tickets.html'],['Fan Zone','fan-zone.html'],['The Lane 100','lane-100.html'],['Volunteer','volunteer.html'],['Player Trials','trials.html']] },
-    { h:'Commercial',   items:[['Sponsorship','investment.html'],['Club Shop','shop.html']] },
+    { h:'Commercial',   items:[['Sponsorship','investment.html'],['Club Shop','shop.html'],['Acerbis','acerbis.html']] },
   ];
   const mLink = function (label, href) {
     var on = currentPage === href;
@@ -337,12 +349,17 @@ function buildNav(currentPage) {
     <div class="lane-menu__scrim" onclick="laneMenuClose()"></div>
     <div class="lane-menu__panel">
       <div class="lane-menu__head">
-        <span class="lane-menu__title">Menu</span>
-        <button type="button" class="lane-menu__close" onclick="laneMenuClose()" aria-label="Close menu">&#10005;</button>
+        <span class="lane-menu__title">The Lane</span><span class="lane-menu__tag">Club directory</span>
+        <button type="button" class="lane-menu__close" onclick="laneMenuClose()" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M4 20L20 4"/></svg></button>
       </div>
+      <div class="lane-find-bar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/></svg>
+        <input type="search" id="lane-find" placeholder="Find a page" aria-label="Find a club page" autocomplete="off" aria-keyshortcuts="/"><kbd>/</kbd>
+      </div>
+      <div class="lane-find-status" role="status"></div>
       <div class="lane-menu__group">${mLink('Home', 'index.html')}</div>
-      ${menuGroups.map(function (g) {
-        return `<div class="lane-menu__group"><div class="lane-menu__gh">${g.h}</div>${g.items.map(function (it) { return mLink(it[0], it[1]); }).join('')}</div>`;
+      ${menuGroups.map(function (g,i) {
+        return `<div class="lane-menu__group"><div class="lane-menu__gh" data-number="0${i+1}">${g.h}</div>${g.items.map(function (it) { return mLink(it[0], it[1]); }).join('')}</div>`;
       }).join('')}
       <div class="lane-menu__foot">
         <!-- The same account control, in the sheet, for the widths where the
@@ -354,11 +371,11 @@ function buildNav(currentPage) {
   </div>`;
 
   const navLinks = links.map(l =>
-    `<a href="${l.href}" class="nav__link nav__link--t${l.tier || 1}${currentPage===l.href?' nav__link--active':''}">${l.label}</a>`
+    `<a href="${l.href}" ${currentPage===l.href?'aria-current="page"':''} class="nav__link nav__link--t${l.tier || 1}${currentPage===l.href?' nav__link--active':''}">${l.label}</a>`
   ).join('');
 
   const bottomNav = bottomPrimary.map(l =>
-    `<a href="${l.href}" class="bnav__item${currentPage===l.href?' bnav__item--active':''}">
+    `<a href="${l.href}" ${currentPage===l.href?'aria-current="page"':''} class="bnav__item${currentPage===l.href?' bnav__item--active':''}">
       <span class="bnav__icon">${l.icon}</span>
       <span class="bnav__label">${l.label}</span>
     </a>`
@@ -396,7 +413,7 @@ function buildNav(currentPage) {
         <!-- Visible at EVERY width now. The horizontal bar shows only the
              links that fit; this is how the rest stay reachable. -->
         <button type="button" class="nav__menu-btn" data-menu-btn aria-controls="lane-menu" aria-expanded="false" aria-label="Open menu" onclick="laneMenuToggle()">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h16M3 12h14M2 19h17"/></svg>
         </button>
       </div>
     </div>
@@ -409,12 +426,60 @@ function buildNav(currentPage) {
 
 // ── Mobile menu sheet: open/close with a11y (scrim, Esc, back gesture, focus
 //    trap). Both the top ☰ and the bottom "More" call laneMenuToggle(). ──
+// Filter actual destinations, including synonyms used at the gate.
+function filterLaneMenu(m,value) {
+  var words=value.toLowerCase().trim().split(/\s+/);
+  var hits=0;
+  var aliases={
+    fixtures:'kick off results league table form calendar',matchday:'travel address directions parking ground tithe farm entry',
+    'fan-zone':'join sign in login stamps loyalty rewards lane card',
+    'season-tickets':'admission prices pass','programme':'check in game day digital',
+    policies:'legal terms privacy safeguarding conduct',investment:'partners advertising sponsorship commercial',
+    squad:'players first team manager',trials:'play football',contact:'email help phone'
+  };
+  m.querySelectorAll('.lane-menu__group').forEach(function(g){
+    var visible=false;
+    var label=g.querySelector('.lane-menu__gh');
+    g.querySelectorAll('a').forEach(function(a){
+      var key=a.getAttribute('href').split('.')[0];
+      var terms=(a.textContent+' '+(label?label.textContent:'')+' '+(aliases[key]||'')).toLowerCase();
+      a.hidden=!words.every(function(w){return terms.includes(w);});
+      if(!a.hidden){visible=true;hits++;}
+    });
+    g.hidden=!visible;
+  });
+  m.querySelector('.lane-find-status').textContent=!value.trim()?'':hits===0?'No pages found. Try a team, tickets or travel.':hits+(hits===1?' page':' pages');
+  m.querySelector('.lane-menu__panel').scrollTop=0;
+}
+document.addEventListener('input',function(e){
+  if(e.target.id==='lane-find')filterLaneMenu(e.target.closest('#lane-menu'),e.target.value);
+});
+document.addEventListener('keydown',function(e){
+  if(e.defaultPrevented || e.isComposing || e.altKey || e.metaKey || e.ctrlKey)return;
+  var m=document.getElementById('lane-menu');
+  if(!m)return;
+  var field=m.querySelector('#lane-find');
+  if(!field)return;
+  if(e.target===field && (e.key==='Enter'||e.key==='ArrowDown')){
+    var first=m.querySelector('.lane-menu__link:not([hidden])');
+    if(first){e.preventDefault();if(e.key==='Enter' && field.value.trim())first.click();else first.focus();}
+  }
+  if(e.key==='/' && !e.target.closest('input,textarea,select,[contenteditable],[role=textbox]') &&
+     !document.querySelector('dialog[open], [aria-modal=true]:not(#lane-menu):not([hidden]):not([aria-hidden=true])')){
+    e.preventDefault();
+    if(!m.classList.contains('open'))window.laneMenuOpen();
+    requestAnimationFrame(function(){field.focus();field.select();});
+  }
+});
+
 var _laneMenuOpener = null;
 function _laneMenuBtns() { return document.querySelectorAll('[data-menu-btn]'); }
 window.laneMenuOpen = function () {
   var m = document.getElementById('lane-menu');
   if (!m || m.classList.contains('open')) return;
   _laneMenuOpener = document.activeElement;
+  var search=m.querySelector('#lane-find');
+  if(search){search.value='';filterLaneMenu(m,'');}
   m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   _laneMenuBtns().forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
@@ -453,7 +518,7 @@ document.addEventListener('keydown', function (e) {
   if (!m || !m.classList.contains('open')) return;
   if (e.key === 'Escape') { window.laneMenuClose(); return; }
   if (e.key === 'Tab') { // focus trap inside the sheet
-    var f = m.querySelectorAll('a[href],button:not([disabled])');
+    var f = Array.from(m.querySelectorAll('a[href],input,button:not([disabled])')).filter(function(el){return el.getClientRects().length;});
     if (!f.length) return;
     var first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -1280,3 +1345,53 @@ laneOnReady(initLaneCursor);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSponsorLogos);
   else initSponsorLogos();
 })();
+
+// Load the same two-path artwork as HQ. Retain the inline navigation fallback.
+(function(){
+  function paint(){
+    const keys=['home','news','fix','squad','more'];
+    document.querySelectorAll('.bnav__icon').forEach(function(el,i){
+      if(keys[i]) el.innerHTML=window.laneIcon(keys[i]);
+    });
+  }
+  if (window.laneIcon) return paint();
+  const lib=document.createElement('script');
+  lib.src='/js/lane-icons.js';
+  lib.onload=paint;
+  document.head.appendChild(lib);
+})();
+
+// A short horizontal pull flips the native disclosure. Plain click, Enter and
+// Space work without JS. Vertical gestures belong to the page.
+(function () {
+  var list = document;
+  var grip = null;
+  list.addEventListener('pointerdown', function (e) {
+    var tab = e.target.closest('.fxx__s,.lane-index>summary,.story-sources>summary,.lane-evidence>summary');
+    if (!tab || e.target.closest("a,button,input") || !e.isPrimary || e.button !== 0 || grip) return;
+    grip = {tab:tab,id:e.pointerId,start:e.clientX,distance:0,sign:tab.parentNode.open?-1:1};
+    tab.setPointerCapture(e.pointerId);
+  });
+  list.addEventListener('pointermove',function(e){
+    if(!grip || e.pointerId!==grip.id) return;
+    var tab=grip.tab, dx=(e.clientX-grip.start)*grip.sign;
+    if(Math.abs(dx)<6 && !tab.hasAttribute('data-pulling'))return;
+    grip.distance=Math.max(0,dx);
+    tab.dataset.pulling=dx>=48?'ready':'drag';
+    tab.style.setProperty('--slide',Math.min(64,grip.distance)+'px');
+  });
+  function release(e) {
+    if(!grip || e.pointerId!==grip.id)return;
+    var tab=grip.tab, drag=tab.hasAttribute('data-pulling');
+    if(drag && e.type==='pointerup'){
+      if(grip.distance>=48)tab.parentNode.open=!tab.parentNode.open;
+      // Suppress the compatibility click after dragging, never a keyboard click.
+      var stop=function(ev){if(ev.detail){ev.preventDefault();ev.stopPropagation();}};
+      tab.addEventListener('click',stop,{once:true,capture:true});
+      setTimeout(function(){tab.removeEventListener('click',stop,true);},120);
+    }
+    tab.removeAttribute('data-pulling');tab.style.removeProperty('--slide');grip=null;
+  }
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(type){list.addEventListener(type,release);});
+})();
+

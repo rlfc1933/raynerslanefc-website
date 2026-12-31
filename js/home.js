@@ -27,6 +27,7 @@
     var m = sum.current || sum.next;
     if (!m) { body.innerHTML = '<span class="kl-bug__none">No fixture scheduled yet. The full list is on the fixtures page.</span>'; el.href = 'fixtures.html'; return; }
     var live = !!sum.current;
+    document.dispatchEvent(new CustomEvent('lane:poster', {detail:{fixture:m,live:live}}));
     label.textContent = live ? 'Live' : 'Next match';
     var crest = m.isHome ? m.awayCrest : m.homeCrest;
     var where = m.isHome ? 'Tithe Farm' : (m.venue || 'Away');
@@ -81,27 +82,38 @@
     });
     var now = Date.now();
     var played = all.filter(function (f) { return f.status === 'played' || Date.parse(f.kickoffAt) < now - 3 * 3600e3; })
-      .filter(function (f) { return !/postpon|cancel/i.test(f.status); }).slice(-5);
-    var ahead = all.filter(function (f) { return Date.parse(f.kickoffAt) >= now - 3 * 3600e3 && f.status !== 'played' && !/postpon|cancel/i.test(f.status); }).slice(0, 6);
-    var html = played.map(function (f) {
-      var r = form[f.id];
-      var score = r && r.us != null ? '<span class="kl-run__score">' + r.us + '&ndash;' + r.them + ' <span class="kl-run__res kl-run__res--' + r.outcome + '">' + r.outcome + '</span></span>' :
-        '<span class="kl-run__tbc">Result not yet<br>confirmed</span>';
-      return item(f, score);
-    }).concat(ahead.map(function (f, i) {
-      return item(f, f.kickoffTimeConfirmed === false ? '<span class="kl-run__tbc">Kick-off time<br>to be confirmed</span>' : '<span class="kl-run__ko">' + esc(fmt(f.kickoffAt, { hour: '2-digit', minute: '2-digit' })) + '</span>', i === 0);
-    })).join('');
-    el.innerHTML = html;
+      .filter(function (f) { return !/postpon|cancel|abandon/i.test(f.status); }).slice(-5);
+    var ahead = all.filter(function (f) { return Date.parse(f.kickoffAt) >= now - 3 * 3600e3 && f.status !== 'played' && !/postpon|cancel|abandon/i.test(f.status); }).slice(0, 6);
+    var games = played.concat(ahead).map(function(f) {
+      return Object.assign({}, f, form[f.id] || {}, {oppCrest:f.oppCrest || (f.isHome ? f.awayCrest : f.homeCrest)});
+    });
+    el.innerHTML = games.map(function(f,i) {
+      var home = f.isHome !== false, next = i === played.length;
+      var scored = f.us != null && f.them != null;
+      var stamp = fmt(f.kickoffAt,{weekday:'short',day:'numeric',month:'short'});
+      var centre = scored ? (home ? f.us+'–'+f.them : f.them+'–'+f.us) :
+        i < played.length ? 'Pending' : f.kickoffTimeConfirmed === false ? 'TBC' : fmt(f.kickoffAt,{hour:'2-digit',minute:'2-digit'});
+      var status = scored ? 'Full time' : i < played.length ? 'Result' : 'Kick-off';
+      function club(us) {
+        var name = us ? 'Rayners Lane' : f.opponent || 'TBC';
+        var badge = window.LaneCrest ? LaneCrest.html(name,{hint:us?'img/badge.png':f.oppCrest,className:'run-badge',initialsClass:'run-mono',decorative:true}) : '';
+        return '<span class="run-club">'+badge+'<b>'+esc(name)+'</b></span>';
+      }
+      return '<li class="kl-run__item'+(next?' is-next':'')+'">'+
+        '<div class="run-line"><time datetime="'+esc(f.kickoffAt)+'">'+esc(stamp)+'</time><span>'+(next?'Next / ':'')+(home?'Home':'Away')+'</span></div>'+
+        '<div class="run-duel">'+club(home)+'<strong><small>'+status+'</small>'+esc(centre)+'</strong>'+club(!home)+'</div>'+
+        '<div class="run-line"><span>'+esc(f.competition || 'First team')+'</span>'+
+        '<button type="button" data-card="'+i+'" aria-label="Open match card against '+esc(f.opponent)+' on '+esc(stamp)+'">Match card <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div></li>';
+    }).join('');
+    el.onclick = function(e) {
+      var b = e.target.closest('button[data-card]');
+      if (b && window.rlMatchCard) window.rlMatchCard(games[Number(b.dataset.card)]);
+    };
     var nx = el.querySelector('.is-next');
-    if (nx) requestAnimationFrame(function () { el.scrollLeft = Math.max(0, nx.offsetLeft - el.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft || 0) - nx.offsetWidth * 2); });
-  }
-  function item(f, tail, next) {
-    return '<li class="kl-run__item' + (next ? ' is-next' : '') + '">' +
-      '<span class="kl-run__flag">Next</span>' +
-      '<span class="kl-run__date">' + esc(fmt(f.kickoffAt, { weekday: 'short', day: 'numeric', month: 'short' })) + '</span>' +
-      '<span class="kl-run__opp">' + esc(f.opponent) + '</span>' +
-      '<span class="kl-run__ha">' + (f.isHome ? 'Home' : 'Away') + ' &middot; ' + esc(f.competitionType === 'league' ? 'League' : (f.competition || '')) + '</span>' +
-      tail + '</li>';
+    if (nx) requestAnimationFrame(function () {
+      var step = el.children[1] ? el.children[1].offsetLeft-el.children[0].offsetLeft : nx.offsetWidth;
+      el.scrollLeft = Math.max(0, nx.offsetLeft-el.firstElementChild.offsetLeft-(el.clientWidth >= 2*step ? step : 0));
+    });
   }
 
   // ── ② the next HOME match (js/next-home.js — same rule as matchday.html) ─

@@ -237,3 +237,126 @@
       clearProps: 'opacity,transform' });
   }
 })();
+
+// Each route ends with a single relevant onward journey. All hrefs are
+// ordinary club links. No animation library is required to navigate.
+(function () {
+  const page=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'');
+  const next={
+    'fixtures':['Going to a home game?','Plan the walk to Tithe Farm','matchday'],
+    'matchday':['Before you leave','Pick a fixture','fixtures'],
+    'news':['From the touchline','Meet the squad','squad'],
+    'news-article':['More from Tithe Farm','Back to the newsroom','news'],
+    'squad':['See them play','Find the next fixture','fixtures'],
+    'player':['Team sheet','Meet the rest of the squad','squad'],
+    'about':['From 1933 to today','Follow the club’s history','history'],
+    'history':['The next chapter','Get involved at the Lane','volunteer'],
+    'fan-zone':['On the terraces','Find a home game','fixtures'],
+    'membership':['Matchday','Get your Lane Card','fan-zone'],
+    'season-tickets':['Before kick-off','Plan your first visit','matchday'],
+    'programmes':['Beyond the back page','Catch up on results','fixtures'],
+    'trials':['First team','See the squad','squad'],
+    'match-centre':['Across the season','All fixtures and results','fixtures'],
+    'shop':['Behind the kit','Meet our kit partner','acerbis'],
+    'acerbis':['Club colours','Visit the shop','shop'],
+    'volunteer':['Getting here','Explore Tithe Farm','matchday'],
+    'gallery':['The stories behind the pictures','Club news','news'],
+    'media':['Press enquiries','Contact the club','contact'],
+    'investment':['Partnership enquiries','Talk to the club','contact'],
+    'innovation':['Matchday technology','Explore Fan Zone','fan-zone'],
+    'lane-100':['At the ground','Plan a visit','matchday'],
+    'contact':['Visiting the club?','Getting to Tithe Farm','matchday']
+  }[page];
+  const end=document.getElementById('footer-placeholder') || document.querySelector('footer.footer');
+  if(next && end && !document.querySelector('.lane-endpaper,.rl-rail')){
+    const rail=document.createElement('a');
+    rail.className='rl-rail';
+    rail.href=next[2]+'.html';
+    rail.innerHTML='<span><small>'+next[0]+'</small><strong>'+next[1]+'</strong></span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 28 27 5M6 5h21v21"/></svg>';
+    end.before(rail);
+  }
+  const header=document.querySelector('.kl-ph');
+  if (!header) return;
+  header.dataset.edition=page;
+  const badge='<img src="/img/badge-512.png" alt="" width="512" height="512">';
+  const art={
+    membership:'<div class="lane-pass">'+badge+'<small>RAYNERS LANE FC</small><strong>Member</strong><i>THE LANE &nbsp; / &nbsp; HA2</i></div>',
+    volunteer:'<div class="lane-pass crew">'+badge+'<small>TITHE FARM</small><strong>Volunteer</strong><i>MATCHDAY &nbsp; / &nbsp; CREW</i></div>',
+    policies:'<div class="lane-book">'+badge+'<b>Club<br>policies</b><small>RAYNERS LANE FC</small></div>',
+    innovation:'<svg class="lane-board" viewBox="0 0 420 330" stroke="currentColor" stroke-width="3" fill="none"><g transform="translate(30 80) skewY(-9)"><path d="M0 0H352V212H0ZM176 0V212M0 54H56V158H0M352 54H296V158H352"/><circle cx="176" cy="106" r="44"/><path d="M24 100L118 153 197 70 313 124" stroke-width="6" stroke-dasharray="8 7"/><g fill="#ffda12" stroke-width="6"><circle cx="24" cy="100" r="9"/><circle cx="118" cy="153" r="9"/><circle cx="197" cy="70" r="9"/><circle cx="313" cy="124" r="9"/></g></g></svg>',
+    '404':'<div class="lane-stop">OFFSIDE</div>',
+
+    about:'<div class="station-line"><b>Rayners Lane</b><svg viewBox="0 0 320 132" fill="none" stroke="currentColor" stroke-width="7"><path d="M28 18v32q0 16 16 16h228q16 0 16 16v30"/><circle fill="#01271b" cx="28" cy="18" r="12"/><circle fill="#01271b" cx="288" cy="112" r="12"/></svg><strong>12 min walk</strong><b>Tithe Farm</b></div>',
+    contact:'<div class="postmark">'+badge+'<b>HA2 0XH</b><small>151 RAYNERS LANE</small></div>',
+    'season-tickets':'<div class="pass-stub">'+badge+'<strong>SEASON<br>PASS</strong><span>TITHE FARM &nbsp; / &nbsp; 26–27</span></div>',
+    'lane-100':'<div class="century">'+Array.from({length:100},(_,i)=>'<span>'+String(i+1).padStart(2,'0')+'</span>').join('')+'</div>',
+    'match-centre':'<div class="score-clock"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="98" stroke="currentColor" stroke-width="14" stroke-dasharray="2.4 7.863" fill="none"/><path d="M110 24v86l42 42" fill="none" stroke="white" stroke-width="3"/></svg>'+badge+'</div>',
+    programmes:'<div class="issue-stack"><img src="/img/programmes/fwp-578455.jpg" width="600" height="840" alt=""></div>',
+    'squad':'<svg class="chalk" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 390V20h376v370H12ZM12 345h376M92 20v120h216V20M148 20v48h104V20M130 345a70 70 0 0 1 140 0M152 140q48 60 96 0"/><path d="M53 324Q95 239 302 229T186 96" stroke="#ffd100" stroke-width="5" stroke-dasharray="10 7"/><g fill="#ffd100" stroke="#092617" stroke-width="6"><circle cx="53" cy="324" r="16"/><circle cx="302" cy="229" r="16"/><circle cx="186" cy="96" r="16"/></g></svg>',
+    history:'<div class="archive-mark">'+badge+'<span>EST. 1933</span></div>',
+    shop:'<div class="kit-print"><img src="/img/terrace/home.webp" alt="" width="1200" height="1600"></div>',
+    news:'<div class="masthead">'+badge+'<strong>THE LANE</strong><small>RAYNERS LANE FC &nbsp; / &nbsp; PRESS</small></div>'
+  }[page];
+  if(art){
+    const plate=document.createElement('div');
+    plate.className='rl-plate';
+    plate.setAttribute('aria-hidden','true');
+    plate.innerHTML=art;
+    header.append(plate);
+  }
+})();
+
+// Contents and form progress are derived from real headings and constraints.
+(function(){
+  const header=document.querySelector('.kl-ph');
+  if(header && !document.querySelector('.po-index,.lane-jump,.tab-row')){
+    const heads=[...document.querySelectorAll('section h2.kl-h2,section h2.st-prices__h,section h2[id]')]
+      .filter(h=>!header.contains(h)&&h.getBoundingClientRect().width>12&&!h.closest('dialog,footer,details,[hidden],.sr-only')&&h.textContent.trim());
+    if(heads.length>=3){
+      const directory=document.createElement('details');
+      directory.className='lane-index';
+      directory.innerHTML='<summary><span class="index-grip" aria-hidden="true"></span>On this page <b>'+String(heads.length).padStart(2,'0')+'</b></summary><nav aria-label="On this page"></nav>';
+      const nav=directory.querySelector('nav');
+      heads.forEach((h,i)=>{
+        if(!h.id)h.id='lane-section-'+(i+1);
+        h.classList.add('indexed-heading');
+        const link=document.createElement('a');
+        link.href='#'+encodeURIComponent(h.id);
+        link.dataset.item=String(i+1).padStart(2,'0');
+        link.textContent=(h.innerText||h.textContent).replace(/\s+/g,' ').trim();
+        link.addEventListener('click',e=>{
+          if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+          directory.open=false;
+          h.tabIndex=-1;h.focus({preventScroll:true});
+        });
+        nav.append(link);
+      });
+      header.after(directory);
+    }
+  }
+  document.querySelectorAll('form.kf,form.mb-form,form.spon-form').forEach(form=>{
+    const required=()=>[...form.elements].filter(el=>(el.required || el.id==="tr-consent") && el.willValidate && !['radio','hidden'].includes(el.type) && !el.closest('[hidden]'));
+    if(required().length<2)return;
+    const strip=document.createElement('div');
+    strip.className='lane-completion';
+    strip.innerHTML='<span>Required fields</span><progress></progress><b></b>';
+    const meter=strip.querySelector('progress');
+    meter.setAttribute('aria-label','Required fields completed');
+
+    form.prepend(strip);
+    function refresh(){
+      const fields=required();
+      meter.max=fields.length||1;
+      const done=fields.filter(el=>el.type==='checkbox'?el.checked:el.validity.valid && !!el.value.trim()).length;
+      meter.value=done;
+      strip.lastElementChild.textContent=done+' / '+fields.length;
+      strip.classList.toggle('is-ready',done===fields.length);
+    }
+    new MutationObserver(refresh).observe(form,{subtree:true,attributes:true,attributeFilter:['required','disabled','hidden']});
+    form.addEventListener('input',refresh);
+    form.addEventListener('change',refresh);
+    form.addEventListener('reset',()=>requestAnimationFrame(refresh));
+    window.addEventListener('pageshow',refresh);
+    refresh();
+  });
+})();

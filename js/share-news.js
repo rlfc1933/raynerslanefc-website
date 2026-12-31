@@ -368,22 +368,6 @@
     }
   };
 
-  function fitFont(x, text, maxW, start, family) {
-    var s = start;
-    do { x.font = '400 ' + s + 'px ' + family; if (x.measureText(text).width <= maxW || s <= 24) break; s -= 2; } while (s > 24);
-    return s;
-  }
-
-  function mcDetails(f) {
-    var home = f.isHome !== false;
-    var d = '';
-    try { d = new Date(f.date + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' }); } catch (e) { d = f.date || ''; }
-    var p = String(f.kickoff || '15:00').split(':'), Hh = +p[0], mm = p[1] || '00';
-    var ko = (Hh % 12 || 12) + ':' + (mm.length === 1 ? '0' + mm : mm) + (Hh >= 12 ? ' PM' : ' AM');
-    var venue = home ? 'Tithe Farm, Harrow' : (f.venue || 'Away');
-    return { dateLine: (d + ' · ' + ko).toUpperCase(), venue: venue, home: home };
-  }
-
   // PRESENTED MATCHDAY — public share card that mirrors the Studio theme:
   // Acerbis top-left (kit supplier) · presenting shirt sponsor top-centre +
   // PRESENTS (HDL home / McCafferty's away) · VS hero · Ashwood·King·AHiQ rail.
@@ -392,7 +376,7 @@
   async function matchCardPng(f, themeKey) {
     var home = f.isHome !== false;                       // sponsors + crest order: ALWAYS from the fixture
     var t = MC_THEMES[themeKey] || (home ? MC_THEMES.green : MC_THEMES.blue);   // theme = look only
-    try { if (document.fonts) { await document.fonts.load('400 96px "Bebas Neue"'); await document.fonts.load('700 26px "Manrope"'); await document.fonts.ready; } } catch (e) {}
+    try { if (document.fonts) { await document.fonts.load('400 96px "Bebas Neue"'); await document.fonts.load('700 26px "Manrope"'); } } catch (e) {}
 
     var W = 1080, H = 1080, c = document.createElement('canvas'); c.width = W; c.height = H;
     var x = c.getContext('2d');
@@ -404,14 +388,33 @@
     var cH = L ? L.railTop : H - 120;                     // football lives above the rail
 
     var opp = (f.opponent || 'TBC').toUpperCase();
-    var RL = 'img/badge.png', OPP = f.oppCrest || f.image || 'img/badge.png';
+    var RL = 'img/badge.png', OPP = f.oppCrest || '';
+    if (/(^|\/)badge(-512)?\.png/i.test(OPP)) OPP = '';
     var leftCrest = home ? RL : OPP, rightCrest = home ? OPP : RL;
-    var leftName = home ? 'RAYNERS LANE' : opp, rightName = home ? opp : 'RAYNERS LANE';
-
-    // faint crest watermark
-    var wm = await loadImg('img/badge.png');
-    if (wm && wm.naturalWidth) { x.save(); x.globalAlpha = 0.05; var ws = W * 0.5; x.drawImage(wm, W * 0.62, H * 0.44 - ws / 2, ws, ws); x.restore(); }
-
+    // Local shirt weave with the two shoulder stripes of the Lane kit.
+    var cloth = await loadImg('img/campaign/lane-fabric-768.webp');
+    if (cloth) {
+      x.save(); x.globalCompositeOperation='luminosity'; x.globalAlpha=.25;
+      var crop=Math.min(cloth.width,cloth.height);
+      x.drawImage(cloth,(cloth.width-crop)/2,0,crop,crop,0,0,W,H); x.restore();
+    }
+    var accent = themeKey==='blue' ? '#99d7ff' : t.accent;
+    x.fillStyle = '#03120edd'; x.fillRect(0,cH,W,H-cH);
+    x.fillStyle=accent;
+    [0,38].forEach(function(offset){
+      x.beginPath();x.moveTo(W-172+offset,0);x.lineTo(W-151+offset,0);
+      x.lineTo(W-216+offset,144);x.lineTo(W-237+offset,144);x.fill();
+    });
+    var played = f.us != null && f.them != null;
+    var date = new Date(f.kickoffAt || (f.date+'T12:00:00Z'));
+    function stamp(options) {
+      return isNaN(date.getTime()) ? '' : date.toLocaleString('en-GB',Object.assign({timeZone:'Europe/London'},options)).toUpperCase();
+    }
+    var day=stamp({weekday:'short',day:'numeric',month:'short',year:'numeric'}) || 'DATE TBC';
+    var ko=f.kickoffTimeConfirmed === false ? '' : (f.kickoff || (f.kickoffAt && stamp({hour:'2-digit',minute:'2-digit'})));
+    var when=played ? 'FULL TIME' : f.status==='played' ? 'RESULT PENDING' : 'MATCHDAY';
+    var teams=home ? ['RAYNERS LANE',opp] : [opp,'RAYNERS LANE'];
+    var badges=await Promise.all([loadImg(leftCrest),loadImg(rightCrest)]);
     // ── Acerbis top-left (subtle technical-partner mark) ──
     if (M) { var acA = await loadImg(M.sponsors.acerbis.white); if (acA && acA.naturalWidth) { var ah = Math.round(H * 0.05), aw = Math.round(ah * M.sponsors.acerbis.ar); x.drawImage(acA, pad, Math.round(H * 0.058), aw, ah); } }
 
@@ -426,30 +429,30 @@
       try { x.letterSpacing = '0px'; } catch (e) {}
     }
 
-    // ── MATCHDAY headline ──
-    x.textAlign = 'center'; x.fillStyle = W_; x.font = '400 ' + Math.round(H * 0.10) + 'px "Bebas Neue", sans-serif';
-    x.fillText('MATCHDAY', W / 2, Math.round(H * 0.28));
-
-    // ── VS crests ──
-    var cz = Math.round(H * 0.165), cy = Math.round(cH * 0.55), lx = Math.round(W * 0.30), rx = Math.round(W * 0.70);
-    async function crest(src, cx) {
-      var img = await loadImg(src);
-      if (img && img.naturalWidth) { var ar = img.naturalWidth / img.naturalHeight, S = cz, w = ar >= 1 ? S : S * ar, h = ar >= 1 ? S / ar : S; x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 22; x.shadowOffsetY = 8; x.drawImage(img, cx - w / 2, cy - h / 2, w, h); x.restore(); }
+    function print(label,cx,y,size,max,colour,body) {
+      x.fillStyle=colour; x.textAlign='center';
+      x.font=body ? '800 '+size+'px "Manrope",sans-serif' : '400 '+size+'px "Bebas Neue",sans-serif';
+      x.fillText(label,cx,y,max);
     }
-    await crest(leftCrest, lx); await crest(rightCrest, rx);
-    x.textAlign = 'center'; x.fillStyle = t.vs; x.font = '400 ' + Math.round(H * 0.075) + 'px "Bebas Neue", sans-serif';
-    x.fillText('VS', W / 2, cy + Math.round(H * 0.026));
-
-    // ── team names ──
-    x.fillStyle = W_;
-    [[leftName, lx], [rightName, rx]].forEach(function (n) { var s = fitFont(x, n[0], W * 0.34, Math.round(H * 0.03), '"Bebas Neue", sans-serif'); x.font = '400 ' + s + 'px "Bebas Neue", sans-serif'; x.fillText(n[0], n[1], Math.round(cH * 0.76)); });
-
-    // ── date · KO · venue ──
-    var det = mcDetails(f);
-    x.fillStyle = t.accent; x.font = '400 ' + Math.round(H * 0.032) + 'px "Bebas Neue", sans-serif';
-    x.fillText(det.dateLine, W / 2, Math.round(cH * 0.86));
-    x.fillStyle = t.sub; x.font = '600 ' + Math.round(H * 0.02) + 'px "Manrope", sans-serif';
-    x.fillText(det.venue.toUpperCase(), W / 2, Math.round(cH * 0.92));
+    print(when,540,318,178,948,'#fff');
+    print((f.competition || 'Rayners Lane FC').toUpperCase(),540,366,28,944,accent,true);
+    var centre=played ? (home ? f.us+'–'+f.them : f.them+'–'+f.us) : 'V';
+    print(centre,540,585,played?160:120,262,accent);
+    teams.forEach(function(name,i){
+      var cx=i?824:256, img=badges[i];
+      if(img && img.naturalWidth){
+        var scale=246/Math.max(img.naturalWidth,img.naturalHeight);
+        var w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+        x.save();x.shadowColor='#0008';x.shadowBlur=24;x.shadowOffsetY=9;
+        x.drawImage(img,cx-w/2,535-h/2,w,h);x.restore();
+      } else {
+        print(name.split(/\s+/).map(function(s){return s[0];}).join('').slice(0,4),cx,580,130,250,'#fff');
+      }
+      print(name,cx,738,74,478,'#fff');
+    });
+    x.fillStyle=accent; x.fillRect(0,779,W,84);
+    print(day+(played || f.status==='played' ? '' : '   /   '+(ko || 'KICK-OFF TBC')),540,842,62,968,'#041712');
+    print((f.venue || (home?'Tithe Farm, Harrow':'Venue TBC')).toUpperCase(),540,904,28,960,'#fff',true);
 
     // ── the sponsor rail (identical geometry to the Studio) ──
     if (L) {
@@ -501,31 +504,56 @@
           '<button class="rl-mc-th" data-t="night">Night</button>' +
         '</div>' +
         '<button id="rl-mc-share" style="width:100%;margin-top:10px;background:#FFD100;color:#0d0d0d;border:none;border-radius:10px;padding:13px;font-family:\'Manrope\',sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer">Share / Save card</button>' +
-        '<div style="font-family:Manrope,sans-serif;font-size:11px;color:#888;text-align:center;margin-top:8px">Pick a theme, then share to WhatsApp / Instagram or save to your device.</div>' +
+        '<div style="font-family:Manrope,sans-serif;font-size:11px;color:#c6d9d1;text-align:center;margin-top:8px">Pick a theme, then share to WhatsApp / Instagram or save to your device.</div>' +
       '</div>';
       document.body.appendChild(ov);
     }
+    var trigger=document.activeElement;
+    ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    ov.setAttribute('aria-label','Match card against '+f.opponent);
     var box = ov.querySelector('#rl-mc-box'), prev = ov.querySelector('#rl-mc-prev'), shareBtn = ov.querySelector('#rl-mc-share');
-    function close() { ov.style.opacity = '0'; setTimeout(function () { ov.style.display = 'none'; }, 200); Object.keys(st.urls).forEach(function (k) { URL.revokeObjectURL(st.urls[k]); }); }
+    box.style.cssText='background:#04261e;border:1px solid #ffffff45;max-width:470px;width:100%;max-height:94dvh;overflow:auto;padding:16px';
+    prev.style.borderRadius=shareBtn.style.borderRadius='0';
+    prev.setAttribute('aria-live','polite');
+    function close() {
+      st.closed=true; ov.remove(); trigger.focus({preventScroll:true});
+      Object.keys(st.urls).forEach(function(k){URL.revokeObjectURL(st.urls[k]);});
+    }
+    ov.onkeydown=function(e){
+      if(e.key==='Escape'){e.preventDefault();close();}
+      if(e.key==='Tab'){
+        var buttons=ov.querySelectorAll('button:not(:disabled)'),first=buttons[0],last=buttons[buttons.length-1];
+        if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+        if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+      }
+    };
+    ov.querySelector('#rl-mc-x').focus({preventScroll:true});
     ov.style.display = 'flex'; ov.style.opacity = '1';
     ov.querySelector('#rl-mc-x').onclick = close;
     ov.onclick = function (e) { if (e.target === ov) close(); };
     function paintTheme() {
       ov.querySelectorAll('.rl-mc-th').forEach(function (b) {
         var on = b.dataset.t === st.theme;
-        b.style.cssText = 'flex:1;padding:10px;border-radius:9px;font-family:\'Manrope\',sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;cursor:pointer;text-transform:uppercase;' +
+        b.setAttribute('aria-pressed',String(on));
+        b.style.cssText = 'min-height:44px;flex:1;padding:10px;border-radius:0;font-family:\'Manrope\',sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;cursor:pointer;text-transform:uppercase;' +
           (on ? 'background:#FFD100;color:#0d0d0d;border:1px solid #FFD100' : 'background:#1a1a1a;color:#aaa;border:1px solid #2a2a2a');
       });
     }
-    function render() {
+    async function render() {
       paintTheme();
-      if (st.blobs[st.theme]) { prev.innerHTML = '<img src="' + st.urls[st.theme] + '" alt="Match card graphic preview" style="width:100%;display:block">'; return; }
-      prev.innerHTML = '<span>Building…</span>';
-      matchCardPng(f, st.theme).then(function (blob) {
-        if (!blob) { prev.innerHTML = '<span>Could not build card</span>'; return; }
-        st.blobs[st.theme] = blob; st.urls[st.theme] = URL.createObjectURL(blob);
-        if (st.theme) prev.innerHTML = '<img src="' + st.urls[st.theme] + '" alt="Match card graphic preview" style="width:100%;display:block">';
-      });
+      var key=st.theme;
+      shareBtn.disabled=true;
+      prev.textContent='Building…';
+      if (!st.blobs[key]) {
+        var blob=await matchCardPng(f,key).catch(function(){return null;});
+        if(st.closed || key!==st.theme) return;
+        if(!blob){prev.textContent='Could not build card. Select a theme to retry.';return;}
+        if(!st.blobs[key]){st.blobs[key]=blob;st.urls[key]=URL.createObjectURL(blob);}
+      }
+      var img=new Image();
+      img.alt='Rayners Lane '+(f.isHome===false?'away to ':'at home to ')+f.opponent+(f.us!=null?' — '+f.us+' to '+f.them:'');
+      img.style.cssText='width:100%;display:block';img.src=st.urls[key];
+      prev.replaceChildren(img);shareBtn.disabled=false;
     }
     ov.querySelectorAll('.rl-mc-th').forEach(function (b) { b.onclick = function () { st.theme = b.dataset.t; render(); }; });
     shareBtn.onclick = function () {

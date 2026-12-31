@@ -28,6 +28,7 @@
   <script src="js/programme-edition.js?v=2"></script>
   <script src="js/hq-time.js"></script>
   <script src="js/hq-model.js"></script>
+  <script src="js/lane-icons.js"></script>
   <script src="js/hq-shell.js"></script>
   <script defer src="js/hq-game-day.js"></script>
   <script src="js/match-officials.js?v=1" defer></script>
@@ -813,7 +814,7 @@
 <!-- PIN -->
 <div id="pin-screen">
   <img src="img/badge.png" class="pin-logo" alt="RLFC">
-  <div><div class="pin-title">THE LANE ADMIN</div><div class="pin-sub">Enter the committee password</div></div>
+  <div><div class="pin-title">Lane HQ</div><div class="pin-sub">Enter the committee password</div></div>
   <div class="pin-dots" id="pdots"></div>
   <div class="pin-err" id="perr"></div>
   <div class="pin-grid">
@@ -9653,7 +9654,7 @@ function soToggle(gi){
   if(el) el.classList.toggle('so-mth--open');
 }
 function soCardHtml(d, i){
-    var crest = d.crest ? '<img src="'+escH(d.crest)+'" alt="'+escH(d.opponent)+'" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'so-ini\',textContent:'+JSON.stringify(soIni(d.opponent))+'}))">'
+    var crest = d.crest ? '<img src="'+escH(d.crest)+'" alt="'+escH(d.opponent)+'" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'so-ini\',textContent:'+escH(JSON.stringify(soIni(d.opponent)))+'}))">'
                         : '<div class="so-ini">'+escH(soIni(d.opponent))+'</div>';
     return '<div class="so-card" data-i="'+i+'">'+
       '<div class="so-hd">'+
@@ -9787,7 +9788,7 @@ function nmIni(name) {
 }
 function nmCrestHTML(file, name, cls) {
   return file
-    ? '<img src="' + escH(file) + '" alt="' + escH(name) + '" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'nm-ini\',textContent:' + JSON.stringify(nmIni(name)) + '}))">'
+    ? '<img src="' + escH(file) + '" alt="' + escH(name) + '" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'nm-ini\',textContent:' + escH(JSON.stringify(nmIni(name))) + '}))">'
     : '<div class="nm-ini' + (cls ? ' ' + cls : '') + '">' + escH(nmIni(name)) + '</div>';
 }
 function nmFmtDate(f) {

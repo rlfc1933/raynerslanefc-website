@@ -19,6 +19,7 @@
   }
   function button(){
     const checked=active && pass===active.fixtureId;
+    go.dataset.state=checked?'success':'';
     go.textContent=checked?'Read the programme':'Check in to Game Day now';
     $('.issue-notice').hidden=!checked;
   }
@@ -39,6 +40,17 @@
           get('/data/matchday.json')
         ]);
         if(!fixtures || !editions || !config)return restore();
+        const rehearsal=editions.rehearsal;
+        if(rehearsal){
+          if(new URLSearchParams(location.search).get('rehearsal')!=='1')return restore();
+          fixtures.fixtures=[rehearsal];
+          $('#issue-heading').textContent='Test check-in';
+          form.querySelector('p').textContent='Staging rehearsal only. Use Lane Tester and lane@example.invalid. No real details.';
+          form.elements.fan.placeholder='Lane Tester';
+          form.elements.email.placeholder='lane@example.invalid';
+          form.elements.updates.closest('label').hidden=true;
+          form.querySelectorAll('small').forEach(el=>el.hidden=true);
+        }
         fixtureList={fixtures,editions:config.gameDay?.enabled===false?[]:editions.editions,matchday};
         feedsAt=Date.now();
       }
@@ -106,6 +118,7 @@
     const issue=active,submit=form.querySelector('[type=submit]'),err=form.querySelector('[role=alert]');
     if(submit.disabled)return;
     let retry=0;
+    delete submit.dataset.state;
     submit.disabled=true;
     submit.setAttribute('aria-busy','true');
     submit.textContent='Checking in…';
@@ -125,18 +138,41 @@
       const reset=()=>{
         const seconds=Math.ceil((retry-Date.now())/1000);
         if(seconds>0){submit.textContent='Retry in '+seconds+'s';setTimeout(reset,1000);return}
-        submit.disabled=false;submit.textContent='Open the programme →';
+        submit.disabled=false;
+        submit.dataset.state=err.textContent?'retry':'';
+        submit.textContent=err.textContent?'Try again →':'Open the programme →';
       };
       reset();
     }
   };
   function url(asset){return '/.netlify/functions/game-day-file?fixtureId='+encodeURIComponent(reading.fixtureId)+'&asset='+asset}
+  const retryPage=document.createElement('button');
+  retryPage.type='button';retryPage.className='issue-retry';retryPage.textContent='Retry page';
+  retryPage.hidden=true;
+  retryPage.onclick=()=>render(page);
+  $('#issue-sheet').append(retryPage);
   function render(n){
+    const direction=n<page?'back':'forward';
     page=Math.max(1,Math.min(n,reading.pages));
     const img=$('#issue-sheet img');
     img.alt='The Lane · page '+page;
     note.textContent='';
-    img.onerror=()=>{pass=null;button();note.textContent='Page unavailable. Please close the reader, enable cookies and check in again.'};
+    retryPage.hidden=true;
+    img.setAttribute('aria-busy','true');
+    img.onload=()=>{
+      if(page>1 && active?.fixtureId===reading.fixtureId){pass=reading.fixtureId;button()}
+      img.removeAttribute('aria-busy');
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches &&
+         !document.documentElement.classList.contains('a11y-reduce-motion') && img.animate)
+        img.animate([{translate:direction==='back'?'-16px':'16px',opacity:.65},{translate:'0',opacity:1}],
+          {duration:230,easing:'cubic-bezier(.2,.75,.2,1)'});
+    };
+    img.onerror=()=>{
+      img.removeAttribute('aria-busy');
+      note.textContent='Page unavailable. Retry, or close the reader and check in again if your pass has expired.';
+      retryPage.hidden=false;
+      pass=null;button();
+    };
     img.src=page===1?reading.cover:url('page'+page);
     jump.value=page;
     $('#issue-prev').disabled=page===1;
@@ -164,7 +200,13 @@
   let start;
   sheet.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
   sheet.ontouchmove=e=>{
-    if(start && e.touches.length===1 && Math.abs(start.clientX-e.touches[0].clientX)>16)sheet.classList.add('is-dragging');
+    if(e.touches.length!==1){start=null;sheet.classList.remove('is-dragging');return}
+    if(!start || window.visualViewport?.scale>1)return;
+    const dx=e.touches[0].clientX-start.clientX;
+    if(Math.abs(dx)>16 && Math.abs(dx)>2*Math.abs(e.touches[0].clientY-start.clientY)){
+      sheet.style.setProperty('--pull',Math.max(-28,Math.min(28,dx/4))+'px');
+      sheet.classList.add('is-dragging');
+    }
   };
   sheet.ontouchcancel=()=>{sheet.classList.remove('is-dragging');start=null};
   sheet.ontouchend=e=>{
@@ -178,6 +220,8 @@
   const save=$('#issue-save');
   let readyTimer;
   save.onclick=async()=>{
+    if(save.disabled)return;
+    note.textContent='';
     clearTimeout(readyTimer);
     delete save.dataset.state;
     save.setAttribute('aria-busy','true');
@@ -196,7 +240,7 @@
       save.dataset.state='success';
       save.textContent='PDF ready ✓';
       readyTimer=setTimeout(()=>{delete save.dataset.state;save.textContent='Save PDF ↓'},2600);
-    }catch{note.textContent='Couldn’t save the PDF. Please check your connection and try again.'}
+    }catch{save.dataset.state='retry';save.textContent='Retry PDF ↓';note.textContent='Couldn’t save the PDF. Please check your connection and try again.'}
     finally{save.disabled=false;save.removeAttribute('aria-busy');if(!save.dataset.state)save.textContent='Save PDF ↓'}
   };
 })();

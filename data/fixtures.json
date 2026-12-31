@@ -257,24 +257,6 @@
       "competitionId": "ccl-prem-north"
     },
     {
-      "id": "fwp-578349",
-      "date": "2026-10-10",
-      "kickoff": "15:00",
-      "opponent": "North Leigh",
-      "oppCrest": "img/crests/north-leigh.png",
-      "isHome": true,
-      "venue": "Tithe Farm Sports & Social Club",
-      "competition": "Combined Counties Prem N",
-      "status": "scheduled",
-      "us": null,
-      "them": null,
-      "scorers": "",
-      "shareHeadline": "THE MILLERS COME TO THE LANE",
-      "shareHeadlineAuto": "THE MILLERS COME TO THE LANE",
-      "season": "2026-27",
-      "competitionId": "ccl-prem-north"
-    },
-    {
       "id": "fwp-578359",
       "date": "2026-10-17",
       "kickoff": "15:00",
@@ -491,22 +473,19 @@
       "competitionId": "ccl-prem-north"
     },
     {
-      "id": "fwp-578475",
-      "date": "2027-01-09",
-      "kickoff": "15:00",
-      "opponent": "Holyport",
-      "oppCrest": "img/crests/holyport.png",
+      "id": "fwp-597476",
+      "opponent": "Thatcham Town",
+      "oppCrest": "img/crests/thatcham-town.png",
       "isHome": true,
       "venue": "Tithe Farm Sports & Social Club",
-      "competition": "Combined Counties Prem N",
+      "competition": "Premier Challenge Cup 2",
       "status": "scheduled",
       "us": null,
       "them": null,
       "scorers": "",
-      "shareHeadline": "THE VILLAGERS COME TO TOWN",
-      "shareHeadlineAuto": "THE VILLAGERS COME TO TOWN",
       "season": "2026-27",
-      "competitionId": "ccl-prem-north"
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
     {
       "id": "fwp-578486",
@@ -546,8 +525,8 @@
     },
     {
       "id": "fwp-578506",
-      "date": "2027-01-30",
-      "kickoff": "15:00",
+      "date": "2027-01-26",
+      "kickoff": "19:45",
       "opponent": "Northwood",
       "oppCrest": "img/crests/northwood.png",
       "isHome": true,
@@ -561,6 +540,22 @@
       "shareHeadlineAuto": "THE WOODS COME TO THE LANE",
       "season": "2026-27",
       "competitionId": "ccl-prem-north"
+    },
+    {
+      "id": "fwp-596666",
+      "opponent": "Wokingham Town",
+      "oppCrest": "img/crests/wokingham-town.png",
+      "isHome": true,
+      "venue": "Tithe Farm Sports & Social Club",
+      "competition": "Combined Counties Prem N",
+      "status": "scheduled",
+      "us": null,
+      "them": null,
+      "scorers": "",
+      "season": "2026-27",
+      "competitionId": "ccl-prem-north",
+      "date": "2027-01-30",
+      "kickoff": "15:00"
     },
     {
       "id": "fwp-578517",
@@ -671,6 +666,24 @@
       "competitionId": "ccl-prem-north"
     },
     {
+      "id": "fwp-578475",
+      "date": "2027-03-16",
+      "kickoff": "19:45",
+      "opponent": "Holyport",
+      "oppCrest": "img/crests/holyport.png",
+      "isHome": true,
+      "venue": "Tithe Farm Sports & Social Club",
+      "competition": "Combined Counties Prem N",
+      "status": "scheduled",
+      "us": null,
+      "them": null,
+      "scorers": "",
+      "shareHeadline": "THE VILLAGERS COME TO TOWN",
+      "shareHeadlineAuto": "THE VILLAGERS COME TO TOWN",
+      "season": "2026-27",
+      "competitionId": "ccl-prem-north"
+    },
+    {
       "id": "fwp-578571",
       "date": "2027-03-20",
       "kickoff": "15:00",
@@ -723,7 +736,25 @@
       "shareHeadlineAuto": "TWO CLUBS, ONE COLOUR",
       "season": "2026-27",
       "competitionId": "ccl-prem-north"
+    },
+    {
+      "id": "fwp-578349",
+      "date": "2027-04-10",
+      "kickoff": "15:00",
+      "opponent": "North Leigh",
+      "oppCrest": "img/crests/north-leigh.png",
+      "isHome": true,
+      "venue": "Tithe Farm Sports & Social Club",
+      "competition": "Combined Counties Prem N",
+      "status": "scheduled",
+      "us": null,
+      "them": null,
+      "scorers": "",
+      "shareHeadline": "THE MILLERS COME TO THE LANE",
+      "shareHeadlineAuto": "THE MILLERS COME TO THE LANE",
+      "season": "2026-27",
+      "competitionId": "ccl-prem-north"
     }
   ],
-  "updatedAt": "2026-12-28T16:58:07.374Z"
+  "updatedAt": "2026-12-31T05:27:49.272Z"
 }

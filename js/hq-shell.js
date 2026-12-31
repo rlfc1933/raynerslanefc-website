@@ -89,13 +89,29 @@
   function navModel() {
     return M.navFor(canSee, function (id) { return !!tool(id); });
   }
+  // Shortcuts contain tool IDs only. Rebuild from the permitted list every
+  // time, so a stale pin cannot grant access or expose a restricted label.
+  function savedTools(){
+    var ids=ls('lane-hq-pinned-tools');
+    return Array.isArray(ids)?ids.filter(function(id){return typeof id==='string';}):[];
+  }
   function navHTML(prefix) {
     var q = S.query.trim().toLowerCase();
     var cur = M.sectionOf(S.where);
     var out = '<div class="hq-nav__search"><label class="hq-sr" for="' + prefix + '-q">Find a tool</label>' +
-      '<input id="' + prefix + '-q" class="hq-input" type="search" placeholder="Find a tool" autocomplete="off" value="' + h(S.query) + '" data-hq-q></div>';
+      '<input id="' + prefix + '-q" class="hq-input" type="search" placeholder="Find a tool    /" aria-keyshortcuts="/" autocomplete="off" value="' + h(S.query) + '" data-hq-q></div>';
     var any = false;
-    navModel().forEach(function (sec) {
+    var allowed=navModel(), pins=savedTools();
+    if(!q){
+      var shortcuts=[];
+      allowed.forEach(function(sec){sec.items.forEach(function(it){
+        if(pins.indexOf(it.id)!==-1 && it.id!=='home')shortcuts.push(it);
+      });});
+      if(shortcuts.length)out+='<div class="hq-pinned"><strong>Pinned on this device</strong>'+shortcuts.map(function(it){
+        return '<a href="#'+h(it.id)+'" data-hq-go="'+h(it.id)+'">'+h(it.label)+'</a>';
+      }).join('')+'</div>';
+    }
+    allowed.forEach(function (sec) {
       var items = sec.items.filter(function (it) {
         if (!q) return true;
         var t = tool(it.id);
@@ -121,9 +137,10 @@
           var lis = items.map(function (it) {
             var here = S.where === it.id;
             if (it.more && !showAll && !here) { hiddenN++; return ''; }
-            return '<li><a href="#' + (it.id === 'home' ? '' : h(it.id)) + '" class="hq-nav__item' + (here ? ' is-here' : '') + '"' +
+            var pin=it.id==='home'?'':'<button type="button" class="hq-pin" data-hq-pin="'+h(it.id)+'" aria-pressed="'+(pins.indexOf(it.id)!==-1)+'" aria-label="Pin '+h(it.label)+' on this device" title="Pin on this device"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l-2 3v5l4 4H4l4-4V6Z"/><path d="M12 15v7"/></svg></button>';
+            return '<li class="hq-tool-line"><a href="#' + (it.id === 'home' ? '' : h(it.id)) + '" class="hq-nav__item' + (here ? ' is-here' : '') + '"' +
               (here ? ' aria-current="page"' : '') + (it.hint ? ' title="' + h(it.hint) + '"' : '') + ' data-hq-go="' + h(it.id) + '">' + h(it.label) +
-              (it.hint ? '<span class="hq-nav__hint">' + h(it.hint) + '</span>' : '') + '</a></li>';
+              (it.hint ? '<span class="hq-nav__hint">' + h(it.hint) + '</span>' : '') + '</a>'+pin+'</li>';
           }).join('');
           var anyMore = items.some(function (it) { return it.more; });
           if (anyMore && !q) lis += '<li><button type="button" class="hq-nav__more" data-hq-more="' + sec.key + '" aria-expanded="' + showAll + '">' +
@@ -241,7 +258,7 @@
     ];
     S.loading = Promise.all(jobs).then(function (r) {
       var lists = {}, listErr = null;
-      KINDS.forEach(function (k, i) { var x = r[3][i]; if (x && x.ok) lists[k] = x.items || []; else listErr = listErr || (x && x.error); });
+      KINDS.forEach(function (k, i) { var x = r[3][i]; if (x && x.ok) lists[k] = x.items || []; else listErr = listErr || (x && x.error) || "List unavailable"; });
       S.data = {
         at: now(),
         fixtures: r[0] && r[0].fixtures ? r[0].fixtures : null,
@@ -266,6 +283,9 @@
       scoreboardOn: !!global.isLive,
       cos: { attention: d.summary ? d.summary.attention : null, items: d.items }
     });
+    if (d.listErr && !d.items.task) {
+      S.groups = S.groups.filter(function (g) { return !/^prep:.*:none$/.test(g.id); });
+    }
     var n = M.notifications(S.groups, ls(NOTIF_KEY), now());
     ls(NOTIF_KEY, n.state);
     S.notes = n;
@@ -273,6 +293,21 @@
 
   // ── COMMAND CENTRE ──────────────────────────────────────────────────────
   function sevLabel(s) { return s === 'critical' ? 'Critical' : s === 'high' ? 'Urgent' : s === 'normal' ? 'Soon' : 'Later'; }
+
+  // Navigation only. Use the same permissions and handler as the main menu.
+  function touchline() {
+    var links = [
+      ['fixtures', 'Fixtures', 'M3 5h18v16H3zM7 2v6m10-6v6M3 11h18M7 16h4'],
+      ['programme', 'Programme', 'M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15'],
+      ['gamedaysignups', 'Game Day sign-ups', 'M2 6h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4zM15 6v3m0 2v2m0 2v3'],
+      ['matchday', 'Live scoreboard', 'M2 4h20v14H2zM8 21h8M12 4v14M6 9h1v4m9-4h2v4h-2z'],
+      ['news', 'Club news', 'M5 3h16v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8h3zm3 5h10M8 12h10M8 16h6']
+    ].filter(function(item) { return canSee(item[0]); });
+    if (!links.length) return '';
+    return '<nav class="touchline" aria-label="Football shortcuts">' + links.map(function(item) {
+      return '<button type="button" data-hq-go="' + item[0] + '">' + (global.laneIcon ? global.laneIcon(item[0]) : '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + item[2] + '"/></svg>') + item[1] + '</button>';
+    }).join('') + '</nav>';
+  }
 
   function renderHome() {
     var el = $('hq-home'); if (!el) return;
@@ -283,9 +318,10 @@
     el.innerHTML =
       '<header class="hq-page">' +
         '<div><h1 class="hq-page__h">Command centre</h1><p class="hq-page__sub">' + h(sub) + '</p></div>' +
-        '<button type="button" class="hq-btn hq-btn--ghost hq-btn--sm" data-hq-refresh>' + (d ? 'Refresh' : 'Loading…') + '</button>' +
+        '<button type="button" class="hq-btn hq-btn--ghost hq-btn--sm" data-hq-refresh aria-live="polite"' + (d ? '>Refresh' : ' disabled aria-busy="true">Loading…') + '</button>' +
       '</header>' +
       (d ? matchStrip(nx) : '<div class="hq-skel" aria-hidden="true"></div>') +
+      touchline() +
       '<div class="hq-cols">' +
         '<div class="hq-cols__main">' +
           section('hq-s-work', 'Needs doing', d ? workList() : loadingLine(), 'hq-sec--work') +
@@ -328,12 +364,14 @@
     var tasks = M.tasksForFixture(d.items.task, f.id);
     var done = tasks.filter(function (t) { return M.CLOSED[t.stage]; }).length;
     var nh = M.nextHome(d.fixtures, now());
-    var prog = tasks.length
-      ? '<span class="hq-prog" role="img" aria-label="' + done + ' of ' + tasks.length + ' matchday jobs done"><span style="width:' + Math.round(done / tasks.length * 100) + '%"></span></span>' +
+    var percent = tasks.length ? Math.round(done / tasks.length * 100) : 0;
+    var prog = d.listErr && !d.items.task ? '<span class="hq-match__jobs">Checklist unavailable</span>' : tasks.length
+      ? '<span class="job-ring" aria-hidden="true" style="--jobs:' + percent + '%"><b>' + percent + '%</b></span>' +
         '<span class="hq-match__jobs">' + done + ' of ' + tasks.length + ' jobs done</span>'
       : '<span class="hq-match__jobs">No checklist yet</span>';
     return '<section class="hq-match" aria-labelledby="hq-match-h">' +
-      '<div class="hq-match__id">' + crest(oppCrest(f), f.opponent) +
+      '<div class="hq-match__id"><div class="hq-duel" aria-hidden="true">' +
+          crest('img/badge-512.png', 'Rayners Lane') + crest(oppCrest(f), f.opponent) + '</div>' +
         '<div><p class="hq-match__k">' + (nx.state === 'live' ? '<span class="hq-live">Live now</span>' : 'Next match') + '</p>' +
         '<h2 class="hq-match__h" id="hq-match-h">' + h(matchLine(f)) + '</h2>' +
         '<p class="hq-match__m">' + h(T.kickoffLabel(f, now())) + ' · ' + (f.isHome === false ? 'Away' : 'Home') +
@@ -352,8 +390,13 @@
     if (d.md && d.md.rows == null) warn.push('Attendance and takings records need a personal staff sign-in to check; open Attendance and takings to see them.');
     var groups = S.groups;
     var out = '';
+    var urgent = groups.filter(function(g){return g.severity === 'critical' || g.severity === 'high';});
+    if (urgent.length && urgent.length < groups.length) {
+      out = '<div class="rl-tools" role="group" aria-label="Show priorities"><button type="button" data-focus-jobs="all" aria-pressed="true">All ('+groups.length+')</button>' +
+        '<button type="button" data-focus-jobs="urgent" aria-pressed="false">Urgent ('+urgent.length+')</button></div>';
+    }
     if (!groups.length) {
-      out += '<p class="hq-empty"><b>Nothing needs doing right now.</b> Every check below found nothing outstanding. Next step: open Matchday preparation for the next home game.</p>';
+      out += warn.length ? '<p class="hq-empty">No outstanding jobs in the connected sources. Check the unavailable sources below.</p>' : '<p class="hq-empty"><b>Nothing needs doing right now.</b> Every check below found nothing outstanding. Next step: open Matchday preparation for the next home game.</p>';
     } else {
       out += '<ul class="hq-pri" role="list">' + groups.map(groupRow).join('') + '</ul>';
     }
@@ -797,6 +840,15 @@
   function onClick(e) {
     var t = e.target;
     var x;
+    if ((x = closest(t, '[data-hq-pin]'))) {
+      var id=x.dataset.hqPin,nav=x.closest('#hq-nav,#hq-sheet-body');
+      var ids=savedTools(), pinned=ids.indexOf(id)!==-1;
+      ls('lane-hq-pinned-tools',pinned?ids.filter(function(i){return i!==id;}):ids.concat(id));
+      paintNav();
+      var target=Array.from(nav.querySelectorAll('[data-hq-pin]')).find(function(b){return b.dataset.hqPin===id;});
+      if(target)target.focus({preventScroll:true});
+      return;
+    }
     if ((x = closest(t, '[data-hq-sec]'))) {
       var k = x.getAttribute('data-hq-sec'); var open = x.getAttribute('aria-expanded') !== 'true';
       S.navOpen[k] = open; paintNav(); return;
@@ -811,6 +863,17 @@
       go(x.getAttribute('data-hq-go'));
       return;
     }
+    if ((x = closest(t, '[data-focus-jobs]'))) {
+      var urgentOnly = x.dataset.focusJobs === 'urgent';
+      var section = x.closest('section');
+      section.querySelectorAll('[data-focus-jobs]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(x === b));
+      });
+      section.querySelectorAll('[data-hq-group]').forEach(function (row) {
+        row.hidden = urgentOnly && !row.matches('.hq-sev--critical,.hq-sev--high');
+      });
+      return;
+    }
     if ((x = closest(t, '.hq-pri__btn'))) {
       var li = closest(x, '[data-hq-group]'); var id = li.getAttribute('data-hq-group');
       S.open[id] = !S.open[id];
@@ -822,7 +885,33 @@
     }
     if (closest(t, '[data-hq-sheet]')) { openSheet(); return; }
     if (closest(t, '.hq-sheet__close') || t.id === 'hq-sheet') { closeSheet(); return; }
-    if (closest(t, '[data-hq-refresh]')) { var r = closest(t, '[data-hq-refresh]'); r.textContent = 'Refreshing…'; load().then(function () { renderHome(); paintBell(); }); return; }
+    if ((x = closest(t, '[data-hq-refresh]'))) {
+      var previous = S.data, trigger = x;
+      if (trigger.disabled) return;
+      trigger.disabled = true;
+      trigger.setAttribute('aria-busy', 'true');
+      trigger.textContent = 'Refreshing…';
+      load().then(function (data) {
+        if (!trigger.isConnected) return;
+        var restoreFocus = document.activeElement === document.body || document.activeElement === trigger;
+        var updated = data && data !== previous;
+        var complete = updated && data.summary && data.fixtures && data.results && !data.listErr && data.history;
+        if (updated) { renderHome(); paintBell(); }
+        var btn = document.querySelector('[data-hq-refresh]');
+        if (!btn) return;
+        btn.disabled = false;
+        btn.removeAttribute('aria-busy');
+        btn.dataset.state = complete ? 'success' : 'retry';
+        btn.textContent = complete ? 'Updated ✓' : updated ? 'Partial update · Retry' : 'Offline · Retry';
+        if (restoreFocus && btn.offsetWidth) btn.focus({preventScroll:true});
+        if (complete) setTimeout(function () {
+          if (btn.disabled || !btn.isConnected) return;
+          delete btn.dataset.state;
+          btn.textContent = 'Refresh';
+        }, 2400);
+      });
+      return;
+    }
     if (closest(t, '#bell-btn')) { toggleAccount(false); toggleNotes(); return; }
     if (closest(t, '[data-hq-notes-close]')) { toggleNotes(false); var bb = $('bell-btn'); if (bb) bb.focus(); return; }
     if (closest(t, '#hq-notes-all')) { markAll(); return; }
@@ -848,6 +937,24 @@
     if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-hq-pickfx')) { S.match.fixtureId = e.target.value; renderMatch(); }
   }
   function onKey(e) {
+    if (e.defaultPrevented || e.isComposing) return;
+    if (e.target.matches?.('[data-hq-q]')) {
+      if (e.key === 'Escape' && S.query) {
+        e.preventDefault(); S.query = ''; paintNav(); return;
+      }
+      if (e.key === 'Enter' && S.query.trim()) {
+        var items = e.target.closest('#hq-nav,#hq-sheet-body').querySelectorAll('a[data-hq-go]');
+        if (items.length === 1) { e.preventDefault(); items[0].click(); }
+        return;
+      }
+    }
+    if (e.key === '/' && !e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey &&
+        !e.target.isContentEditable && !closest(e.target,'input,textarea,select,[role=textbox],dialog') &&
+        S.where === 'home' && !document.querySelector('dialog[open]')) {
+      var field = $('hq-nav-q');
+      if (field && field.offsetWidth) { e.preventDefault(); field.focus(); field.select(); }
+      return;
+    }
     if (e.key !== 'Escape') return;
     if ($('hq-sheet') && $('hq-sheet').classList.contains('on')) { closeSheet(); return; }
     var m = $('hq-account-menu'); if (m && !m.hidden) { toggleAccount(false); $('hq-account-btn').focus(); return; }

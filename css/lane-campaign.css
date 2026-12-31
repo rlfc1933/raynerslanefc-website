@@ -12,50 +12,6 @@
    ════════════════════════════════════════════════════════════════════════ */
 :root{--lane-bottle:var(--lane-ink);--lane-warm:var(--lane-page);--lane-cut:14%}
 
-/* ── HOME TITLE CARD ─────────────────────────────────────────────────── */
-.lane-hero{background:var(--lane-bottle);color:var(--lane-warm)}
-.lane-hero__weave,.lane-hero__photo{position:absolute;margin:0;overflow:hidden}
-.lane-hero__weave img,.lane-hero__photo img{display:block;width:100%;height:100%;object-fit:cover}
-.lane-hero__weave{z-index:-3}
-.lane-hero__photo{z-index:-2}
-.lane-hero__photo::after{content:"";position:absolute;inset:0;pointer-events:none}
-.lane-hero__photo figcaption{position:absolute;z-index:1;font:700 11px/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--lane-warm);background:var(--lane-ink);padding:7px 9px}
-.lane-hero .kl-hero__meta,.lane-hero .kl-hero__line{color:var(--lane-warm)}
-.lane-hero .kl-hero__word{color:var(--lane-warm);text-shadow:0 2px 24px rgba(5,20,12,.35)}
-.lane-hero .kl-hero__inner{position:relative;z-index:1}
-
-/* Desktop: name on the green at left, Tithe Farm at right, the sash
-   running down the cut between them. The name crosses onto the photo. */
-@media (min-width:900px){
-  .lane-hero__photo{top:0;bottom:0;right:0;width:58%;clip-path:polygon(var(--lane-cut) 0,100% 0,100% 100%,0 100%)}
-  .lane-hero__photo img{object-position:62% 50%}
-  .lane-hero__photo::after{background:linear-gradient(90deg,rgba(14,51,32,.72) 0%,rgba(14,51,32,.18) 38%,rgba(10,10,10,0) 60%),linear-gradient(0deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 30%)}
-  .lane-hero__photo figcaption{right:24px;top:24px}
-  /* The sash: same cut, offset left, so a band of cloth shows along it. */
-  .lane-hero__weave{top:0;bottom:0;right:0;width:calc(58% + 9vw);clip-path:polygon(var(--lane-cut) 0,100% 0,100% 100%,0 100%)}
-  .lane-hero__weave img{object-position:58% 50%}
-  .lane-hero .kl-hero__top,.lane-hero .kl-hero__foot{max-width:min(46%,620px)}
-  .lane-hero .kl-hero__foot{grid-template-columns:1fr}
-  .lane-hero .kl-hero__word{font-size:min(15.5vw,30svh);line-height:.8;margin:auto 0 0}
-}
-
-/* Tablet and phone: Tithe Farm first, cut on the diagonal at its foot, the
-   sash below the cut, the name crossing the sash onto the green. */
-@media (max-width:899px){
-  .lane-hero{--lane-photo:min(52svh,calc(64vw + 120px))}
-  .lane-hero__photo{left:0;right:0;top:0;height:var(--lane-photo);clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}
-  .lane-hero__photo img{object-position:58% 50%}
-  .lane-hero__photo::after{background:linear-gradient(180deg,rgba(10,10,10,.6) 0%,rgba(10,10,10,0) 34%,rgba(14,51,32,0) 60%,rgba(14,51,32,.45) 100%)}
-  .lane-hero__photo figcaption{right:16px;bottom:calc(22% + 14px)}
-  .lane-hero__weave{left:0;right:0;top:0;height:calc(var(--lane-photo) + 44px);clip-path:polygon(0 0,100% 0,100% calc(78% - 6px),0 100%)}
-  .lane-hero__weave img{object-position:70% 55%}
-  .lane-hero .kl-hero__word{margin:calc(var(--lane-photo) - 230px) 0 0;line-height:.8}
-}
-@media (max-width:699px){
-  .lane-hero .kl-hero__word{font-size:min(31vw,20svh);margin-top:calc(var(--lane-photo) - 190px)}
-  .lane-hero__photo figcaption{display:none}
-}
-
 /* ── NEXT AT TITHE FARM — the ground through the home net ─────────────── */
 .lane-gate{padding-top:0}
 .lane-gate::before{display:none}
@@ -100,4 +56,202 @@ html.a11y-reduce-motion .tl-progress{display:none}
 @media (max-width:699px){
   .lane-gate__photo::after{height:56px}
   .lane-gate .kl-gate__h{line-height:.92;margin-top:calc(-1.06em - clamp(8px,2vw,24px))}
+}
+
+/* Supporters' flag. One photograph of the weave, the official crest and a
+   shared transform so the patch travels with the cloth on scroll. */
+.lane-hero{background:#001f14;color:#fff;grid-template-columns:minmax(0,1fr)}
+.lane-hero .lane-flag{grid-row:1;isolation:isolate;overflow:hidden;background:#002617;z-index:-1}
+.lane-hero .lane-flag>img{inset:0;object-position:52% 54%}
+.lane-flag:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#00180fef 0%,#001b12b5 29%,transparent 64%),linear-gradient(0deg,#00190fd4,transparent 23%)}
+.lane-patch{width:min(41vw,68svh);aspect-ratio:1;position:absolute;right:6%;top:49%;transform:translateY(-50%) rotate(12deg) skewY(-5deg);filter:drop-shadow(0 12px 7px #02190882)}
+.lane-hero .lane-patch img{inset:0;object-fit:contain;filter:contrast(1.1) saturate(1.13)}
+.lane-patch:after{content:"";position:absolute;inset:1%;border-radius:50%;background:url(../img/campaign/lane-fabric-768.webp) center/cover;filter:grayscale(1) contrast(.62) brightness(1.5);mix-blend-mode:multiply;opacity:.67}
+.lane-hero .kl-hero__inner{position:relative;justify-content:center;gap:clamp(26px,5svh,64px);padding:48px 0;width:min(88%,1600px)}
+.lane-local{display:flex;align-items:center;gap:14px;color:#fff;font:800 clamp(12px,1.05vw,17px)/1.4 var(--font-body);letter-spacing:.13em;text-transform:uppercase;margin:0}
+.lane-local span{color:#ffd100}
+.lane-local b{width:28px;height:19px;background:repeating-linear-gradient(90deg,#ffd100 0 6px,transparent 6px 10px);transform:skew(-18deg)}
+.lane-hero .kl-hero__word{font-size:min(19.3vw,31svh);letter-spacing:-.022em;line-height:.79;margin:0;color:#fff;rotate:-5deg;transform-origin:left bottom;translate:0 .09em;max-width:max-content}
+.lane-hero .kl-hero__word>span,.lane-hero .kl-hero__word em{display:block;transform:skew(-10deg)}
+.lane-hero .kl-hero__word>span{font-size:.82em;padding-left:.16em}
+.lane-hero .kl-hero__word em{font-style:normal;color:#ffd100}
+.lane-hero .kl-hero__word em span{color:#fff}
+.lane-hero .kl-hero__foot{display:block}
+.lane-hero .kl-btn{border-radius:0;font-size:15px;min-height:54px}
+.lane-hero .kl-btn--line{background:#001e17b8}
+.lane-hero .kl-bug{border-top:2px solid var(--yellow);background:#061811;z-index:2}
+.lane-hero .kl-bug__label{padding-inline:clamp(16px,4vw,64px);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+@media(max-width:819px),(max-aspect-ratio:4/5){
+ .lane-hero .kl-hero__inner{width:calc(100% - 40px);padding:24px 0;gap:24px;justify-content:flex-end}
+ .lane-hero .kl-hero__word{font-size:min(34vw,20svh);margin-top:clamp(145px,47vw,37svh)}
+ .lane-hero .lane-local{position:absolute;top:22px;left:0;gap:8px;font-size:11px;letter-spacing:.09em}
+ .lane-hero .lane-flag>img{object-position:58% 50%}
+ .lane-flag:after{background:linear-gradient(0deg,#00170f 0%,#00170fc4 25%,transparent 67%),linear-gradient(130deg,#00170fb3,transparent 40%)}
+ .lane-patch{width:min(57vw,33svh);top:clamp(50px,8svh,88px);right:4%;transform:rotate(12deg) skewY(-4deg)}
+ .lane-hero .kl-hero__acts{gap:8px}
+ .lane-hero .kl-btn{flex:auto;padding:10px;font-size:14px;min-height:48px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .lane-hero .kl-hero__inner{padding-block:24px;gap:18px}
+ .lane-hero .kl-hero__word{margin:0;font-size:min(18vw,32svh)}
+ .lane-hero .lane-local{position:static}
+ .lane-patch{width:38vw;top:12%;right:5%}
+}
+.strip-book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-block:clamp(40px,6vw,88px);color:#f5f3ed}
+.strip-book .strip-copy{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.strip-book figure{margin:0}
+.strip-book img{display:block;width:100%;height:auto;aspect-ratio:3/4}
+.strip-book figcaption{display:flex;align-items:center;justify-content:space-between;font:400 2rem/1 var(--font-display);padding-top:16px;border-top:5px solid #ffd100}
+.strip-book figure:last-child figcaption{border-color:#8bbfee}
+.strip-book span{font:700 15px var(--font-body)}
+@media(max-width:620px){.strip-book{grid-template-columns:1fr;gap:32px}}
+
+/* The chairman's words over the actual Tithe Farm goalmouth. */
+body .kl-voice{background:linear-gradient(90deg,#001e17fa,#001e17ca 58%,#001e1766),url(../img/ground/tithe-farm-goalmouth-1600.webp) 50% 55%/cover}
+.kl-voice .kl-voice__who{color:#f5f3ed}
+@media(max-width:740px){body .kl-voice{background-image:linear-gradient(#001e17cf,#001e17e6),url(../img/ground/tithe-farm-goalmouth-1600.webp)}}
+.lane-patch:after{inset:4%;opacity:.5}
+.lane-hero .kl-hero__word{filter:drop-shadow(0 5px 0 #001b15a8)}
+@media(max-width:819px),(max-aspect-ratio:4/5){
+ .lane-hero .lane-patch{width:min(47vw,28svh);top:54px}
+ .lane-hero .kl-hero__word{margin-top:min(53vw,31svh)}
+ .lane-hero .lane-flag:after{background:linear-gradient(0deg,#00170f 0%,#00170fd4 32%,transparent 69%),linear-gradient(130deg,#00170fb3,transparent 40%)}
+}
+@media(max-height:550px) and (orientation:landscape){.lane-hero .kl-hero__word{margin:0}.lane-hero .lane-patch{width:34vw}}
+/* The match poster. One source for the poster and the lower third. */
+.lane-hero [hidden],.strip-book [hidden]{display:none!important}
+.lane-hero .poster-switch{position:absolute;inset:24px auto auto 6%;z-index:5;display:flex;background:var(--rl-glass);border:1px solid #fff5;backdrop-filter:blur(20px);border-radius:var(--rl-edge);box-shadow:var(--rl-light);padding:4px;gap:4px}
+.poster-switch button{font:var(--rl-label);text-transform:uppercase;letter-spacing:.1em;padding:0 16px;border:0;background:none;border-radius:2px}
+.poster-switch button:last-child{border-top-right-radius:9px}
+.lane-hero .kl-hero__inner{padding-top:112px;gap:32px}
+.poster-art{position:absolute;grid-row:1;inset:0;z-index:-1;overflow:hidden;display:none}
+[data-cover=ground] .poster-art{display:block;background:linear-gradient(90deg,#001810f0,transparent 90%),linear-gradient(0deg,#00181097,transparent 70%),url(../img/ground/tithe-farm-goalmouth-1600.webp) center/cover}
+.lane-hero:is([data-cover=ground],[data-cover=match]) .lane-patch{display:none}
+[data-cover=match] .poster-art{display:block;background:linear-gradient(105deg,#001811fa 8%,#042b21e8 45%,transparent 78%)}
+[data-cover=match] .poster-art:before{content:'';position:absolute;inset:0 0 0 49%;background:repeating-linear-gradient(110deg,transparent 0 14px,#00291a30 14px 18px,transparent 18px 25px);clip-path:polygon(45% 0,100% 0,100% 100%,0 100%)}
+.poster-duel{display:none}
+[data-cover=match] .poster-duel{display:block;width:min(46vw,78svh);aspect-ratio:1.13;position:absolute;right:4%;top:50%;transform:translateY(-50%);filter:drop-shadow(5px 13px 6px #0013078c)}
+.poster-duel>img,.rival{position:absolute;width:64%;aspect-ratio:1;height:auto}
+.poster-duel>img{left:0;top:0;transform:rotate(-13deg);border-radius:50%;box-shadow:0 0 0 5px var(--rl-paper)}
+.rival{bottom:0;right:0;transform:rotate(12deg);display:grid;place-items:center;font:var(--rl-display);background:var(--rl-paper);color:var(--rl-ink);border-radius:50%;box-shadow:-6px -4px 0 #001e17aa}
+.rival img{width:95%;height:95%;object-fit:contain;position:absolute}
+.poster-tag,.poster-time{font:var(--rl-button);margin:0}
+.poster-tag{display:inline-block;letter-spacing:.12em;text-transform:uppercase;font-size:13px;background:var(--rl-accent);color:var(--rl-shadow);padding:8px 16px;transform:skew(-7deg)}
+.poster-text h1{font:var(--rl-cover);letter-spacing:-.015em;margin:24px 0;color:#fff}
+.poster-text h1>*{display:block;overflow-wrap:anywhere}
+.poster-text h1 em{font-style:normal;color:var(--rl-accent)}
+[data-cover=match] .poster-text{max-width:52%}
+[data-cover=match] .poster-text h1{font-size:min(9.2vw,15svh)}
+[data-cover=match] .poster-text h1>:nth-child(2){font-size:.46em;display:flex;align-items:center;gap:16px;margin-block:8px;font-style:italic}
+[data-cover=match] .poster-text h1>:nth-child(2):after{content:'';height:2px;background:#fff7;width:68%}
+.poster-time{font-size:clamp(15px,1.6vw,23px)}
+.lane-hero .kl-hero__foot{display:block}
+@media(max-width:819px),(max-aspect-ratio:4/5){
+ .lane-hero .poster-switch{top:12px;left:16px}
+ .poster-switch button{font-size:11px;min-height:44px;padding:0 12px}
+ .lane-hero .kl-hero__inner{padding:88px 0 24px;gap:20px}
+ .lane-hero .lane-local{position:static;margin-bottom:auto}
+ .lane-hero .lane-patch{top:116px;width:min(40vw,25svh)}
+ [data-cover=match] .poster-duel{width:min(54vw,28svh);top:80px;transform:none;right:8%}
+ [data-cover=match] .poster-text{max-width:100%;margin-top:min(48vw,26svh)}
+ [data-cover=match] .poster-art{background:linear-gradient(0deg,#001610 0%,#001810cf 50%,transparent 80%)}
+ [data-cover=match] .poster-text h1{font-size:min(16vw,9svh);margin:12px 0}
+ .poster-text h1{font-size:25vw}
+ .poster-tag{padding:6px 12px;font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.a11y-reduce-motion) :is(.poster-text:not([hidden]),.poster-duel,.lane-patch,.poster-switch:not([hidden])){animation:unfold var(--rl-enter) var(--rl-ease) both}
+ @keyframes unfold{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}}
+}
+.kl-card .kl-card__visual{padding:40px 24px;gap:16px;perspective:1000px}
+.reward-status{font:var(--rl-button);color:#fff;z-index:1;text-align:center}
+.reward-demo{position:relative;color:var(--rl-paper);background:var(--rl-glass);padding:0 24px;border:1px solid #fff9;border-radius:var(--rl-edge);box-shadow:var(--rl-light);backdrop-filter:blur(16px)}
+.reward-demo:hover{background:#133f2e}
+.kl-lanecard__hearts i{transition:opacity var(--rl-move),scale var(--rl-move) var(--rl-ease)}
+.kl-lanecard__hearts i.off{scale:.72}
+.kl-card .kl-lanecard{max-width:100%;min-width:0}
+@media(max-width:460px){.kl-card__grid{grid-template-columns:minmax(0,1fr)}.kl-card .kl-card__visual{padding:24px 12px}.kl-card .kl-lanecard{padding:16px;gap:8px}.kl-lanecard__hearts{gap:4px}}
+.strip-book[data-shirt]{--shirt:#ffd100;grid-template-columns:4fr 5fr;width:100%;align-items:center;background:#021e16;padding:var(--rl-frame);gap:var(--rl-frame);overflow:hidden}
+.strip-book[data-shirt="1"]{--shirt:#c3a2fa;background:#211538}
+.strip-book[data-shirt="2"]{--shirt:#9fceff;background:#0a233d}
+.strip-book[data-shirt="3"]{--shirt:#94f5a9;background:#003524}
+.strip-book[data-shirt] .strip-copy{grid-column:auto;display:block;min-width:0}
+.strip-book[data-shirt] h2{color:var(--shirt);font:var(--rl-cover);max-width:3.4em;margin:0 0 24px}
+.strip-book[data-shirt] p{font:var(--rl-body);margin:0}
+.strip-options{display:grid;grid-template-columns:1fr 1fr;margin:32px 0 16px;gap:4px}
+.strip-options button{background:#0003;border:1px solid #fff5;font-size:14px}
+.strip-options button[aria-pressed=true]{background:var(--shirt)}
+.strip-stage{position:relative;min-width:0;aspect-ratio:1;overflow:hidden;background:var(--shirt);clip-path:polygon(8% 0,100% 0,100% 92%,92% 100%,0 100%,0 8%)}
+.strip-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:9% 31%;scale:1.6;transform-origin:24% 29%;transition:transform-origin var(--rl-enter) var(--rl-ease)}
+.strip-book:is([data-shirt="1"],[data-shirt="3"]) img{transform-origin:100% 29%}
+.strip-book:is([data-shirt="2"],[data-shirt="3"]) img{object-position:9% 52%}
+.strip-stage b{position:absolute;bottom:0;right:0;z-index:1;font:var(--rl-number);background:var(--shirt);color:#031c16;padding:12px 32px 12px 16px}
+@media(max-width:720px){.strip-book[data-shirt]{grid-template-columns:1fr;padding-block:40px}.strip-book[data-shirt] h2{max-width:none;font-size:16vw;margin-bottom:8px}.strip-options{margin-block:16px}.strip-stage{aspect-ratio:1.1}}
+.lane-hero .lane-flag{z-index:-2}
+.lane-hero:not([data-cover]) .lane-local,.lane-hero[data-cover=club] .lane-local{display:flex}
+.strip-stage img{object-position:9% 0%;scale:1.82;transform-origin:4% 5%}
+.strip-book:is([data-shirt="1"],[data-shirt="3"]) .strip-stage img{transform-origin:96% 5%}
+.strip-book:is([data-shirt="2"],[data-shirt="3"]) .strip-stage img{object-position:9% 42%}
+.strip-stage b{padding-right:48px}
+.poster-duel>img{box-shadow:none}
+.kl-hero .poster-text h1{font-weight:400}
+.strip-stage{clip-path:polygon(8% 0,100% 0,100% 100%,0 100%,0 8%)}
+.strip-stage b{padding:12px 16px}
+
+/* Fixture strip. Keep both teams in home / away order, including past scores. */
+#kl-run{gap:16px}
+#kl-run .kl-run__item{
+  flex:0 0 min(86vw,384px);padding:0 16px;gap:0;isolation:isolate;position:relative;
+  color:#fff;background:#062f25;border:1px solid #ffffff35;min-height:0;
+}
+#kl-run .kl-run__item:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:url(../img/campaign/lane-fabric-768.webp) center/cover;opacity:.19;mix-blend-mode:luminosity
+}
+#kl-run .is-next{background:#ffda12;border-color:#ffda12;color:#001e17}
+#kl-run .is-next:before{mix-blend-mode:multiply;opacity:.1}
+#kl-run .is-next *{color:inherit}
+.run-line{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;font:800 12px/1.35 var(--font-body)}
+.run-line:first-child{text-transform:uppercase;letter-spacing:.09em;border-bottom:1px solid #ffffff42}
+.run-line:last-child{border-top:1px solid #ffffff42;margin-top:auto;min-height:56px}
+#kl-run .is-next .run-line{border-color:#001e1744}
+.run-duel{display:grid;grid-template-columns:1fr 28% 1fr;text-align:center;gap:4px;padding:24px 0 16px}
+.run-club{display:flex;align-items:center;flex-direction:column;gap:12px}
+.run-club b{font:400 clamp(20px,5.6vw,24px)/1 var(--font-display);text-transform:uppercase;overflow-wrap:anywhere}
+.run-duel strong{font:400 clamp(32px,10vw,46px)/1 var(--font-display);margin-top:8px}
+.run-duel small{display:block;text-transform:uppercase;letter-spacing:.06em;font:800 10px/1.7 var(--font-body)}
+.run-badge,.run-mono{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 5px 5px #00151040)}
+.run-mono{display:grid;place-items:center;border:2px solid;font:400 28px var(--font-display);clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%)}
+#kl-run button{display:flex;align-items:center;gap:8px;white-space:nowrap;font:inherit;color:#ffda12;background:none;border:none;cursor:pointer;padding:0 4px;min-height:44px}
+#kl-run .is-next button{color:#001e17}
+#kl-run button span{font-size:20px}
+#kl-run button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+#kl-run button:hover{text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+ #kl-run button span,.run-badge{transition:transform .24s ease}
+ #kl-run button:hover span{transform:translate(2px,-2px)}
+ #kl-run li:focus-within .run-badge,#kl-run li:hover .run-badge{transform:translateY(-4px)}
+}
+
+/* Match and squad rails share a tactile scrub control with discrete arrow steps. */
+.kl-run__rail.is-scrubbing,.kl-squad__rail.is-scrubbing{scroll-snap-type:none;scroll-behavior:auto}
+body .terrace-controls:not([hidden]){align-items:center;gap:0;background:#00150f;border:1px solid #ffffff45;padding:3px}
+body .terrace-controls button{display:grid;place-items:center;min-width:48px;border-radius:0}
+body .terrace-controls button:not(:focus-visible){clip-path:var(--lane-cut)}
+body .terrace-controls button+input{width:clamp(102px,14vw,200px);margin:0 12px;cursor:grab;accent-color:#ffda12;appearance:none;border:0;padding:0;height:44px;
+ border-radius:0;background:linear-gradient(90deg,#ffda12 var(--fill),#ffffff45 var(--fill)) center/100% 2px no-repeat,repeating-linear-gradient(90deg,#ffffff73 0 1px,transparent 1px 10px) center/100% 10px no-repeat}
+.terrace-controls input::-webkit-slider-thumb{appearance:none;height:32px;width:24px;border-radius:0;background:#ffda12 repeating-linear-gradient(90deg,#032017 0 2px,transparent 2px 4px) center/10px 16px no-repeat;box-shadow:inset 0 2px #fff9,inset 0 -3px #b48b00}
+.terrace-controls input::-moz-range-thumb{height:32px;width:24px;border:0;border-radius:0;background:#ffda12 repeating-linear-gradient(90deg,#032017 0 2px,transparent 2px 4px) center/10px 16px no-repeat}
+.terrace-controls input:active{cursor:grabbing}
+.terrace-controls input:focus-visible{outline:2px solid white}
+#kl-run .kl-run__item{mask:radial-gradient(circle at 0 calc(100% - 56px),transparent 7px,black 8px) left/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - 56px),transparent 7px,black 8px) right/51% 100% no-repeat}
+#kl-run .run-line:last-child{border-top-style:dashed}
+#kl-run .run-line button{min-height:44px;padding:0 12px 0 18px;background:#ffd600;color:#001e17;clip-path:var(--lane-cut);border-radius:0;box-shadow:inset 0 1px #fff9,inset 0 -3px #001e1738}
+#kl-run .is-next .run-line button{background:#00291d;color:#ffdc00}
+#kl-run .run-line button:focus-visible{clip-path:none;outline-offset:2px}
+#kl-run .run-line button span{display:grid;place-items:center}
+#kl-run .run-line button:active{transform:translateY(2px)}
+@media(max-width:580px){
+ body .kl-run__head:has(.terrace-controls) .terrace-controls:not([hidden]){width:100%}
+ body .terrace-controls button+input{flex:1;min-width:0}
 }

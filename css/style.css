@@ -625,7 +625,7 @@ body > *:not(:where(#bg-imagery,#lane-menu,#nav-placeholder,#a11y-fab,#a11y-pane
     align-items:center;justify-content:center;
     padding:8px 4px;
     text-decoration:none;
-    color:#888;
+    color:#cee4dd;
     -webkit-tap-highlight-color:transparent;
     touch-action:manipulation;
     min-height:56px;
