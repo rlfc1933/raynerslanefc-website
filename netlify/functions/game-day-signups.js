@@ -103,8 +103,15 @@ exports.handler = async event => {
       if (!fixtureOK(q.fixtureId)) return fail(400,'Invalid fixture.');
       if (q.staff === '1') return await staffList(event,q.fixtureId);
       if (q.health === '1') {
-        pass.key('pass');
-        if (!S.configured() || !Array.isArray(await S.rest('submissions?select=id,payload,source_page&limit=0'))) throw new Error();
+        // No contact data or provider errors leave the readiness probe.
+        const unavailable = component => response(503,{ok:false,component,
+          error:'Game Day is temporarily unavailable. Please try again.'});
+        try { pass.key('pass'); } catch { return unavailable('programme'); }
+        if (!S.configured()) return unavailable('storage');
+        try {
+          const rows = await S.rest('submissions?select=id,payload,source_page&limit=0');
+          if (!Array.isArray(rows)) return unavailable('submissions');
+        } catch { return unavailable('submissions'); }
         return response(200,{ok:true});
       }
       return response(200,{ok:true,access:pass.hasAccess(event,q.fixtureId)});
