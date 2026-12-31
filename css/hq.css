@@ -1,3 +1,4 @@
+@import url("scoreboard.css");
 @import url("controls.css");
 /* ════════════════════════════════════════════════════════════════════════
    LANE HQ — the operating shell (header, navigation, Command Centre,
@@ -482,4 +483,9 @@ button.hq-row:hover { background: var(--hq-s1); }
  #hq-sheet .hq-nav__search{background-color:#04251b}
  #app .hq-pinned a:hover,#hq-sheet .hq-pinned a:hover{color:#ffda12}
  #app .hq-pinned a:after,#hq-sheet .hq-pinned a:after{flex:none}
+}
+@media(max-width:480px){
+ #app .hq-top{gap:8px;padding-inline:12px}
+ #app .hq-top .bell-btn{flex:none}
+ #app .hq-top #hq-account-btn{max-width:clamp(82px,100vw - 220px,160px)}
 }

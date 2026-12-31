@@ -68,27 +68,6 @@
       .then(function (v) { ((v && v.venues) || []).forEach(function (x) { venues[norm(x.club)] = x; }); })
       .catch(function () {});
   }
-  /**
-   * The competition identifier that leads a match card.
-   *
-   * A mark when the club holds an official one, the competition's proper name
-   * and round when it does not. The logo is deliberately subordinate to the two
-   * clubs — it sits at cap height in the eyebrow, never above the crests — and
-   * it is only ever rendered when the registry holds a real asset, so a missing
-   * file cannot leave a broken image or a gap.
-   */
-  function compEyebrow(ident, prefix) {
-    var round = ident.round ? '<span class="cn__round">' + esc(ident.round) + '</span>' : '';
-    if (ident.logo) {
-      return '<div class="cn__eyebrow cn__eyebrow--comp">' +
-        '<img class="cn__complogo" src="' + esc(ident.logo) + '" alt="' + esc(ident.alt) + '"' +
-        ' width="72" height="24" loading="eager" decoding="async">' + round + '</div>';
-    }
-    var label = ident.label || ident.short || '';
-    return '<div class="cn__eyebrow"><i class="ico ico-football" aria-hidden="true"></i> ' +
-      esc(prefix) + (label ? ' · ' + esc(label) : '') + round + '</div>';
-  }
-
   function shapeLocal(list) {   // fallback if main.js's shaper isn't present
     var now = Date.now();
     function dt(f) { return MatchTime.fixtureSortKey(f); }
@@ -99,7 +78,7 @@
     var soon = up.filter(function (f) { return dt(f) > now - 6 * 3600000; });
     var next = soon.filter(function (f) { return f.pinned; })[0] || soon[0] || up[0] || null;
     return {
-      next: next ? { opponent: next.opponent, date: next.date, kickoff: next.kickoff, isHome: next.isHome, competition: next.competition, competitionId: next.competitionId || '', venue: next.venue, oppCrest: next.oppCrest || '' } : null,
+      next: next ? { opponent: next.opponent, date: next.date, kickoff: next.kickoff, kickoffTimeConfirmed: next.kickoffTimeConfirmed, isHome: next.isHome, competition: next.competition, competitionId: next.competitionId || '', venue: next.venue, oppCrest: next.oppCrest || '' } : null,
       results: played.slice().reverse().map(function (r) { return { opponent: r.opponent, date: r.date, isHome: r.isHome, us: r.us, them: r.them }; })
     };
   }
@@ -129,7 +108,7 @@
       }
       return {
         opponent: f.opponent, isHome: f.isHome,
-        kickoffAt: f.kickoffAt,
+        kickoffAt: f.kickoffAt, kickoffTimeConfirmed: f.kickoffTimeConfirmed,
         date: parts.date, kickoff: parts.kickoff,
         competition: f.competition || '', competitionId: f.competitionId || '', venue: f.venue || '',
         oppCrest: (f.isHome ? f.awayCrest : f.homeCrest) || '',
@@ -245,7 +224,7 @@
     var v = venueFor(m);
     if (!v || !v.verified || v.lat == null || v.lng == null) return '';
     var ll = v.lat + ',' + v.lng;
-    return '<a class="cn__btn cn__btn--y" href="https://www.google.com/maps/dir/?api=1&destination=' + ll +
+    return '<a class="cn__btn" href="https://www.google.com/maps/dir/?api=1&destination=' + ll +
       '&travelmode=driving" target="_blank" rel="noopener"><i class="ico ico-map-pin" aria-hidden="true"></i> Directions</a>';
   }
   function icsBtn() {
@@ -381,14 +360,15 @@
       return '<div class="cn__team">' + crestHTML(t.c, t.n) + '<span class="cn__nm">' + esc(t.n.toUpperCase()) + '</span>' +
         (t.us ? '<span class="cn__ha ' + (home ? 'cn__ha--home' : '') + '">' + (home ? 'Home' : 'Away') + '</span>' : '') + '</div>';
     }
-    var metaBits = [fmtDate(n.date), fmtKO(n.kickoff), venueLabel(n)].filter(Boolean).join(' · ');
+    var when = [fmtDate(n.date), n.kickoffTimeConfirmed === false ? 'Time TBC' : fmtKO(n.kickoff)].filter(Boolean).join(' · ');
     elPrimary.innerHTML =
-      compEyebrow(ident, 'Next Match') +
-      '<div class="cn__lock">' + team(L) + '<div class="cn__mid"><span class="cn__vs">VS</span></div>' + team(R) + '</div>' +
-      '<div class="cn__countdown" id="cn-countdown"></div>' +
-      '<div class="cn__meta"><i class="ico ico-map-pin" aria-hidden="true"></i> ' + esc(metaBits) + '</div>' +
-      '<div class="cn__cta">' + dirBtn(n) + icsBtn() +
-        '<a class="cn__btn cn__btn--ghost" href="match-centre.html">Match Centre</a></div>';
+      '<div class="lane-board__photo"><div class="lane-board__date">' +
+      '<span>' + (home ? 'Home' : 'Away') + (ident.round ? ' · ' + esc(ident.round) : '') + '</span><b>' + esc(when) + '</b></div>' +
+      '<div class="cn__lock">' + team(L) + '<div class="cn__mid"><span class="cn__vs">V</span></div>' + team(R) + '</div></div>' +
+      '<div class="cn__countdown" role="timer" aria-live="off" aria-label="Time to kick-off" id="cn-countdown"></div>' +
+      '<div class="cn__meta"><i class="ico ico-map-pin" aria-hidden="true"></i> ' + esc(venueLabel(n)) + '</div>' +
+      '<div class="cn__cta"><a class="cn__btn cn__btn--y lane-board__open" href="match-centre.html">Match centre<span aria-hidden="true">→</span></a>' +
+      dirBtn(n) + icsBtn() + '</div>';
     startCountdown(n);
   }
 
@@ -401,7 +381,8 @@
     // difference so nothing here has to.
     var targetMs = MatchTime.kickoffEpoch(fixture);
     if (isNaN(targetMs)) targetMs = ukEpoch(fixture && fixture.date, (fixture && fixture.kickoff) || '15:00');
-    if (isNaN(targetMs)) { el.innerHTML = '<span class="cn__meta">Kick-off time to be confirmed</span>'; return; }
+    el.setAttribute('aria-live', 'off');
+    if (fixture.kickoffTimeConfirmed === false || isNaN(targetMs)) { el.innerHTML = '<span class="cn__meta">Kick-off time to be confirmed</span>'; return; }
     function tick() {
       var el2 = document.getElementById('cn-countdown'); if (!el2) { clearInterval(cdTimer); return; }
       var diff = targetMs - Date.now();
@@ -412,13 +393,23 @@
       }
       var d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000),
           m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
-      var labels = ['Days', 'Hrs', 'Min', 'Sec'];
-      el2.innerHTML = [d, h, m, s].map(function (v, i) {
-        return '<div class="cn__cd-unit"><div class="cn__cd-num">' + String(v).padStart(2, '0') + '</div>' +
-          '<div class="cn__cd-lbl">' + labels[i] + '</div></div>';
-      }).join('');
+      if (!el2.querySelector('.cn__cd-unit')) {
+        el2.innerHTML = ['Days','Hours','Mins','Secs'].map(function (label) {
+          return '<div class="cn__cd-unit"><div class="cn__cd-num"></div><div class="cn__cd-lbl">' + label + '</div></div>';
+        }).join('');
+      }
+      var digits = el2.querySelectorAll('.cn__cd-num');
+      [d,h,m,s].forEach(function (v, i) {
+        var value = String(v).padStart(2,'0');
+        if (digits[i].textContent === value) return;
+        digits[i].textContent = value;
+        if (digits[i].animate && !document.documentElement.classList.contains('a11y-reduce-motion') &&
+            !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden) {
+          digits[i].animate([{opacity:.6,transform:'translateY(-2px)'},{opacity:1,transform:'none'}],{duration:155,easing:'ease-out'});
+        }
+      });
     }
-    tick(); cdTimer = setInterval(tick, 1000);
+    cdTimer = setInterval(tick, 1000); tick();
   }
 
   // ── STRIP: position / last result / last-5 form — or pre-season states ──
@@ -576,6 +567,7 @@
 
   // ── orchestration ──
   function renderPrimary() {
+    if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
     var st = live && live._state;
     if (st === 'delayed' || st === 'postponed' || st === 'cancelled') { renderState(st); return; }
     if (live && live.isLive) { if (cdTimer) { clearInterval(cdTimer); cdTimer = null; } renderLive(); return; }
@@ -589,7 +581,7 @@
     if (live && live.isLive) return 'L|' + live.homeScore + '-' + live.awayScore + '|' + live.status;
     if (live && live._result) return 'FT|' + live.homeScore + '-' + live.awayScore + '|' + (shaped && shaped.next && shaped.next.opponent);
     if (st === 'delayed' || st === 'postponed' || st === 'cancelled') return st + '|' + (live.stateReason || '');
-    return 'N|' + (shaped && shaped.next && shaped.next.opponent);
+    return 'N|' + JSON.stringify(shaped && shaped.next);
   }
   function build() { renderPrimary(); renderStrip(); lastSig = sig(); }
 
