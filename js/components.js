@@ -68,8 +68,12 @@ window.laneSubmit = function (form, type, opts) {
   var CLUB = 'info@raynerslanefc.co.uk';
   var btn = form.querySelector('button[type="submit"], input[type="submit"], .lane-form-submit');
   if (!btn) { var bs = form.querySelectorAll('button'); btn = bs[bs.length - 1]; }
+  if (form.getAttribute('aria-busy') === 'true') return false;
+  form.setAttribute('aria-busy','true');
+  var previous = form.querySelector('.lane-form-err');
+  if (previous) previous.remove();
   var origBtn = btn ? btn.innerHTML : '';
-  if (btn) { btn.disabled = true; btn.dataset.busy = '1'; btn.innerHTML = 'Sending…'; }
+  if (btn) { btn.disabled = true; btn.dataset.busy = '1'; btn.setAttribute('aria-busy','true'); delete btn.dataset.state; btn.innerHTML = 'Sending…'; }
 
   var payload = { type: type, source_page: location.pathname, _elapsed: Date.now() - (window.laneFormStart || Date.now()) };
   new FormData(form).forEach(function (v, k) { payload[k] = v; });
@@ -89,26 +93,33 @@ window.laneSubmit = function (form, type, opts) {
   if (!payload.name) { var nm2 = ((payload.first_name || '') + ' ' + (payload.last_name || '')).trim(); payload.name = nm2 || payload.contact || ''; }
 
   function fail() {
-    if (btn) { btn.disabled = false; btn.innerHTML = origBtn; delete btn.dataset.busy; }
+    form.removeAttribute('aria-busy');
+    if (btn) {
+      btn.disabled = false; btn.innerHTML = origBtn; delete btn.dataset.busy;
+      btn.removeAttribute('aria-busy'); btn.dataset.state = 'retry';
+    }
     var e = form.querySelector('.lane-form-err');
     if (!e) { e = document.createElement('div'); e.className = 'lane-form-err'; e.setAttribute('role', 'alert'); e.style.cssText = 'font-family:var(--font-b);font-size:13px;color:#ff6b6b;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.35);border-radius:8px;padding:11px 13px;margin-top:12px;line-height:1.6'; if (btn && btn.parentNode) btn.parentNode.insertBefore(e, btn); else form.appendChild(e); }
-    e.innerHTML = 'Sorry — that didn’t send. Please email us at <a href="mailto:' + CLUB + '" style="color:var(--yellow);text-decoration:underline">' + CLUB + '</a> and we’ll pick it up straight away.';
+    e.innerHTML = 'We couldn’t confirm delivery. Try again or email <a href="mailto:' + CLUB + '" style="color:var(--yellow);text-decoration:underline">' + CLUB + '</a>';
   }
 
   fetch('/.netlify/functions/submit-form', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-    .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+    .then(function (r) { return r.ok ? r.json() : {ok:false}; })
     .then(function (d) {
       if (!d || !d.ok) { fail(); return; }
       if (window.gtag && window.LaneConsent && LaneConsent.analyticsAllowed() && opts.leadType) { try { gtag('event', 'generate_lead', { lead_type: opts.leadType, campaign_id: payload.utm_campaign, placement: payload.placement || payload.utm_content }); } catch (e) {} }
       if (opts.hubspot) { try { fetch('/.netlify/functions/hs-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(opts.hubspot(payload)) }).catch(function () {}); } catch (e) {} }
       var nm = String(payload.name || payload.contact || payload.first_name || '').trim().split(' ')[0];
+      form.removeAttribute('aria-busy');
       form.innerHTML =
-        '<div style="text-align:center;padding:26px 12px">' +
+        '<div class="rl-delivered" tabindex="-1" role="status">' +
           '<div style="font-family:var(--font-d);font-size:clamp(30px,5vw,40px);letter-spacing:.02em;color:var(--yellow);line-height:1;margin-bottom:12px">' +
             (opts.thanksTitle || ('Thanks' + (nm ? ', ' + laneEsc(nm) : '') + ' — we’ve got it')) + '</div>' +
           '<p style="font-family:var(--font-b);font-size:15px;color:var(--lgrey);line-height:1.7;max-width:460px;margin:0 auto">' +
             (opts.thanksMsg || 'Someone from the club will be in touch. Up the Lane.') + '</p>' +
         '</div>';
+      var delivered = form.querySelector('.rl-delivered');
+      if (delivered) delivered.focus();
     })
     .catch(fail);
   return false;
@@ -311,6 +322,7 @@ function buildNav(currentPage) {
     squad:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5M20.5 20a5.5 5.5 0 0 0-4-5.3"/></svg>',
     more:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
   };
+  if (window.laneIcon) Object.keys(ico).forEach(key => { ico[key] = window.laneIcon(key) || ico[key]; });
   const bottomPrimary = [
     { label:'Home',     href:'index.html',    icon:ico.home  },
     { label:'News',     href:'news.html',     icon:ico.news  },
@@ -354,11 +366,11 @@ function buildNav(currentPage) {
   </div>`;
 
   const navLinks = links.map(l =>
-    `<a href="${l.href}" class="nav__link nav__link--t${l.tier || 1}${currentPage===l.href?' nav__link--active':''}">${l.label}</a>`
+    `<a href="${l.href}" ${currentPage===l.href?'aria-current="page"':''} class="nav__link nav__link--t${l.tier || 1}${currentPage===l.href?' nav__link--active':''}">${l.label}</a>`
   ).join('');
 
   const bottomNav = bottomPrimary.map(l =>
-    `<a href="${l.href}" class="bnav__item${currentPage===l.href?' bnav__item--active':''}">
+    `<a href="${l.href}" ${currentPage===l.href?'aria-current="page"':''} class="bnav__item${currentPage===l.href?' bnav__item--active':''}">
       <span class="bnav__icon">${l.icon}</span>
       <span class="bnav__label">${l.label}</span>
     </a>`
@@ -1279,4 +1291,19 @@ laneOnReady(initLaneCursor);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSponsorLogos);
   else initSponsorLogos();
+})();
+
+// Load the same two-path artwork as HQ. Retain the inline navigation fallback.
+(function(){
+  function paint(){
+    const keys=['home','news','fix','squad','more'];
+    document.querySelectorAll('.bnav__icon').forEach(function(el,i){
+      if(keys[i]) el.innerHTML=window.laneIcon(keys[i]);
+    });
+  }
+  if (window.laneIcon) return paint();
+  const lib=document.createElement('script');
+  lib.src='/js/lane-icons.js';
+  lib.onload=paint;
+  document.head.appendChild(lib);
 })();

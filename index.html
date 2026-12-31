@@ -200,7 +200,15 @@
   <progress aria-label="Programme progress" value="1" max="40"></progress>
 </dialog>
 
-<section class="kl-hero lane-hero" aria-labelledby="kl-hero-title">
+<section class="kl-hero lane-hero" aria-label="Rayners Lane FC">
+  <div class="poster-switch" role="group" aria-label="Cover stories" hidden>
+    <button type="button" data-story="match" hidden>Match</button>
+    <button type="button" data-story="club" aria-pressed="true">Club</button>
+    <button type="button" data-story="ground">Ground</button>
+  </div>
+  <div class="poster-art" aria-hidden="true">
+    <div class="poster-duel"><img src="img/badge-512.png" width="512" height="512" alt=""><div class="rival"></div></div>
+  </div>
   <div class="lane-flag kl-hero__media" aria-hidden="true">
     <img src="img/campaign/lane-fabric-1536.webp" data-no-opt srcset="img/campaign/lane-fabric-768.webp 768w, img/campaign/lane-fabric-1536.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high">
     <div class="lane-patch"><img src="img/badge-512.png" data-no-opt width="512" height="512" alt=""></div>
@@ -211,6 +219,9 @@
       <span>Up the</span>
       <em>Lane<span>.</span></em>
     </h1>
+    <div class="poster-text" hidden aria-live="polite">
+      <p class="poster-tag"></p><h1></h1><p class="poster-time"></p>
+    </div>
     <div class="kl-hero__foot">
       <div class="kl-hero__acts">
         <a class="kl-btn kl-btn--solid" href="fixtures.html">Fixtures &amp; results</a>
@@ -341,8 +352,8 @@
 <!-- JOIN THE LANE — the free Lane Card, drenched green -->
 <section class="kl-card" aria-labelledby="kl-card-h">
   <div class="kl-wrap kl-card__grid">
-    <div class="kl-card__visual" aria-hidden="true">
-      <div class="kl-lanecard" id="kl-lanecard">
+    <div class="kl-card__visual">
+      <div class="kl-lanecard" id="kl-lanecard" aria-hidden="true">
         <img src="img/badge-512.png" width="56" height="56" alt="">
         <span class="kl-lanecard__name">The Lane Card</span>
         <span class="kl-lanecard__no">No. 1933</span>
@@ -361,6 +372,21 @@
 </section>
 
 <!-- BACK THE LANE — sponsorship and help in kind, stated plainly -->
+<section class="strip-book kl-wrap" id="kits" aria-labelledby="strip-title">
+  <div class="strip-copy">
+    <h2 id="strip-title" class="kl-h2">Home &amp; away</h2>
+    <p>Yellow and green at Tithe Farm. Blue on the road.</p>
+  </div>
+  <figure>
+    <img loading="lazy" width="1200" height="1600" src="img/terrace/home.webp" data-no-opt alt="Yellow and green home shirt and purple goalkeeper shirt hanging above the bench">
+    <figcaption>Home <span>Hanlon Dry Lining</span></figcaption>
+  </figure>
+  <figure>
+    <img loading="lazy" width="1200" height="1600" src="img/terrace/away.webp" data-no-opt alt="Blue away shirt and green goalkeeper shirt on the changing-room hooks">
+    <figcaption>Away <span>McCafferty’s</span></figcaption>
+  </figure>
+</section>
+
 <section class="kl-back" aria-labelledby="kl-back-h">
   <div class="kl-wrap kl-back__grid">
     <h2 class="kl-h2" id="kl-back-h">Back<br>The Lane.</h2>
@@ -530,20 +556,6 @@
   .kitp__cta .btn{white-space:nowrap}
   @media(max-width:820px){.kitp{grid-template-columns:1fr;gap:18px;text-align:left}.kitp__line{max-width:none}}
 </style>
-<section class="strip-book kl-wrap" aria-labelledby="strip-title">
-  <div class="strip-copy">
-    <h2 id="strip-title" class="kl-h2">Home &amp; away</h2>
-    <p>Yellow and green at Tithe Farm. Blue on the road.</p>
-  </div>
-  <figure>
-    <img loading="lazy" width="1200" height="1600" src="img/terrace/home.webp" data-no-opt alt="Yellow and green home shirt and purple goalkeeper shirt hanging above the bench">
-    <figcaption>Home <span>Hanlon Dry Lining</span></figcaption>
-  </figure>
-  <figure>
-    <img loading="lazy" width="1200" height="1600" src="img/terrace/away.webp" data-no-opt alt="Blue away shirt and green goalkeeper shirt on the changing-room hooks">
-    <figcaption>Away <span>McCafferty’s</span></figcaption>
-  </figure>
-</section>
 <section class="kitp-band" aria-label="Official Kit Partner: Acerbis">
   <div class="container kitp">
     <div class="kitp__brand">
@@ -972,7 +984,7 @@ if (new URLSearchParams(window.location.search).get('live') === '1') {
 document.addEventListener('DOMContentLoaded', checkMatchDay);
 
 // ── "Get Your Lane Membership" nudge ──
-// Slides in after ~30s for visitors who aren't members yet. Remembers a
+// Appears in the reward demo after five example stamps. Remembers a
 // dismissal for 7 days so it never nags, and never shows to existing members.
 (function () {
   function isMember() { try { return localStorage.getItem('rlfc_member') === '1' || !!localStorage.getItem('rlfc_fan'); } catch (e) { return false; } }
@@ -981,8 +993,8 @@ document.addEventListener('DOMContentLoaded', checkMatchDay);
   }
   window.laneJoinClose = function (remember) {
     var d = document.getElementById('lane-join-pop'); if (!d) return;
-    d.style.transform = 'translateX(-50%) translateY(150%)';
-    setTimeout(function () { d.remove(); }, 500);
+    if (d.contains(document.activeElement)) document.querySelector('.reward-demo')?.focus({preventScroll:true});
+    d.remove();
     if (remember) { try { localStorage.setItem('rlfc_join_dismissed', String(Date.now())); } catch (e) {} }
   };
   function showJoin() {
@@ -991,25 +1003,14 @@ document.addEventListener('DOMContentLoaded', checkMatchDay);
     if (isMember() || recentlyDismissed() || document.getElementById('lane-join-pop')) return;
     var d = document.createElement('div');
     d.id = 'lane-join-pop';
-    d.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(150%);width:92vw;max-width:430px;background:linear-gradient(180deg,#161616,#0a0a0a);border:1px solid var(--border);border-top:3px solid var(--yellow);border-radius:var(--r-lg);box-shadow:0 26px 64px -18px rgba(0,0,0,.92);z-index:10050;padding:20px 22px;transition:transform .5s cubic-bezier(.2,.8,.2,1)';
-    d.innerHTML =
-      '<button onclick="laneJoinClose(true)" aria-label="Close" style="position:absolute;top:10px;right:13px;background:none;border:none;color:var(--grey);font-size:20px;line-height:1;cursor:pointer">&times;</button>' +
-      '<div style="display:flex;align-items:center;gap:14px">' +
-        '<img src="img/badge.png" alt="Rayners Lane FC" style="width:54px;height:54px;object-fit:contain;flex-shrink:0">' +
-        '<div>' +
-          '<div style="font-family:var(--font-c);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);margin-bottom:3px">Free &middot; The Lane Family</div>' +
-          '<div style="font-family:var(--font-d);font-size:24px;letter-spacing:.02em;color:#fff;line-height:1.05">Get Your Lane Membership</div>' +
-        '</div>' +
-      '</div>' +
-      '<p style="font-family:var(--font-b);font-size:13.5px;color:var(--grey);line-height:1.6;margin:13px 0 16px">Your own Lane number &amp; QR card, a yellow heart every game you attend, and members-only vouchers &amp; perks. Free, forever.</p>' +
-      '<div style="display:flex;gap:10px;align-items:center">' +
-        '<a href="fan-zone.html" class="btn btn-primary" style="flex:1;justify-content:center;font-size:14px;padding:13px">Join Free &rarr;</a>' +
-        '<button onclick="laneJoinClose(true)" style="background:none;border:none;color:var(--grey);font-family:var(--font-c);font-size:12px;font-weight:700;letter-spacing:.04em;cursor:pointer;white-space:nowrap;padding:8px">Maybe later</button>' +
-      '</div>';
-    document.body.appendChild(d);
-    requestAnimationFrame(function () { d.style.transform = 'translateX(-50%) translateY(0)'; });
+    d.setAttribute('role','region');
+    d.setAttribute('aria-label','Free Lane membership');
+    d.innerHTML = '<p>Ready for your own number and QR card?</p>' +
+      '<a href="fan-zone.html?join=1#fz-member" class="kl-btn kl-btn--solid">Join free</a>' +
+      '<button type="button" class="kl-btn kl-btn--line" onclick="laneJoinClose(true)">Maybe later</button>';
+    document.querySelector('.kl-card__visual')?.append(d);
   }
-  setTimeout(showJoin, 30000);
+  document.addEventListener('lane:reward',showJoin);
 })();
 
 </script>

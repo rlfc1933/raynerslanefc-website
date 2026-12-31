@@ -1,0 +1,41 @@
+/* Club-wide primitives. Dark bottle surrounds, warm stock for editorial
+   surfaces, shirt yellow for action. Keep print and export canvases intact. */
+:root {
+ --rl-ink:#031c16;--rl-shadow:#00140f;--rl-paper:#f4f1e6;--rl-accent:#ffd100;
+ --rl-turf:#0d4938;--rl-muted:#bed3c8;--rl-rule:#adc6b748;
+ --rl-1:8px;--rl-2:16px;--rl-3:24px;--rl-4:32px;--rl-6:48px;--rl-8:64px;
+ --rl-frame:clamp(16px,4vw,72px);--rl-edge:3px 14px 3px 3px;
+ --rl-light:inset 0 1px #ffffff47,0 8px 20px #00190f29;
+ --rl-cover:400 clamp(68px,10vw,180px)/.89 var(--font-display);
+ --rl-display:400 clamp(44px,6vw,104px)/.94 var(--font-display);
+ --rl-number:400 clamp(32px,4vw,72px)/1 var(--font-display);
+ --rl-label:800 12px/1.4 var(--font-body);--rl-button:800 15px/1.2 var(--font-body);
+ --rl-body:500 clamp(16px,1.25vw,19px)/1.55 var(--font-body);
+ --rl-glass:linear-gradient(115deg,#ffffff22,transparent 46%,#ffffff0c),#031c16df;
+ --rl-ease:cubic-bezier(.16,.84,.22,1);--rl-press:115ms;--rl-move:320ms;--rl-enter:640ms;
+}
+@media screen {
+ .rl-icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+ .rl-icon .detail{transition:transform var(--rl-move) var(--rl-ease);transform-origin:center}
+ :is(a,button):is(:hover,:focus-visible,[aria-current=page]) .rl-icon .detail{transform:translateY(-1.5px)}
+ :is(.poster-switch,.strip-options,.rl-tools) button,.reward-demo{font:var(--rl-button);touch-action:manipulation;cursor:pointer;min-height:48px;color:inherit;transition:background-color var(--rl-move),color var(--rl-move),transform var(--rl-press)}
+ :is(.poster-switch,.strip-options,.rl-tools) button:active,.reward-demo:active{transform:scale(.96)}
+ :is(.poster-switch,.strip-options,.rl-tools) button:focus-visible,.reward-demo:focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0 7px #006449}
+ :is(.poster-switch,.strip-options) button[aria-pressed=true]{background:var(--rl-accent);color:var(--rl-shadow)}
+ .poster-switch button:not([aria-pressed=true]):hover,.strip-options button:not([aria-pressed=true]):hover{background:#214a3c}
+ body .lane-menu__group a[aria-current=page],.bnav a[aria-current=page]{box-shadow:inset 0 3px var(--rl-accent);color:var(--rl-accent)}
+ body .lane-menu__group a{min-height:48px}
+ body .footer{background:var(--rl-shadow);border-top:6px solid var(--rl-accent)}
+ body .footer__brand-name{font:var(--rl-number);max-width:6em}
+ body .footer__col a{display:inline-flex;align-items:center;min-height:36px}
+ body .footer__col a:hover{text-decoration:underline;text-underline-offset:5px}
+ .rl-rail{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px var(--rl-frame);background:var(--rl-paper);color:var(--rl-ink);text-decoration:none}
+ .rl-rail small,.rl-rail strong{display:block}
+ .rl-rail small{font:var(--rl-label);letter-spacing:.16em;text-transform:uppercase}
+ .rl-rail strong{font:var(--rl-display);margin-top:8px}
+ .rl-rail svg{width:clamp(44px,7vw,100px);height:auto;transition:transform var(--rl-move) var(--rl-ease)}
+ .rl-rail:hover svg{transform:translateX(6px) rotate(-10deg)}
+ .rl-rail:focus-visible{outline:4px solid var(--rl-turf);outline-offset:-6px}
+ @media(prefers-reduced-motion:reduce){:root{--rl-enter:0s;--rl-press:0s;--rl-move:0s}}
+ html.a11y-reduce-motion{--rl-enter:0s;--rl-press:0s;--rl-move:0s}
+}

@@ -266,6 +266,9 @@
       scoreboardOn: !!global.isLive,
       cos: { attention: d.summary ? d.summary.attention : null, items: d.items }
     });
+    if (d.listErr && !d.items.task) {
+      S.groups = S.groups.filter(function (g) { return !/^prep:.*:none$/.test(g.id); });
+    }
     var n = M.notifications(S.groups, ls(NOTIF_KEY), now());
     ls(NOTIF_KEY, n.state);
     S.notes = n;
@@ -285,7 +288,7 @@
     ].filter(function(item) { return canSee(item[0]); });
     if (!links.length) return '';
     return '<nav class="touchline" aria-label="Football shortcuts">' + links.map(function(item) {
-      return '<button type="button" data-hq-go="' + item[0] + '"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + item[2] + '"/></svg>' + item[1] + '</button>';
+      return '<button type="button" data-hq-go="' + item[0] + '">' + (global.laneIcon ? global.laneIcon(item[0]) : '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + item[2] + '"/></svg>') + item[1] + '</button>';
     }).join('') + '</nav>';
   }
 
@@ -344,12 +347,14 @@
     var tasks = M.tasksForFixture(d.items.task, f.id);
     var done = tasks.filter(function (t) { return M.CLOSED[t.stage]; }).length;
     var nh = M.nextHome(d.fixtures, now());
-    var prog = tasks.length
-      ? '<span class="hq-prog" role="img" aria-label="' + done + ' of ' + tasks.length + ' matchday jobs done"><span style="width:' + Math.round(done / tasks.length * 100) + '%"></span></span>' +
+    var percent = tasks.length ? Math.round(done / tasks.length * 100) : 0;
+    var prog = d.listErr && !d.items.task ? '<span class="hq-match__jobs">Checklist unavailable</span>' : tasks.length
+      ? '<span class="job-ring" aria-hidden="true" style="--jobs:' + percent + '%"><b>' + percent + '%</b></span>' +
         '<span class="hq-match__jobs">' + done + ' of ' + tasks.length + ' jobs done</span>'
       : '<span class="hq-match__jobs">No checklist yet</span>';
     return '<section class="hq-match" aria-labelledby="hq-match-h">' +
-      '<div class="hq-match__id">' + crest(oppCrest(f), f.opponent) +
+      '<div class="hq-match__id"><div class="hq-duel" aria-hidden="true">' +
+          crest('img/badge-512.png', 'Rayners Lane') + crest(oppCrest(f), f.opponent) + '</div>' +
         '<div><p class="hq-match__k">' + (nx.state === 'live' ? '<span class="hq-live">Live now</span>' : 'Next match') + '</p>' +
         '<h2 class="hq-match__h" id="hq-match-h">' + h(matchLine(f)) + '</h2>' +
         '<p class="hq-match__m">' + h(T.kickoffLabel(f, now())) + ' · ' + (f.isHome === false ? 'Away' : 'Home') +
@@ -368,8 +373,13 @@
     if (d.md && d.md.rows == null) warn.push('Attendance and takings records need a personal staff sign-in to check; open Attendance and takings to see them.');
     var groups = S.groups;
     var out = '';
+    var urgent = groups.filter(function(g){return g.severity === 'critical' || g.severity === 'high';});
+    if (urgent.length && urgent.length < groups.length) {
+      out = '<div class="rl-tools" role="group" aria-label="Show priorities"><button type="button" data-focus-jobs="all" aria-pressed="true">All ('+groups.length+')</button>' +
+        '<button type="button" data-focus-jobs="urgent" aria-pressed="false">Urgent ('+urgent.length+')</button></div>';
+    }
     if (!groups.length) {
-      out += '<p class="hq-empty"><b>Nothing needs doing right now.</b> Every check below found nothing outstanding. Next step: open Matchday preparation for the next home game.</p>';
+      out += warn.length ? '<p class="hq-empty">No outstanding jobs in the connected sources. Check the unavailable sources below.</p>' : '<p class="hq-empty"><b>Nothing needs doing right now.</b> Every check below found nothing outstanding. Next step: open Matchday preparation for the next home game.</p>';
     } else {
       out += '<ul class="hq-pri" role="list">' + groups.map(groupRow).join('') + '</ul>';
     }
@@ -825,6 +835,17 @@
       var fx = x.getAttribute('data-hq-fx'); if (fx) S.match.fixtureId = fx;
       toggleAccount(false);
       go(x.getAttribute('data-hq-go'));
+      return;
+    }
+    if ((x = closest(t, '[data-focus-jobs]'))) {
+      var urgentOnly = x.dataset.focusJobs === 'urgent';
+      var section = x.closest('section');
+      section.querySelectorAll('[data-focus-jobs]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(x === b));
+      });
+      section.querySelectorAll('[data-hq-group]').forEach(function (row) {
+        row.hidden = urgentOnly && !row.matches('.hq-sev--critical,.hq-sev--high');
+      });
       return;
     }
     if ((x = closest(t, '.hq-pri__btn'))) {

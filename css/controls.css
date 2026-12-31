@@ -1,3 +1,4 @@
+@import url("stand.css");
 /* Turnstile controls — split ticket edge for actions, glass for navigation.
    Scope to interactive elements so the studio's exported artwork stays intact. */
 @media screen {
