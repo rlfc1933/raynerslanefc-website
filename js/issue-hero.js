@@ -40,6 +40,17 @@
           get('/data/matchday.json')
         ]);
         if(!fixtures || !editions || !config)return restore();
+        const rehearsal=editions.rehearsal;
+        if(rehearsal){
+          if(new URLSearchParams(location.search).get('rehearsal')!=='1')return restore();
+          fixtures.fixtures=[rehearsal];
+          $('#issue-heading').textContent='Test check-in';
+          form.querySelector('p').textContent='Staging rehearsal only. Use Lane Tester and lane@example.invalid. No real details.';
+          form.elements.fan.placeholder='Lane Tester';
+          form.elements.email.placeholder='lane@example.invalid';
+          form.elements.updates.closest('label').hidden=true;
+          form.querySelectorAll('small').forEach(el=>el.hidden=true);
+        }
         fixtureList={fixtures,editions:config.gameDay?.enabled===false?[]:editions.editions,matchday};
         feedsAt=Date.now();
       }

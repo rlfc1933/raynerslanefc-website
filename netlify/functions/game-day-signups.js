@@ -54,12 +54,24 @@ function read(row) {
   cipher.setAuthTag(bytes.subarray(12,28));
   return JSON.parse(Buffer.concat([cipher.update(bytes.subarray(28)),cipher.final()]).toString());
 }
-async function save(fixtureId, name, email, updates) {
+// One fixed, fictional contact per preview deploy. There is no path from
+// rehearsal writes to the club submissions table, even on a storage error.
+function previewStore(event) {
+  const {connectLambda,getDeployStore}=require('@netlify/blobs');
+  if (event.blobs) connectLambda(event);
+  return getDeployStore({name:'programme-rehearsal',region:'us-east-1'});
+}
+async function save(fixtureId, name, email, updates, event) {
   const row = {id:receipt(fixtureId,email), type:'other', source_page:'game-day-'+fixtureId};
   const time = new Date().toISOString();
   const details = {name,email,time,updates};
   if (updates) Object.assign(details,{requestedAt:time,wording});
   row.payload = seal(row, details);
+  if (pass.rehearsal) {
+    const store=previewStore(event);
+    await store.setJSON('sample',row);
+    return;
+  }
   const saved = await S.rest('submissions?on_conflict=id&select=id', {
     method:'POST', body:row, headers:{Prefer:'resolution=ignore-duplicates,return=representation'}
   });
@@ -83,6 +95,11 @@ async function staffList(event, id) {
   if (!session.elevated || !roles.has(session.role)) return fail(403,'Restricted to authorised staff.');
   const staff = await Staff.getUser(session.username);
   if (staff?.status !== 'active' || staff.role !== session.role) return fail(403,'Staff access unavailable.');
+  if (pass.rehearsal) {
+    if (id !== pass.rehearsal.id) return fail(404,'Unknown rehearsal.');
+    const row=await previewStore(event).get('sample',{type:'json'});
+    return response(200,{ok:true,signups:row?[read(row)]:[]});
+  }
   const cutoff = encodeURIComponent(new Date(Date.now()-90*86400000).toISOString());
   const where = 'submissions?source_page=eq.game-day-'+id+'&type=eq.other&payload->>kind=eq.lane-issue-v1&created_at=gte.'+cutoff;
   const signups = [];
@@ -107,6 +124,11 @@ exports.handler = async event => {
         const unavailable = component => response(503,{ok:false,component,
           error:'Game Day is temporarily unavailable. Please try again.'});
         try { pass.key('pass'); } catch { return unavailable(S.configured() ? 'programme' : 'programme-and-storage'); }
+        if (pass.rehearsal) {
+          try { await previewStore(event).get('sample',{type:'json'}); }
+          catch { return unavailable('rehearsal-storage'); }
+          return response(200,{ok:true,mode:'rehearsal',fixtureId:pass.rehearsal.id});
+        }
         if (!S.configured()) return unavailable('storage');
         try {
           const rows = await S.rest('submissions?select=id,payload,source_page&limit=0');
@@ -133,8 +155,11 @@ exports.handler = async event => {
         email.length > 254 || !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email)) return fail(400,'Check your name and email.');
     const current = await edition.currentEdition(b.fixtureId);
     if (!current || current.fixtureId !== b.fixtureId) return fail(409,'Check-in for this match is closed.');
-    if (!S.configured()) throw new Error();
-    await save(b.fixtureId,name,email,b.updates === true);
+    if (pass.rehearsal) {
+      if (name!=='Lane Tester' || email!=='lane@example.invalid' || b.updates)
+        return fail(400,'Use only Lane Tester and lane@example.invalid for this rehearsal.');
+    } else if (!S.configured()) throw new Error();
+    await save(b.fixtureId,name,email,b.updates === true,event);
     return response(200,{ok:true},{'Set-Cookie':pass.issue(b.fixtureId)});
   } catch (_) { return fail(503,'Game Day is temporarily unavailable. Please try again.'); }
 };

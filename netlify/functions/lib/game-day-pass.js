@@ -4,10 +4,15 @@
 const { createHmac, timingSafeEqual } = require('node:crypto');
 const TTL = 86400;
 const COOKIE = '__Host-lane-issue';
-function key(purpose) {
-  const secret = process.env.LANE_EDITION_KEY;
+const {rehearsal} = require('../../../data/game-day-editions.json');
+function editionSecret() {
+  // Only the deploy-preview build produces the rehearsal manifest.
+  const secret = rehearsal ? process.env.RLFC_REHEARSAL_46_SECRET : process.env.LANE_EDITION_KEY;
   if (!secret || secret.length < 32) throw new Error('Edition key missing');
-  return createHmac('sha256', secret).update('rlfc:game-day:v1:' + purpose).digest();
+  return secret;
+}
+function key(purpose) {
+  return createHmac('sha256', editionSecret()).update('rlfc:game-day:v1:' + purpose).digest();
 }
 function signature(id, expiry) {
   return createHmac('sha256', key('pass')).update(id + ':' + expiry).digest('base64url');
@@ -26,4 +31,4 @@ function hasAccess(event, id) {
   try { return timingSafeEqual(Buffer.from(match[2]), Buffer.from(signature(id, match[1]))); }
   catch (_) { return false; }
 }
-module.exports = { issue, hasAccess, key };
+module.exports = { issue, hasAccess, key, editionSecret, rehearsal };
