@@ -493,7 +493,7 @@ button.hq-row:hover { background: var(--hq-s1); }
 /* The stadium fascia surrounds staff tools. Keep print, artwork and the
    programme canvas independent of the control surfaces. */
 @media screen {
- #app,#hq-sheet,#pin-screen,.cos-drawer{
+ #app,#hq-sheet,#pin-screen,#staff-confirm,.cos-drawer{
   --lane-net:radial-gradient(#8fc4a724 1px,transparent 1.35px) 0 0/5px 5px;
   --lane-fascia:linear-gradient(96deg,#001712 5%,#00251ee8 54%,#00251e85),url(../img/ground/tithe-farm-goalmouth-1600.webp) center 54%/cover;
   --lane-rule:1px solid #b9dfce42;
@@ -552,7 +552,7 @@ button.hq-row:hover { background: var(--hq-s1); }
   background-color:#10382e;color:#f9fff9;border:var(--lane-rule);border-radius:0;min-height:44px
  }
  #app .panel .gd-email[aria-pressed=true]{color:#ffda19;overflow-wrap:anywhere}
- :is(#app,#hq-sheet,#pin-screen,.cos-drawer) :is(button,a,input,textarea,select):focus-visible{
+ :is(#app,#hq-sheet,#pin-screen,#staff-confirm,.cos-drawer) :is(button,a,input,textarea,select):focus-visible{
   outline:3px solid #ffda19;outline-offset:2px
  }
  @media(hover:hover){
@@ -570,4 +570,30 @@ button.hq-row:hover { background: var(--hq-s1); }
   #app .panel .hq-gd-fields{grid-template-columns:minmax(0,1fr)}
   #app .hq-page{padding:16px 12px}
  }
+}
+@media screen{
+ #app .panel .slbl>span[style*="var(--gr)"]{display:block;font:400 14px/1.5 var(--font-body);text-transform:none;letter-spacing:normal;margin-top:6px}
+ #app .panel :is(.pr-fx,.pr-fx__s,.pr-save-state,.pr-step,.pr-step b,.pr-stats-status,.phq-card,.phq-btn,.phq-st,.cs-chart-wrap,.risk-tbl,.rl,.ha-btn){border-radius:0}
+ #app .panel .pr-fx{background:var(--lane-net),#001b15;border:var(--lane-rule);border-left:4px solid #ffda19}
+ #app .panel .pr-step.is-on{box-shadow:inset 0 -3px #ffda19;background:#123b2f}
+ #app .panel .li-main{min-width:0;overflow-wrap:anywhere}
+ #app .panel .cs-chart-wrap canvas{max-width:100%;height:auto}
+ #app .panel .sg-w{grid-template-columns:64px minmax(0,1fr);overflow-wrap:anywhere}
+ #app .panel .risk-tbl :is(th,td){overflow-wrap:anywhere}
+ @media(max-width:420px){
+  #app .panel .risk-tbl :is(th,td){padding:8px 4px}
+  #app .panel .li{flex-wrap:wrap;gap:8px;padding:12px 8px}
+  #app .panel .li-main{flex:1 1 112px}
+ }
+}
+@media screen{
+ #app .panel :is(.cos-row,.cos-who,.cos-stage,.cos-empty,.cos-drawer,.cos-x,.cos-kids li),
+ #staff-confirm,#staff-confirm .hq-input,#staff-confirm .hq-btn,
+ .cos-drawer :is(.cos-btn,.cos-chip,.cos-stage,.cos-x,.cos-row,.cos-empty){border-radius:0}
+ #app .panel .cos-row{border-width:0 0 1px;background-color:#04271f}
+ #app .panel .cos-row:is(:hover,:focus-visible){background-color:#103b30;box-shadow:inset 3px 0 #ffda19}
+ #staff-confirm{background:#04271f;border:1px solid #adc6b747;border-top:3px solid #ffda19}
+ #staff-confirm #staff-confirm-title{font:400 34px/1.05 var(--font-display);letter-spacing:.025em;padding:16px;background:var(--lane-fascia)}
+ #staff-confirm .hq-input{font-size:16px;min-height:48px;background:#001b15}
+ #staff-confirm .hq-btn{min-height:44px}
 }
