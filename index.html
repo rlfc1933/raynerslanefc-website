@@ -772,7 +772,7 @@
       var cat = a.category || 'Club';
       var arrow = '<div class="news-card__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>';
       return '<a class="news-card' + (i === 0 ? ' news-card--featured' : '') + '" href="' + esc(href) + '"' + tgt + '>' +
-        '<div class="news-card__img"><img src="' + esc(img) + '" alt="' + esc(a.title) + '" style="width:100%;height:100%;object-fit:cover" loading="lazy"></div>' +
+        '<div class="news-card__img"><img src="' + esc(img) + '" alt="" style="width:100%;height:100%;object-fit:cover" loading="lazy" onerror="this.onerror=null;this.src=&quot;img/ground/tithe-farm-goalmouth-1600.webp&quot;"></div>' +
         '<div class="news-card__content">' +
           '<span class="news-card__cat ' + (CAT[cat] || '') + '">' + esc(cat) + '</span>' +
           '<h3 class="news-card__title">' + esc(a.title) + '</h3>' +
