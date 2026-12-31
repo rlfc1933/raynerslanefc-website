@@ -2,7 +2,7 @@
    control. Keep the body colour underneath for status and high contrast. */
 @media screen and (forced-colors:none){
  :root{
-  --rl-snap:cubic-bezier(.18,.88,.18,1.22);
+  --rl-snap:cubic-bezier(.18,.88,.18,1);
   --rl-settle:cubic-bezier(.16,.8,.24,1);
   --rl-rim:inset 0 1px 0 #ffffffe0,inset 1px 0 #fff5,inset -1px 0 #cbffe94a,inset 0 -2px 1px #00190f66,inset 0 -4px 8px #ffffff14,0 5px 10px #02191338;
   --rl-frost:blur(18px) saturate(165%) contrast(1.12);
@@ -55,7 +55,7 @@
  @keyframes rl-unfold{from{opacity:.45;translate:0 -8px;clip-path:inset(0 0 55%)}to{opacity:1;translate:0 0;clip-path:inset(0)}}
  @keyframes rl-enter{from{opacity:.6;translate:12px 0}to{opacity:1;translate:0 0}}
  @keyframes rl-draw{from{stroke-dasharray:0 90}to{stroke-dasharray:90 90}}
- @keyframes rl-press{0%{scale:.955}65%{scale:1.018}100%{scale:1}}
+ @keyframes rl-press{0%{scale:.955}65%{scale:.995}100%{scale:1}}
  html:not(.a11y-reduce-motion) body :is(button,summary,.kl-btn,.kl-more,.nav__cta,.btn,.bnav__item,.fxc__b,.lane-jump a,.hq-btn,.mb-col,.inv-row,.shop-row,.nw-row,#vo-list>li,.fxc){
   transition:scale .23s var(--rl-snap),rotate .24s var(--rl-settle),translate .24s var(--rl-settle),box-shadow .2s,color .16s,background-color .18s,border-color .18s,transform .2s var(--rl-settle);
  }

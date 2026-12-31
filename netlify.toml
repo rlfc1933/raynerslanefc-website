@@ -247,7 +247,8 @@
 [[headers]]
   for = "/css/*"
   [headers.values]
-    Cache-Control = "public, max-age=0, stale-while-revalidate=86400"
+    # Revalidate styles with scripts so mobile never combines two releases.
+    Cache-Control = "no-cache"
 
 # Fonts / static images are safe to cache hard — their content is stable and
 # Netlify Image CDN URLs already carry their own long cache.
