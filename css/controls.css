@@ -1,0 +1,97 @@
+/* Turnstile controls — split ticket edge for actions, glass for navigation.
+   Scope to interactive elements so the studio's exported artwork stays intact. */
+@media screen {
+ :root{--turn-ease:cubic-bezier(.2,.75,.2,1);--turn-edge:inset 0 1px 0 #fff7,inset 0 -2px 0 #0003,0 3px 0 #001c1680;--turn-glass:linear-gradient(145deg,#ffffff27,transparent 42%,#ffffff0a 74%,#ffffff20)}
+ body :is(.kl-btn,.fxc__b,.lane-jump a,.nav__cta,.terrace-controls button,:where(#lane-venues) button,.lane-dialog button,.hq-btn,.touchline button,.pin-btn,.hq-tab,.hq-nav__head,.hq-nav__item,.hq-menu__item,.hq-pri__btn,.hq-row:is(button),.panel .save,.panel .pback,.nav__menu-btn,.tab-btn,.bnav__item){
+   touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+   transition:background-color .17s,border-color .17s,color .17s,box-shadow .17s,transform .18s var(--turn-ease);
+ }
+ body :is(.kl-btn,.fxc__b,.lane-jump a,.nav__cta,.terrace-controls button,#lane-venues button,.lane-dialog button,.hq-btn,.touchline button,.pin-btn,.hq-tab,.hq-nav__head,.hq-nav__item,.hq-menu__item,.hq-pri__btn,.hq-row:is(button),.panel .save,.panel .pback,.nav__menu-btn,.tab-btn,.bnav__item):focus-visible{
+   outline:3px solid white;outline-offset:3px;box-shadow:0 0 0 7px #006049;
+ }
+ body :is(.kl-btn,.fxc__b,.lane-jump a,.nav__cta,.terrace-controls button,#lane-venues button,.lane-dialog button,.hq-btn,.touchline button,.pin-btn,.panel .save,.panel .pback,.nav__menu-btn):not(:disabled,[aria-disabled=true],[aria-busy=true]):active{
+   box-shadow:inset 0 3px 5px #0004;transform:translateY(2px) scale(.982);translate:none
+ }
+ body :is(button,a):is(.kl-btn,.hq-btn,.save,.pin-btn,.fxc__b,.hq-nav__item,.pback,.nav__cta):is(:disabled,[aria-disabled=true]){
+   opacity:.5;cursor:not-allowed;box-shadow:none;transform:none
+ }
+ body :is(button,a):is(.kl-btn,.hq-btn,.save,#issue-save,#gd-submit,.pin-btn):is([aria-busy=true],[data-busy="1"]){
+   cursor:progress;opacity:1;box-shadow:inset 0 -3px currentColor;transform:none
+ }
+ body :is(.kl-btn,.hq-btn,.save,#issue-save,#gd-submit)[aria-busy=true]:before{
+   content:'';display:inline-block;vertical-align:middle;width:.8em;height:.8em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:6px
+ }
+ body :is(.kl-btn,.hq-btn,.save,#issue-save)[data-state=success]{background:#abf5cd;color:#002e22;border-color:#abf5cd}
+ body :is(.kl-btn,.hq-btn,.save,#issue-save)[data-state=retry]{border-color:#ffb58e;background:#492914;color:#fff3ed}
+ body .lane-hero .kl-btn,body .kl-ph .kl-btn,body #issue-go.kl-btn,body #app .hq-btn--primary,body #app .panel .save:not(.sec,.red),body .kl-hero__acts .kl-btn{
+   border-radius:5px 14px 5px 5px;box-shadow:var(--turn-edge);font-weight:800;letter-spacing:.01em
+ }
+ body .lane-hero .kl-btn--solid,body .kl-ph .kl-btn--solid,body #issue-go.kl-btn,body #app .hq-btn--primary,body #app .panel .save:not(.sec,.red){
+   background-image:linear-gradient(115deg,#fff0 25%,#fffa 44%,#fff0 57%),linear-gradient(#ffe349,#ffd100 80%);
+   background-size:270% 100%,100% 100%;background-position:100% 0,0 0;color:#081f13;border:1px solid #ffda17
+ }
+ body .lane-hero .kl-btn--line,body .kl-ph:not(.kl-ph--yellow) .kl-btn--line,body .terrace-controls button:enabled:not(:hover),body #app .hq-btn--ghost,body #app .panel .pback,body .lane-hero .kl-bug__body{
+   background-color:#08271ffe;color:#fff;border:1px solid #ffffff73;background-image:var(--turn-glass);
+   box-shadow:inset 0 1px 0 #fff3,inset 0 -1px 0 #fff1,0 6px 20px #00180f26
+ }
+ @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+   body .lane-hero .kl-btn--line,body .kl-ph:not(.kl-ph--yellow) .kl-btn--line,body .lane-hero .kl-bug__body,body #app .hq-btn--ghost,body #app .panel .pback,body .terrace-controls button:enabled:not(:hover){
+    background-color:#031c16ad;-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)
+   }
+   body nav.bnav,body #app .app-hdr.hq-top,body nav.nav{background-color:#001e17eb;-webkit-backdrop-filter:blur(20px) saturate(145%);backdrop-filter:blur(20px) saturate(145%)}
+ }
+ body .lane-hero .kl-bug__body{border:0}
+ body .lane-hero a.kl-btn--solid:not(:has(svg))::after,body .kl-ph a.kl-btn--solid:not(:has(svg))::after,body #issue-go.kl-btn::after{
+   content:"";box-sizing:content-box;width:24px;height:24px;flex:none;border:0;border-left:1px dashed #09271980;border-radius:0;
+   padding-left:12px;margin:0 0 0 6px;transform:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23082013' stroke-width='2.6' d='M1 12h19M12 4l8 8-8 8'/%3E%3C/svg%3E") right center/22px no-repeat
+ }
+ body .lane-hero .kl-btn--solid,body .kl-ph .kl-btn--solid{padding-right:16px}
+ body .lane-hero .kl-btn--line:before{content:'';width:20px;height:22px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath fill='none' stroke='white' stroke-width='1.7' d='M18 9c0 5-8 12-8 12S2 14 2 9a8 8 0 1 1 16 0ZM7 9h6M10 6v6'/%3E%3C/svg%3E") center/contain no-repeat;margin-right:6px}
+ body .lane-hero .kl-hero__acts{gap:14px}
+ body .lane-hero .kl-btn{display:inline-flex;align-items:center;gap:6px}
+ body .nav__menu-btn[aria-expanded=true],body #app .hq-nav__head[aria-expanded=true]{background:#174838;color:#ffe154}
+ body #app .touchline{border:0;background:none;gap:6px}
+ body #app .touchline button{border:1px solid #44725f;border-radius:4px 12px 4px 4px;background-image:var(--turn-glass);box-shadow:inset 0 1px #ffffff18}
+ body #app .touchline svg{transition:transform .2s var(--turn-ease),stroke .2s}
+ body #app .hq-pri__btn[aria-expanded=true]{background:#10392d;box-shadow:inset 3px 0 #ffd100}
+ body #app .hq-tab.is-here .ico,body .bnav .bnav__item--active .bnav__icon{color:#ffd100}
+ @media(hover:hover){
+  body .lane-hero .kl-btn--line:hover,body .kl-ph:not(.kl-ph--yellow) .kl-btn--line:hover,body #app .hq-btn--ghost:hover,body #app .panel .pback:hover{border-color:#fff;background-color:#114a39}
+  body #app .touchline button:hover svg{stroke:#ffd100;transform:translateY(-2px) rotate(-6deg)}
+  body #app .touchline button:hover{border-color:#95c9b6}
+  body .lane-hero a.kl-btn--solid:hover,body .kl-ph a.kl-btn--solid:hover,body #issue-go.kl-btn:enabled:hover,body #app .hq-btn--primary:enabled:hover,body #app .panel .save:not(.sec,.red):enabled:hover{background-position:0 0,0 0;transition:background-position .45s var(--turn-ease),transform .16s,box-shadow .16s}
+ }
+ @media(max-width:520px){
+  body .lane-hero .kl-hero__acts{gap:8px}
+  body .lane-hero a.kl-btn{font-size:13px;padding:10px 8px;gap:3px}
+  body .lane-hero a.kl-btn--solid:not(:has(svg))::after{width:19px;padding-left:6px;background-size:17px}
+  body .lane-hero .kl-btn--line:before{width:16px;margin-right:2px}
+ }
+ @media(prefers-reduced-motion:no-preference){
+  html:not(.a11y-reduce-motion) :is(.kl-btn,.hq-btn,.save,#issue-save,#gd-submit)[aria-busy=true]:before{animation:lane-wait .8s linear infinite}
+ }
+ @keyframes lane-wait{to{transform:rotate(360deg)}}
+ @media(prefers-reduced-motion:reduce){
+  body :is(.kl-btn,.hq-btn,.panel .save,.touchline button,.touchline svg,.pin-btn,.fxc__b,.lane-jump a,.nav__cta,.terrace-controls button,#lane-venues button,.lane-dialog button,.pback,.nav__menu-btn){transform:none!important;transition:none!important}
+ }
+ html.a11y-reduce-motion :is(.kl-btn,.hq-btn,.panel .save,.touchline button,.touchline svg,.pin-btn,.fxc__b,.lane-jump a,.nav__cta,.terrace-controls button,#lane-venues button,.lane-dialog button,.pback,.nav__menu-btn){transform:none!important;transition:none!important}
+}
+@media screen{
+ body #app [data-hq-refresh][data-state=retry],body #issue-form .kl-btn[data-state=retry],body #issue-reader #issue-save[data-state=retry]{background:#492914;color:#fff3ed;border-color:#ffb58e}
+ body #app [data-hq-refresh][data-state=success],body #issue-go.kl-btn[data-state=success],body #issue-reader #issue-save[data-state=success]{background:#abf5cd;color:#002e22;border-color:#abf5cd}
+ body #app .gd-email{min-height:44px;touch-action:manipulation;border-radius:4px;padding:6px 10px;border:1px solid #679184;overflow-wrap:anywhere}
+ body #app .gd-email[aria-pressed=true]{color:#ffdf3b;border-color:currentColor}
+ body #app .gd-email:focus-visible{outline:3px solid #ffdf3b;outline-offset:2px}
+ body #app .gd-email:active{box-shadow:inset 0 -3px #ffdf3b}
+}
+/* Refract a narrow highlight across the glass on deliberate pointer entry. */
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html:not(.a11y-reduce-motion) body :is(.lane-hero .kl-btn--line,.kl-ph:not(.kl-ph--yellow) .kl-btn--line,#app .touchline button,#app .hq-btn--ghost:not([data-state])):enabled,
+ html:not(.a11y-reduce-motion) body :is(.lane-hero,.kl-ph:not(.kl-ph--yellow)) a.kl-btn--line{
+   background-image:linear-gradient(114deg,transparent 35%,#ffffff09 41%,#ffffff31 47%,transparent 54%),var(--turn-glass);
+   background-size:310% 100%,100% 100%;background-position:100% 0,0 0;
+   transition:background-position .46s var(--turn-ease),background-color .18s,transform .14s,box-shadow .14s,border-color .16s;
+ }
+ html:not(.a11y-reduce-motion) body :is(.lane-hero,.kl-ph:not(.kl-ph--yellow)) a.kl-btn--line:hover,
+ html:not(.a11y-reduce-motion) body #app :is(.touchline button,.hq-btn--ghost:not([data-state])):enabled:hover{background-position:0 0,0 0}
+}

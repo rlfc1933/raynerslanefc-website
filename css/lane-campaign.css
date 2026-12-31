@@ -12,50 +12,6 @@
    ════════════════════════════════════════════════════════════════════════ */
 :root{--lane-bottle:var(--lane-ink);--lane-warm:var(--lane-page);--lane-cut:14%}
 
-/* ── HOME TITLE CARD ─────────────────────────────────────────────────── */
-.lane-hero{background:var(--lane-bottle);color:var(--lane-warm)}
-.lane-hero__weave,.lane-hero__photo{position:absolute;margin:0;overflow:hidden}
-.lane-hero__weave img,.lane-hero__photo img{display:block;width:100%;height:100%;object-fit:cover}
-.lane-hero__weave{z-index:-3}
-.lane-hero__photo{z-index:-2}
-.lane-hero__photo::after{content:"";position:absolute;inset:0;pointer-events:none}
-.lane-hero__photo figcaption{position:absolute;z-index:1;font:700 11px/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--lane-warm);background:var(--lane-ink);padding:7px 9px}
-.lane-hero .kl-hero__meta,.lane-hero .kl-hero__line{color:var(--lane-warm)}
-.lane-hero .kl-hero__word{color:var(--lane-warm);text-shadow:0 2px 24px rgba(5,20,12,.35)}
-.lane-hero .kl-hero__inner{position:relative;z-index:1}
-
-/* Desktop: name on the green at left, Tithe Farm at right, the sash
-   running down the cut between them. The name crosses onto the photo. */
-@media (min-width:900px){
-  .lane-hero__photo{top:0;bottom:0;right:0;width:58%;clip-path:polygon(var(--lane-cut) 0,100% 0,100% 100%,0 100%)}
-  .lane-hero__photo img{object-position:62% 50%}
-  .lane-hero__photo::after{background:linear-gradient(90deg,rgba(14,51,32,.72) 0%,rgba(14,51,32,.18) 38%,rgba(10,10,10,0) 60%),linear-gradient(0deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 30%)}
-  .lane-hero__photo figcaption{right:24px;top:24px}
-  /* The sash: same cut, offset left, so a band of cloth shows along it. */
-  .lane-hero__weave{top:0;bottom:0;right:0;width:calc(58% + 9vw);clip-path:polygon(var(--lane-cut) 0,100% 0,100% 100%,0 100%)}
-  .lane-hero__weave img{object-position:58% 50%}
-  .lane-hero .kl-hero__top,.lane-hero .kl-hero__foot{max-width:min(46%,620px)}
-  .lane-hero .kl-hero__foot{grid-template-columns:1fr}
-  .lane-hero .kl-hero__word{font-size:min(15.5vw,30svh);line-height:.8;margin:auto 0 0}
-}
-
-/* Tablet and phone: Tithe Farm first, cut on the diagonal at its foot, the
-   sash below the cut, the name crossing the sash onto the green. */
-@media (max-width:899px){
-  .lane-hero{--lane-photo:min(52svh,calc(64vw + 120px))}
-  .lane-hero__photo{left:0;right:0;top:0;height:var(--lane-photo);clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}
-  .lane-hero__photo img{object-position:58% 50%}
-  .lane-hero__photo::after{background:linear-gradient(180deg,rgba(10,10,10,.6) 0%,rgba(10,10,10,0) 34%,rgba(14,51,32,0) 60%,rgba(14,51,32,.45) 100%)}
-  .lane-hero__photo figcaption{right:16px;bottom:calc(22% + 14px)}
-  .lane-hero__weave{left:0;right:0;top:0;height:calc(var(--lane-photo) + 44px);clip-path:polygon(0 0,100% 0,100% calc(78% - 6px),0 100%)}
-  .lane-hero__weave img{object-position:70% 55%}
-  .lane-hero .kl-hero__word{margin:calc(var(--lane-photo) - 230px) 0 0;line-height:.8}
-}
-@media (max-width:699px){
-  .lane-hero .kl-hero__word{font-size:min(31vw,20svh);margin-top:calc(var(--lane-photo) - 190px)}
-  .lane-hero__photo figcaption{display:none}
-}
-
 /* ── NEXT AT TITHE FARM — the ground through the home net ─────────────── */
 .lane-gate{padding-top:0}
 .lane-gate::before{display:none}
@@ -102,37 +58,45 @@ html.a11y-reduce-motion .tl-progress{display:none}
   .lane-gate .kl-gate__h{line-height:.92;margin-top:calc(-1.06em - clamp(8px,2vw,24px))}
 }
 
-/* Before kick-off. The image can move independently of the match strip. */
-.lane-hero .lane-hero__photo{inset:0 0 0 auto;width:83%;height:100%;clip-path:none}
-.lane-hero .lane-hero__photo img{object-position:40% 54%}
-.lane-hero .lane-hero__photo:after{background:linear-gradient(90deg,#002e22,rgba(0,46,34,.92) 16%,rgba(0,36,26,.76) 28%,transparent 60%),linear-gradient(0deg,#001e17aa,transparent 28%)}
-.lane-hero .lane-hero__weave{inset:0 auto 0 0;width:55%;height:100%;clip-path:none;opacity:.13;z-index:-1;mask-image:linear-gradient(90deg,black,transparent)}
-.lane-hero .kl-hero__inner{justify-content:center;gap:clamp(20px,3.6vh,44px)}
-.lane-hero .kl-hero__word{margin:0;font-size:min(15.2vw,25svh);line-height:.82;letter-spacing:-.018em;text-shadow:none}
-.lane-hero .kl-hero__word em{color:var(--yellow)}
-.lane-hero .kl-hero__meta{font-size:12px;text-transform:uppercase;letter-spacing:.14em;line-height:1.6}
-.lane-hero .kl-hero__crest{width:48px;height:48px}
-.lane-hero .kl-hero__line{max-width:37ch;font-size:1rem}
-.lane-hero .kl-hero__foot{gap:16px}
-.lane-hero .kl-bug{z-index:2;border-top:2px solid var(--yellow);background:#071812}
+/* Supporters' flag. One photograph of the weave, the official crest and a
+   shared transform so the patch travels with the cloth on scroll. */
+.lane-hero{background:#001f14;color:#fff;grid-template-columns:minmax(0,1fr)}
+.lane-hero .lane-flag{grid-row:1;isolation:isolate;overflow:hidden;background:#002617;z-index:-1}
+.lane-hero .lane-flag>img{inset:0;object-position:52% 54%}
+.lane-flag:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#00180fef 0%,#001b12b5 29%,transparent 64%),linear-gradient(0deg,#00190fd4,transparent 23%)}
+.lane-patch{width:min(41vw,68svh);aspect-ratio:1;position:absolute;right:6%;top:49%;transform:translateY(-50%) rotate(12deg) skewY(-5deg);filter:drop-shadow(0 12px 7px #02190882)}
+.lane-hero .lane-patch img{inset:0;object-fit:contain;filter:contrast(1.1) saturate(1.13)}
+.lane-patch:after{content:"";position:absolute;inset:1%;border-radius:50%;background:url(../img/campaign/lane-fabric-768.webp) center/cover;filter:grayscale(1) contrast(.62) brightness(1.5);mix-blend-mode:multiply;opacity:.67}
+.lane-hero .kl-hero__inner{position:relative;justify-content:center;gap:clamp(26px,5svh,64px);padding:48px 0;width:min(88%,1600px)}
+.lane-local{display:flex;align-items:center;gap:14px;color:#fff;font:800 clamp(12px,1.05vw,17px)/1.4 var(--font-body);letter-spacing:.13em;text-transform:uppercase;margin:0}
+.lane-local span{color:#ffd100}
+.lane-local b{width:28px;height:19px;background:repeating-linear-gradient(90deg,#ffd100 0 6px,transparent 6px 10px);transform:skew(-18deg)}
+.lane-hero .kl-hero__word{font-size:min(19.3vw,31svh);letter-spacing:-.022em;line-height:.79;margin:0;color:#fff;rotate:-5deg;transform-origin:left bottom;translate:0 .09em;max-width:max-content}
+.lane-hero .kl-hero__word>span,.lane-hero .kl-hero__word em{display:block;transform:skew(-10deg)}
+.lane-hero .kl-hero__word>span{font-size:.82em;padding-left:.16em}
+.lane-hero .kl-hero__word em{font-style:normal;color:#ffd100}
+.lane-hero .kl-hero__word em span{color:#fff}
+.lane-hero .kl-hero__foot{display:block}
+.lane-hero .kl-btn{border-radius:0;font-size:15px;min-height:54px}
+.lane-hero .kl-btn--line{background:#001e17b8}
+.lane-hero .kl-bug{border-top:2px solid var(--yellow);background:#061811;z-index:2}
 .lane-hero .kl-bug__label{padding-inline:clamp(16px,4vw,64px);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
-@media(max-width:899px){
- .lane-hero .kl-hero__inner{padding:clamp(160px,48vw,340px) 0 24px;gap:16px;justify-content:flex-end}
- .lane-hero .kl-hero__word{font-size:min(26vw,18svh);line-height:.82}
- .lane-hero .kl-hero__top{position:absolute;top:12px;left:0}
- .lane-hero .kl-hero__meta{display:none}
- .lane-hero .kl-hero__line{max-width:46ch}
- .lane-hero .kl-hero__acts .kl-btn{padding:12px;flex:auto;font-size:14px}
- .lane-hero .lane-hero__photo{inset:0 0 auto;width:100%;height:clamp(290px,78vw,540px)}
- .lane-hero .lane-hero__photo:after{background:linear-gradient(0deg,#002e22,transparent 42%)}
- .lane-hero .lane-hero__photo img{object-position:51% 52%}
- .lane-hero .kl-hero__inner{padding-top:clamp(210px,58vw,390px)}
+@media(max-width:819px),(max-aspect-ratio:4/5){
+ .lane-hero .kl-hero__inner{width:calc(100% - 40px);padding:24px 0;gap:24px;justify-content:flex-end}
+ .lane-hero .kl-hero__word{font-size:min(34vw,20svh);margin-top:clamp(145px,47vw,37svh)}
+ .lane-hero .lane-local{position:absolute;top:22px;left:0;gap:8px;font-size:11px;letter-spacing:.09em}
+ .lane-hero .lane-flag>img{object-position:58% 50%}
+ .lane-flag:after{background:linear-gradient(0deg,#00170f 0%,#00170fc4 25%,transparent 67%),linear-gradient(130deg,#00170fb3,transparent 40%)}
+ .lane-patch{width:min(57vw,33svh);top:clamp(50px,8svh,88px);right:4%;transform:rotate(12deg) skewY(-4deg)}
+ .lane-hero .kl-hero__acts{gap:8px}
+ .lane-hero .kl-btn{flex:auto;padding:10px;font-size:14px;min-height:48px}
 }
-@media(min-width:900px) and (max-width:1100px){
- .lane-hero .kl-hero__foot{max-width:40%}
- .lane-hero .kl-hero__acts .kl-btn{padding-inline:12px}
+@media(max-height:550px) and (orientation:landscape){
+ .lane-hero .kl-hero__inner{padding-block:24px;gap:18px}
+ .lane-hero .kl-hero__word{margin:0;font-size:min(18vw,32svh)}
+ .lane-hero .lane-local{position:static}
+ .lane-patch{width:38vw;top:12%;right:5%}
 }
-
 .strip-book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-block:clamp(40px,6vw,88px);color:#f5f3ed}
 .strip-book .strip-copy{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
 .strip-book figure{margin:0}
@@ -141,11 +105,16 @@ html.a11y-reduce-motion .tl-progress{display:none}
 .strip-book figure:last-child figcaption{border-color:#8bbfee}
 .strip-book span{font:700 15px var(--font-body)}
 @media(max-width:620px){.strip-book{grid-template-columns:1fr;gap:32px}}
-@media(max-width:899px){
- .lane-hero .kl-hero__top{display:none}
- .lane-hero .kl-hero__inner{justify-content:center}
-}
+
 /* The chairman's words over the actual Tithe Farm goalmouth. */
 body .kl-voice{background:linear-gradient(90deg,#001e17fa,#001e17ca 58%,#001e1766),url(../img/ground/tithe-farm-goalmouth-1600.webp) 50% 55%/cover}
 .kl-voice .kl-voice__who{color:#f5f3ed}
 @media(max-width:740px){body .kl-voice{background-image:linear-gradient(#001e17cf,#001e17e6),url(../img/ground/tithe-farm-goalmouth-1600.webp)}}
+.lane-patch:after{inset:4%;opacity:.5}
+.lane-hero .kl-hero__word{filter:drop-shadow(0 5px 0 #001b15a8)}
+@media(max-width:819px),(max-aspect-ratio:4/5){
+ .lane-hero .lane-patch{width:min(47vw,28svh);top:54px}
+ .lane-hero .kl-hero__word{margin-top:min(53vw,31svh)}
+ .lane-hero .lane-flag:after{background:linear-gradient(0deg,#00170f 0%,#00170fd4 32%,transparent 69%),linear-gradient(130deg,#00170fb3,transparent 40%)}
+}
+@media(max-height:550px) and (orientation:landscape){.lane-hero .kl-hero__word{margin:0}.lane-hero .lane-patch{width:34vw}}

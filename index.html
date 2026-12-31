@@ -33,7 +33,7 @@
   <!-- Self-hosted type: Bebas Neue (display) + Manrope (everything else). No Google Fonts request. -->
   <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="img/ground/tithe-farm-aerial-wide-1600.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="img/campaign/lane-fabric-1536.webp" imagesrcset="img/campaign/lane-fabric-768.webp 768w, img/campaign/lane-fabric-1536.webp 1536w" imagesizes="100vw" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/fan-zone.css?v=1">
@@ -201,27 +201,20 @@
 </dialog>
 
 <section class="kl-hero lane-hero" aria-labelledby="kl-hero-title">
-  <div class="lane-hero__weave" aria-hidden="true">
-    <img src="img/campaign/lane-fabric-768.webp" srcset="img/campaign/lane-fabric-768.webp 768w, img/campaign/lane-fabric-1536.webp 1536w"
-         sizes="(min-width:900px) 66vw, 100vw" width="1536" height="1024" alt="" decoding="async">
+  <div class="lane-flag kl-hero__media" aria-hidden="true">
+    <img src="img/campaign/lane-fabric-1536.webp" data-no-opt srcset="img/campaign/lane-fabric-768.webp 768w, img/campaign/lane-fabric-1536.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high">
+    <div class="lane-patch"><img src="img/badge-512.png" data-no-opt width="512" height="512" alt=""></div>
   </div>
-  <figure class="lane-hero__photo">
-    <img src="img/ground/tithe-farm-aerial-wide-1600.webp" width="1600" height="900" data-no-opt alt="The pitch at Tithe Farm surrounded by the streets of Harrow" fetchpriority="high">
-  </figure>
   <div class="kl-hero__inner">
-    <div class="kl-hero__top">
-      <img class="kl-hero__crest" src="img/badge-512.png" width="64" height="64" alt="">
-      <p class="kl-hero__meta">Tithe Farm &nbsp; / &nbsp; Harrow HA2<br>Est. 1933</p>
-    </div>
-    <h1 class="kl-hero__word" id="kl-hero-title">
-      <span class="kl-line"><span>Rayners</span></span>
-      <span class="kl-line"><span><em>Lane FC</em></span></span>
+    <p class="lane-local"><b aria-hidden="true"></b> Rayners Lane FC <span>/</span> Est. 1933</p>
+    <h1 class="kl-hero__word" id="kl-hero-title" aria-label="Up the Lane">
+      <span>Up the</span>
+      <em>Lane<span>.</span></em>
     </h1>
     <div class="kl-hero__foot">
-      <p class="kl-hero__line"><strong>Home at Tithe Farm.</strong> Find the next kick-off or plan your first afternoon at The Lane.</p>
       <div class="kl-hero__acts">
         <a class="kl-btn kl-btn--solid" href="fixtures.html">Fixtures &amp; results</a>
-        <a class="kl-btn kl-btn--line" href="matchday.html">Your first visit</a>
+        <a class="kl-btn kl-btn--line" href="matchday.html">Visit Tithe Farm</a>
       </div>
     </div>
   </div>

@@ -19,6 +19,7 @@
   }
   function button(){
     const checked=active && pass===active.fixtureId;
+    go.dataset.state=checked?'success':'';
     go.textContent=checked?'Read the programme':'Check in to Game Day now';
     $('.issue-notice').hidden=!checked;
   }
@@ -106,6 +107,7 @@
     const issue=active,submit=form.querySelector('[type=submit]'),err=form.querySelector('[role=alert]');
     if(submit.disabled)return;
     let retry=0;
+    delete submit.dataset.state;
     submit.disabled=true;
     submit.setAttribute('aria-busy','true');
     submit.textContent='Checking in…';
@@ -125,7 +127,9 @@
       const reset=()=>{
         const seconds=Math.ceil((retry-Date.now())/1000);
         if(seconds>0){submit.textContent='Retry in '+seconds+'s';setTimeout(reset,1000);return}
-        submit.disabled=false;submit.textContent='Open the programme →';
+        submit.disabled=false;
+        submit.dataset.state=err.textContent?'retry':'';
+        submit.textContent=err.textContent?'Try again →':'Open the programme →';
       };
       reset();
     }
@@ -178,6 +182,8 @@
   const save=$('#issue-save');
   let readyTimer;
   save.onclick=async()=>{
+    if(save.disabled)return;
+    note.textContent='';
     clearTimeout(readyTimer);
     delete save.dataset.state;
     save.setAttribute('aria-busy','true');
@@ -196,7 +202,7 @@
       save.dataset.state='success';
       save.textContent='PDF ready ✓';
       readyTimer=setTimeout(()=>{delete save.dataset.state;save.textContent='Save PDF ↓'},2600);
-    }catch{note.textContent='Couldn’t save the PDF. Please check your connection and try again.'}
+    }catch{save.dataset.state='retry';save.textContent='Retry PDF ↓';note.textContent='Couldn’t save the PDF. Please check your connection and try again.'}
     finally{save.disabled=false;save.removeAttribute('aria-busy');if(!save.dataset.state)save.textContent='Save PDF ↓'}
   };
 })();

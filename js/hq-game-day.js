@@ -65,7 +65,16 @@
     results.replaceChildren();
   }
 
+  function busy(name, active) {
+    const button = el(name);
+    if (active) button.setAttribute?.('aria-busy','true');
+    else button.removeAttribute?.('aria-busy');
+    button.textContent = name === 'submit' ? (active ? 'Checking…' : 'View sign-ups') : (active ? 'Loading…' : 'Refresh');
+  }
+
   function lock(message) {
+    busy('submit', false);
+    busy('refresh', false);
     ++revision; // Discard late network responses after leaving or locking HQ.
     clearTimeout(timer);
     clearRows();
@@ -111,6 +120,7 @@
     const id = ++revision;
     clearRows();
     status.textContent = 'Loading sign-ups…';
+    busy('refresh', true);
     el('refresh').disabled = true;
     try {
       const r = await fetch('/.netlify/functions/game-day-signups?staff=1&fixtureId=' + encodeURIComponent(fixture.value),
@@ -132,7 +142,7 @@
     } catch (_) {
       if (id === revision) lock('Could not load sign-ups. Check your connection and try again.');
     } finally {
-      if (id === revision) el('refresh').disabled = false;
+      if (id === revision) { busy('refresh', false); el('refresh').disabled = false; }
     }
   }
 
@@ -145,6 +155,7 @@
     const body = JSON.stringify({ pin: window.PIN, username: el('user').value.trim(), password: el('pass').value });
     el('pass').value = '';
     el('submit').disabled = el('refresh').disabled = fixture.disabled = true;
+    busy('submit', true);
     status.textContent = 'Checking your access…';
     try {
       const r = await fetch('/.netlify/functions/md-session', {
@@ -155,6 +166,7 @@
       if (!r.ok || !data.ok || !data.token || data.auth !== 'custom') {
         return lock(r.status >= 500 ? 'Staff sign-in is unavailable. Try again later.' : 'Sign in with your personal staff username and password.');
       }
+      busy('submit', false);
       token = data.token;
       login.reset();
       login.hidden = true;
@@ -171,6 +183,7 @@
     fixture.replaceChildren();
     lock('Loading programme editions…');
     const id = revision;
+    busy('refresh', true);
     el('refresh').disabled = true;
     try {
       const response = await fetch('/data/game-day-editions.json', { cache: 'no-store' });
