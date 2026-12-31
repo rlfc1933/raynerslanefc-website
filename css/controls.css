@@ -95,3 +95,10 @@
  html:not(.a11y-reduce-motion) body :is(.lane-hero,.kl-ph:not(.kl-ph--yellow)) a.kl-btn--line:hover,
  html:not(.a11y-reduce-motion) body #app :is(.touchline button,.hq-btn--ghost:not([data-state])):enabled:hover{background-position:0 0,0 0}
 }
+@media screen{
+ body #fz-member .btn{min-height:48px;touch-action:manipulation;border-radius:5px 14px 5px 5px;box-shadow:var(--turn-edge)}
+ body #fz-member .btn:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #006049}
+ body #fz-member :is(#fzj-submit,#fzn-submit)[data-state=success]{background:#abf5cd;color:#002e22;opacity:1}
+ body #fz-member :is(#fzj-submit,#fzn-submit)[data-state=retry]{background:#492914;color:#fff3ed;border-color:#ffb58e}
+ body #fz-member :is(#fzj-submit,#fzn-submit)[aria-busy=true]{cursor:progress;opacity:1}
+}

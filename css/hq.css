@@ -395,3 +395,8 @@ button.hq-row:hover { background: var(--hq-s1); }
  #app .panel .li-del{min-height:44px}
  @media(max-width:500px){#app .panel .row2{grid-template-columns:minmax(0,1fr)}}
 }
+/* The full-size card lives inside a scaled preview. Keep export dimensions. */
+#app #fwp-grid > div {min-width:0}
+#app :is(#panel-mail,#panel-developer) {overflow-wrap:anywhere}
+#app :is(#mail-list > a > div,#em-list .li-main,#panel-developer .field){min-width:0}
+#app #panel-developer :is(pre,table){max-width:100%;overflow:auto;display:block}
