@@ -146,6 +146,8 @@ test('readiness identifies only the failed component and fails closed',async()=>
     S.configured=()=>false;
     await check('storage');
     delete process.env.LANE_EDITION_KEY;
+    await check('programme-and-storage');
+    S.configured=()=>true;
     await check('programme');
   } finally {S.rest=old;S.configured=configured;process.env.LANE_EDITION_KEY=key;}
 });

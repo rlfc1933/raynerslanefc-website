@@ -106,7 +106,7 @@ exports.handler = async event => {
         // No contact data or provider errors leave the readiness probe.
         const unavailable = component => response(503,{ok:false,component,
           error:'Game Day is temporarily unavailable. Please try again.'});
-        try { pass.key('pass'); } catch { return unavailable('programme'); }
+        try { pass.key('pass'); } catch { return unavailable(S.configured() ? 'programme' : 'programme-and-storage'); }
         if (!S.configured()) return unavailable('storage');
         try {
           const rows = await S.rest('submissions?select=id,payload,source_page&limit=0');

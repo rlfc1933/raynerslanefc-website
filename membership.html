@@ -158,7 +158,7 @@
       var name = link.closest('.mb-col').querySelector('.mb-col__name').firstChild.textContent.trim();
       var select = document.getElementById('memb-f3');
       var choice = Array.from(select.options).find(function (option) { return option.textContent.startsWith(name + ' ('); });
-      if (choice) select.value = choice.value;
+      if (choice) { select.value = choice.value; select.dispatchEvent(new Event('change', {bubbles:true})); }
     });
   });
 </script>

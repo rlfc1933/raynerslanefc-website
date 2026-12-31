@@ -16,3 +16,10 @@
     return p?'<svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+p[0]+'"/><path class="detail" d="'+p[1]+'"/></svg>':'';
   };
 })();
+
+// Public shell and Staff HQ use the same controls, including lazy panels.
+if (typeof document !== 'undefined' && !document.querySelector('script[src$="/floodlights.js"]')) {
+  const lights = document.createElement('script');
+  lights.src = '/js/floodlights.js';
+  document.head.appendChild(lights);
+}
