@@ -917,40 +917,6 @@ function fxFromRegistry(fixtures, results) {
   });
 }
 
-// A short horizontal pull flips the native disclosure. Plain click, Enter and
-// Space work without JS. Vertical gestures belong to the page.
-(function () {
-  var list = document.getElementById('fx-results');
-  var grip = null;
-  list.addEventListener('pointerdown', function (e) {
-    var tab = e.target.closest('.fxx__s');
-    if (!tab || !e.isPrimary || e.button !== 0 || grip) return;
-    grip = {tab:tab,id:e.pointerId,start:e.clientX,distance:0,sign:tab.parentNode.open?-1:1};
-    tab.setPointerCapture(e.pointerId);
-  });
-  list.addEventListener('pointermove',function(e){
-    if(!grip || e.pointerId!==grip.id) return;
-    var tab=grip.tab, dx=(e.clientX-grip.start)*grip.sign;
-    if(Math.abs(dx)<6 && !tab.hasAttribute('data-pulling'))return;
-    grip.distance=Math.max(0,dx);
-    tab.dataset.pulling=dx>=48?'ready':'drag';
-    tab.style.setProperty('--slide',Math.min(64,grip.distance)+'px');
-  });
-  function release(e) {
-    if(!grip || e.pointerId!==grip.id)return;
-    var tab=grip.tab, drag=tab.hasAttribute('data-pulling');
-    if(drag && e.type==='pointerup'){
-      if(grip.distance>=48)tab.parentNode.open=!tab.parentNode.open;
-      // Suppress the compatibility click after dragging, never a keyboard click.
-      var stop=function(ev){if(ev.detail){ev.preventDefault();ev.stopPropagation();}};
-      tab.addEventListener('click',stop,{once:true,capture:true});
-      setTimeout(function(){tab.removeEventListener('click',stop,true);},120);
-    }
-    tab.removeAttribute('data-pulling');tab.style.removeProperty('--slide');grip=null;
-  }
-  ['pointerup','pointercancel','lostpointercapture'].forEach(function(type){list.addEventListener(type,release);});
-})();
-
 // Keep the featured next game and all postponement notices visible.
 function updateVenues() {
   var bar = document.getElementById('lane-venues');

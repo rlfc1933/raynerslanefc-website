@@ -89,13 +89,29 @@
   function navModel() {
     return M.navFor(canSee, function (id) { return !!tool(id); });
   }
+  // Shortcuts contain tool IDs only. Rebuild from the permitted list every
+  // time, so a stale pin cannot grant access or expose a restricted label.
+  function savedTools(){
+    var ids=ls('lane-hq-pinned-tools');
+    return Array.isArray(ids)?ids.filter(function(id){return typeof id==='string';}):[];
+  }
   function navHTML(prefix) {
     var q = S.query.trim().toLowerCase();
     var cur = M.sectionOf(S.where);
     var out = '<div class="hq-nav__search"><label class="hq-sr" for="' + prefix + '-q">Find a tool</label>' +
       '<input id="' + prefix + '-q" class="hq-input" type="search" placeholder="Find a tool    /" aria-keyshortcuts="/" autocomplete="off" value="' + h(S.query) + '" data-hq-q></div>';
     var any = false;
-    navModel().forEach(function (sec) {
+    var allowed=navModel(), pins=savedTools();
+    if(!q){
+      var shortcuts=[];
+      allowed.forEach(function(sec){sec.items.forEach(function(it){
+        if(pins.indexOf(it.id)!==-1 && it.id!=='home')shortcuts.push(it);
+      });});
+      if(shortcuts.length)out+='<div class="hq-pinned"><strong>Pinned on this device</strong>'+shortcuts.map(function(it){
+        return '<a href="#'+h(it.id)+'" data-hq-go="'+h(it.id)+'">'+h(it.label)+'</a>';
+      }).join('')+'</div>';
+    }
+    allowed.forEach(function (sec) {
       var items = sec.items.filter(function (it) {
         if (!q) return true;
         var t = tool(it.id);
@@ -121,9 +137,10 @@
           var lis = items.map(function (it) {
             var here = S.where === it.id;
             if (it.more && !showAll && !here) { hiddenN++; return ''; }
-            return '<li><a href="#' + (it.id === 'home' ? '' : h(it.id)) + '" class="hq-nav__item' + (here ? ' is-here' : '') + '"' +
+            var pin=it.id==='home'?'':'<button type="button" class="hq-pin" data-hq-pin="'+h(it.id)+'" aria-pressed="'+(pins.indexOf(it.id)!==-1)+'" aria-label="Pin '+h(it.label)+' on this device" title="Pin on this device"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l-2 3v5l4 4H4l4-4V6Z"/><path d="M12 15v7"/></svg></button>';
+            return '<li class="hq-tool-line"><a href="#' + (it.id === 'home' ? '' : h(it.id)) + '" class="hq-nav__item' + (here ? ' is-here' : '') + '"' +
               (here ? ' aria-current="page"' : '') + (it.hint ? ' title="' + h(it.hint) + '"' : '') + ' data-hq-go="' + h(it.id) + '">' + h(it.label) +
-              (it.hint ? '<span class="hq-nav__hint">' + h(it.hint) + '</span>' : '') + '</a></li>';
+              (it.hint ? '<span class="hq-nav__hint">' + h(it.hint) + '</span>' : '') + '</a>'+pin+'</li>';
           }).join('');
           var anyMore = items.some(function (it) { return it.more; });
           if (anyMore && !q) lis += '<li><button type="button" class="hq-nav__more" data-hq-more="' + sec.key + '" aria-expanded="' + showAll + '">' +
@@ -823,6 +840,15 @@
   function onClick(e) {
     var t = e.target;
     var x;
+    if ((x = closest(t, '[data-hq-pin]'))) {
+      var id=x.dataset.hqPin,nav=x.closest('#hq-nav,#hq-sheet-body');
+      var ids=savedTools(), pinned=ids.indexOf(id)!==-1;
+      ls('lane-hq-pinned-tools',pinned?ids.filter(function(i){return i!==id;}):ids.concat(id));
+      paintNav();
+      var target=Array.from(nav.querySelectorAll('[data-hq-pin]')).find(function(b){return b.dataset.hqPin===id;});
+      if(target)target.focus({preventScroll:true});
+      return;
+    }
     if ((x = closest(t, '[data-hq-sec]'))) {
       var k = x.getAttribute('data-hq-sec'); var open = x.getAttribute('aria-expanded') !== 'true';
       S.navOpen[k] = open; paintNav(); return;

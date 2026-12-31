@@ -280,6 +280,12 @@
   header.dataset.edition=page;
   const badge='<img src="/img/badge-512.png" alt="" width="512" height="512">';
   const art={
+    membership:'<div class="lane-pass">'+badge+'<small>RAYNERS LANE FC</small><strong>Member</strong><i>THE LANE &nbsp; / &nbsp; HA2</i></div>',
+    volunteer:'<div class="lane-pass crew">'+badge+'<small>TITHE FARM</small><strong>Volunteer</strong><i>MATCHDAY &nbsp; / &nbsp; CREW</i></div>',
+    policies:'<div class="lane-book">'+badge+'<b>Club<br>policies</b><small>RAYNERS LANE FC</small></div>',
+    innovation:'<svg class="lane-board" viewBox="0 0 420 330" stroke="currentColor" stroke-width="3" fill="none"><g transform="translate(30 80) skewY(-9)"><path d="M0 0H352V212H0ZM176 0V212M0 54H56V158H0M352 54H296V158H352"/><circle cx="176" cy="106" r="44"/><path d="M24 100L118 153 197 70 313 124" stroke-width="6" stroke-dasharray="8 7"/><g fill="#ffda12" stroke-width="6"><circle cx="24" cy="100" r="9"/><circle cx="118" cy="153" r="9"/><circle cx="197" cy="70" r="9"/><circle cx="313" cy="124" r="9"/></g></g></svg>',
+    '404':'<div class="lane-stop">OFFSIDE</div>',
+
     about:'<div class="station-line"><b>Rayners Lane</b><svg viewBox="0 0 320 132" fill="none" stroke="currentColor" stroke-width="7"><path d="M28 18v32q0 16 16 16h228q16 0 16 16v30"/><circle fill="#01271b" cx="28" cy="18" r="12"/><circle fill="#01271b" cx="288" cy="112" r="12"/></svg><strong>12 min walk</strong><b>Tithe Farm</b></div>',
     contact:'<div class="postmark">'+badge+'<b>HA2 0XH</b><small>151 RAYNERS LANE</small></div>',
     'season-tickets':'<div class="pass-stub">'+badge+'<strong>SEASON<br>PASS</strong><span>TITHE FARM &nbsp; / &nbsp; 26–27</span></div>',
@@ -298,4 +304,59 @@
     plate.innerHTML=art;
     header.append(plate);
   }
+})();
+
+// Contents and form progress are derived from real headings and constraints.
+(function(){
+  const header=document.querySelector('.kl-ph');
+  if(header && !document.querySelector('.po-index,.lane-jump,.tab-row')){
+    const heads=[...document.querySelectorAll('section h2.kl-h2,section h2.st-prices__h,section h2[id]')]
+      .filter(h=>!header.contains(h)&&h.getBoundingClientRect().width>12&&!h.closest('dialog,footer,details,[hidden],.sr-only')&&h.textContent.trim());
+    if(heads.length>=3){
+      const directory=document.createElement('details');
+      directory.className='lane-index';
+      directory.innerHTML='<summary><span class="index-grip" aria-hidden="true"></span>On this page <b>'+String(heads.length).padStart(2,'0')+'</b></summary><nav aria-label="On this page"></nav>';
+      const nav=directory.querySelector('nav');
+      heads.forEach((h,i)=>{
+        if(!h.id)h.id='lane-section-'+(i+1);
+        h.classList.add('indexed-heading');
+        const link=document.createElement('a');
+        link.href='#'+encodeURIComponent(h.id);
+        link.dataset.item=String(i+1).padStart(2,'0');
+        link.textContent=(h.innerText||h.textContent).replace(/\s+/g,' ').trim();
+        link.addEventListener('click',e=>{
+          if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+          directory.open=false;
+          h.tabIndex=-1;h.focus({preventScroll:true});
+        });
+        nav.append(link);
+      });
+      header.after(directory);
+    }
+  }
+  document.querySelectorAll('form.kf,form.mb-form,form.spon-form').forEach(form=>{
+    const required=()=>[...form.elements].filter(el=>(el.required || el.id==="tr-consent") && el.willValidate && !['radio','hidden'].includes(el.type) && !el.closest('[hidden]'));
+    if(required().length<2)return;
+    const strip=document.createElement('div');
+    strip.className='lane-completion';
+    strip.innerHTML='<span>Required fields</span><progress></progress><b></b>';
+    const meter=strip.querySelector('progress');
+    meter.setAttribute('aria-label','Required fields completed');
+
+    form.prepend(strip);
+    function refresh(){
+      const fields=required();
+      meter.max=fields.length||1;
+      const done=fields.filter(el=>el.type==='checkbox'?el.checked:el.validity.valid && !!el.value.trim()).length;
+      meter.value=done;
+      strip.lastElementChild.textContent=done+' / '+fields.length;
+      strip.classList.toggle('is-ready',done===fields.length);
+    }
+    new MutationObserver(refresh).observe(form,{subtree:true,attributes:true,attributeFilter:['required','disabled','hidden']});
+    form.addEventListener('input',refresh);
+    form.addEventListener('change',refresh);
+    form.addEventListener('reset',()=>requestAnimationFrame(refresh));
+    window.addEventListener('pageshow',refresh);
+    refresh();
+  });
 })();
