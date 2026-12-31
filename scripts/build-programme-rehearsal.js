@@ -28,3 +28,4 @@ const opponent='Test XI';
 const fixture={id,date,kickoff:'15:00',opponent,isHome:true,competition:'Staging test only',status:'scheduled',oppCrest:'/img/badge-512.png'};
 const issue={fixtureId:id,date,opponent,published:true,pages:40,cover:'/img/programmes/rehearsal.jpg'};
 fs.writeFileSync('data/game-day-editions.json',JSON.stringify({editions:[issue],rehearsal:fixture}));
+fs.copyFileSync('scripts/rehearsal-staff.cjs','netlify/functions/rehearsal-staff.js');
