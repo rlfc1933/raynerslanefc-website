@@ -99,6 +99,7 @@
       main.textContent = 'First visit';
     } else {
       const f = match.fixture;
+      hero.dataset.venue = f.isHome ? 'home' : 'away';
       tag.textContent = (match.live?'Live now':'Next match')+'  /  '+(f.isHome?'Home':'Away');
       line(f.isHome?'Rayners Lane':f.opponent, f.isHome);
       line('v');
@@ -131,6 +132,31 @@
     if (!b) return;
     chosen=true;
     show(b.dataset.story);
+  });
+  // A horizontal flick changes this cover only. Keep edge gestures, pinch,
+  // vertical scroll and the fixture strip under native browser control.
+  let contact;
+  hero.addEventListener('touchstart',e=>{
+    const t=e.touches[0];
+    contact=e.touches.length===1 && t.clientX>24 && t.clientX<innerWidth-24 &&
+      !e.target.closest('button,a,input,select,.kl-bug') ? t : null;
+  },{passive:true});
+  hero.addEventListener('touchcancel',()=>{contact=null},{passive:true});
+  hero.addEventListener('touchend',e=>{
+    const a=contact, b=e.changedTouches[0]; contact=null;
+    if (!a || !b || window.visualViewport?.scale>1) return;
+    const dx=a.clientX-b.clientX;
+    if (Math.abs(dx)<56 || Math.abs(dx)<2*Math.abs(a.clientY-b.clientY)) return;
+    const tabs=[...menu.querySelectorAll('button:not([hidden])')];
+    const current=tabs.findIndex(el=>el.getAttribute('aria-pressed')==='true');
+    tabs[current+Math.sign(dx)]?.click();
+  },{passive:true});
+  menu.addEventListener('keydown',e=>{
+    if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
+    const tabs=[...menu.querySelectorAll('button:not([hidden])')];
+    const i=tabs.indexOf(e.target);
+    const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:i+(e.key==='ArrowRight'?1:-1);
+    if(tabs[next]){e.preventDefault();tabs[next].focus();tabs[next].click()}
   });
   document.addEventListener('lane:poster',e=>{
     const f=e.detail.fixture;

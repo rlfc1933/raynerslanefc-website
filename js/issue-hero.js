@@ -135,12 +135,33 @@
     }
   };
   function url(asset){return '/.netlify/functions/game-day-file?fixtureId='+encodeURIComponent(reading.fixtureId)+'&asset='+asset}
+  const retryPage=document.createElement('button');
+  retryPage.type='button';retryPage.className='issue-retry';retryPage.textContent='Retry page';
+  retryPage.hidden=true;
+  retryPage.onclick=()=>render(page);
+  $('#issue-sheet').append(retryPage);
   function render(n){
+    const direction=n<page?'back':'forward';
     page=Math.max(1,Math.min(n,reading.pages));
     const img=$('#issue-sheet img');
     img.alt='The Lane · page '+page;
     note.textContent='';
-    img.onerror=()=>{pass=null;button();note.textContent='Page unavailable. Please close the reader, enable cookies and check in again.'};
+    retryPage.hidden=true;
+    img.setAttribute('aria-busy','true');
+    img.onload=()=>{
+      if(page>1 && active?.fixtureId===reading.fixtureId){pass=reading.fixtureId;button()}
+      img.removeAttribute('aria-busy');
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches &&
+         !document.documentElement.classList.contains('a11y-reduce-motion') && img.animate)
+        img.animate([{translate:direction==='back'?'-16px':'16px',opacity:.65},{translate:'0',opacity:1}],
+          {duration:230,easing:'cubic-bezier(.2,.75,.2,1)'});
+    };
+    img.onerror=()=>{
+      img.removeAttribute('aria-busy');
+      note.textContent='Page unavailable. Retry, or close the reader and check in again if your pass has expired.';
+      retryPage.hidden=false;
+      pass=null;button();
+    };
     img.src=page===1?reading.cover:url('page'+page);
     jump.value=page;
     $('#issue-prev').disabled=page===1;
@@ -168,7 +189,13 @@
   let start;
   sheet.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
   sheet.ontouchmove=e=>{
-    if(start && e.touches.length===1 && Math.abs(start.clientX-e.touches[0].clientX)>16)sheet.classList.add('is-dragging');
+    if(e.touches.length!==1){start=null;sheet.classList.remove('is-dragging');return}
+    if(!start || window.visualViewport?.scale>1)return;
+    const dx=e.touches[0].clientX-start.clientX;
+    if(Math.abs(dx)>16 && Math.abs(dx)>2*Math.abs(e.touches[0].clientY-start.clientY)){
+      sheet.style.setProperty('--pull',Math.max(-28,Math.min(28,dx/4))+'px');
+      sheet.classList.add('is-dragging');
+    }
   };
   sheet.ontouchcancel=()=>{sheet.classList.remove('is-dragging');start=null};
   sheet.ontouchend=e=>{
