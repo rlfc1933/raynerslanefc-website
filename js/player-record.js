@@ -76,7 +76,9 @@
       bio: bio,
       stats: stats || snapshot || null,
       isSnapshot: !!snapshot,
-      note: snapshot ? '2026/27 · All competitions to 28 December 2026'
+      note: snapshot ? (snapshot.recentOnly
+        ? 'Three home fixtures · 12–28 December 2026'
+        : '2026/27 · All competitions to 28 December 2026')
         : (bio && !authored ? 'Profile as of 28 December 2026' : ''),
       sources: sources
     };
@@ -108,7 +110,17 @@
     return bits.join(' · ');
   }
 
+  // A place on the bench alone does not count as a substitute appearance.
+  function subApps(s) {
+    if (!s) return null;
+    if (Number.isInteger(s.substituteAppearances)) return s.substituteAppearances;
+    if (!Number.isInteger(s.appearances) || !Number.isInteger(s.starts) ||
+        s.starts < 0 || s.starts > s.appearances) return null;
+    return s.appearances - s.starts;
+  }
+
   window.LaneRecord = {
+    subApps: subApps,
     season: season, detail: detail, profile: profile,
     hasRecord: hasRecord, stat: stat, minutes: minutes, describe: describe,
   };

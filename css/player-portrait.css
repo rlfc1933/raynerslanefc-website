@@ -1,9 +1,9 @@
-/* One portrait treatment, sized to each card rather than the viewport. */
+/* The photographic background and its print share the same 3:4 viewport. */
 .sq .player-card__img.portrait-pending,
 .pm-hero .pm-photo.portrait-pending,
 .pl-ph .pl-ph__photo.portrait-pending {
-  container-type: inline-size;
-  background: #092d24 url('../img/players/portrait-pending.svg') center top / cover no-repeat;
+  background: #031c16;
+  overflow: hidden;
 }
 .pm-photo > img {
   width: 100%;
@@ -11,46 +11,38 @@
   object-fit: cover;
   object-position: center 20%;
 }
-.portrait-pending__label {
+.lane-shirt {
+  display: block;
   position: absolute;
-  z-index: 1;
+  top: 0;
   left: 0;
   width: 100%;
-  bottom: 12%;
-  display: block;
-  color: var(--white, #fffdf1);
-  font: 400 18px/1.04 var(--font-display);
-  font-size: clamp(15px, 9.2cqw, 32px);
-  text-align: center;
-  text-wrap: balance;
-  letter-spacing: .045em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 4px #00150f;
+  aspect-ratio: 3 / 4;
+  background: #ffcd19 url('../img/players/lane-home-back.webp') center / 116% auto no-repeat;
+  pointer-events: none;
 }
-.portrait-pending__label::before {
-  content: '';
-  display: block;
-  margin: 0 auto .42em;
-  width: 1.32em;
-  height: .12em;
-  background: var(--yellow, #ffd100);
+.lane-shirt text {
+  font-family: var(--font-display, 'Bebas Neue', sans-serif);
+  font-weight: 400;
+  text-anchor: middle;
+  fill: #006441;
+  mix-blend-mode: multiply;
 }
-.pm-photo .portrait-pending__label {
-  bottom: 6%;
-  padding: 0 6%;
-  font-size: clamp(11px, 13cqw, 15px);
+.sq .player-card .lane-shirt { transition: transform var(--dur-slow) var(--ease-out); }
+.sq .player-card:hover .lane-shirt { transform: scale(1.035); }
+.pl-ph__photo .lane-shirt {
+  width: min(100%, 57svh, 620px);
+  inset: 0 0 auto auto;
+  mask-image: linear-gradient(to top, transparent, black 26%);
 }
-.pm-photo .portrait-pending__label::before { display: none; }
-.pl-ph .pl-ph__photo.portrait-pending {
-  background-size: auto 100%;
-  background-position: center top;
-}
-.pl-ph .portrait-pending__label {
-  top: 4%;
-  bottom: auto;
-  font-size: clamp(18px, 4.8cqw, 26px);
-}
-.pl-ph .portrait-pending__label::before { display: none; }
 @media (max-width: 899px) {
-  .pl-ph .pl-ph__photo.portrait-pending { background-size: cover; }
+  .pl-ph__photo .lane-shirt {
+    width: min(82%, 305px);
+    margin: 0 auto;
+    inset: 0 0 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sq .player-card .lane-shirt { transition: none; }
+  .sq .player-card:hover .lane-shirt { transform: none; }
 }

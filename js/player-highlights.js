@@ -33,7 +33,13 @@ window.LaneProfiles = {
   "player-daniel-ezeigwe-udanoh": {
     "bio": "Daniel played for Sport London e Benfica and London Samurai Rovers before his time at the Lane. He started in the side that kept a clean sheet away at Northwood in September.",
     "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=571630056&teamID=610732612",
-    "snapshot": null
+    "snapshot": {
+      "appearances": 2,
+      "starts": 2,
+      "goals": 0,
+      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/daniel-ezeigwe-udanoh/992611",
+      "recentOnly": true
+    }
   },
   "player-nathan-kpemou": {
     "bio": "Nathan came through Haringey Borough’s under-18s and under-23s before earning a place in their first team.",
@@ -258,7 +264,13 @@ window.LaneProfiles = {
   "player-temi-animashaun": {
     "bio": "Temi captained the Lane against Ardley United at Tithe Farm in August. He had started 37 games for Hillingdon Borough the season before, scoring four times.",
     "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=571630056&teamID=375213994",
-    "snapshot": null
+    "snapshot": {
+      "appearances": 2,
+      "starts": 2,
+      "goals": 0,
+      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/temiloluwa-animashaun/1035484",
+      "recentOnly": true
+    }
   },
   "player-le'kai-chevannes": {
     "bio": "Le’Kai played for Harrow Borough’s Under-23s before starting six matches for the Lane in August. That run included the FA Cup tie away to London Lions and the FA Vase match against New Bradwell St Peter.",
@@ -328,7 +340,13 @@ window.LaneProfiles = {
   "player-tobi-bolagi": {
     "bio": "Tobi was in the Lane’s starting XI for three successive home matches in December, against Burnham, Harefield United and North Greenford United.",
     "source": "https://www.footballwebpages.co.uk/rayners-lane/appearances/tobi-bolagi/1033663",
-    "snapshot": null
+    "snapshot": {
+      "appearances": 3,
+      "starts": 3,
+      "goals": 0,
+      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/tobi-bolagi/1033663",
+      "recentOnly": true
+    }
   },
   "player-beau-pryce": {
     "bio": "Beau wore the number nine shirt for the Lane in the 3–3 season opener against Wallingford & Crowmarsh. He returned at half-time when Ardley United visited Tithe Farm later in August.",
@@ -338,6 +356,66 @@ window.LaneProfiles = {
       "starts": 1,
       "goals": 0,
       "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/beau-pryce/1018327"
+    }
+  },
+  "player-callum-miles": {
+    "bio": "Callum started in goal for three consecutive home games in December, against Burnham, Harefield United and North Greenford United.",
+    "source": "https://www.footballwebpages.co.uk/rayners-lane/appearances/callum-miles/1032627",
+    "snapshot": {
+      "appearances": 3,
+      "starts": 3,
+      "goals": 0,
+      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/callum-miles/1032627"
+    }
+  },
+  "player-daryl-bryan-samuels": {
+    "bio": "Daryl started against North Greenford United at Tithe Farm on 28 December. Savas Barima took over from him in the 82nd minute.",
+    "source": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/north-greenford-united/578455",
+    "snapshot": {
+      "appearances": 1,
+      "starts": 1,
+      "goals": 0,
+      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/daryl-bryan-samuels/1035997"
+    }
+  },
+  "player-brayden-bailey": {
+    "bio": "Brayden made his first recorded Lane appearance of the season on 28 December, coming on for Nathaniel Coote against North Greenford United.",
+    "source": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/north-greenford-united/578455",
+    "snapshot": {
+      "appearances": 1,
+      "starts": 0,
+      "goals": 0,
+      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/brayden-bailey/1036001"
+    }
+  },
+  "player-seraj-talibi": {
+    "bio": "Seraj came on at half-time against Harefield United and returned to the side nine days later against North Greenford United.",
+    "source": "https://www.footballwebpages.co.uk/rayners-lane/appearances/seraj-talibi/1035483",
+    "snapshot": {
+      "appearances": 2,
+      "starts": 0,
+      "goals": 0,
+      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/seraj-talibi/1035483"
+    }
+  },
+  "player-shaquan-jones": {
+    "bio": "Shaquan wore the number nine shirt in the starting XI against Harefield United at Tithe Farm on 19 December.",
+    "source": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/harefield-united/578445",
+    "snapshot": {
+      "appearances": 1,
+      "starts": 1,
+      "goals": 0,
+      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/shaquan-jones/1035482"
+    }
+  },
+  "player-curtis-kiboma": {
+    "bio": "Curtis came on for Carl Adiku in the 24th minute against Burnham. It was his fourth competitive appearance of the season for the Lane.",
+    "source": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/burnham/578435",
+    "snapshot": {
+      "appearances": 4,
+      "starts": 1,
+      "goals": 0,
+      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/curtis-kiboma/1021402"
     }
   }
 };

@@ -103,7 +103,7 @@ function renderSquad(players) {
 
       var imgWrap = document.createElement('div');
       imgWrap.className = 'player-card__img';
-      window.showPlayerPortrait(imgWrap, p.photo || (_profiles[id] || {}).photo, 'grid');
+      window.showPlayerPortrait(imgWrap, p.photo || (_profiles[id] || {}).photo, 'grid', p);
 
       card.appendChild(imgWrap);
       if (num) {
@@ -246,6 +246,8 @@ function pmProfile(p) {
     var mins = window.LaneRecord.minutes(rec);
     if (mins != null) add(mins, 'Minutes');
     else add(rec.starts, 'Starts');
+    var subs = window.LaneRecord.subApps(rec);
+    if (subs != null) add(subs, 'Sub apps');
   } else if (p.apps > 0 || p.goals > 0 || p.assists > 0) {
     // Zero in a hand-maintained roster can mean the field was never filled in.
     add(p.apps > 0 ? p.apps : null, 'Apps');
@@ -300,7 +302,7 @@ function openPlayerModal(id, basic) {
       '<div id="pm-profile">' + pmProfile(p) + '</div>' +
       '<a class="pm-full" href="player.html?id=' + encodeURIComponent(id) + '">View full profile &rarr;</a>' +
     '</div>';
-  window.showPlayerPortrait(card.querySelector('.pm-photo'), photo, 'popup');
+  window.showPlayerPortrait(card.querySelector('.pm-photo'), photo, 'popup', Object.assign({}, p, {name: name}));
   document.getElementById('pm-overlay').classList.add('on');
   document.body.style.overflow = 'hidden';
   card.scrollTop = 0;

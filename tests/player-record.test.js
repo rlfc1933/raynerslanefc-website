@@ -58,3 +58,28 @@ test('a story is never repeated verbatim and missing evidence does not create to
   assert.equal(p.stats, null);
   assert.equal(p.sources.length, 0);
 });
+
+test('sub appearances exclude unused substitutes and never invent totals', () => {
+  const r=record();
+  assert.equal(r.subApps({starts:2,appearances:4,unusedSubstitute:3}),2);
+  assert.equal(r.subApps({substituteAppearances:0,unusedSubstitute:5}),0);
+  assert.equal(r.subApps({starts:1}),null);
+  assert.equal(r.subApps({starts:2,appearances:1}),null);
+});
+
+test('all December profiles include a sourced story and correctly scoped totals', () => {
+  const review = require('../data/first-team-matchday-review.json');
+  const window = {};
+  for (const file of ['player-highlights', 'player-record']) {
+    vm.runInNewContext(fs.readFileSync(require.resolve('../js/'+file+'.js'),'utf8'),{window});
+  }
+  for(const p of review.players) {
+    const item=window.LaneRecord.profile(p);
+    assert.ok(item.bio && item.stats && item.sources.length,p.name);
+    assert.equal(item.isSnapshot,true);
+    const recent=['player-daniel-ezeigwe-udanoh','player-tobi-bolagi','player-temi-animashaun'].includes(p.id);
+    assert.equal(item.note.includes('Three home fixtures'),recent);
+    assert.equal(item.note.includes('All competitions'),!recent);
+    assert.equal(window.LaneRecord.profile(p,{appearances:1}).isSnapshot,false);
+  }
+});

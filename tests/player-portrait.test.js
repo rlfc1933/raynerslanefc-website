@@ -5,7 +5,7 @@ const vm = require('node:vm');
 
 function createElement(tag) {
   return {
-    tag, attrs: {}, listeners: {}, classList: new Set(),
+    tag, children: [], appendChild(el){ this.children.push(el); }, attrs: {}, listeners: {}, classList: new Set(),
     setAttribute(k,v) { this.attrs[k]=v; },
     hasAttribute(k) { return Object.hasOwn(this.attrs,k); },
     addEventListener(k,fn) { this.listeners[k]=fn; },
@@ -20,7 +20,7 @@ function createElement(tag) {
 function load(file) {
   const window = {};
   vm.runInNewContext(fs.readFileSync(require.resolve('../js/'+file+'.js'),'utf8'),
-    {window,document:{createElement}});
+    {window,document:{createElement, createElementNS:(_,tag)=>createElement(tag)}});
   return window;
 }
 
@@ -33,19 +33,21 @@ function frame() {
 }
 
 for (const view of ['grid', 'popup', 'profile']) {
-  test(view+' shows the same status for missing portraits and clears it for new photos', () => {
+  test(view+' prints surname and decorative number, handles a broken photo and accepts a replacement', () => {
     const el = frame();
     for (const src of [undefined, '', '   ']) {
-      portrait(el, src, view);
+      portrait(el, src, view, {id:'player-tobi-bolagi',name:'Tobi Bolaji'});
       assert.ok(el.classList.has('portrait-pending'));
-      assert.equal(el.child.textContent,'Image coming soon');
+      assert.equal(el.child.tag,'svg');
+      assert.equal(el.child.attrs['aria-hidden'],'true');
+      assert.deepEqual(el.child.children.map(c=>c.textContent), ['BOLAJI','7']);
     }
     portrait(el, '/img/players/test.webp', view, 'Example');
     assert.equal(el.child.tag,'img');
     assert.equal(el.child.alt,view==='profile' ? 'Example' : '');
     assert.ok(!el.classList.has('portrait-pending'));
     el.child.listeners.error();
-    assert.equal(el.child.textContent,'Image coming soon');
+    assert.equal(el.child.children[0].textContent,'EXAMPLE');
   });
 }
 
@@ -77,4 +79,39 @@ test('dated selection retains club photos by ID, preserves old links separately 
   }
   const published={updatedAt:'2099-01-01',players:[{id:'player-1',photo:'latest.webp'}]};
   assert.equal(merge(published,review),published.players);
+});
+
+test('artwork preserves compound surnames and uses an assigned number when available', () => {
+  const el=frame();
+  const person={id:'player-daryl-bryan-samuels', name:'Daryl Bryan-Samuels', number:23};
+  portrait(el, null, 'grid', person);
+  assert.deepEqual(el.child.children.map(c=>c.textContent),['BRYAN-SAMUELS','23']);
+  assert.equal(el.child.children[0].attrs.textLength,159);
+  portrait(el, null, 'grid', {name:'Reserve Keeper', position:'Goalkeeper'});
+  assert.equal(el.child.children[1].textContent,'1');
+});
+
+test('all nine review shirts render consistently without changing the player record', () => {
+  const expected={Miles:1, Bolaji:7, Corbin:11, Bailey:12, Coote:16, Barima:17, Talibi:18, Jones:9, Kiboma:14};
+  const review=require('../data/first-team-matchday-review.json');
+  for(const [surname, number] of Object.entries(expected)){
+    const p=review.players.find(x=>x.name.endsWith(' '+surname));
+    const before=JSON.stringify(p);
+    for (const view of ['grid','popup','profile']){
+      const el=frame();
+      portrait(el,'',view,p);
+      assert.deepEqual(el.child.children.map(c=>c.textContent),[surname.toUpperCase(),String(number)]);
+    }
+    assert.equal(JSON.stringify(p),before);
+  }
+});
+
+test('names are text and a late photo error cannot replace a shirt', () => {
+  const el=frame();
+  portrait(el,'/photo.jpg','grid',{name:'Player A'});
+  const old=el.child;
+  portrait(el,'','grid',{name:'Player <script>'});
+  old.listeners.error();
+  assert.equal(el.child.children[0].textContent,'<SCRIPT>');
+  assert.equal(el.child.children.length,2);
 });
