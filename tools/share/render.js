@@ -65,7 +65,7 @@ function composition(p) {
   const first = isPlayer ? p.name.slice(0,-last.length).trim() : p.first;
   const label = isPlayer ? section : p.label;
   const long = ['pathway','squad'].includes(p.id) ? ' people' : '';
-  const credit = isPlayer ? p.credit : long ? 'AI portraits' : '';
+  const credit = isPlayer ? p.credit : '';
   const box = isPlayer ? 'profile '+(p.action?'action ':'')+(p.shirt?'shirt ':'')+p.category : p.id+long;
   const graphic = isPlayer ? '<div class="portrait">'+(p.photo?picture(p.photo):'')+'</div>' : insert(p.id);
   return '<section class="art '+box+'"><div class="stage">'+graphic+'</div><div class="shade"></div>'+

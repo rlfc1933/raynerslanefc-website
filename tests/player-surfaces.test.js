@@ -90,8 +90,10 @@ test('a team sheet links only the confirmed', () => {
 });
 
 test('the squad card carries the roster\'s own id', () => {
-  const s = strip(R('js/squad.js'));
-  assert.match(s, /var id\s*=\s*p\.id \|\|/,
+  const grid = strip(R('js/squad.js'));
+  const card = strip(R('js/first-team.js'));
+  assert.ok(grid.includes('item.id = p.id;') && grid.includes('LaneCard.render(item, p)'));
+  assert.ok(card.includes("card.href = 'player.html?id=' + encodeURIComponent(player.id)"),
     'deriving an id from the name detaches apostrophed names from their record');
 });
 
@@ -230,4 +232,20 @@ test('a cross-club name collision is warned about, in words', () => {
   const s = R('admin.html');
   assert.match(s, /This exact name also exists at another club/);
   assert.match(s, /almost always two different people/);
+});
+
+test('portrait artwork keeps the club layout without generator credits', () => {
+  const {squad, pathway} = require('../tools/share/profiles');
+  for (const p of squad) {
+    assert.strictEqual(p.credit, p.shirt ? 'Illustrative shirt number' : '', p.name);
+  }
+  for (const p of pathway) {
+    if (p.action) assert.ok(p.credit.startsWith('Photo · '), p.name);
+    else assert.strictEqual(p.credit, '', p.name);
+  }
+  const labels = /\bHiggsfield\b|\bAI[ -](?:studio[ -])?(?:portraits?|recreat\w*|generated)\b/i;
+  for (const file of ['about.html','data/committee.json','squad.html','player.html','js/first-team.js',
+      'pathway.html','js/pathway.js','data/share-profiles.json','tools/share/render.js']) {
+    assert.doesNotMatch(strip(R(file)), labels, file);
+  }
 });

@@ -97,7 +97,6 @@
 #cm-profile .ab-sheet__card{padding:0;max-width:min(460px,max(290px,54svh));background:#03271f;overscroll-behavior:contain}
 .ab-sheet__ph{background:#041c17}
 .ab-sheet__ph img{display:block;width:100%;height:auto;max-height:63svh;object-fit:contain}
-.ab-sheet__credit{font:500 13px/1.4 var(--font-body);color:#c0d6cc;margin:12px 0 0}
 .ab-sheet__in{padding:22px 24px 26px}
 .ab-sheet__name{font-family:var(--font-display);font-size:2.4rem;line-height:.95;text-transform:uppercase;color:var(--white);margin:0}
 .ab-sheet__role{font-family:var(--font-body);font-weight:800;font-size:14px;color:var(--yellow);margin:8px 0 0}
