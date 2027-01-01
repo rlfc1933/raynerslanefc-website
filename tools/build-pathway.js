@@ -12,8 +12,8 @@ const base = 'https://raynerslanefc.co.uk/';
 const url = base + 'pathway.html';
 const title = 'The Lane Pathway | Rayners Lane FC Players Past & Present';
 const desc = 'Meet the Rayners Lane FC players who reached professional football, came through club academies or stepped into the first team from local youth and college sides.';
-const groups = { all:'All players', after:'After the Lane', pro:'Pro careers', academy:'Academies', development:'Development', education:'College' };
-const labels = { ...groups, after:'After the Lane', pro:'Professional football', academy:'Club academy', development:'Development football', education:'College football' };
+const groups = { all:'All players', after:'After the Lane', pro:'Pro careers', academy:'Academies', development:'Development', education:'College', trials:'Trials', rep:'Representative' };
+const labels = { ...groups, after:'After the Lane', pro:'Professional football', academy:'Club academy', development:'Development football', education:'College football', trials:'Club trials', rep:'Representative football' };
 const schema = {
   '@context':'https://schema.org', '@type':'CollectionPage', '@id':url+'#collection', url,
   name:'The Lane Pathway', description:desc, inLanguage:'en-GB', isPartOf:{'@id':base+'#website'},
@@ -36,7 +36,7 @@ function picture(p, eager=false) {
     const {alt, credit} = p.matchPhoto;
     return '<img data-no-opt class="pw-face pw-cutout" src="'+esc(p.portrait)+'" width="720" height="900" loading="lazy" alt="'+esc(alt)+'" data-credit="© '+esc(credit)+'">';
   }
-  if (p.portrait) return '<img data-no-opt class="pw-face" src="'+esc(p.portrait)+'" width="720" height="900" alt="'+esc(p.name)+' — portrait" '+(eager?'fetchpriority="high"':'loading="lazy" decoding="async"')+'>';
+  if (p.portrait) return '<img data-no-opt class="pw-face" src="'+esc(p.portrait)+'" width="720" height="900" alt="'+esc(p.name)+(p.shirt?' — personalised Lane shirt':' — portrait')+'" '+(eager?'fetchpriority="high"':'loading="lazy" decoding="async"')+'>';
   const initials = p.name.split(' ').map(word=>word[0]).join('');
   return '<span class="pw-type" aria-hidden="true">'+esc(initials)+'</span>';
 }
@@ -59,7 +59,7 @@ function number(value, minimum) {
 function seasonRow(row) {
   const src = seasonSources[row.source];
   const heading = src ? external(src.url, row.season+'<small>'+esc(src.label)+'</small>') : row.season;
-  const special = {squad:'Squad member', 'player-manager':'Player-manager'}[row.status];
+  const special = {youth:'Under-18s', squad:'Squad member', 'player-manager':'Player-manager'}[row.status];
   const values = special ? '<td colspan="4">'+special+'</td>' :
     figures(row).map(n=>'<td>'+number(n,row.status==='minimum')+'</td>').join('');
   return '<tr><th scope="row">'+heading+'</th>'+values+'</tr>';
@@ -93,12 +93,12 @@ function record(p) {
     'Charlie confirms '+p.playerTotal.appearances+' appearances for the Lane. The records below account for '+appearances+
     ' ('+starts+' starts and '+(appearances-starts)+' as a substitute). The remaining '+(p.playerTotal.appearances-appearances)+
     ' have yet to be assigned to seasons. The club confirms his 2024/25 squad place.' : p.recordNote;
-  const qualifier = p.playerTotal ? 'Player account' : !counted.length || minimum ? 'Archive note' : 'Records differ';
+  const qualifier = p.playerTotal ? 'Player account' : !counted.length || minimum ? 'Archive note' : p.archiveNote ? 'Archive note' : 'Records differ';
   return `<section class="pw-record" aria-label="Rayners Lane career">
         <div class="pw-ribbon"><span>Lane career</span><span>${coverage}</span></div>
         <dl class="pw-figures">${labels.map((key,i)=>'<div><dt>'+key+'</dt><dd>'+number(values[i],minimum)+'</dd></div>').join('')}</dl>
         <div class="pw-ledger">
-          <table aria-label="Rayners Lane first-team statistics by season">
+          <table aria-label="Rayners Lane record by season">
             <thead><tr><th scope="col">Season</th><th scope="col">Apps</th><th scope="col">Starts</th><th scope="col">Sub</th><th scope="col">Goals</th></tr></thead>
             <tbody>${rows.map(seasonRow).join('')}</tbody>
           </table>
@@ -138,6 +138,8 @@ function card(p,i) {
       <div class="pw-meta">${labels[p.group]} <span>${former.has(p.id) ? 'Former player' : 'Lane'} · ${p.seasons.map(r=>r.season).join(' · ')}</span></div>
       ${record(p)}
       <p>${esc(p.story)}</p>
+      ${p.aliases ? '<span hidden class="pw-aliases">'+esc(p.aliases.join(' '))+'</span>' : ''}
+      ${p.shirt ? '<p class="pw-photo-credit">Personalised shirt · Illustrative number. <a href="contact.html">Share a photo with the club</a></p>' : ''}
       ${p.matchPhoto ? '<p class="pw-photo-credit">No. '+p.matchPhoto.no+' · '+esc(p.matchPhoto.caption)+'<br>Photograph © '+esc(p.matchPhoto.credit)+'</p>' : ''}
       ${affiliation(p)}
       ${archive(p)}
@@ -158,7 +160,7 @@ const html = head+`<!-- lane-schema:end -->
   <script type="application/ld+json" id="lane-pathway">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
   <link rel="stylesheet" href="css/edition.css">
   <link rel="stylesheet" href="css/kl.css">
-  <link rel="stylesheet" href="css/p-pathway.css?v=3">
+  <link rel="stylesheet" href="css/p-pathway.css?v=4">
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -181,7 +183,7 @@ const html = head+`<!-- lane-schema:end -->
       ${Object.entries(groups).map(([key,value])=>'<button type="button" data-filter="'+key+'" aria-pressed="'+(key==='all')+'">'+value+'</button>').join('\n      ')}
     </div>
     <p class="pw-note" id="pw-note">Choose a player for their story, Lane career and season records.</p>
-    <div class="pw-key">Totals cover recorded first-team appearances for the Lane. Select a season to see its source. Sub means the player came on. A dash means the figure is unknown.</div>
+    <div class="pw-key">Totals cover recorded first-team appearances for the Lane. Select a season to see its source. Sub means the player came on. A plus sign marks a confirmed minimum. A dash means the figure is unknown. Youth and squad listings add no appearances.</div>
     <span class="pw-status" role="status"></span>
     <div class="pw-empty" hidden><p>No matching players. Try another name or club.</p><button type="button" class="kl-btn kl-btn--solid">Show everyone</button></div>
     <div class="pw-grid">
@@ -202,7 +204,7 @@ ${players.map(card).join('\n')}
 <div id="footer-placeholder"></div>
 <script src="js/consent.js?v=1"></script>
 <script src="js/components.js"></script>
-<script src="js/pathway.js?v=5"></script>
+<script src="js/pathway.js?v=6"></script>
 </body>
 </html>
 `.replace(/^ +$/gm, '');

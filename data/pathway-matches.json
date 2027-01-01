@@ -10,14 +10,18 @@
         "nathan-kpemou",
         "lekai-chevannes",
         "mateo-dos-reis-guerra",
-        "jenyo-balogun"
+        "jenyo-balogun",
+        "keiran-barnard-white",
+        "beaumont-pryce"
       ],
       "cameOn": [
-        "godwin-fuma"
+        "godwin-fuma",
+        "tobi-bolaji"
       ],
       "bench": [],
       "goals": {
-        "jenyo-balogun": 1
+        "jenyo-balogun": 1,
+        "keiran-barnard-white": 1
       }
     },
     {
@@ -28,12 +32,15 @@
         "nathan-kpemou",
         "lekai-chevannes",
         "mateo-dos-reis-guerra",
-        "godwin-fuma"
+        "godwin-fuma",
+        "keiran-barnard-white"
       ],
       "cameOn": [
         "temiloluwa-animashaun"
       ],
-      "bench": [],
+      "bench": [
+        "tobi-bolaji"
+      ],
       "goals": {}
     },
     {
@@ -44,7 +51,8 @@
         "nathan-kpemou",
         "lekai-chevannes",
         "temiloluwa-animashaun",
-        "mateo-dos-reis-guerra"
+        "mateo-dos-reis-guerra",
+        "keiran-barnard-white"
       ],
       "cameOn": [
         "ruben-santangelo",
@@ -62,7 +70,8 @@
         "temiloluwa-animashaun",
         "mateo-dos-reis-guerra",
         "jenyo-balogun",
-        "godwin-fuma"
+        "godwin-fuma",
+        "keiran-barnard-white"
       ],
       "cameOn": [
         "freddie-moriarty"
@@ -80,7 +89,8 @@
         "freddie-moriarty",
         "jalen-johnson",
         "lekai-chevannes",
-        "mateo-dos-reis-guerra"
+        "mateo-dos-reis-guerra",
+        "keiran-barnard-white"
       ],
       "cameOn": [],
       "bench": [
@@ -99,7 +109,8 @@
         "temiloluwa-animashaun"
       ],
       "cameOn": [
-        "godwin-fuma"
+        "godwin-fuma",
+        "beaumont-pryce"
       ],
       "bench": [],
       "goals": {}
@@ -127,12 +138,15 @@
       "starts": [
         "jalen-johnson",
         "nathan-kpemou",
-        "godwin-fuma"
+        "godwin-fuma",
+        "keiran-barnard-white"
       ],
       "cameOn": [
         "temiloluwa-animashaun"
       ],
-      "bench": [],
+      "bench": [
+        "tobi-bolaji"
+      ],
       "goals": {}
     },
     {
@@ -143,9 +157,12 @@
         "jalen-johnson",
         "nathan-kpemou",
         "mateo-dos-reis-guerra",
-        "godwin-fuma"
+        "godwin-fuma",
+        "keiran-barnard-white"
       ],
-      "cameOn": [],
+      "cameOn": [
+        "tobi-bolaji"
+      ],
       "bench": [
         "andoni-amphlett"
       ],
@@ -158,10 +175,13 @@
       "starts": [
         "jalen-johnson",
         "nathan-kpemou",
-        "mateo-dos-reis-guerra"
+        "mateo-dos-reis-guerra",
+        "dillon-gordon"
       ],
       "cameOn": [
-        "godwin-fuma"
+        "godwin-fuma",
+        "ahmed-dousa",
+        "tobi-bolaji"
       ],
       "bench": [],
       "goals": {}
@@ -173,10 +193,13 @@
       "starts": [
         "jalen-johnson",
         "nathan-kpemou",
-        "temiloluwa-animashaun"
+        "temiloluwa-animashaun",
+        "ahmed-dousa",
+        "dillon-gordon"
       ],
       "cameOn": [
-        "godwin-fuma"
+        "godwin-fuma",
+        "keiran-barnard-white"
       ],
       "bench": [],
       "goals": {}
@@ -186,11 +209,14 @@
       "fixture": "Easington Sports 2–0 Rayners Lane",
       "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/easington-sports/rayners-lane/578338",
       "starts": [
-        "nathan-kpemou"
+        "nathan-kpemou",
+        "keiran-barnard-white",
+        "dillon-gordon"
       ],
       "cameOn": [
         "jenyo-balogun",
-        "godwin-fuma"
+        "godwin-fuma",
+        "ahmed-dousa"
       ],
       "bench": [],
       "goals": {}
@@ -201,14 +227,19 @@
       "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/holyport/rayners-lane/593622",
       "starts": [
         "nathan-kpemou",
-        "mateo-dos-reis-guerra"
+        "mateo-dos-reis-guerra",
+        "keiran-barnard-white",
+        "dillon-gordon"
       ],
       "cameOn": [
         "temiloluwa-animashaun",
-        "jenyo-balogun"
+        "jenyo-balogun",
+        "josiah-clayton"
       ],
       "bench": [],
-      "goals": {}
+      "goals": {
+        "josiah-clayton": 1
+      }
     },
     {
       "date": "17 Oct 2026",
@@ -217,11 +248,15 @@
       "starts": [
         "jalen-johnson",
         "nathan-kpemou",
-        "mateo-dos-reis-guerra"
+        "mateo-dos-reis-guerra",
+        "keiran-barnard-white",
+        "josiah-clayton",
+        "dillon-gordon"
       ],
       "cameOn": [],
       "bench": [
-        "andoni-amphlett"
+        "andoni-amphlett",
+        "jaylen-corbin"
       ],
       "goals": {
         "jalen-johnson": 1
@@ -235,10 +270,13 @@
         "andoni-amphlett",
         "jalen-johnson",
         "nathan-kpemou",
-        "mateo-dos-reis-guerra"
+        "mateo-dos-reis-guerra",
+        "keiran-barnard-white"
       ],
       "cameOn": [],
-      "bench": [],
+      "bench": [
+        "jaylen-corbin"
+      ],
       "goals": {}
     },
     {
@@ -249,9 +287,14 @@
         "ben-de-lacy-turner",
         "jalen-johnson",
         "nathan-kpemou",
-        "mateo-dos-reis-guerra"
+        "mateo-dos-reis-guerra",
+        "keiran-barnard-white",
+        "josiah-clayton",
+        "dillon-gordon"
       ],
-      "cameOn": [],
+      "cameOn": [
+        "ahmed-dousa"
+      ],
       "bench": [],
       "goals": {}
     },
@@ -263,9 +306,12 @@
         "ben-de-lacy-turner",
         "jalen-johnson",
         "nathan-kpemou",
-        "mateo-dos-reis-guerra"
+        "mateo-dos-reis-guerra",
+        "keiran-barnard-white"
       ],
-      "cameOn": [],
+      "cameOn": [
+        "dillon-gordon"
+      ],
       "bench": [],
       "goals": {}
     },
@@ -274,7 +320,9 @@
       "fixture": "Kidlington 4–0 Rayners Lane",
       "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/kidlington/rayners-lane/578402",
       "starts": [
-        "mateo-dos-reis-guerra"
+        "mateo-dos-reis-guerra",
+        "keiran-barnard-white",
+        "dillon-gordon"
       ],
       "cameOn": [],
       "bench": [],
@@ -287,13 +335,18 @@
       "starts": [
         "verrell-george",
         "nathan-kpemou",
-        "mateo-dos-reis-guerra"
+        "mateo-dos-reis-guerra",
+        "keiran-barnard-white",
+        "dillon-gordon"
       ],
       "cameOn": [
-        "jenyo-balogun"
+        "jenyo-balogun",
+        "ahmed-dousa"
       ],
       "bench": [],
-      "goals": {}
+      "goals": {
+        "keiran-barnard-white": 1
+      }
     },
     {
       "date": "28 Nov 2026",
@@ -303,7 +356,10 @@
         "verrell-george",
         "nathan-kpemou",
         "mateo-dos-reis-guerra",
-        "godwin-fuma"
+        "godwin-fuma",
+        "keiran-barnard-white",
+        "jaylen-corbin",
+        "dillon-gordon"
       ],
       "cameOn": [],
       "bench": [],
@@ -316,14 +372,18 @@
       "starts": [
         "nathan-kpemou",
         "mateo-dos-reis-guerra",
-        "godwin-fuma"
+        "godwin-fuma",
+        "keiran-barnard-white",
+        "jaylen-corbin",
+        "dillon-gordon"
       ],
       "cameOn": [
         "verrell-george"
       ],
       "bench": [],
       "goals": {
-        "verrell-george": 1
+        "verrell-george": 1,
+        "jaylen-corbin": 1
       }
     },
     {
@@ -333,14 +393,19 @@
       "starts": [
         "nathan-kpemou",
         "mateo-dos-reis-guerra",
-        "godwin-fuma"
+        "godwin-fuma",
+        "keiran-barnard-white",
+        "jaylen-corbin",
+        "dillon-gordon"
       ],
       "cameOn": [
         "verrell-george",
         "jenyo-balogun"
       ],
       "bench": [],
-      "goals": {}
+      "goals": {
+        "keiran-barnard-white": 1
+      }
     },
     {
       "date": "12 Dec 2026",
@@ -348,13 +413,19 @@
       "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/burnham/578435",
       "starts": [
         "verrell-george",
-        "godwin-fuma"
+        "godwin-fuma",
+        "keiran-barnard-white",
+        "tobi-bolaji",
+        "jaylen-corbin",
+        "dillon-gordon"
       ],
       "cameOn": [
         "jenyo-balogun"
       ],
       "bench": [],
-      "goals": {}
+      "goals": {
+        "dillon-gordon": 1
+      }
     },
     {
       "date": "19 Dec 2026",
@@ -362,7 +433,11 @@
       "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/harefield-united/578445",
       "starts": [
         "temiloluwa-animashaun",
-        "godwin-fuma"
+        "godwin-fuma",
+        "keiran-barnard-white",
+        "tobi-bolaji",
+        "jaylen-corbin",
+        "dillon-gordon"
       ],
       "cameOn": [
         "nathan-kpemou"
@@ -379,7 +454,11 @@
       "starts": [
         "verrell-george",
         "nathan-kpemou",
-        "temiloluwa-animashaun"
+        "temiloluwa-animashaun",
+        "keiran-barnard-white",
+        "tobi-bolaji",
+        "jaylen-corbin",
+        "dillon-gordon"
       ],
       "cameOn": [],
       "bench": [],
