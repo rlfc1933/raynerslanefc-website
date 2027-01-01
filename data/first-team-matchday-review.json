@@ -1,162 +1,180 @@
 {
-  "asOf": "2026-12-07",
-  "scope": "Public matchday evidence, 14 November to 4 December 2026. Not a registration list or a replacement for Supabase. Earlier and recent groups distinguish match-sheet recency. Positions omitted unless supported; no shirt numbers inferred.",
+  "asOf": "2026-12-28",
+  "scope": "First-team selections on five match sheets from 1 to 28 December 2026. The latest sheet defines the recent group. The club maintains registrations and squad numbers separately.",
   "sources": [
-    "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/kidlington/rayners-lane/578402",
-    "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-challenge-cup/camberley-town/rayners-lane/594563",
-    "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/broadfields-united/578415",
     "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/amersham-town/578362",
-    "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/hilltop/rayners-lane/578417"
+    "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/hilltop/rayners-lane/578417",
+    "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/burnham/578435",
+    "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/harefield-united/578445",
+    "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/north-greenford-united/578455"
   ],
   "players": [
     {
-      "id": "player-mateo-dos-reis",
-      "name": "Mateo Dos Reis Guerra",
+      "id": "player-callum-miles",
+      "name": "Callum Miles",
       "period": "recent",
+      "lastNamed": "2026-12-28",
+      "position": "Goalkeeper"
+    },
+    {
+      "id": "player-jaycob-campbell",
+      "name": "Jaycob Campbell",
+      "period": "recent",
+      "lastNamed": "2026-12-28",
       "position": ""
     },
     {
-      "id": "player-godwin-fuma",
-      "name": "Godwin Fuma",
+      "id": "player-daryl-bryan-samuels",
+      "name": "Daryl Bryan-Samuels",
       "period": "recent",
-      "position": ""
-    },
-    {
-      "id": "player-badou-faye",
-      "name": "Badou Faye",
-      "period": "recent",
-      "position": ""
-    },
-    {
-      "id": "player-daniel-ezeigwe-udanoh",
-      "name": "Daniel Udanoh",
-      "period": "recent",
+      "lastNamed": "2026-12-28",
       "position": ""
     },
     {
       "id": "player-nathan-kpemou",
       "name": "Nathan Kpemou",
       "period": "recent",
-      "position": ""
-    },
-    {
-      "id": "player-jaycob-campbell",
-      "name": "Jaycob Campbell",
-      "period": "recent",
-      "position": ""
-    },
-    {
-      "id": "player-ati-diamond",
-      "name": "Ati Diamond",
-      "period": "recent",
-      "position": ""
-    },
-    {
-      "id": "player-carl-adiku",
-      "name": "Carl Adiku",
-      "period": "recent",
+      "lastNamed": "2026-12-28",
       "position": ""
     },
     {
       "id": "player-dillon-gordan",
-      "name": "Dillon Gordan",
+      "name": "Dillon Gordon",
       "period": "recent",
-      "position": ""
-    },
-    {
-      "id": "player-keiran-barnard-white",
-      "name": "Keiran Barnard-White",
-      "period": "recent",
-      "position": ""
-    },
-    {
-      "id": "player-jaylen-corbin",
-      "name": "Jaylen Corbin",
-      "period": "recent",
-      "position": ""
+      "lastNamed": "2026-12-28",
+      "position": "Midfielder"
     },
     {
       "id": "player-alfie-campbell",
       "name": "Alfie Campbell",
       "period": "recent",
+      "lastNamed": "2026-12-28",
       "position": ""
     },
     {
-      "id": "player-savas-barima",
-      "name": "Savas Barima",
+      "id": "player-tobi-bolagi",
+      "name": "Tobi Bolaji",
       "period": "recent",
+      "lastNamed": "2026-12-28",
+      "position": ""
+    },
+    {
+      "id": "player-temi-animashaun",
+      "name": "Temi Animashaun",
+      "period": "recent",
+      "lastNamed": "2026-12-28",
       "position": ""
     },
     {
       "id": "player-verrell-george",
       "name": "Verrell George",
       "period": "recent",
+      "lastNamed": "2026-12-28",
+      "position": "Forward"
+    },
+    {
+      "id": "player-keiran-barnard-white",
+      "name": "Keiran Barnard-White",
+      "period": "recent",
+      "lastNamed": "2026-12-28",
       "position": ""
     },
     {
-      "id": "player-jenyo-balogun",
-      "name": "Jenyo Balogun",
+      "id": "player-jaylen-corbin",
+      "name": "Jaylen Corbin",
       "period": "recent",
+      "lastNamed": "2026-12-28",
+      "position": ""
+    },
+    {
+      "id": "player-brayden-bailey",
+      "name": "Brayden Bailey",
+      "period": "recent",
+      "lastNamed": "2026-12-28",
+      "position": ""
+    },
+    {
+      "id": "player-carl-adiku",
+      "name": "Carl Adiku",
+      "period": "recent",
+      "lastNamed": "2026-12-28",
       "position": ""
     },
     {
       "id": "player-nathaniel-coote",
       "name": "Nathaniel Coote",
       "period": "recent",
+      "lastNamed": "2026-12-28",
       "position": "Midfielder"
     },
     {
-      "id": "player-jayden-preko",
-      "name": "Jayden Preko",
+      "id": "player-savas-barima",
+      "name": "Savas Barima",
       "period": "recent",
-      "position": "Defender"
+      "lastNamed": "2026-12-28",
+      "position": ""
     },
     {
-      "id": "player-charlie-austin",
-      "name": "Charlie Austin",
+      "id": "player-seraj-talibi",
+      "name": "Seraj Talibi",
       "period": "recent",
+      "lastNamed": "2026-12-28",
       "position": ""
     },
     {
-      "id": "player-ahmed-dousa",
-      "name": "Ahmed Dousa",
-      "period": "recent",
-      "position": ""
-    },
-    {
-      "id": "player-jamie-pitt",
-      "name": "Jamie Pitt",
+      "id": "player-godwin-fuma",
+      "name": "Godwin Fuma",
       "period": "earlier",
+      "lastNamed": "2026-12-19",
       "position": ""
     },
     {
-      "id": "player-ikechukwu-ezeji",
-      "name": "Ikechukwu Ezeji",
+      "id": "player-ati-diamond",
+      "name": "Ati Diamond",
       "period": "earlier",
+      "lastNamed": "2026-12-19",
       "position": ""
     },
     {
-      "id": "player-david-bamidele",
-      "name": "David Bamidele",
+      "id": "player-daniel-ezeigwe-udanoh",
+      "name": "Daniel Ezeigwe Udanoh",
       "period": "earlier",
+      "lastNamed": "2026-12-19",
       "position": ""
     },
     {
-      "id": "player-sebastien-malaki",
-      "name": "Sebastien Malaki",
+      "id": "player-badou-faye",
+      "name": "Badou Faye",
       "period": "earlier",
+      "lastNamed": "2026-12-19",
       "position": ""
     },
     {
-      "id": "player-ade-gbolahan",
-      "name": "Ade Gbolahan",
+      "id": "player-shaquan-jones",
+      "name": "Shaquan Jones",
       "period": "earlier",
+      "lastNamed": "2026-12-19",
       "position": ""
     },
     {
-      "id": "player-chibuzor-ozor",
-      "name": "Chibuzor Ozor",
+      "id": "player-curtis-kiboma",
+      "name": "Curtis Kiboma",
       "period": "earlier",
+      "lastNamed": "2026-12-12",
+      "position": ""
+    },
+    {
+      "id": "player-jenyo-balogun",
+      "name": "Jenyo Balogun",
+      "period": "earlier",
+      "lastNamed": "2026-12-12",
+      "position": ""
+    },
+    {
+      "id": "player-mateo-dos-reis",
+      "name": "Mateo Dos Reis Guerra",
+      "period": "earlier",
+      "lastNamed": "2026-12-04",
       "position": ""
     }
   ],
@@ -195,6 +213,50 @@
       "club": "University of Surrey Guildford U23",
       "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=284948906&teamID=78349627",
       "evidence": "FA Full-Time 2026/27 one appearance; possible concurrent registration"
+    },
+    {
+      "id": "player-jamie-pitt",
+      "name": "Jamie Pitt",
+      "club": "Staines & Lammas",
+      "source": "https://www.footballwebpages.co.uk/staines-and-lammas-middlesex/appearances/jamie-pitt/1035040",
+      "evidence": "Played for Staines & Lammas on 28 December 2026."
+    }
+  ],
+  "archive": [
+    {
+      "id": "player-jayden-preko",
+      "name": "Jayden Preko",
+      "position": "Defender"
+    },
+    {
+      "id": "player-ahmed-dousa",
+      "name": "Ahmed Dousa",
+      "position": ""
+    },
+    {
+      "id": "player-ikechukwu-ezeji",
+      "name": "Ikechukwu Ezeji",
+      "position": ""
+    },
+    {
+      "id": "player-david-bamidele",
+      "name": "David Bamidele",
+      "position": ""
+    },
+    {
+      "id": "player-sebastien-malaki",
+      "name": "Sebastien Malaki",
+      "position": ""
+    },
+    {
+      "id": "player-ade-gbolahan",
+      "name": "Ade Gbolahan",
+      "position": ""
+    },
+    {
+      "id": "player-chibuzor-ozor",
+      "name": "Chibuzor Ozor",
+      "position": ""
     }
   ]
 }

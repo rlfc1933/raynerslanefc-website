@@ -2,8 +2,8 @@
  *
  * data/players.json stays the owner of WHO is in the squad — name, number,
  * position, photograph. That is the club's to maintain and nothing here writes
- * to it. This adds only what the matches themselves say: appearances, goals,
- * cards, minutes.
+ * to it. This adds recorded statistics and, where the club has no biography,
+ * a sourced highlight from js/player-highlights.js.
  *
  * Two rules the pages built on this must keep:
  *
@@ -20,7 +20,7 @@
 
   var API = '/.netlify/functions/football-data';
   var cache = null;
-  var detailCache = {};
+  var detailCache = Object.create(null);
 
   /** The season record for every confirmed player, keyed by data/players.json id. */
   function season() {
@@ -48,8 +48,40 @@
   /** Has anything actually been established about this player? */
   function hasRecord(s) {
     if (!s) return false;
-    return (s.appearances || 0) > 0 || (s.goals || 0) > 0
+    return (s.appearances || 0) > 0 || (s.starts || 0) > 0 || (s.goals || 0) > 0
       || (s.unusedSubstitute || 0) > 0 || (s.yellowCards || 0) > 0 || (s.redCards || 0) > 0;
+  }
+
+  // Profiles can enrich a known club ID, never introduce a player. Keep each
+  // set of totals together so the date and attribution apply to every figure.
+  function profile(player, live) {
+    var entries = window.LaneProfiles || {};
+    var entry = Object.hasOwn(entries, player.id) ? entries[player.id] : {};
+    var moment = (window.LaneMoments || {})[player.id];
+    var authored = String(player.bio || '').trim() || String((live && live.bio) || '').trim();
+    var bio = authored || String(entry.bio || '').trim();
+    if (!authored && moment && bio === moment[2]) bio = '';
+
+    var stats = hasRecord(live) ? live : null;
+    var manual = player.apps > 0 || player.goals > 0 || player.assists > 0;
+    var snapshot = !stats && !manual && entry.snapshot;
+    var sources = [];
+    if (bio && !authored && /^https:\/\//i.test(entry.source) && (!snapshot || entry.source !== snapshot.url)) {
+      sources.push({ label: 'Profile source', url: entry.source });
+    }
+    if (snapshot && /^https:\/\//i.test(snapshot.url)) {
+      sources.push({ label: 'Football Web Pages', url: snapshot.url });
+    }
+    return {
+      bio: bio,
+      stats: stats || snapshot || null,
+      isSnapshot: !!snapshot,
+      note: snapshot ? (snapshot.recentOnly
+        ? 'Three home fixtures · 12–28 December 2026'
+        : '2026/27 · All competitions to 28 December 2026')
+        : (bio && !authored ? 'Profile as of 28 December 2026' : ''),
+      sources: sources
+    };
   }
 
   /** A recorded number, or an em-dash. Never a fabricated nought. */
@@ -78,8 +110,18 @@
     return bits.join(' · ');
   }
 
+  // A place on the bench alone does not count as a substitute appearance.
+  function subApps(s) {
+    if (!s) return null;
+    if (Number.isInteger(s.substituteAppearances)) return s.substituteAppearances;
+    if (!Number.isInteger(s.appearances) || !Number.isInteger(s.starts) ||
+        s.starts < 0 || s.starts > s.appearances) return null;
+    return s.appearances - s.starts;
+  }
+
   window.LaneRecord = {
-    season: season, detail: detail,
+    subApps: subApps,
+    season: season, detail: detail, profile: profile,
     hasRecord: hasRecord, stat: stat, minutes: minutes, describe: describe,
   };
 })();
