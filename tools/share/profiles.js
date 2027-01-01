@@ -17,15 +17,18 @@ function summary(text) {
   return first ? first[0] : plain.slice(0,157).replace(/\s+\S*$/,'') + '…';
 }
 const review = data('first-team-matchday-review');
-const {merge,withPortrait} = window.LaneSquadReview;
-const squad = merge({players:data('players').players},review).map(withPortrait).map(p=>{
-  const {id,name,artwork,position} = p;
+const {matchdayPlayers,withPortrait} = window.LaneSquadReview;
+const squad = matchdayPlayers({players:data('players').players},review).map(withPortrait).map(p=>{
+  const {id,name,artwork,position,number,former} = p;
   if (!artwork) throw Error('Missing card artwork for ' + name);
   const shirt = artwork.kind === 'shirt';
   const desc = window.LaneProfiles[id]?.bio || name + ' · Rayners Lane FC first team. Read the player profile and match record.';
+  const label = former ? 'Former player · 2026/27' : number ? 'No. '+number+' · '+position : 'First team';
+  const alt = number ? position+' · No. '+number : shirt ? 'Personalised shirt with an illustrative number' : 'Studio portrait';
+  const prefix = former ? 'Former Rayners Lane player. ' : number ? 'Rayners Lane '+position.toLowerCase()+' · No. '+number+'. ' : '';
   return {
-    id,name,description:summary(desc),alt:name+' · Rayners Lane FC · '+(shirt?'Personalised shirt with an illustrative number':'Studio portrait'),
-    category:'first-team',position,shirt,photo:artwork.src,credit:shirt?'Illustrative shirt number':''
+    id,name,description:summary(prefix+desc),alt:name+' · Rayners Lane FC · '+alt,
+    category:'first-team',label,position,number,shirt,photo:artwork.src,credit:shirt && !number?'Illustrative shirt number':''
   };
 });
 const pathway = data('pathway').players.map(p=>({

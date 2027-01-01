@@ -237,7 +237,7 @@ test('a cross-club name collision is warned about, in words', () => {
 test('portrait artwork keeps the club layout without generator credits', () => {
   const {squad, pathway} = require('../tools/share/profiles');
   for (const p of squad) {
-    assert.strictEqual(p.credit, p.shirt ? 'Illustrative shirt number' : '', p.name);
+    assert.strictEqual(p.credit, p.shirt && !p.number ? 'Illustrative shirt number' : '', p.name);
   }
   for (const p of pathway) {
     if (p.action) assert.ok(p.credit.startsWith('Photo · '), p.name);

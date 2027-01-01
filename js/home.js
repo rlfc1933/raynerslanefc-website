@@ -132,16 +132,19 @@
   // ── ⑥ squad ──────────────────────────────────────────────────────────────
   function squad(sq) {
     var el = $('kl-squad'); if (!el) return;
-    var list = ((sq && (sq.players || sq.squad)) || []).filter(function (p) { return p && p.name && p.photo; });
+    var list = ((sq && (sq.players || sq.squad)) || []).map(function (p) {
+      if (!p || p.photo || !p.no || !p.artwork?.src) return p;
+      return Object.assign({},p,{photo:p.artwork.src});
+    }).filter(function (p) { return p && p.name && p.photo; });
     if (!list.length) { el.innerHTML = '<li class="kl-squad__item"><a href="squad.html"><span class="kl-squad__name">Meet the squad</span></a></li>'; return; }
     list.sort(function (a, b) { return (a.no || 99) - (b.no || 99); });
     el.innerHTML = list.map(function (p) {
       // 300px thumbnails suit the desktop rail. On high-density devices,
       // use the full portrait to preserve detail at the 190–240px slot width.
-      var thumb = (window.devicePixelRatio || 1) > 1.25 ? p.photo : String(p.photo).replace(/\.(webp|jpg)$/i, '-thumb.$1');
+      var thumb = p.artwork || (window.devicePixelRatio || 1) > 1.25 ? p.photo : String(p.photo).replace(/\.(webp|jpg)$/i, '-thumb.$1');
       return '<li class="kl-squad__item"><a href="player.html?id=' + encodeURIComponent(p.id || '') + '">' +
         '<span class="kl-squad__ph"><img src="' + esc(thumb) + '" data-no-opt alt="' + esc(p.name) + '" width="400" height="533" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + esc(p.photo) + '\'">' +
-        (p.no ? '<span class="kl-squad__no" aria-hidden="true">' + esc(p.no) + '</span>' : '') + '</span>' +
+        (p.no && p.artwork?.kind !== 'shirt' ? '<span class="kl-squad__no" aria-hidden="true">' + esc(p.no) + '</span>' : '') + '</span>' +
         '<span class="kl-squad__name">' + esc(p.name) + '</span><span class="kl-squad__pos">' + esc(p.role || p.pos || '') + (p.no ? ' &middot; No. ' + esc(p.no) : '') + '</span></a></li>';
     }).join('');
   }
@@ -170,6 +173,6 @@
     } else { bug(null); run(null, null); nextHome(null); }
     if (window.Lane100 && $('kl-l100-count')) Lane100.load().then(function (d) { Lane100.counter($('kl-l100-count'), d); });
     getJSON('data/config.json').then(prices);
-    Promise.all([getJSON('data/squad.json'), window.LaneSquadReview.read()]).then(function(r){ squad({players:window.LaneSquadReview.merge(r[0],r[1])}); });
+    Promise.all([getJSON('data/squad.json'), window.LaneSquadReview.read()]).then(function(r){ squad({players:window.LaneSquadReview.merge(r[0],r[1]).map(window.LaneSquadReview.withPortrait)}); });
   });
 })();

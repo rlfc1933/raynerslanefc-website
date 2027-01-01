@@ -36,7 +36,7 @@ function insert(id) {
     case 'match-centre': return '<div class="pitch"><i></i><i></i><b></b><b></b>'+crest+'</div>';
     case 'programme': return photo(fabric,'dim')+'<div class="book current"><small>Official matchday programme</small>The Lane'+crest+'<small>Rayners Lane FC</small></div>';
     case 'programmes': return picture(programme,'book back')+picture(programme,'book mid')+picture(programme,'book');
-    case 'squad': return lineup(['jaycob-campbell','verrell-george','daryl-bryan-samuels'].map(slug=>'img/players/studio-2627/'+slug+'.webp'));
+    case 'squad': return lineup(['jaycob-campbell','dillon-gordon','daryl-bryan-samuels'].map(slug=>'img/players/studio-2627/'+slug+'.webp'));
     case 'pathway': return lineup(['reece-jhuti','jake-tabor','marvin-sordell'].map(slug=>'img/pathway/'+slug+'.webp'));
     case 'gallery': return '<div class="prints">'+[kits,gate,hero,net].map(src=>'<div>'+picture(src)+'</div>').join('')+'</div>';
     case 'history': return photo(pitch,'mono')+'<div class="date">EST.</div>';
@@ -60,7 +60,7 @@ function insert(id) {
 }
 function composition(p) {
   const isPlayer = !!p.category;
-  const section = p.category==='pathway'?'The Lane Pathway':'First team';
+  const section = p.category==='pathway'?'The Lane Pathway':p.label;
   const last = isPlayer ? p.name.match(/(?:De Lacy-Turner|Dos Reis Guerra|Ezeigwe Udanoh|[^ ]+)$/)[0] : p.last;
   const first = isPlayer ? p.name.slice(0,-last.length).trim() : p.first;
   const label = isPlayer ? section : p.label;

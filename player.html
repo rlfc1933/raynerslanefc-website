@@ -47,9 +47,9 @@
 <script src="js/player-highlights.js?v=4"></script>
 <script src="js/player-record.js?v=10"></script>
 <script src="js/lane-moments.js"></script>
-<script src="js/squad-review.js?v=6"></script>
+<script src="js/squad-review.js?v=7"></script>
 <script src="js/player-portrait.js?v=2"></script>
-<script src="js/first-team.js?v=2"></script>
+<script src="js/first-team.js?v=3"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   initComponents('player.html');
@@ -80,12 +80,11 @@ async function loadPlayer() {
 
     var results = await Promise.all([fetch('data/players.json?t=' + Date.now()).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),window.LaneSquadReview.read()]);
     var d = results[0] || {}; var review = results[1];
-    var player = (d.players || []).find(function(p) { return p.id === id; });
     var recent = window.LaneSquadReview.merge(d, review).find(function(p){return p.id===id;});
-    if (recent) player = recent;
-    // A later HQ selection changes the squad grid. An older match-sheet
-    // link should still open, even if that player was never in players.json.
-    if (!player) player = window.LaneSquadReview.merge(null, review).find(function(p){return p.id===id;});
+    // First honour the club's update, then the dated player record. An old
+    // directory entry must not put a former player back in the first team.
+    var player = recent || window.LaneSquadReview.matchdayPlayers(d, review).find(function(p){return p.id===id;})
+      || (d.players || []).find(function(p){return p.id===id;});
     if (!player && review && Array.isArray(review.archive)) {
       player = review.archive.find(function(p){return p.id===id;});
     }
@@ -148,7 +147,7 @@ function renderPlayer(p, record) {
   });
   if (p.artwork) {
     var target = document.getElementById('player-content');
-    target.innerHTML = '<div class="ft-page"><a class="ft-back" href="squad.html#' + encodeURIComponent(p.id) + '">← The squad</a>' +
+    target.innerHTML = '<div class="ft-page"><a class="ft-back" href="squad.html#' + (p.former ? 'tab-cards' : encodeURIComponent(p.id)) + '">← The squad</a>' +
       '<div id="ft-main"></div><div class="ft-references"></div></div>' +
       (record && record.matches && record.matches.length ? matchBlock(record) : '');
     window.LaneCard.render(target.querySelector('#ft-main'), p, seasonTotals(record), true);
