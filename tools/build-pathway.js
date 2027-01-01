@@ -31,8 +31,8 @@ const head = squad.slice(0,squad.indexOf('<!-- lane-schema:end -->'))
 const arrow = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
 function picture(p, eager=false) {
   if (p.matchPhoto) {
-    const {no, credit, caption} = p.matchPhoto;
-    return '<img data-no-opt class="pw-face pw-cutout" src="'+esc(p.portrait)+'" width="720" height="900" loading="lazy" alt="'+esc(p.name)+', No. '+no+', '+esc(caption)+', seen from behind" data-credit="© '+esc(credit)+'">';
+    const {alt, credit} = p.matchPhoto;
+    return '<img data-no-opt class="pw-face pw-cutout" src="'+esc(p.portrait)+'" width="720" height="900" loading="lazy" alt="'+esc(alt)+'" data-credit="© '+esc(credit)+'">';
   }
   if (p.portrait) return '<img data-no-opt class="pw-face" src="'+esc(p.portrait)+'" width="720" height="900" alt="'+esc(p.name)+' — AI portrait" '+(eager?'fetchpriority="high"':'loading="lazy" decoding="async"')+'>';
   const initials = p.name.split(' ').map(word=>word[0]).join('');

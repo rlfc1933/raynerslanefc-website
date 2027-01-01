@@ -152,7 +152,11 @@ html:has(.pw-dialog[open]){overflow:hidden}
 @media(max-width:440px){.pw-lead p{font-size:15px}}
 
 .pw-photo:has(.pw-cutout),.pw-visual:has(.pw-cutout){background:radial-gradient(ellipse at 50% 44%,#335540 0%,#1e352b 43%,#0b1c16 83%,#07150f)}
-.pw .pw-photo img.pw-cutout,.pw .pw-visual img.pw-cutout{object-fit:contain;object-position:center;filter:drop-shadow(0 8px 14px #00130f55)}
-.pw .pw-visual img.pw-cutout{padding:12px 0 24px}
+.pw-photo img.pw-cutout,.pw-visual img.pw-cutout{object-position:50% 12%;filter:drop-shadow(0 8px 14px #00130f55)}
+.pw-visual .pw-cutout + small{inset:auto 0 0;padding:30px 16px 12px;background:linear-gradient(transparent,#03140fe6)}
 .pw .pw-bio .pw-photo-credit{font-size:13px;color:#cadcd0;line-height:1.5}
-@media(max-width:680px){.pw .pw-visual img.pw-cutout{padding:8px 0 18px}}
+@media(min-width:681px) and (max-width:900px){
+  .pw-visual img.pw-cutout{top:auto;max-height:80vw}
+  .pw-page:has(.pw-cutout) .pw-copy{padding:46px 18px 12px}
+}
+@media(max-width:680px){.pw-visual:has(.pw-cutout){min-height:87vw}}
