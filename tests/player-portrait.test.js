@@ -115,3 +115,31 @@ test('names are text and a late photo error cannot replace a shirt', () => {
   assert.equal(el.child.children[0].textContent,'<SCRIPT>');
   assert.equal(el.child.children.length,2);
 });
+
+test('Squad and individual links use this deployment’s match sheets even when the CDN still serves 7 December', async () => {
+  const review = require('../data/first-team-matchday-review.json');
+  const stale = {asOf: '2026-12-07', players: [{id: 'player-jamie-pitt'}]};
+  const requests = [];
+  const ctx = {
+    location:{href:'https://raynerslanefc.co.uk/squad'},
+    URL, Response,
+    fetch:async url=>{
+      requests.push(String(url));
+      return Response.json(String(url).includes('cdn.jsdelivr.net') ? stale : review);
+    }
+  };
+  ctx.window=ctx;
+  const components = fs.readFileSync(require.resolve('../js/components.js'),'utf8');
+  const interceptor = components.slice(0,components.indexOf('})();')+5);
+  vm.runInNewContext(interceptor,ctx);
+  vm.runInNewContext(fs.readFileSync(require.resolve('../js/squad-review.js'),'utf8'),ctx);
+  for(const page of ['squad','squad.html','player.html?id=player-callum-miles']) {
+    ctx.location.href='https://raynerslanefc.co.uk/'+page;
+    const data=await ctx.LaneSquadReview.read();
+    assert.equal(data.asOf,'2026-12-28');
+    assert.equal(data.players.length,24);
+    assert.ok(data.players.some(p=>p.id==='player-callum-miles'));
+    assert.ok(!data.players.some(p=>p.id==='player-jamie-pitt'));
+  }
+  assert.deepEqual(requests,Array(3).fill('https://raynerslanefc.co.uk/data/first-team-matchday-review.json'));
+});
