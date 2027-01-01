@@ -136,7 +136,7 @@ test('PRIORITIES: grouped, deduplicated, must-do wins', () => {
   assert.deepEqual(p.money.map((g) => [g.key, g.items.map((i) => i.id)]), [['enquiries', ['2']], ['invoices', ['4']], ['renewals', ['5']]]);
 });
 test('MIGRATION: new tables private; slots cannot be double-sold; verification needs a second person', () => {
-  const sql = fs.readFileSync(path.join(__dirname, '..', 'supabase', 'migrations', '20261009140000_rebirth_hq.sql'), 'utf8');
+  const sql = fs.readFileSync(path.join(__dirname, '..', 'supabase', 'migrations', '20261010035511_rebirth_hq.sql'), 'utf8');
   for (const t of ['hq_import_batches', 'hq_fixture_slots', 'hq_attendance', 'hq_finance_lines']) assert.match(sql, new RegExp(`alter table ${t}\\s+enable row level security`), t);
   assert.match(sql, /revoke all on hq_import_batches, hq_fixture_slots, hq_attendance, hq_finance_lines from anon, authenticated/);
   assert.match(sql, /unique \(fixture_id, slot\)/);

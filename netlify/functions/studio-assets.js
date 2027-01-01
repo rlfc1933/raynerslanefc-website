@@ -7,7 +7,7 @@
 //            registerAsset · approveAsset          (actor required)
 //
 //  Rules: js/studio/backend.js (the same file the browser falls back to).
-//  Storage: supabase/migrations/20261009150000_asset_studio.sql — service
+//  Storage: supabase/migrations/20261010040402_asset_studio.sql — service
 //  role only. Every write is audited in hq_audit.
 //
 //  Nothing here posts to social media, uploads to the website or emails
@@ -42,7 +42,7 @@ exports.handler = async function (event) {
     const out = await api.handle(String(b.action || ''), b, b.actor);
     return resp(200, out);
   } catch (e) {
-    if (e.notSetUp) return resp(200, { ok: false, notSetUp: true, error: 'The asset library tables have not been created yet (migration 20261009150000_asset_studio.sql).' });
+    if (e.notSetUp) return resp(200, { ok: false, notSetUp: true, error: 'The asset library tables have not been created yet (migration 20261010040402_asset_studio.sql).' });
     if (e.duplicate) return resp(200, { ok: false, conflict: true, error: 'Someone saved at the same moment. Reload and try again.' });
     console.error('[studio-assets]', b.action, e.message);
     return resp(200, { ok: false, error: 'The library could not save that. Nothing was changed.' });

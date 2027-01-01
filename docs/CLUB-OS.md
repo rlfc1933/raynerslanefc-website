@@ -8,7 +8,7 @@ not do, and the decisions only the club can make.
 
 | Layer | Where | Notes |
 |---|---|---|
-| Records | Supabase `hq_orgs`, `hq_items`, `hq_suppression`, `hq_redemptions`, `hq_audit` | Migration `supabase/migrations/20261009120000_club_os.sql`. RLS on, no public access. Applied to production 2026-10-09. |
+| Records | Supabase `hq_orgs`, `hq_items`, `hq_suppression`, `hq_redemptions`, `hq_audit` | Migration `supabase/migrations/20261009215359_club_os.sql`. RLS on, no public access. Applied to production 2026-10-09. |
 | Rules | `netlify/functions/lib/club-os.js` | Stage machines, outreach permission (PECR), scoring, fulfilment, payments, duplicates. Unit-tested: `tests/club-os.test.js`. |
 | API | `netlify/functions/club-os.js` | Committee password + a named actor on every write; every write audited; optimistic locking on stage changes; idempotency keys on creates. |
 | Screens | `js/club-os.js`, `css/club-os.css`, panels in `admin.html` | Club Office, Sponsorship CRM, Business Outreach, Grants & Funding, Compliance Register, Comms Approvals, Match Analysis, Club Tasks, Reward Redemption. |

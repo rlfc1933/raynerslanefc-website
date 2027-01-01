@@ -11,7 +11,7 @@ const UNIQUE = {
   hq_items: [['idempotency_key']],
   hq_redemptions: [['lane_no', 'reward_key', 'season']],
   hq_suppression: [['value']],
-  // Back the Lane / Run the Lane (20261009140000_rebirth_hq.sql)
+  // Back the Lane / Run the Lane (20261010035511_rebirth_hq.sql)
   hq_import_batches: [['content_hash']],
   hq_fixture_slots: [['fixture_id', 'slot'], ['opportunity_id']],
   hq_attendance: [['fixture_id']],
@@ -102,7 +102,7 @@ function handle(db, method, urlStr, body, prefer = '') {
   if (method === 'PATCH') {
     if (table === 'hq_audit') return { status: 400, json: { message: 'hq_audit is append-only' } };
     const hit = rows.filter(sel);
-    // Mirrors the studio_revision_guard / append-only triggers in 20261009150000_asset_studio.sql.
+    // Mirrors the studio_revision_guard / append-only triggers in 20261010040402_asset_studio.sql.
     if (table === 'studio_revisions' && hit.some((r) => body.doc !== undefined && JSON.stringify(body.doc) !== JSON.stringify(r.doc))) return { status: 400, json: { message: 'a revision\'s document is fixed once saved' } };
     if (table === 'studio_exports' || table === 'studio_publications') return { status: 400, json: { message: table + ' is append-only' } };
     for (const r of hit) Object.assign(r, body, { updated_at: new Date().toISOString() });

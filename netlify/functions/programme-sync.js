@@ -209,7 +209,7 @@ async function loadClubLegal() {
   };
 }
 
-/* ── the publishing-system schema (20261009150000) ─────────────────────────
+/* ── the publishing-system schema (20261010041110) ─────────────────────────
    The new columns and tables arrive with a migration that has to be applied
    by a person. Until it is, the engine must keep working exactly as before
    rather than failing every run on a missing column — so it looks once per
@@ -222,7 +222,7 @@ async function hasPublishingSchema() {
   } catch (e) { return false; }
 }
 
-/* States added by 20261009150000. Before that migration is applied the old
+/* States added by 20261010041110. Before that migration is applied the old
    CHECK constraint would reject them (a 23514 fails the whole PATCH), so they
    are written as their nearest legacy equivalent — both non-public. */
 const LEGACY_STATE = { postponed: 'withheld', cancelled: 'withheld', ready_for_review: 'waiting_for_matchday',

@@ -13,7 +13,7 @@ const REC = require('./lib/programme/reconcile');
 
 const SEASON = process.env.FWP_SEASON || '2026-2027';
 
-/* Columns added by 20261009150000. Selected only when the migration has been
+/* Columns added by 20261010041110. Selected only when the migration has been
    applied — asking PostgREST for a column that does not exist fails the whole
    request, and the archive must never go blank because a migration is pending. */
 const V2_EDITION_COLS = ',edition_kind,teams_status,fixture_postponed_at,edition_number';
