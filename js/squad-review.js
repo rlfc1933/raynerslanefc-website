@@ -1,5 +1,33 @@
 /* Public matchday snapshot only. Never writes the Supabase roster. */
 (function(root){
+  // Presentation only. Keep originals in the club directory, and never
+  // substitute artwork on the strength of a similar name or shirt number.
+  var approved = {
+    'player-jaycob-campbell':'jaycob-campbell',
+    'player-alfie-campbell':'alfie-campbell',
+    'player-ati-diamond':'ati-diamond',
+    'player-jenyo-balogun':'jenyo-balogun',
+    'player-keiran-barnard-white':'keiran-barnard-white',
+    'player-mateo-dos-reis':'mateo-dos-reis',
+    'player-temi-animashaun':'temi-animashaun',
+    'player-daryl-bryan-samuels':'daryl-bryan-samuels',
+    'player-dillon-gordan':'dillon-gordon',
+    'player-verrell-george':'verrell-george'
+  };
+  var references = {
+    'daryl-bryan-samuels':['Aylesbury United Archive','https://www.aylesburyunitedarchive.com/player/daryl-bryan-samuels/25881'],
+    'dillon-gordon':['Broadfields United','https://www.broadfieldsunitedfc.co.uk/teams/217866/player/dillon-gordon-3518459'],
+    'verrell-george':['Ascot United','https://sponsorship.ascotunitedfc.co.uk/']
+  };
+  function withPortrait(p) {
+    if (!p.matchdayPeriod || !Object.hasOwn(approved,p.id)) return p;
+    var slug=approved[p.id];
+    var ref=references[slug] || ['Rayners Lane FC','/img/players/'+slug+'.webp'];
+    return Object.assign({},p,{
+      photo:'/img/players/studio-2627/'+slug+'.webp',
+      portraitReference:{label:ref[0],url:ref[1]}
+    });
+  }
   function merge(roster, review) {
     var original = Array.isArray(roster) ? roster : ((roster && roster.players) || []);
     // A newer authorised HQ publication supersedes this dated matchday view.
@@ -25,5 +53,5 @@
       return r.ok ? r.json() : null;
     }).catch(function(){return null;});
   }
-  root.LaneSquadReview={merge:merge,read:read};
+  root.LaneSquadReview={merge:merge,read:read,withPortrait:withPortrait};
 })(typeof window==='undefined'?globalThis:window);

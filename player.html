@@ -46,7 +46,7 @@
 <script src="js/player-highlights.js?v=4"></script>
 <script src="js/player-record.js?v=10"></script>
 <script src="js/lane-moments.js"></script>
-<script src="js/squad-review.js?v=4"></script>
+<script src="js/squad-review.js?v=5"></script>
 <script src="js/player-portrait.js?v=2"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -110,7 +110,7 @@ async function loadPlayer() {
       matchSheets: (review && review.sources) || [],
       rosterPublished: !!(recent && !recent.matchdayPeriod)
     });
-    renderPlayer(player, record);
+    renderPlayer(window.LaneSquadReview.withPortrait(player), record);
   } catch(e) { window.location.href = 'squad.html'; }
 }
 
@@ -151,6 +151,10 @@ function renderPlayer(p, record) {
       return ' · <a class="story-link" href="' + esc(source.url) + '">' + esc(source.label) + '</a>';
     }).join('') + '</small></p>' : '';
 
+  if (p.portraitReference) {
+    credits += '<p class="kl-p"><small>AI portrait · Photo reference from <a class="story-link" href="' +
+      esc(p.portraitReference.url) + '">' + esc(p.portraitReference.label) + '</a></small></p>';
+  }
   // The portrait sits on the right edge and the player’s name is as large
   // as the screen allows. Missing portraits keep the same layout.
   // Long surnames step the title down a size so they never run off a phone.

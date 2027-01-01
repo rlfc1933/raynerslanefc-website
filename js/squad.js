@@ -14,7 +14,7 @@ async function loadSquad() {
     if (results[2] && Array.isArray(results[2].players)) {
       results[2].players.forEach(function(p){ _profiles[p.id] = p; });
     }
-    var players = window.LaneSquadReview.merge(results[0], results[1]);
+    var players = window.LaneSquadReview.merge(results[0], results[1]).map(window.LaneSquadReview.withPortrait);
     if (players.length) { renderSquad(players); var fallback=document.getElementById('matchday-fallback'); if(fallback) fallback.hidden=true; }
   } catch(e) { /* dated static match sheet remains visible */ }
 }
@@ -317,6 +317,10 @@ function pmProfile(p) {
     profile.sources.map(function(source) {
       return '<a href="' + pmEsc(source.url) + '">' + pmEsc(source.label) + '</a>';
     }).join(' · ') + '</p>' : '';
+  if (p.portraitReference) {
+    credits += '<p class="pm-note">AI portrait · Photo reference from <a href="' +
+      pmEsc(p.portraitReference.url) + '">' + pmEsc(p.portraitReference.label) + '</a></p>';
+  }
   return (profile.bio ? '<div class="pm-bio">' + pmEsc(profile.bio) + '</div>' : '') +
     (profile.isSnapshot ? stats + credits : credits + stats);
 }
@@ -337,7 +341,7 @@ function openPlayerModal(id, basic) {
   if (pos === 'Position pending') pos = 'First team';
   // Match sheets do not establish a permanent squad number.
   p.number = basic.matchdayPeriod ? '' : (Number(p.number) > 0 ? p.number : basic.number || '');
-  var photo = p.photo || basic.photo || '';
+  var photo = basic.photo || p.photo || '';
   var role = p.role || basic.role || '';
   var age = p.age || basic.age || '';
   _returnTo = document.activeElement;

@@ -143,3 +143,30 @@ test('Squad and individual links use this deployment’s match sheets even when 
   }
   assert.deepEqual(requests,Array(3).fill('https://raynerslanefc.co.uk/data/first-team-matchday-review.json'));
 });
+
+test('studio portraits use the ten approved player IDs only and leave club originals intact',()=>{
+  const review=require('../data/first-team-matchday-review.json');
+  const registry=require('../data/players.json');
+  const {merge,withPortrait}=load('squad-review').LaneSquadReview;
+  const raw=merge(registry,review);
+  const photos=raw.map(withPortrait);
+  const expected=new Set(['jaycob-campbell','alfie-campbell','ati-diamond','jenyo-balogun',
+    'keiran-barnard-white','mateo-dos-reis','temi-animashaun','daryl-bryan-samuels',
+    'verrell-george','dillon-gordan'].map(s=>'player-'+s));
+  assert.equal(photos.filter(p=>p.photo).length,10);
+  assert.equal(raw.filter(p=>p.photo).length,7);
+  for(const p of photos) {
+    if(!expected.has(p.id)){
+      assert.ok(!p.photo && !p.portraitReference,p.name);
+      continue;
+    }
+    const slug=p.id.slice(7).replace('dillon-gordan','dillon-gordon');
+    assert.equal(p.photo,'/img/players/studio-2627/'+slug+'.webp');
+    assert.ok(fs.statSync(require.resolve('..'+p.photo)).size>1000);
+    assert.ok(p.portraitReference.url && p.portraitReference.label);
+    assert.equal(p.number,null);
+  }
+  const fresh={id:'player-dillon-gordan',photo:'new-official.webp'};
+  assert.equal(withPortrait(fresh),fresh);
+  assert.ok(!withPortrait({id:'another-id',name:'Dillon Gordon',matchdayPeriod:'recent'}).photo);
+});
