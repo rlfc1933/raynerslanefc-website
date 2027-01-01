@@ -5,6 +5,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const { players, season, badges } = JSON.parse(read('data/pathway.json'));
+const former = new Set(Object.values(JSON.parse(read('data/first-team-matchday-review.json')).clubUpdate?.former || {}));
 const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const base = 'https://raynerslanefc.co.uk/';
 const url = base + 'pathway.html';
@@ -40,7 +41,7 @@ function picture(p, eager=false) {
 }
 function affiliation(p) {
   if (!p.club) return '';
-  return '<a class="pw-affiliation" href="'+esc(p.clubSource)+'" target="_blank" rel="noopener"><img data-no-opt width="46" height="46" loading="lazy" alt="" src="'+esc(badges[p.club].file)+'"><span><small>'+season+' club record</small>'+esc(p.club)+'</span>'+arrow+'</a>';
+  return '<a class="pw-affiliation" href="'+esc(p.clubSource)+'" target="_blank" rel="noopener"><img data-no-opt width="46" height="46" loading="lazy" alt="" src="'+esc(badges[p.club].file)+'"><span><small>'+(former.has(p.id) ? 'Former club' : season+' club record')+'</small>'+esc(p.club)+'</span>'+arrow+'</a>';
 }
 function record(p) {
   const stats = p.stats;
@@ -48,7 +49,7 @@ function record(p) {
   const numbers = [['Appearances',stats.appearances],['Starts',stats.starts],['Sub apps',stats.appearances-stats.starts],['Goals',stats.goals]];
   return `<section class="pw-record" aria-label="Rayners Lane statistics">
         <a class="pw-ribbon" target="_blank" rel="noopener" href="${esc(stats.source)}">
-          <span>${stats.recentOnly ? 'Three home games' : (p.season === season ? 'Season so far' : 'Lane record') + ' · All competitions'}</span>
+          <span>${stats.recentOnly ? 'Three home games' : (p.season === season && !former.has(p.id) ? 'Season so far' : 'Lane record') + ' · All competitions'}</span>
           <span>${stats.recentOnly ? '12–28 Dec 2026' : p.season + (p.season === season ? ' · 28 Dec 2026' : '')} ${arrow}</span>
         </a>
         <dl class="pw-figures">${numbers.map(([key,value])=>'<div><dt>'+key+'</dt><dd>'+value+'</dd></div>').join('')}</dl>
@@ -79,7 +80,7 @@ function card(p,i) {
       <span class="pw-route">${esc(p.route)}</span>
     </summary>
     <div class="pw-bio">
-      <div class="pw-meta">${labels[p.group]} <span>Lane · ${p.season}</span></div>
+      <div class="pw-meta">${labels[p.group]} <span>${former.has(p.id) ? 'Former player' : 'Lane'} · ${p.season}</span></div>
       ${record(p)}
       <p>${esc(p.story)}</p>
       ${p.matchPhoto ? '<p class="pw-photo-credit">No. '+p.matchPhoto.no+' · '+esc(p.matchPhoto.caption)+'<br>Photograph © '+esc(p.matchPhoto.credit)+'</p>' : ''}

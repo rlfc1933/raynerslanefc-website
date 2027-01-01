@@ -75,7 +75,7 @@ test('dated selection retains club photos by ID, preserves old links separately 
   const photos=merge({players:registry.players},review);
   for (const p of photos) {
     assert.equal(p.photo,registry.players.find(q=>q.id===p.id)?.photo || '');
-    assert.equal(p.number,null);
+    assert.equal(p.number,p.id==='player-callum-miles'?1:null);
   }
   const published={updatedAt:'2099-01-01',players:[{id:'player-1',photo:'latest.webp'}]};
   assert.equal(merge(published,review),published.players);
@@ -147,8 +147,8 @@ test('Squad and individual links use this deployment’s match sheets even when 
 test('studio portraits use the ten approved player IDs only and leave club originals intact',()=>{
   const review=require('../data/first-team-matchday-review.json');
   const registry=require('../data/players.json');
-  const {merge,withPortrait}=load('squad-review').LaneSquadReview;
-  const raw=merge(registry,review);
+  const {matchdayPlayers,withPortrait}=load('squad-review').LaneSquadReview;
+  const raw=matchdayPlayers(registry,review);
   const photos=raw.map(withPortrait);
   const expected=new Set(['jaycob-campbell','alfie-campbell','ati-diamond','jenyo-balogun',
     'keiran-barnard-white','mateo-dos-reis','temi-animashaun','daryl-bryan-samuels',
@@ -164,17 +164,17 @@ test('studio portraits use the ten approved player IDs only and leave club origi
     assert.equal(p.photo,'/img/players/studio-2627/'+slug+'.webp');
     assert.ok(fs.statSync(require.resolve('..'+p.photo)).size>1000);
     assert.ok(p.portraitReference.url && p.portraitReference.label);
-    assert.equal(p.number,null);
+    assert.equal(p.number,p.id==='player-callum-miles'?1:null);
   }
   const fresh={id:'player-dillon-gordan',photo:'new-official.webp'};
   assert.equal(withPortrait(fresh),fresh);
   assert.ok(!withPortrait({id:'another-id',name:'Dillon Gordon',matchdayPeriod:'recent'}).photo);
 });
 
-test('all 24 players have a consistent card, with portrait credits or personalised shirt art', () => {
-  const {merge,withPortrait}=load('squad-review').LaneSquadReview;
+test('all 24 December players have a consistent card, with portrait credits or personalised shirt art', () => {
+  const {matchdayPlayers,withPortrait}=load('squad-review').LaneSquadReview;
   const review = require('../data/first-team-matchday-review.json');
-  const players = merge(require('../data/squad.json'),review).map(withPortrait);
+  const players = matchdayPlayers(require('../data/squad.json'),review).map(withPortrait);
   assert.equal(players.length,24);
   const seen=new Set();
   for (const p of players) {
@@ -186,14 +186,50 @@ test('all 24 players have a consistent card, with portrait credits or personalis
       seen.add(art.src);
       assert.equal(fs.readFileSync(require.resolve('../'+art.src.replace(/^\//,''))).toString('ascii',8,12),'WEBP');
     }
-    assert.equal(p.number,null);
+    assert.equal(p.number,p.id==='player-callum-miles'?1:null);
   }
 });
+test('the active team and homepage honour the January update without erasing December records',()=>{
+  const {merge,matchdayPlayers,withPortrait}=load('squad-review').LaneSquadReview;
+  const review=require('../data/first-team-matchday-review.json');
+  const {squad}=require('../tools/share/profiles');
+  const html=fs.readFileSync(require.resolve('../squad.html'),'utf8');
+  const pathway=fs.readFileSync(require.resolve('../pathway.html'),'utf8');
+  const former=['player-mateo-dos-reis','player-verrell-george'];
+  for(const source of [null,require('../data/players.json'),require('../data/squad.json')]) {
+    const current=merge(source,review).map(withPortrait);
+    assert.equal(current.length,22);
+    assert.equal(current.filter(p=>p.artwork.kind==='portrait').length,8);
+    const goalkeepers=current.filter(p=>p.position==='Goalkeeper');
+    assert.equal(goalkeepers.length,1);
+    assert.equal(goalkeepers[0].id,'player-callum-miles');
+    assert.equal(goalkeepers[0].number,1);
+    assert.equal(goalkeepers[0].no,1);
+    assert.equal(current.filter(p=>p.number).length,1);
+    for(const id of former) {
+      assert.ok(!current.some(p=>p.id===id));
+      const record=matchdayPlayers(source,review).map(withPortrait).find(p=>p.id===id);
+      assert.ok(record.former && record.photo && record.lastNamed);
+      assert.ok(!html.includes(record.name));
+      assert.ok(pathway.split('id="'+record.former+'"')[1].split('</details>')[0].includes('Former player'));
+      assert.match(squad.find(p=>p.id===id).label,/Former player/);
+    }
+  }
+  assert.match(squad.find(p=>p.id==='player-callum-miles').label,/No\. 1 · Goalkeeper/);
+  const newer=merge({updatedAt:'2027-01-03',players:former.map(id=>({id})).concat({id:'player-new'})},review);
+  assert.equal(newer.length,1);
+  assert.equal(newer[0].id,'player-new');
+  const refreshed={updatedAt:'2027-01-03',players:[{id:'player-callum-miles',no:0}]};
+  assert.equal(merge(refreshed,review)[0].no,1);
+  refreshed.players[0].no=12;
+  assert.equal(merge(refreshed,review)[0].no,12);
+});
+
 test('later team lists retain matched artwork only when no newer club photo is available',()=>{
   const {merge}=load('squad-review').LaneSquadReview;
   const review=require('../data/first-team-matchday-review.json');
   const next={updatedAt:'2027-01-04',players:[
-    {id:'player-alfie-campbell',photo:''},{id:'player-mateo-dos-reis',photo:'new.webp'},
+    {id:'player-alfie-campbell',photo:''},{id:'player-jenyo-balogun',photo:'new.webp'},
     {id:'player-new-signing',photo:''}
   ]};
   const entries=merge(next,review);

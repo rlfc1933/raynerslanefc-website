@@ -31,8 +31,20 @@
   }
   function merge(roster, review) {
     var original = Array.isArray(roster) ? roster : ((roster && roster.players) || []);
-    // A newer authorised HQ publication supersedes this dated matchday view.
-    if (roster && roster.updatedAt && review && review.asOf && String(roster.updatedAt).slice(0,10) > review.asOf) {
+    var update = review && review.clubUpdate;
+    var asOf = update ? update.asOf : review && review.asOf;
+    // A newer HQ list controls selection. Keep club corrections separate
+    // so a stale directory entry cannot put a former player back on the site.
+    if (roster && roster.updatedAt && asOf && String(roster.updatedAt).slice(0,10) > asOf) {
+      if (update?.former && original.some(function(p){return update.former[p.id];})) {
+        original = original.filter(function(p){return !update.former[p.id];});
+      }
+      if (update?.numbers && original.some(function(p){return update.numbers[p.id] && !(p.number || p.no);})) {
+        original = original.map(function(p){
+          var number = update.numbers[p.id];
+          return !number || p.number || p.no ? p : Object.assign({},p,{number:number,no:number});
+        });
+      }
       // A roster edit may leave a known player's photo blank. Keep their
       // existing portrait in that case, without reviving a departed player.
       var portraits = new Map((review.players || []).map(function(p){
@@ -45,15 +57,24 @@
         return p.photo || !portraits.has(p.id) ? p : Object.assign({},p,{artwork:portraits.get(p.id)});
       });
     }
+    return matchdayPlayers(roster, review).filter(function(p){return !p.former;});
+  }
+  // Old links and match reports include the full selection from December.
+  // Only club instructions can assign a number, never the shirt artwork.
+  function matchdayPlayers(roster, review) {
     if (!review || !Array.isArray(review.players) || !review.players.length) return [];
+    var original = Array.isArray(roster) ? roster : ((roster && roster.players) || []);
+    var update = review.clubUpdate || {};
     var byId = Object.create(null);
     original.forEach(function(p){byId[p.id]=p;});
     return review.players.map(function(e){
       var p = byId[e.id] || {};
+      var number = update.numbers?.[e.id] || null;
+      var former = update.former?.[e.id] || null;
       var lastNamed = e.lastNamed && new Date(e.lastNamed + 'T00:00:00Z');
       var date = lastNamed && !isNaN(lastNamed.getTime())
         ? lastNamed.toLocaleDateString('en-GB', {day:'numeric',month:'short',timeZone:'UTC'}) : '';
-      return Object.assign({}, p, {artwork:e.artwork,lastNamed:date,id:e.id,name:e.name,position:p.position || p.pos || e.position || '',pos:p.position || p.pos || e.position || '',photo:p.photo || '',number:null,no:null,matchdayPeriod:e.period});
+      return Object.assign({}, p, {artwork:e.artwork,lastNamed:date,id:e.id,name:e.name,position:p.position || p.pos || e.position || '',pos:p.position || p.pos || e.position || '',photo:p.photo || '',number:number,no:number,former:former,matchdayPeriod:e.period});
     });
   }
   function read() {
@@ -66,5 +87,5 @@
       return r.ok ? r.json() : null;
     }).catch(function(){return null;});
   }
-  root.LaneSquadReview={merge:merge,read:read,withPortrait:withPortrait};
+  root.LaneSquadReview={merge:merge,matchdayPlayers:matchdayPlayers,read:read,withPortrait:withPortrait};
 })(typeof window==='undefined'?globalThis:window);

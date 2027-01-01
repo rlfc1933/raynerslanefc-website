@@ -58,6 +58,8 @@
     const first = words.length > 1 ? words.shift() : '';
     const last = words.join(' ');
     const position = player.position && player.position !== 'Position pending' ? player.position : 'First team';
+    const number = player.number || player.no;
+    const role = player.former ? 'Former ' + position.toLowerCase() : (number ? 'No. ' + number + ' · ' : '') + position;
     const card = node(full ? 'article' : 'a', 'ft-card' + (full ? '' : ' player-card'));
     if (!full) {
       card.href = 'player.html?id=' + encodeURIComponent(player.id);
@@ -73,7 +75,7 @@
     crest.width = crest.height = 72;
     crest.setAttribute('data-no-opt','');
     const club = node('div','', 'Rayners Lane FC');
-    club.append(node('small','',position + ' / 2026–27'));
+    club.append(node('small','',role + ' / 2026–27'));
     brand.append(crest,club);
     const title = node(full ? 'h1' : 'h3','ft-name');
     title.append(node('span','',first), node('span','',last));
@@ -81,7 +83,9 @@
     title.style.setProperty('--last-size',Math.min(13.7,137 / Math.max(last.length,1)) + 'cqw');
     top.append(frame,brand,title);
     const bar = node('div','ft-band');
-    if (profile.isSnapshot) {
+    if (player.former) {
+      bar.append(node('span','','Former player · Lane record'),node('span','',profile.isSnapshot ? 'To 28 December 2026' : '2026/27'));
+    } else if (profile.isSnapshot) {
       bar.append(node('span','',recent ? 'Three home games' : 'Season so far · All competitions'),
         node('span','',recent ? '12–28 December 2026' : 'To 28 December 2026'));
     } else {
@@ -112,7 +116,7 @@
     if (snapshot) card.append(form(snapshot, player.matchSheets, full));
     const footer = node('div','ft-foot');
     const credit = node('span');
-    if (art?.kind !== 'portrait') {
+    if (art?.kind !== 'portrait' && !number) {
       credit.textContent = art?.kind === 'shirt' || !player.photo ? 'Illustrative shirt number' : 'Club portrait';
       footer.append(credit);
     }
@@ -120,6 +124,11 @@
     card.append(footer);
     if (full) {
       const sources = node('div','ft-links');
+      if (player.former) {
+        const pathway = node('a','','The Lane Pathway');
+        pathway.href = 'pathway.html?player=' + encodeURIComponent(player.former);
+        sources.append(pathway);
+      }
       for (const source of profile.sources) sources.append(link(source.label,source.url));
       if (art?.reference) sources.append(link('Portrait reference · '+art.reference.credit, art.reference.url));
       if (moment) {
@@ -135,6 +144,7 @@
       photo.setAttribute('data-no-opt','');
       photo.alt = full ? (art?.kind === 'shirt' ? 'Named shirt for ' : 'Portrait of ') + name : '';
       photo.addEventListener('error', () => {
+        if (number) return;
         credit.textContent = 'Illustrative shirt number';
         footer.prepend(credit);
       });

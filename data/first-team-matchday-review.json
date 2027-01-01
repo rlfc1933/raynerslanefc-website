@@ -1,6 +1,14 @@
 {
   "asOf": "2026-12-28",
   "scope": "First-team selections on five match sheets from 1 to 28 December 2026. The latest sheet defines the recent group. The club maintains registrations and squad numbers separately.",
+  "clubUpdate": {
+    "asOf": "2027-01-01",
+    "numbers": { "player-callum-miles": 1 },
+    "former": {
+      "player-mateo-dos-reis": "mateo-dos-reis-guerra",
+      "player-verrell-george": "verrell-george"
+    }
+  },
   "sources": [
     "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/amersham-town/578362",
     "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/hilltop/rayners-lane/578417",
@@ -226,7 +234,7 @@
       "name": "Mateo Dos Reis Guerra",
       "period": "earlier",
       "lastNamed": "2026-12-04",
-      "position": ""
+      "position": "Goalkeeper"
     }
   ],
   "otherClubEvidence": [
