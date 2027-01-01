@@ -34,7 +34,9 @@
       "name": "Russell Nugent",
       "role": "Programme Editor",
       "note": "",
-      "featured": false
+      "featured": false,
+      "photo": "img/committee/russell-nugent.webp",
+      "photoCredit": "AI portrait based on a supplied photograph"
     },
     {
       "name": "Tony Pratt",
@@ -46,7 +48,9 @@
       "name": "Darren Nugent",
       "role": "Programme Editor",
       "note": "",
-      "featured": false
+      "featured": false,
+      "photo": "img/committee/darren-nugent.webp",
+      "photoCredit": "AI portrait based on a supplied photograph"
     },
     {
       "name": "Melissa Ansah",
@@ -57,5 +61,5 @@
       "featured": false
     }
   ],
-  "updatedAt": "2026-12-28T06:42:58.833Z"
+  "updatedAt": "2027-01-01T03:11:06.500Z"
 }

@@ -161,9 +161,9 @@
       <li class="ab-people__row"><span class="ab-people__name">Shaine Thomson</span><span class="ab-people__role">First Team Manager</span></li>
       <li class="ab-people__row"><span class="ab-people__name">Rob Hayward</span><span class="ab-people__role">Coach</span></li>
       <li class="ab-people__row"><span class="ab-people__name">Emma Galloway</span><span class="ab-people__role">Club Secretary</span></li>
-      <li class="ab-people__row"><span class="ab-people__name">Russell Nugent</span><span class="ab-people__role">Programme Editor</span></li>
+      <li class="ab-people__row ab-people__row--photo"><a class="ab-people__btn" href="img/committee/russell-nugent.webp"><img class="ab-people__thumb" src="img/committee/russell-nugent.webp" width="80" height="100" loading="lazy" decoding="async" data-no-opt alt="">Russell Nugent</a><span class="ab-people__role">Programme Editor</span></li>
       <li class="ab-people__row"><span class="ab-people__name">Tony Pratt</span><span class="ab-people__role">Club Treasurer</span></li>
-      <li class="ab-people__row"><span class="ab-people__name">Darren Nugent</span><span class="ab-people__role">Programme Editor</span></li>
+      <li class="ab-people__row ab-people__row--photo"><a class="ab-people__btn" href="img/committee/darren-nugent.webp"><img class="ab-people__thumb" src="img/committee/darren-nugent.webp" width="80" height="100" loading="lazy" decoding="async" data-no-opt alt="">Darren Nugent</a><span class="ab-people__role">Programme Editor</span></li>
       <li class="ab-people__row"><span class="ab-people__name">Melissa Ansah</span><span class="ab-people__role">Physio</span></li>
       </ol>
   </div>
@@ -283,16 +283,17 @@
 <script>
 // Committee — render live from data/committee.json (set by the admin panel).
 // Falls back to the static ruled list already in the HTML if the file is empty/unreachable.
-// Names and roles only, on hairlines; a member with a bio opens a profile sheet.
+// A portrait or a biography makes the member’s profile available.
 (function () {
   var VACANCY = '<li class="ab-people__row ab-people__row--vac"><span class="ab-people__vac">Backroom vacancies available</span>' +
     '<a class="kl-more" href="volunteer.html">View vacancies</a></li>';
   function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function row(m, i) {
-    var name = m.bio
-      ? '<button type="button" class="ab-people__btn" onclick="__laneCmProfile(' + i + ', this)" aria-haspopup="dialog">' + esc(m.name) + '</button>'
+    var thumb = m.photo ? '<img class="ab-people__thumb" src="' + esc(m.photo) + '" alt="" width="80" height="100" data-no-opt loading="lazy" decoding="async">' : '';
+    var name = m.photo || m.bio
+      ? '<button type="button" class="ab-people__btn" onclick="__laneCmProfile(' + i + ', this)" aria-haspopup="dialog">' + thumb + esc(m.name) + '</button>'
       : '<span class="ab-people__name">' + esc(m.name) + '</span>';
-    return '<li class="ab-people__row">' + name +
+    return '<li class="ab-people__row' + (thumb ? ' ab-people__row--photo' : '') + '">' + name +
       '<span class="ab-people__role">' + esc(m.role) + '</span>' +
       (m.note ? '<span class="ab-people__note">' + esc(m.note) + '</span>' : '') + '</li>';
   }
@@ -301,13 +302,15 @@
   window.__laneCmProfile = function (i, from) {
     var m = (window.__cmMembers || [])[i]; if (!m) return;
     opener = from || null;
-    var photo = m.photo ? '<div class="ab-sheet__ph"><img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '" width="460" height="460"></div>' : '';
+    var photo = m.photo ? '<div class="ab-sheet__ph"><img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '" data-no-opt width="460" height="575"></div>' : '';
+    var credit = m.photo && m.photoCredit ? '<p class="ab-sheet__credit">' + esc(m.photoCredit) + '</p>' : '';
     var note = m.note ? '<p class="ab-sheet__note">' + esc(m.note) + '</p>' : '';
     var bio = m.bio ? '<p class="ab-sheet__bio">' + esc(m.bio).replace(/\n/g, '<br>') + '</p>' : '';
     document.getElementById('cm-profile-body').innerHTML = photo +
       '<div class="ab-sheet__in"><h2 class="ab-sheet__name" id="cm-profile-h">' + esc(m.name) + '</h2>' +
-      '<p class="ab-sheet__role">' + esc(m.role) + '</p>' + note + bio + '</div>';
+      '<p class="ab-sheet__role">' + esc(m.role) + '</p>' + note + bio + credit + '</div>';
     document.getElementById('cm-profile').style.display = 'flex';
+    document.querySelector('#cm-profile .ab-sheet__card').scrollTop = 0;
     document.body.style.overflow = 'hidden';
     var x = document.querySelector('#cm-profile .ab-sheet__x'); if (x) x.focus();
   };
@@ -337,6 +340,10 @@
           '<div class="ab-sheet__card">' +
           '<button type="button" class="ab-sheet__x" onclick="__cmProfileClose()" aria-label="Close">&#10005;</button>' +
           '<div id="cm-profile-body"></div></div>';
+        // Keep keyboard users on the close control while the portrait is open.
+        modal.addEventListener('keydown', function (e) {
+          if (e.key === 'Tab') { e.preventDefault(); modal.querySelector('.ab-sheet__x').focus(); }
+        });
         document.body.appendChild(modal);
       }
     })
