@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const { players, season, badges } = JSON.parse(read('data/pathway.json'));
+const sheets = JSON.parse(read('data/pathway-matches.json'));
+const { players, season, badges, seasonSources } = JSON.parse(read('data/pathway.json'));
 const former = new Set(Object.values(JSON.parse(read('data/first-team-matchday-review.json')).clubUpdate?.former || {}));
 const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const base = 'https://raynerslanefc.co.uk/';
@@ -43,16 +44,67 @@ function affiliation(p) {
   if (!p.club) return '';
   return '<a class="pw-affiliation" href="'+esc(p.clubSource)+'" target="_blank" rel="noopener"><img data-no-opt width="46" height="46" loading="lazy" alt="" src="'+esc(badges[p.club].file)+'"><span><small>'+(former.has(p.id) ? 'Former club' : season+' club record')+'</small>'+esc(p.club)+'</span>'+arrow+'</a>';
 }
+function external(href, text) {
+  return '<a target="_blank" rel="noopener" href="'+esc(href)+'">'+text+'</a>';
+}
+// Count exactly one return for each season. Team sheets are independent evidence,
+// never extra appearances. An unknown split must stay unknown, even for a keeper.
+function figures(row) {
+  const {appearances:a, starts:s, goals:g} = row;
+  return [a, s, a == null || s == null ? null : a - s, g];
+}
+function number(value, minimum) {
+  return value == null ? '—' : String(value) + (minimum ? '+' : '');
+}
+function seasonRow(row) {
+  const src = seasonSources[row.source];
+  const heading = src ? external(src.url, row.season+'<small>'+esc(src.label)+'</small>') : row.season;
+  const special = {squad:'Squad member', 'player-manager':'Player-manager'}[row.status];
+  const values = special ? '<td colspan="4">'+special+'</td>' :
+    figures(row).map(n=>'<td>'+number(n,row.status==='minimum')+'</td>').join('');
+  return '<tr><th scope="row">'+heading+'</th>'+values+'</tr>';
+}
+function matchLog(id) {
+  const items = [];
+  for (const m of sheets.matches) {
+    const role = m.starts.includes(id) ? 'Started' : m.cameOn.includes(id) ? 'Came on' :
+      m.bench.includes(id) ? 'Bench listed' : '';
+    if (!role) continue;
+    const score = m.goals[id] ? ' · '+m.goals[id]+(m.goals[id]===1?' goal':' goals') : '';
+    items.push('<li>'+external(m.url,esc(m.date)+' · '+esc(m.fixture))+'<span>'+role+score+'</span></li>');
+  }
+  if (!items.length) return '';
+  return '<details class="pw-matches"><summary>Match sheets ('+items.length+')</summary>'+
+    '<div>Football Web Pages · Bench listings alone do not count as appearances.</div><ul>'+items.join('')+'</ul></details>';
+}
 function record(p) {
-  const stats = p.stats;
-  if (!stats) return '';
-  const numbers = [['Appearances',stats.appearances],['Starts',stats.starts],['Sub apps',stats.appearances-stats.starts],['Goals',stats.goals]];
-  return `<section class="pw-record" aria-label="Rayners Lane statistics">
-        <a class="pw-ribbon" target="_blank" rel="noopener" href="${esc(stats.source)}">
-          <span>${stats.recentOnly ? 'Three home games' : (p.season === season && !former.has(p.id) ? 'Season so far' : 'Lane record') + ' · All competitions'}</span>
-          <span>${stats.recentOnly ? '12–28 Dec 2026' : p.season + (p.season === season ? ' · 28 Dec 2026' : '')} ${arrow}</span>
-        </a>
-        <dl class="pw-figures">${numbers.map(([key,value])=>'<div><dt>'+key+'</dt><dd>'+value+'</dd></div>').join('')}</dl>
+  const rows = p.seasons;
+  const counted = rows.filter(r=>r.appearances != null);
+  const totals = ['appearances','starts','goals'].map(key =>
+    counted.length && counted.every(r=>r[key]!=null) ? counted.reduce((n,r)=>n+r[key],0) : null);
+  const [appearances,starts,goals] = totals;
+  const current = rows.some(r=>r.season===sheets.season);
+  const minimum = rows.some(r=>r.status==='minimum');
+  const coverage = p.playerTotal ? 'Player total' : minimum ? 'Confirmed minimum' : !counted.length ?
+    'Totals unknown' : current ? 'To '+sheets.through : 'Recorded total';
+  const labels = ['Appearances','Starts','Sub apps','Goals'];
+  const values = figures(p.playerTotal || {appearances,starts,goals});
+  const note = p.playerTotal ?
+    'Charlie confirms '+p.playerTotal.appearances+' appearances for the Lane. The records below account for '+appearances+
+    ' ('+starts+' starts and '+(appearances-starts)+' as a substitute). The remaining '+(p.playerTotal.appearances-appearances)+
+    ' have yet to be assigned to seasons. The club confirms his 2024/25 squad place.' : p.recordNote;
+  const qualifier = p.playerTotal ? 'Player account' : !counted.length || minimum ? 'Archive note' : 'Records differ';
+  return `<section class="pw-record" aria-label="Rayners Lane career">
+        <div class="pw-ribbon"><span>Lane career</span><span>${coverage}</span></div>
+        <dl class="pw-figures">${labels.map((key,i)=>'<div><dt>'+key+'</dt><dd>'+number(values[i],minimum)+'</dd></div>').join('')}</dl>
+        <div class="pw-ledger">
+          <table aria-label="Rayners Lane first-team statistics by season">
+            <thead><tr><th scope="col">Season</th><th scope="col">Apps</th><th scope="col">Starts</th><th scope="col">Sub</th><th scope="col">Goals</th></tr></thead>
+            <tbody>${rows.map(seasonRow).join('')}</tbody>
+          </table>
+          ${note ? '<div class="pw-caveat"><strong>'+qualifier+'</strong> '+esc(note)+'</div>' : ''}
+          ${current ? matchLog(p.id) : ''}
+        </div>
       </section>`;
 }
 function archive(p) {
@@ -64,8 +116,11 @@ function archive(p) {
       </div>`;
 }
 function card(p,i) {
-  const links = new Map([[p.lane,'Lane record'],[p.career,'Career record']]);
-  if (p.more && !links.has(p.more)) links.set(p.more,'Further reading');
+  const links = new Map(p.evidence.map(item=>[item.url,item.label]));
+  const sources = new Set(p.seasons.map(r=>seasonSources[r.source]?.url));
+  for (const [url,label] of [[p.lane,'Lane record'],[p.career,'Career record'],[p.more,'Further reading']]) {
+    if (url && !sources.has(url) && !links.has(url)) links.set(url,label);
+  }
   if (p.matchPhoto) {
     links.set(p.reference,'Original photo');
     links.set(p.matchPhoto.sheet,'Team sheet');
@@ -80,13 +135,13 @@ function card(p,i) {
       <span class="pw-route">${esc(p.route)}</span>
     </summary>
     <div class="pw-bio">
-      <div class="pw-meta">${labels[p.group]} <span>${former.has(p.id) ? 'Former player' : 'Lane'} · ${p.season}</span></div>
+      <div class="pw-meta">${labels[p.group]} <span>${former.has(p.id) ? 'Former player' : 'Lane'} · ${p.seasons.map(r=>r.season).join(' · ')}</span></div>
       ${record(p)}
       <p>${esc(p.story)}</p>
       ${p.matchPhoto ? '<p class="pw-photo-credit">No. '+p.matchPhoto.no+' · '+esc(p.matchPhoto.caption)+'<br>Photograph © '+esc(p.matchPhoto.credit)+'</p>' : ''}
       ${affiliation(p)}
       ${archive(p)}
-      <div class="pw-records">${[...links].map(([url,label])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+label+arrow+'</a>').join('')}</div>
+      <div class="pw-records">${[...links].map(([url,label])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+arrow+'</a>').join('')}</div>
     </div>
   </details>`;
 }
@@ -103,7 +158,7 @@ const html = head+`<!-- lane-schema:end -->
   <script type="application/ld+json" id="lane-pathway">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
   <link rel="stylesheet" href="css/edition.css">
   <link rel="stylesheet" href="css/kl.css">
-  <link rel="stylesheet" href="css/p-pathway.css?v=2">
+  <link rel="stylesheet" href="css/p-pathway.css?v=3">
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -125,7 +180,8 @@ const html = head+`<!-- lane-schema:end -->
     <div class="pw-filters" role="group" aria-label="Filter by football background" hidden>
       ${Object.entries(groups).map(([key,value])=>'<button type="button" data-filter="'+key+'" aria-pressed="'+(key==='all')+'">'+value+'</button>').join('\n      ')}
     </div>
-    <p class="pw-note" id="pw-note">Choose a player for their story and match records. Match photographs are credited in the profiles.</p>
+    <p class="pw-note" id="pw-note">Choose a player for their story, Lane career and season records.</p>
+    <div class="pw-key">Totals cover recorded first-team appearances for the Lane. Select a season to see its source. Sub means the player came on. A dash means the figure is unknown.</div>
     <span class="pw-status" role="status"></span>
     <div class="pw-empty" hidden><p>No matching players. Try another name or club.</p><button type="button" class="kl-btn kl-btn--solid">Show everyone</button></div>
     <div class="pw-grid">
@@ -146,7 +202,7 @@ ${players.map(card).join('\n')}
 <div id="footer-placeholder"></div>
 <script src="js/consent.js?v=1"></script>
 <script src="js/components.js"></script>
-<script src="js/pathway.js?v=4"></script>
+<script src="js/pathway.js?v=5"></script>
 </body>
 </html>
 `.replace(/^ +$/gm, '');

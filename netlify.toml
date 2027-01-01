@@ -282,4 +282,4 @@
   included_files = ["netlify/editions/**"]
 
 [context.deploy-preview]
-  command = "node scripts/build-partner-pages.js && node --test tests/club-os.test.js tests/partner-impact.test.js && node scripts/build-programme-rehearsal.js"
+  command = "node scripts/build-partner-pages.js && node --test tests/club-os.test.js tests/partner-impact.test.js tests/pathway.test.js tests/share-cards.test.js tests/share-profiles.test.js tests/player-portrait.test.js tests/player-surfaces.test.js && node scripts/build-programme-rehearsal.js"

@@ -13,10 +13,10 @@
   const byId = new Map(people.map(p => [p.id, p]));
   const normal = text => text.toLowerCase().normalize('NFD')
     .replace(/[\u0300-\u036f'’]/g, '').replaceAll('&',' and ').replace(/[^a-z0-9]+/g,' ').trim();
-  const index = people.map(p => normal([p.id,'.pw-name','.pw-route','.pw-affiliation','.pw-bio p']
+  const index = people.map(p => normal([p.id,'.pw-name','.pw-route','.pw-affiliation','.pw-bio p','.pw-meta']
     .map((value,i)=>i ? p.querySelector(value)?.textContent : value).join(' ')));
   const notes = {
-    all:'Choose a player for their story and match records.',
+    all:'Choose a player for their story, Lane career and season records.',
     after:'Players who made the step into full-time or overseas league football after the Lane.',
     pro:'Players who signed professional terms or played senior football for professional clubs.',
     academy:'Players with a background in a professional club’s youth system.',
