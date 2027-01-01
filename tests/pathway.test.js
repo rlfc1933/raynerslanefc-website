@@ -223,6 +223,8 @@ test('the expanded archive keeps squad, youth and partial seasons separate from 
   })) assert.deepEqual(numbers(cardFor(id)),expected,id);
   assert.match(cardFor('connor-maher'),/FA headline gives 40/);
   assert.match(cardFor('max-holland'),/Five more starts/);
+  assert.deepEqual(numbers(cardFor('germaine-dua')),['30','23','7','2']);
+  assert.match(cardFor('germaine-dua'),/29 games/);
   const ids=players.slice(67);
   assert.equal(ids.length,48);
   assert.equal(new Set(ids.map(p=>p.portrait)).size,48);
