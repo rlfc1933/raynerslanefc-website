@@ -133,7 +133,11 @@ function renderPlayer(p, record) {
   var _pCanon = 'https://raynerslanefc.co.uk/player.html?' + (p.id
     ? 'id=' + encodeURIComponent(p.id)
     : 'p=' + encodeURIComponent((record && record.slug) || ''));
-  setPageSEO({
+  // A shared profile already has the approved landscape card, copy and
+  // structured data from the edge. Do not swap it for a portrait after load.
+  var edgeImage = document.querySelector('meta[property="og:image"]')?.content;
+  var shared = p.id && edgeImage === 'https://raynerslanefc.co.uk/img/share/first-team/' + p.id + '.jpg';
+  if (!shared) setPageSEO({
     title: (p.name || 'Player') + (p.position ? ' — ' + p.position : '') + ' | Rayners Lane FC',
     description: (p.name || 'Player') + (p.position ? ', ' + p.position : '') + ' — Rayners Lane FC player record, non-league football in Harrow.',
     canonical: _pCanon, image: _pImg, ogType: 'profile',

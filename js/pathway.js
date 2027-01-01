@@ -50,6 +50,35 @@
   filter();
   if (typeof dialog.showModal !== 'function') return;
 
+  // Fragments are invisible to preview crawlers. Keep legacy # links
+  // working, and put the active player in the URL sent to the server.
+  const listing = Array.from(document.head.querySelectorAll(
+    'title,link[rel="canonical"],link[hreflang],meta[property^="og:"],meta[name^="twitter:"],meta[name="description"]'
+  ), el => {
+    const prop = el.tagName === 'TITLE' ? 'textContent' : el.tagName === 'LINK' ? 'href' : 'content';
+    return {el,prop,value:el.dataset.listing || el[prop]};
+  });
+  function resetMetadata() {
+    for (const {el,prop,value} of listing) el[prop] = value;
+  }
+  function profileURL(id) {
+    return 'https://raynerslanefc.co.uk/pathway.html?player=' + encodeURIComponent(id);
+  }
+  function profileMetadata(player) {
+    const canonical = profileURL(player.id);
+    // Keep the exact server copy when opening a shared link directly.
+    if (document.querySelector('link[rel="canonical"]')?.href === canonical) return;
+    const name = player.querySelector('.pw-name').textContent.trim();
+    const image = 'https://raynerslanefc.co.uk/img/share/pathway/' + player.id + '.jpg';
+    window.setPageSEO?.({canonical,image,ogType:'profile',title:name+' | The Lane Pathway | Rayners Lane FC',
+      description:player.querySelector('.pw-bio p').textContent});
+    for (const {el} of listing) {
+      if (el.hreflang) el.href = canonical;
+      if (el.matches('[property="og:image:secure_url"]')) el.content = image;
+      if (el.matches('[property="og:image:alt"],[name="twitter:image:alt"]')) el.content = name + ' · The Lane Pathway';
+    }
+  }
+
   function element(tag, cls, text) {
     const el = document.createElement(tag);
     el.className = cls;
@@ -174,6 +203,7 @@
   document.fonts?.ready.then(fitName);
   function show(player) {
     current = player;
+    profileMetadata(player);
     dialog.querySelectorAll('[data-step]').forEach(b => { b.disabled = source.length < 2; });
     playerCard(player);
     clearTimeout(copyTimer);
@@ -182,8 +212,13 @@
     fitName();
     dialog.scrollTop = 0;
   }
-  function address(id, method) {
-    try { history[method](history.state,'', location.pathname + location.search + id); }
+  function address(hash, method) {
+    const u = new URL(location.href);
+    const id = hash.slice(1);
+    if (byId.has(id)) u.searchParams.set('player',id);
+    else u.searchParams.delete('player');
+    u.hash = hash;
+    try { history[method](history.state,'',u); }
     catch { /* Sandboxed file previews can disable History API. */ }
   }
   function open(event,player,all) {
@@ -202,18 +237,24 @@
     show(target);
   }
   function close() {
-    if (byId.has(location.hash.slice(1))) address(previousHash, 'replaceState');
+    address(previousHash, 'replaceState');
+    resetMetadata();
     dialog.close();
     returnFocus?.focus({preventScroll:true});
   }
   function navigate() {
-    const person = byId.get(location.hash.slice(1));
+    const person = byId.get(location.hash.slice(1)) || byId.get(new URL(location.href).searchParams.get('player'));
     if (person) {
+      if (dialog.open && current === person) return;
       source = people;
       returnFocus = person.querySelector('summary');
       previousHash = '';
       show(person);
-    } else if (dialog.open) dialog.close();
+    } else if (dialog.open) {
+      resetMetadata();
+      dialog.close();
+      returnFocus?.focus({preventScroll:true});
+    }
   }
   people.forEach(p => p.querySelector('summary').addEventListener('click',e => open(e,p,false)));
   main.querySelectorAll('.pw-panel').forEach(a => a.addEventListener('click',e => open(e,byId.get(a.hash.slice(1)),true)));
@@ -234,7 +275,7 @@
   });
   dialog.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click',() => move(Number(b.dataset.step))));
   copy.addEventListener('click', async () => {
-    const url = (location.protocol === 'https:' ? location.origin + location.pathname : document.querySelector('link[rel=canonical]').href) + '#' + current.id;
+    const url = profileURL(current.id);
     try {
       await navigator.clipboard.writeText(url);
       copy.textContent = 'Link copied';
@@ -243,5 +284,6 @@
     } catch { window.prompt('Copy this profile link',url); }
   });
   window.addEventListener('hashchange',navigate);
+  window.addEventListener('popstate',navigate);
   navigate();
 })();

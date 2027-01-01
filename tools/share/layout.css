@@ -1,0 +1,125 @@
+*{box-sizing:border-box}
+body{margin:0;--green:#021f18;--deep:#001611;--gold:#ffd100;--ivory:#fffbed;--display:'Bebas Neue',sans-serif;--sans:Manrope,sans-serif}
+.art{width:1200px;height:630px;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 37% 70%,#10533d,#02241b 66%,var(--deep));color:var(--ivory);font:400 100px/1 var(--display)}
+img{display:block}
+.stage,.shade,.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{background:linear-gradient(90deg,#001b14f7,#012019da 31%,#02221a32 73%,#0000),linear-gradient(0deg,#001a13b0,transparent 40%)}
+.identity,.headline,.label,.credit{position:absolute;left:68px}
+.identity{top:49px;display:flex;align-items:center;gap:20px;font-size:40px;letter-spacing:.03em}
+.identity .badge{width:84px;height:84px}
+.headline{width:615px;top:173px;height:318px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-size:177px;line-height:.88;letter-spacing:-.018em}
+.headline span{width:max-content;white-space:nowrap}
+.headline span+span{color:var(--gold)}
+.label,.credit{display:flex;align-items:center;text-transform:uppercase;white-space:nowrap;font:800 22px/1.2 var(--sans);letter-spacing:.1em;bottom:54px}
+.label i{background:var(--gold);width:9px;height:32px;transform:skew(-15deg);box-shadow:15px 0 0 var(--gold);margin:0 35px 0 3px}
+.credit{left:auto;right:35px;bottom:29px;font-size:15px;color:#ffffffdb;text-shadow:0 1px 3px #00140e}
+.dim{opacity:.3}
+.index .tunnel{object-position:center 30%;width:106%;left:-2%}
+.index .headline{width:540px}
+.index .shade{background:linear-gradient(90deg,#021f18 0%,#021f18df 27%,transparent 67%),linear-gradient(0deg,#001b14a0,transparent 45%)}
+.matchday .scene{width:116%;left:-12%}
+.matchday .headline{width:574px}
+.matchday .shade{background:linear-gradient(105deg,#02251b 6%,#01291ec9 39%,#0000 66%)}
+.ticket{position:absolute;left:655px;top:151px;width:498px;height:360px;display:flex;align-items:stretch;background:var(--gold);color:var(--deep);transform:rotate(-11deg);box-shadow:0 24px 28px #00120c99}
+.ticket:after,.ticket:before{position:absolute;width:36px;height:36px;content:'';right:76px;top:-18px;border-radius:50%;background:var(--green)}
+.ticket:after{top:auto;bottom:-18px}
+.ticket-content{flex:1;padding:35px 0 0 30px}
+.ticket-content .badge{width:64px;display:inline-block;vertical-align:middle;margin-right:10px}
+.ticket-content span{font-size:34px;vertical-align:middle}
+.ticket-content small,.stub span{display:block;font:800 16px/1 var(--sans);letter-spacing:.11em;text-transform:uppercase}
+.ticket-content b{display:block;font:400 105px/.82 var(--display);margin:29px 0}
+.ticket-content span,.ticket-content .badge{float:left}
+.ticket-content span{line-height:64px}
+.ticket-content b{clear:both;padding-top:15px;margin:0 0 25px}
+.stub{width:94px;border-left:3px dashed #031c1675;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.stub i{height:199px;width:49px;background:repeating-linear-gradient(#001812 0 2px,transparent 2px 5px,#001812 5px 11px,transparent 11px 14px,#001812 14px 17px,transparent 17px 23px)}
+.stub span{font:400 20px var(--display);letter-spacing:.01em}
+.ticket.back{background:#eee9db;top:91px;left:686px;transform:rotate(8deg)}
+.fixtures .headline,.season-tickets .headline{width:535px}
+.fixtures .shade,.season-tickets .shade,.membership .shade,.programme .shade,.programmes .shade{background:linear-gradient(90deg,#00251af5 0%,#00251a80 34%,transparent 56%)}
+.season-tickets .ticket{transform:rotate(10deg);left:640px;top:134px}
+.season-tickets .dim{opacity:.5}
+.match-centre{background:radial-gradient(ellipse at 81% 41%,#137c50,#002b21 55%,#001711)}
+.pitch{position:absolute;width:640px;height:906px;top:-128px;right:-41px;background:repeating-linear-gradient(0deg,#04190812 0 67px,#ebeccd12 67px 133px);transform:rotate(-14deg);border:4px solid #d8efce}
+.pitch i,.pitch b,.pitch:before,.pitch:after{position:absolute;border:4px solid #d8efce;content:'';inset:-4px 128px auto;height:214px}
+.pitch i+i,.pitch b+b{inset:auto 128px -4px;height:214px}
+.pitch b,.pitch b+b{left:88px;right:88px;height:145px;background:#217553}
+.pitch:before{inset:50% 0 auto 0;border-width:4px 0 0}
+.pitch:after{inset:50% auto auto 50%;width:290px;height:290px;border-radius:50%;transform:translate(-50%,-50%)}
+.pitch .badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(14deg);width:220px}
+.book{position:absolute;height:541px;left:710px;top:42px;transform:rotate(8deg);box-shadow:2px 1px #e2d9bb,5px 4px #56544c,7px 4px #ede6d1,26px 34px 45px #0009}
+.programme .headline,.programmes .headline{width:570px}
+.programmes{background:linear-gradient(113deg,#031c16 55%,#ffcf08 55.1%)}
+.programmes .book{height:468px;top:90px;left:782px;transform:rotate(13deg)}
+.programmes .book.back{left:660px;transform:rotate(-12deg);filter:brightness(.68)}
+.programmes .book.mid{left:728px;transform:rotate(-1deg);filter:brightness(.9)}
+.people .lineup{position:absolute;inset:0 -21px 0 453px;display:flex;gap:3px;transform:skew(-3.5deg);background:var(--gold);padding-left:3px}
+.lineup div{position:relative;width:33.33%;overflow:hidden;background:var(--deep)}
+.lineup img{position:absolute;height:100%;left:50%;transform:translateX(-50%) skew(3.5deg);width:160%;object-fit:cover;object-position:center 20%}
+.lineup div:last-child img{left:46%}
+.people .headline{width:368px}
+.people .shade{background:linear-gradient(0deg,#001b14bd 0%,transparent 24%)}
+.people .label{font-size:18px}
+.gallery{background:#001913}
+.prints{position:absolute;top:-29px;right:-50px;width:720px;display:grid;grid-template-columns:1fr 1fr;gap:14px;transform:rotate(9deg);border:14px solid #fff9e8;background:#fff9e8}
+.prints div img{width:100%;height:341px;object-fit:cover}
+.prints div:first-child img{object-position:right}
+.gallery .headline{width:433px}
+.gallery .shade{background:linear-gradient(90deg,#031e16 15%,#031e16b8 35%,transparent 65%)}
+.history .mono{filter:grayscale(1) sepia(.28);opacity:.82}
+.history .headline{font-size:190px}
+.history .date{position:absolute;right:43px;bottom:-90px;font-size:428px;-webkit-text-stroke:2px #fff9e6aa;color:transparent}
+.about>.stage>.badge{position:absolute;right:76px;width:450px;top:88px;filter:drop-shadow(0 8px 22px #0009)}
+.about .shade{background:linear-gradient(90deg,#00261d 3%,#00261ddb 35%,transparent 63%)}
+.contact .scene{width:140%;height:131%;top:-21%;left:-4%;filter:contrast(1.08)}
+.pin{position:absolute;top:116px;left:762px;border-radius:50% 50% 50% 0;background:var(--gold);padding:9px;transform:rotate(-45deg);box-shadow:-14px 14px 24px #0005}
+.pin .badge{width:174px;transform:rotate(45deg)}
+.lattice{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#b6ffc633 0 1px,transparent 1px 51px),repeating-linear-gradient(#b6ffc633 0 1px,transparent 1px 51px)}
+.phone{position:absolute;left:724px;top:40px;transform:rotate(10deg);border-radius:40px;overflow:hidden;width:368px;height:650px;outline:7px solid #537367;box-shadow:0 0 0 10px #000,0 0 0 11px #8aa;margin-top:6px;background:#060606;border:10px solid #111}
+.phone img{width:100%}
+.innovation .headline{width:612px}
+.policies .macro{width:182%;height:182%;top:-34%;left:-87%}
+.policies .shade{background:linear-gradient(90deg,#001e16 11%,#001e16eb 33%,transparent 78%)}
+.q3{background-position:right bottom}
+.play{position:absolute;left:792px;top:182px;width:248px;height:248px;border:9px solid var(--ivory);border-radius:50%;background:#03181277}
+.play:after{content:'';position:absolute;top:53px;left:80px;border-left:98px solid var(--ivory);border-block:61px solid transparent}
+.paper{width:514px;height:740px;background:#f3f0de;color:#05231c;position:absolute;top:60px;left:657px;padding:37px;transform:rotate(9deg);font:400 125px/.9 var(--display);box-shadow:1px 0 0 #444,4px 2px 0 #dedbc4,17px 5px 40px #0009}
+.paper div{height:14px;border-block:4px solid;margin:6px 0 17px}
+.paper img{width:100%;filter:grayscale(1)}
+.paper i{display:block;margin-top:26px;height:130px;background:linear-gradient(90deg,transparent 48%,#f3f0de 48% 52%,transparent 52%),repeating-linear-gradient(#18362c 0 3px,transparent 3px 11px)}
+.pass{width:505px;position:absolute;top:150px;left:630px;background:linear-gradient(135deg,#197754,#052e22 63%,#ffd100 63% 70%,#083929 70%);height:323px;box-shadow:4px 5px #04281e,6px 7px #afc5ab,20px 35px 25px #0007;border-radius:22px;border:2px solid #e1e4bda6;transform:rotate(-12deg);padding:32px}
+.pass .badge{width:104px}
+.pass b{display:block;font:400 76px/.98 var(--display);margin-top:22px}
+.pass small{display:block;font:800 17px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-top:8px}
+.membership .headline{width:528px}
+.square{position:absolute;top:0;right:0;width:648px;height:648px;background-image:url(../../img/campaign/matchday-scenes.jpg);background-size:202% 202%}
+.q1{background-position:right top}
+.q2{background-position:left bottom}
+:is(.volunteer,.fan-zone,.trials,.media) .shade{background:linear-gradient(90deg,transparent 0 36%,#03251c 46%,transparent 62%),linear-gradient(0deg,#021c16a1,transparent 25%)}
+:is(.volunteer,.trials) .headline{width:537px}
+.lane-100{background:linear-gradient(110deg,#012319 50%,var(--gold) 50%)}
+.lane-100 .numbers{position:absolute;top:17px;left:616px;display:grid;grid-template-columns:repeat(10,57px);transform:rotate(9deg);color:#031f18;font-size:43px;line-height:1.46}
+.lane-100 .numbers span:nth-child(10n){color:#a45d10}
+.lane-100 .shade{background:linear-gradient(108deg,#012319 5%,#012319 42%,transparent 73%)}
+.lane-100 .headline{width:478px}
+.lane-100 .headline span+span{font-size:219px}
+.shop .scene,.investment .scene{width:112%;left:-7%}
+.acerbis .scene{width:124%;left:-21%}
+.acerbis .headline{width:576px}
+.profile .portrait{position:absolute;right:0;top:0;height:630px;width:583px}
+.profile .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 23%}
+.profile .shade{background:linear-gradient(90deg,transparent 0 39%,#05291f 51.5%,transparent 66%),linear-gradient(0deg,#001b14a6,transparent 18%)}
+.profile .headline{width:612px}
+.profile .headline span:first-child{color:var(--gold);font-size:104px}
+.profile .headline span+span{color:var(--ivory)}
+.profile .headline span{line-height:.98}
+.profile .label{color:var(--ivory)}
+.profile.shirt .portrait img{object-position:center top}
+.profile.action .portrait img{object-fit:contain;object-position:center bottom}
+.profile.action .shade{background:linear-gradient(0deg,#001b14e6,transparent 23%)}
+.profile .portrait .lane-shirt{left:0;top:0;width:100%}
+
+.current{background:linear-gradient(180deg,#02150f8a 0%,transparent 55%,#02150f 100%),url(../../img/campaign/lane-fabric-1536.webp) center/cover;width:384px;text-align:center;padding:42px 0 0;border:1px solid #ffffff38;color:var(--ivory)}
+.current small{display:block;letter-spacing:.19em;font:800 13px var(--sans);text-transform:uppercase}
+.current .badge{width:106px;margin:142px auto 18px}
+.current small:last-child{font:400 29px var(--display);letter-spacing:.05em}

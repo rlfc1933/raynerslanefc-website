@@ -1,0 +1,32 @@
+// The text in a social post and the two type lines printed on the graphic
+// have different lengths. Avoid prices, scores and time-sensitive promises.
+const pages = {
+  index: ['Rayners Lane FC | Harrow since 1933','The official home of Rayners Lane FC. Find the next game, catch up on results and meet the people behind the club at Tithe Farm.', 'Up the','Lane','Harrow  /  Est. 1933','Players in yellow and green stepping out at Rayners Lane.'],
+  matchday: ['Your First Visit','Plan a trip to Tithe Farm in Harrow. Check the next home game, admission, transport and what to expect at the gate.', 'Your first','visit','Tithe Farm  /  Harrow','An aerial view of the pitch and clubhouse at Tithe Farm.'],
+  fixtures: ['Fixtures & Results','See who the Lane play next, check the latest results and league table, or add the fixtures to your calendar.', 'Fixtures','& results','Home  /  Away','Rayners Lane fixtures and results on a match ticket.'],
+  'match-centre': ['Match Centre','Follow Rayners Lane home and away, from the team sheet to the final whistle. Find the score, goals and match events.', 'Match','centre','Scores  /  Match events','A floodlit pitch diagram with the club crest on the centre spot.'],
+  programme: ['Matchday Programme','Read the digital matchday programme with team news, notes from the manager and the latest from Tithe Farm.', 'Matchday','programme','The Lane  /  Digital edition','The green and gold cover of The Lane matchday programme.'],
+  programmes: ['Programme Archive','Revisit home games at Tithe Farm. Browse the season’s digital programmes and open a past edition.', 'Programme','archive','The Lane  /  Past editions','A stack of illustrated editions of The Lane.'],
+  squad: ['The Squad','Meet the Rayners Lane first team. Open a player card for their story, appearances, goals and recent matches.', 'The','squad','First team','AI portraits of Jaycob Campbell, Verrell George and Daryl Bryan-Samuels.'],
+  gallery: ['Matchday Gallery','See Rayners Lane in pictures, from the dressing room and the pitch to the people around the ground.', 'The','gallery','Matchday photography','A contact sheet of the home shirt, dressing room and pitch.'],
+  about: ['About the Club','Get to know Rayners Lane FC, the people who run the club and our home at Tithe Farm in Harrow.', 'The','club','Tithe Farm  /  Harrow','The Rayners Lane crest over an aerial photograph of the ground.'],
+  history: ['Our History','Trace the story of Rayners Lane FC from its foundation in 1933 through the league campaigns, cup runs and promotions that followed.', 'Since','1933','Our history','The present-day ground in monochrome, alongside the club’s founding year.'],
+  pathway: ['The Lane Pathway','Discover the players who came through the Lane, from local youth football and professional academies to the senior game.', 'The Lane','pathway','Players past & present','AI portraits of Reece Singh Jhuti, Jake Tabor and Marvin Sordell.'],
+  innovation: ['Technology & The Lane','How a volunteer-run football club in Harrow uses technology to bring supporters closer to matchday.', 'Technology','& the Lane','Behind the scenes','A mobile matchday view in the club colours.'],
+  policies: ['Club Policies','Find the club’s safeguarding guidance, codes of conduct, equality commitments and privacy information.', 'Club','policies','Safeguarding  /  Conduct','A close look at the Rayners Lane badge on the home shirt.'],
+  media: ['Media','Watch the goals again and hear from the players. Find Rayners Lane highlights, interviews and match videos.', 'Lane','media','Highlights  /  Interviews','A pitchside camera and a play symbol.'],
+  news: ['Club News','Read the latest from Rayners Lane, including match reports, fixture changes and news from around the club.', 'Club','news','The newsroom','A club news front page with a photograph of Tithe Farm.'],
+  contact: ['Contact the Club','Get in touch with Rayners Lane FC or find the ground at Tithe Farm, 151 Rayners Lane, Harrow HA2 0XH.', 'Contact','the club','Harrow  /  HA2 0XH','A location pin over the ground at Tithe Farm.'],
+  membership: ['Membership','Compare supporter membership and season ticket options for home games at Tithe Farm.', 'Club','membership','Supporters','A green and gold Rayners Lane membership card.'],
+  'season-tickets': ['Season Tickets','See season ticket options for Rayners Lane home games at Tithe Farm and find out how to get your pass.', 'Season','tickets','Home games  /  Tithe Farm','Yellow Rayners Lane season tickets with perforated stubs.'],
+  'fan-zone': ['Fan Zone','Create your Lane Card, check in at home matches and follow your visits to Tithe Farm.', 'Fan','zone','Your Lane Card','A supporter holding a yellow and green scarf aloft.'],
+  'lane-100': ['The Lane 100','Meet the first hundred founding supporters and find out how to get your own Lane number.', 'The Lane','100','Founding supporters','The number 100 in club colours on a field of supporter numbers.'],
+  volunteer: ['Volunteer at The Lane','Help welcome supporters at the gate, take match photos or lend a hand with the programme. Find a role that fits your time.', 'Volunteer','at the Lane','Get involved','A volunteer in a high-visibility vest at a green turnstile.'],
+  trials: ['First-Team Trials','Tell the Rayners Lane coaches where you play, your football experience and when you’re available for future trials.', 'First-team','trials','Play for the Lane','A football boot and a well-used ball on the grass.'],
+  investment: ['Sponsorship','Put your business behind the Lane. Explore matchday, kit, player and programme sponsorship at Tithe Farm.', 'Back','the Lane','Sponsorship','Rayners Lane’s blue away shirts hanging in the changing room.'],
+  shop: ['Club Shop','Browse Rayners Lane home and away shirts, find your size and order directly from the club.', 'Club','shop','Official merchandise','A row of yellow and green Rayners Lane home shirts.'],
+  acerbis: ['Acerbis | Official Kit Partner','Meet Acerbis, the Italian sportswear company behind Rayners Lane’s home, away and goalkeeper kits.', 'Acerbis','× the Lane','Official kit partner','Acerbis goalkeeper gloves and the purple Rayners Lane kit on the bench.']
+};
+module.exports = Object.fromEntries(Object.entries(pages).map(([id,[title, description, first, last, label, alt]]) => [
+  id, {id,title:id==='index' ? title : title+' | Rayners Lane FC', description,first,last,label,alt:'Rayners Lane FC · '+first+' '+last+'. '+alt}
+]));
