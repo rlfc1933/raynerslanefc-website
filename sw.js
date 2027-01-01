@@ -15,8 +15,8 @@
 // with CACHE whenever shipped HTML/JS/CSS changes; nothing else triggers an
 // update prompt (the old prompt compared admin.html's etag, which changes on
 // every data save, so it appeared after every save).
-var VERSION = '2027.01.01-squad-hero';
-var CACHE = 'rlfc-v22'; // bump on deploy → old caches purged, new assets picked up cleanly
+var VERSION = '2027.01.01-first-team';
+var CACHE = 'rlfc-v23'; // bump on deploy → old caches purged, new assets picked up cleanly
 var CORE = ['/', '/index.html', '/css/style.css', '/css/icons.css', '/js/components.js', '/js/main.js', '/img/badge.png'];
 
 self.addEventListener('install', function (e) {

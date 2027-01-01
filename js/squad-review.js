@@ -25,13 +25,26 @@
     var ref=references[slug] || ['Rayners Lane FC','/img/players/'+slug+'.webp'];
     return Object.assign({},p,{
       photo:'/img/players/studio-2627/'+slug+'.webp',
+      artwork:{kind:'portrait',src:'/img/players/studio-2627/'+slug+'.webp',reference:{credit:ref[0],url:ref[1]}},
       portraitReference:{label:ref[0],url:ref[1]}
     });
   }
   function merge(roster, review) {
     var original = Array.isArray(roster) ? roster : ((roster && roster.players) || []);
     // A newer authorised HQ publication supersedes this dated matchday view.
-    if (roster && roster.updatedAt && review && review.asOf && String(roster.updatedAt).slice(0,10) > review.asOf) return original;
+    if (roster && roster.updatedAt && review && review.asOf && String(roster.updatedAt).slice(0,10) > review.asOf) {
+      // A roster edit may leave a known player's photo blank. Keep their
+      // existing portrait in that case, without reviving a departed player.
+      var portraits = new Map((review.players || []).map(function(p){
+        return withPortrait(Object.assign({},p,{matchdayPeriod:p.period}));
+      }).filter(function(p) {
+        return p.artwork && p.artwork.kind === 'portrait';
+      }).map(function(p) {return [p.id, p.artwork];}));
+      if (!original.some(function(p){return !p.photo && portraits.has(p.id);})) return original;
+      return original.map(function(p){
+        return p.photo || !portraits.has(p.id) ? p : Object.assign({},p,{artwork:portraits.get(p.id)});
+      });
+    }
     if (!review || !Array.isArray(review.players) || !review.players.length) return [];
     var byId = Object.create(null);
     original.forEach(function(p){byId[p.id]=p;});
@@ -40,7 +53,7 @@
       var lastNamed = e.lastNamed && new Date(e.lastNamed + 'T00:00:00Z');
       var date = lastNamed && !isNaN(lastNamed.getTime())
         ? lastNamed.toLocaleDateString('en-GB', {day:'numeric',month:'short',timeZone:'UTC'}) : '';
-      return Object.assign({}, p, {lastNamed:date,id:e.id,name:e.name,position:p.position || p.pos || e.position || '',pos:p.position || p.pos || e.position || '',photo:p.photo || '',number:null,no:null,matchdayPeriod:e.period});
+      return Object.assign({}, p, {artwork:e.artwork,lastNamed:date,id:e.id,name:e.name,position:p.position || p.pos || e.position || '',pos:p.position || p.pos || e.position || '',photo:p.photo || '',number:null,no:null,matchdayPeriod:e.period});
     });
   }
   function read() {

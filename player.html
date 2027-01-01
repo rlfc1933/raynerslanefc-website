@@ -31,6 +31,7 @@
 <script src="js/lane-motion.js" defer></script>
 <link rel="stylesheet" href="css/lane-stories.css">
 <link rel="stylesheet" href="css/player-portrait.css?v=4">
+<link rel="stylesheet" href="css/first-team.css?v=1">
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -46,8 +47,9 @@
 <script src="js/player-highlights.js?v=4"></script>
 <script src="js/player-record.js?v=10"></script>
 <script src="js/lane-moments.js"></script>
-<script src="js/squad-review.js?v=5"></script>
+<script src="js/squad-review.js?v=6"></script>
 <script src="js/player-portrait.js?v=2"></script>
+<script src="js/first-team.js?v=1"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   initComponents('player.html');
@@ -124,7 +126,7 @@ function playerStory(id) {
 }
 
 function renderPlayer(p, record) {
-  var _pImg = p.photo ? (/^https?:/.test(p.photo) ? p.photo : 'https://raynerslanefc.co.uk/' + p.photo.replace(/^\//, '')) : 'https://raynerslanefc.co.uk/img/og-card.jpg';
+  var _pImg = p.artwork?.src ? new URL(p.artwork.src, 'https://raynerslanefc.co.uk/').href : p.photo ? (/^https?:/.test(p.photo) ? p.photo : 'https://raynerslanefc.co.uk/' + p.photo.replace(/^\//, '')) : 'https://raynerslanefc.co.uk/img/og-card.jpg';
   // One canonical URL per player. The roster id is the primary form because
   // every existing link on the site uses it; a confirmed identity's slug is the
   // fallback for somebody who has left the squad list but keeps his record.
@@ -140,6 +142,17 @@ function renderPlayer(p, record) {
       name: p.name, jobTitle: p.position || 'Footballer', image: _pImg, url: _pCanon
     }
   });
+  if (p.artwork) {
+    var target = document.getElementById('player-content');
+    target.innerHTML = '<div class="ft-page"><a class="ft-back" href="squad.html#' + encodeURIComponent(p.id) + '">← The squad</a>' +
+      '<div id="ft-main"></div><div class="ft-references"></div></div>' +
+      (record && record.matches && record.matches.length ? matchBlock(record) : '');
+    window.LaneCard.render(target.querySelector('#ft-main'), p, seasonTotals(record), true);
+    var refs = target.querySelector('.ft-references');
+    var entry = window.LaneProfiles[p.id];
+    if (entry && entry.snapshot) refs.innerHTML = recentMatches(entry.snapshot.recent, p.matchSheets);
+    return;
+  }
   var parts = String(p.name || '').split(/\s+/).filter(Boolean);
   var first = parts.length > 1 ? parts[0] : '';
   var last = parts.length > 1 ? parts.slice(1).join(' ') : (p.name || '');
@@ -151,10 +164,6 @@ function renderPlayer(p, record) {
       return ' · <a class="story-link" href="' + esc(source.url) + '">' + esc(source.label) + '</a>';
     }).join('') + '</small></p>' : '';
 
-  if (p.portraitReference) {
-    credits += '<p class="kl-p"><small>AI portrait · Photo reference from <a class="story-link" href="' +
-      esc(p.portraitReference.url) + '">' + esc(p.portraitReference.label) + '</a></small></p>';
-  }
   // The portrait sits on the right edge and the player’s name is as large
   // as the screen allows. Missing portraits keep the same layout.
   // Long surnames step the title down a size so they never run off a phone.

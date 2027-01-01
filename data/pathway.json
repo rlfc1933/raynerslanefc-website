@@ -126,7 +126,27 @@
       "career": "https://townenders.com/profile.php?person_code=TABORJAK",
       "more": "https://myclubpro.blob.core.windows.net/images/News/442/444599/Matchday%20Programme%20231124.pdf#page=16",
       "club": "Hemel Hempstead Town",
-      "clubSource": "https://www.hemelfc.com/first-team"
+      "clubSource": "https://www.hemelfc.com/first-team",
+      "stats": {
+        "appearances": 24,
+        "starts": 24,
+        "goals": 35,
+        "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=987634582&teamID=387063881"
+      },
+      "gallery": [
+        {
+          "src": "https://static.wixstatic.com/media/b42e96_f74a21fff84d45f7bdd0eeab40fc809a~mv2.jpg",
+          "source": "https://www.hemelfc.com/post/welcome-to-the-tudors-jake-tabor",
+          "credit": "@nicolaccreative / Hemel Hempstead Town FC",
+          "alt": "Jake Tabor in Hemel Hempstead Town colours."
+        },
+        {
+          "src": "https://www.bathcity.com/wp-content/uploads/2025/09/jake_tabor_signing.jpg",
+          "source": "https://www.bathcity.com/player-news-city-sign-striker-jake-tabor-on-loan-from-swindon-town/",
+          "credit": "Bath City FC",
+          "alt": "Jake Tabor joins Bath City on loan from Swindon Town."
+        }
+      ]
     },
     {
       "name": "Marvin Sordell",
@@ -139,7 +159,23 @@
       "reference": "https://www.bbc.co.uk/programmes/articles/4BVYxcP5Bmd8mPNgrj2sCq4/ex-footballer-marvin-sordell-on-how-he-overcame-his-darkest-days",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425",
       "career": "https://www.ketteringtownfc.com/player/marvin-sordell/",
-      "more": "https://www.ealing.news/sport/match-report-hanwell-town-0-2-rayners-lane/"
+      "more": "https://www.ealing.news/sport/match-report-hanwell-town-0-2-rayners-lane/",
+      "stats": {
+        "appearances": 13,
+        "starts": 10,
+        "goals": 6,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "img/pathway/archive/marvin-sordell-1.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Marvin_Sordell.jpg",
+          "credit": "Jon Candy",
+          "alt": "Marvin Sordell in Bolton Wanderers colours, 27 April 2013.",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
     },
     {
       "name": "Reece Singh Jhuti",
@@ -153,7 +189,27 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526",
       "career": "https://s3.eu-west-1.amazonaws.com/gc-media-assets.gc.eflservices.co.uk/04fb4a30-48a0-11f0-ae65-e36a68f94bdb.pdf#page=62",
       "club": "Egham Town",
-      "clubSource": "https://www.footballwebpages.co.uk/egham-town/appearances/reece-jhuti/999158"
+      "clubSource": "https://www.footballwebpages.co.uk/egham-town/appearances/reece-jhuti/999158",
+      "stats": {
+        "appearances": 16,
+        "starts": 16,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526"
+      },
+      "gallery": [
+        {
+          "src": "https://i.ytimg.com/vi/JJ-qZ1Wnl1A/maxresdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=JJ-qZ1Wnl1A",
+          "credit": "Leyton Orient FC / Sky Sports",
+          "alt": "Reece Singh Jhuti on Sky Sports as a Leyton Orient scholar."
+        },
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/reecejhuti-20250827.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/reece-jhuti/46076",
+          "credit": "Aylesbury United Archive",
+          "alt": "Reece Singh Jhuti on the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Charlie Patmore",
@@ -168,7 +224,29 @@
       "career": "https://www.theshots.co.uk/match-report-west-ham-a/",
       "more": "https://www.botp.co.uk/blog/dragons-dance-to-tabors-beat",
       "club": "Aldershot Town",
-      "clubSource": "https://www.theshots.co.uk/match-report-west-ham-a/"
+      "clubSource": "https://www.theshots.co.uk/match-report-west-ham-a/",
+      "stats": {
+        "appearances": 45,
+        "starts": 45,
+        "goals": 0,
+        "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=987634582&teamID=387063881"
+      },
+      "gallery": [
+        {
+          "src": "img/pathway/archive/charlie-patmore-1.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Charlie_Patmore.jpg",
+          "credit": "Aldershot Town FC",
+          "alt": "Charlie Patmore joins Aldershot Town, June 2026.",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "src": "https://images.pitchero.com/ui/4445558/1771619578_0.jpg",
+          "source": "https://www.pitchero.com/clubs/bedfordtownfootballclub/teams/92750/player/charliepatmore-3550796",
+          "credit": "Bedford Town FC",
+          "alt": "Charlie Patmore in Bedford Town goalkeeping kit."
+        }
+      ]
     },
     {
       "name": "Troy Perez-Duah",
@@ -176,14 +254,40 @@
       "group": "after",
       "season": "2023/24",
       "route": "Romanian Liga II",
-      "story": "From Walsall’s U18s to two seasons in Lane colours. Troy scored five times in 45 appearances in 2023/24 before moving to Romania. He started four of his five league games for Viitorul Pandurii Târgu Jiu.",
+      "story": "From Walsall’s U18s to two seasons in Lane colours. Troy scored five times for the Lane in 2023/24 before moving to Romania. He started four of his five league games for Viitorul Pandurii Târgu Jiu.",
       "portrait": "img/pathway/troy-perez-duah.webp",
       "reference": "https://www.sofascore.com/football/player/troy-perez-duah/1906854",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324",
       "career": "https://www.stalbanscityfc.com/news/troy-perez-duah-signs-for-the-saints",
       "more": "https://liga2.prosport.ro/?p=19331541",
       "club": "Uxbridge",
-      "clubSource": "https://www.uxbridgefc.com/player-management-profiles"
+      "clubSource": "https://www.uxbridgefc.com/player-management-profiles",
+      "stats": {
+        "appearances": 46,
+        "starts": 41,
+        "goals": 5,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324"
+      },
+      "gallery": [
+        {
+          "src": "https://cdn.standbased.app/stalbanscityfc/wordpress/2025/05/DSC03263.avif",
+          "source": "https://www.stalbanscityfc.com/news/troy-perez-duah-signs-for-the-saints",
+          "credit": "St Albans City FC",
+          "alt": "Troy Perez-Duah unveiled at St Albans City."
+        },
+        {
+          "src": "https://images.pitchero.com/ui/653588/image_6a4bee8fb0890.png",
+          "source": "https://www.pitchero.com/clubs/bedfordtownfootballclub/news/eagles-announce-the-signing-of-troy-perezduah-2986677.html",
+          "credit": "Bedford Town FC",
+          "alt": "Troy Perez-Duah at Bedford Town."
+        },
+        {
+          "src": "https://static.wixstatic.com/media/22b7f8_76b85a7e3a45445195fb4caf8facef1a~mv2.avif",
+          "source": "https://www.uxbridgefc.com/player-management-profiles",
+          "credit": "Uxbridge FC",
+          "alt": "Troy Perez-Duah in Uxbridge colours."
+        }
+      ]
     },
     {
       "name": "Kyel Reid",
@@ -195,7 +299,23 @@
       "portrait": "img/pathway/kyel-reid.webp",
       "reference": "https://www.sofascore.com/football/player/kyel-reid/15204",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324",
-      "career": "https://www.suttonunited.net/player/kyel-reid/"
+      "career": "https://www.suttonunited.net/player/kyel-reid/",
+      "stats": {
+        "appearances": 38,
+        "starts": 25,
+        "goals": 6,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324"
+      },
+      "gallery": [
+        {
+          "src": "img/pathway/archive/kyel-reid-1.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Kyel_Reid_1.png",
+          "credit": "vagueonthehow",
+          "alt": "Kyel Reid wearing his medal in Bradford City colours, May 2013.",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     {
       "name": "Verrell George",
@@ -210,7 +330,21 @@
       "career": "https://www.tottenhamhotspur.com/news/983854/under-18s-fall-to-defeat-at-reading",
       "more": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/amersham-town/578362",
       "club": "Rayners Lane",
-      "clubSource": "https://www.footballwebpages.co.uk/rayners-lane/appearances/verrell-george/1022800"
+      "clubSource": "https://www.footballwebpages.co.uk/rayners-lane/appearances/verrell-george/1022800",
+      "stats": {
+        "appearances": 6,
+        "starts": 4,
+        "goals": 1,
+        "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881"
+      },
+      "gallery": [
+        {
+          "src": "https://sponsorship.ascotunitedfc.co.uk/uploads/players/f10e6824939440b69522ec4ba2727668.jpeg",
+          "source": "https://sponsorship.ascotunitedfc.co.uk/",
+          "credit": "Ascot United FC",
+          "alt": "Verrell George in Ascot United’s yellow and blue shirt."
+        }
+      ]
     },
     {
       "name": "Elliott Buchanan",
@@ -225,7 +359,21 @@
       "career": "https://www.borehamwoodfootballclub.co.uk/boreham-wood-sign-elliott-buchanan-from-newport-county/",
       "more": "https://www.ealing.news/sport/match-report-hanwell-town-0-2-rayners-lane/",
       "club": "Risborough Rangers",
-      "clubSource": "https://www.aylesburyunitedarchive.com/player/elliot-buchanan/4451"
+      "clubSource": "https://www.aylesburyunitedarchive.com/player/elliot-buchanan/4451",
+      "stats": {
+        "appearances": 38,
+        "starts": 31,
+        "goals": 33,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/elliotbuchanan-20221230.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/elliot-buchanan/4451",
+          "credit": "Aylesbury United Archive",
+          "alt": "Elliott Buchanan in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Endurance Johnson",
@@ -240,7 +388,39 @@
       "career": "https://www.isthmian.co.uk/articles/endurance-johnson-makes-a-winning-start-for-city",
       "more": "https://www.pitchero.com/clubs/harrowborough/teams/60083/match-centre/0-6160852/report",
       "club": "Cambridge City (loan from Wealdstone)",
-      "clubSource": "https://www.isthmian.co.uk/articles/endurance-johnson-makes-a-winning-start-for-city"
+      "clubSource": "https://www.isthmian.co.uk/articles/endurance-johnson-makes-a-winning-start-for-city",
+      "stats": {
+        "appearances": 34,
+        "starts": 34,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "img/pathway/archive/endurance-johnson-1.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Endurance_Johnson_10102026_(6).jpg",
+          "credit": "Timmy96",
+          "alt": "Endurance Johnson in goal for Wealdstone against Yeovil Town, 10 October 2026.",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "src": "img/pathway/archive/endurance-johnson-2.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Endurance_Johnson_10102026_(2).jpg",
+          "credit": "Timmy96",
+          "alt": "Endurance Johnson arriving at Grosvenor Vale ahead of the Yeovil Town fixture, 10 October 2026.",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "src": "img/pathway/archive/endurance-johnson-3.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Endurance_Johnson_10102026_(5).jpg",
+          "credit": "Timmy96",
+          "alt": "Endurance Johnson on the pitch at Grosvenor Vale during Wealdstone’s match with Yeovil Town, 10 October 2026.",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ]
     },
     {
       "name": "Frank Keita",
@@ -255,7 +435,21 @@
       "career": "https://www.borehamwoodfootballclub.co.uk/pros-pay-tribute-to-pase/",
       "more": "https://farnboroughfc.co.uk/player/frank-keita/",
       "club": "Gosport Borough",
-      "clubSource": "https://www.aylesburyunitedarchive.com/player/frank-keita"
+      "clubSource": "https://www.aylesburyunitedarchive.com/player/frank-keita",
+      "stats": {
+        "appearances": 51,
+        "starts": 50,
+        "goals": 34,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "https://ballerleague.uk/uploads/players/player_1975_s7_1791640070.webp",
+          "source": "https://ballerleague.uk/en/player/frank-keita",
+          "credit": "Baller League UK",
+          "alt": "Frank Keita in a yellow Baller League shirt."
+        }
+      ]
     },
     {
       "name": "Trent Carter-Rogers",
@@ -270,7 +464,21 @@
       "career": "https://www.burnleyfootballclub.com/media-article/u18s-match-report-barnsley-2-1-burnley",
       "more": "https://montserratfa.org/news/taylor-brace-and-barzey-strike-give-montserrat-second-straight-win/",
       "club": "Harrow Borough",
-      "clubSource": "https://www.footballwebpages.co.uk/match/2026-2027/isthmian-football-league-south-central-division/harrow-borough/binfield/580395"
+      "clubSource": "https://www.footballwebpages.co.uk/match/2026-2027/isthmian-football-league-south-central-division/harrow-borough/binfield/580395",
+      "stats": {
+        "appearances": 13,
+        "starts": 13,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/trentcarterrogers-20260604.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/trent-carter-rogers/44247",
+          "credit": "Aylesbury United Archive",
+          "alt": "Trent Carter-Rogers in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Micky Tomkys",
@@ -282,7 +490,15 @@
       "portrait": "img/pathway/micky-tomkys.webp",
       "reference": "https://www.pitchero.com/clubs/harrowborough/photos/micky-tomkys--harrow-boro-legend-1112741.html",
       "lane": "https://www.margatefootballclubhistory.com/players-profile/?player=Mike_Tomkys&profile=551",
-      "career": "https://harrowonline.org/2026/11/23/harrow-borough-legend-micky-tomkys-dies-aged-93/"
+      "career": "https://harrowonline.org/2026/11/23/harrow-borough-legend-micky-tomkys-dies-aged-93/",
+      "gallery": [
+        {
+          "src": "https://images.pitchero.com/ui/419487/image_66d9ffc45ebe0.jpg",
+          "source": "https://www.pitchero.com/clubs/harrowborough/photos/micky-tomkys--harrow-boro-legend-1112741.html",
+          "credit": "Harrow Borough FC",
+          "alt": "Micky Tomkys in a black-and-white photograph from Harrow Borough’s tribute."
+        }
+      ]
     },
     {
       "name": "Scott Doe",
@@ -297,7 +513,31 @@
       "career": "https://www.soccerbase.com/players/player.sd?player_id=47135&season_id=139",
       "more": "https://doverathletic.com/player/scott-doe/",
       "club": "West Essex",
-      "clubSource": "https://www.footballwebpages.co.uk/west-essex/appearances/scott-doe/1010296"
+      "clubSource": "https://www.footballwebpages.co.uk/west-essex/appearances/scott-doe/1010296",
+      "stats": {
+        "appearances": 11,
+        "starts": 10,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "img/pathway/archive/scott-doe-1.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Scott_Doe.jpg",
+          "credit": "Hrse12",
+          "alt": "Scott Doe playing for Whitehawk, 10 February 2018.",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "src": "img/pathway/archive/scott-doe-2.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Scott_Doe_04-01-2014_1.jpg",
+          "credit": "Mattythewhite",
+          "alt": "Scott Doe in action on 4 January 2014.",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
     },
     {
       "name": "Bradley Bubb",
@@ -311,7 +551,23 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324",
       "career": "https://www.soccerbase.com/players/player.sd?player_id=59995",
       "club": "Northwood",
-      "clubSource": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/northwood/holyport/578223"
+      "clubSource": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/northwood/holyport/578223",
+      "stats": {
+        "appearances": 34,
+        "starts": 12,
+        "goals": 15,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324"
+      },
+      "gallery": [
+        {
+          "src": "img/pathway/archive/bradley-bubb-1.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Bubb,_Bradley.jpg",
+          "credit": "Jonesy702",
+          "alt": "Bradley Bubb at The Lamb Ground after Tamworth hosted Aldershot Town, 12 July 2011.",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
     },
     {
       "name": "Amos Nasha",
@@ -325,7 +581,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425",
       "career": "https://www.11v11.com/players/amos-nasha-249021/",
       "club": "Hayes & Yeading United",
-      "clubSource": "https://www.isthmian.co.uk/players/3b9d7b77-6ee9-11f0-aa15-02eebc336bd5"
+      "clubSource": "https://www.isthmian.co.uk/players/3b9d7b77-6ee9-11f0-aa15-02eebc336bd5",
+      "stats": {
+        "appearances": 18,
+        "starts": 12,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/amosnasha-20210914.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/amos-nasha/25239",
+          "credit": "John Patrick Fletcher / Action Plus",
+          "alt": "Amos Nasha in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Myles Anderson",
@@ -340,7 +610,23 @@
       "career": "https://grecianarchive.exeter.ac.uk/items/show/781",
       "more": "https://www.pitchero.com/clubs/harrowborough/teams/60083/match-centre/0-6160852/report",
       "club": "AFC Welwyn",
-      "clubSource": "https://fulltime.thefa.com/displayTeam.html?selectedOrgStatRecordingTypeID_ForSort=999694454&selectedStatisticDisplayMode=1&sortAsc=true&teamID=440063435"
+      "clubSource": "https://fulltime.thefa.com/displayTeam.html?selectedOrgStatRecordingTypeID_ForSort=999694454&selectedStatisticDisplayMode=1&sortAsc=true&teamID=440063435",
+      "stats": {
+        "appearances": 28,
+        "starts": 25,
+        "goals": 2,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "img/pathway/archive/myles-anderson-1.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:MylesAnderson.jpg",
+          "credit": "Poolie22",
+          "alt": "Myles Anderson with Hartlepool United, 13 July 2019.",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ]
     },
     {
       "name": "Ben De Lacy-Turner",
@@ -354,7 +640,21 @@
       "lane": "https://www.footballwebpages.co.uk/rayners-lane/appearances/benjamin-de-lacy-turner/1031382",
       "career": "https://www.theshots.co.uk/academy-three-shots-youngsters-sign-deals/",
       "club": "Rayners Lane",
-      "clubSource": "https://www.footballwebpages.co.uk/rayners-lane/appearances/benjamin-de-lacy-turner/1031382"
+      "clubSource": "https://www.footballwebpages.co.uk/rayners-lane/appearances/benjamin-de-lacy-turner/1031382",
+      "stats": {
+        "appearances": 2,
+        "starts": 2,
+        "goals": 0,
+        "source": "https://www.footballwebpages.co.uk/rayners-lane/appearances/benjamin-de-lacy-turner/1031382"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/bendelacyturner-20220510.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/ben-de_lacy-turner/32200",
+          "credit": "Aylesbury United Archive",
+          "alt": "Ben De Lacy-Turner in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Deshane Dalling",
@@ -369,7 +669,21 @@
       "career": "https://www.westlondonsport.com/qpr/qpr-v-swansea-fa-cup-report-060119",
       "more": "https://www.pitchero.com/clubs/harrowborough/teams/60083/match-centre/0-6160852/report",
       "club": "AFC Welwyn",
-      "clubSource": "https://fulltime.thefa.com/displayTeam.html?selectedOrgStatRecordingTypeID_ForSort=999694454&selectedStatisticDisplayMode=1&sortAsc=true&teamID=440063435"
+      "clubSource": "https://fulltime.thefa.com/displayTeam.html?selectedOrgStatRecordingTypeID_ForSort=999694454&selectedStatisticDisplayMode=1&sortAsc=true&teamID=440063435",
+      "stats": {
+        "appearances": 17,
+        "starts": 15,
+        "goals": 9,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/deshanedalling-20210708.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/deshane-dalling/24580",
+          "credit": "Aylesbury United Archive",
+          "alt": "Deshane Dalling in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "David Ijaha",
@@ -382,7 +696,31 @@
       "reference": "https://www.cray-wanderers.com/cray-wanderers-squad-update-new-signing-david-ijaha/",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425",
       "career": "https://www.soccerbase.com/players/player.sd?player_id=57619",
-      "more": "https://www.pitchero.com/clubs/harrowborough/teams/60083/match-centre/0-6160852/report"
+      "more": "https://www.pitchero.com/clubs/harrowborough/teams/60083/match-centre/0-6160852/report",
+      "stats": {
+        "appearances": 5,
+        "starts": 4,
+        "goals": 1,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "img/pathway/archive/david-ijaha-1.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:David_Ijaha.jpg",
+          "credit": "Hrse12",
+          "alt": "David Ijaha wearing the captain’s armband for Whitehawk, 28 October 2017.",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "src": "img/pathway/archive/david-ijaha-2.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Fullsizeoutput_4f1c.jpg",
+          "credit": "Hrse12",
+          "alt": "David Ijaha in Whitehawk colours, 16 September 2017.",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "name": "Anthony Cook",
@@ -397,7 +735,21 @@
       "career": "https://www.cray-wanderers.com/anthony-cook-welcome-to-the-wands/",
       "more": "https://www.pitchero.com/clubs/harrowborough/teams/60083/match-centre/0-6160852/report",
       "club": "SE Dons",
-      "clubSource": "https://www.footballwebpages.co.uk/match/2026-2027/southern-counties-east-league-premier-division/se-dons/rusthall/585138"
+      "clubSource": "https://www.footballwebpages.co.uk/match/2026-2027/southern-counties-east-league-premier-division/se-dons/rusthall/585138",
+      "stats": {
+        "appearances": 29,
+        "starts": 26,
+        "goals": 5,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/anthonycook-20220705.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/anthony-cook/5801",
+          "credit": "Aylesbury United Archive",
+          "alt": "Anthony Cook in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Daniel Uchechi",
@@ -410,7 +762,21 @@
       "reference": "https://africanfootball.com/news/680589/Will-ex-Flying-Eagles-skipper-Daniel-Chima-Uchechi-switch-to-Togo",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425",
       "career": "https://afcheritage.org/football/players/daniel-uchechi?id=6656",
-      "more": "https://www.pitchero.com/clubs/harrowborough/teams/60083/match-centre/0-6160852/report"
+      "more": "https://www.pitchero.com/clubs/harrowborough/teams/60083/match-centre/0-6160852/report",
+      "stats": {
+        "appearances": 15,
+        "starts": 6,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "https://africanfootball.com/bp_images/2017/01/uchechi_6.jpg",
+          "source": "https://africanfootball.com/news/680589/Will-ex-Flying-Eagles-skipper-Daniel-Chima-Uchechi-switch-to-Togo",
+          "credit": "AfricanFootball.com",
+          "alt": "Daniel Uchechi on the ball in Nigeria’s green No. 7 shirt."
+        }
+      ]
     },
     {
       "name": "Kelechi Etienne",
@@ -422,7 +788,21 @@
       "portrait": "img/pathway/kelechi-etienne.webp",
       "reference": "https://www.northwoodfc.com/AZ/E/Etienne-Kelechi.html",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425",
-      "career": "https://www.soccerway.com/player/etienne-kelechi/zcLPvUwt/"
+      "career": "https://www.soccerway.com/player/etienne-kelechi/zcLPvUwt/",
+      "stats": {
+        "appearances": 2,
+        "starts": 1,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "https://www.northwoodfc.com/images/players-by-season/_2425-players/Nov24-players/Etienne-Kelechi.JPG",
+          "source": "https://www.northwoodfc.com/AZ/E/Etienne-Kelechi.html",
+          "credit": "Northwood FC",
+          "alt": "Kelechi Etienne wearing Northwood’s red home shirt."
+        }
+      ]
     },
     {
       "name": "Sean Shields",
@@ -436,7 +816,17 @@
       "lane": "https://tonbridgeangels.co.uk/sean-becomes-an-angel/",
       "career": "https://www.stivestownfc.co.uk/shields-rose-and-wishart-join-the-ives/",
       "club": "St Ives Town",
-      "clubSource": "https://www.stivestownfc.co.uk/shields-rose-and-wishart-join-the-ives/"
+      "clubSource": "https://www.stivestownfc.co.uk/shields-rose-and-wishart-join-the-ives/",
+      "gallery": [
+        {
+          "src": "img/pathway/archive/sean-shields-1.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Sean_Shields_04-01-2014_1.jpg",
+          "credit": "Mattythewhite",
+          "alt": "Sean Shields training with Dagenham & Redbridge, 4 January 2014.",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
     },
     {
       "name": "Sam Beasant",
@@ -451,7 +841,23 @@
       "career": "https://www.stevenagefootballarchive.com/player.php?id=362",
       "more": "https://www.aylesburyunitedarchive.com/player/sam-beasant/10246",
       "club": "Hanwell Town",
-      "clubSource": "https://www.footballwebpages.co.uk/match/2026-2027/southern-football-league-premier-south-division/hanworth-villa/hanwell-town/584213"
+      "clubSource": "https://www.footballwebpages.co.uk/match/2026-2027/southern-football-league-premier-south-division/hanworth-villa/hanwell-town/584213",
+      "stats": {
+        "appearances": 1,
+        "starts": 1,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324"
+      },
+      "gallery": [
+        {
+          "src": "img/pathway/archive/sam-beasant-1.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Sam_Beasant_2017-04-01_1.jpg",
+          "credit": "Mattythewhite",
+          "alt": "Sam Beasant in goal for Braintree Town against York City at Bootham Crescent, 1 April 2017.",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "name": "Carl Stewart",
@@ -465,7 +871,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202021",
       "career": "https://www.soccerbase.com/players/player.sd?player_id=100396",
       "club": "Harefield United",
-      "clubSource": "https://www.northwoodfc.com/Archives/archives-reports/Reports-2627/Harefield-H.html"
+      "clubSource": "https://www.northwoodfc.com/Archives/archives-reports/Reports-2627/Harefield-H.html",
+      "stats": {
+        "appearances": 1,
+        "starts": 1,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202021"
+      },
+      "gallery": [
+        {
+          "src": "https://images.pitchero.com/ui/4653615/image_66903b5aa9c23.jpg",
+          "source": "https://www.pitchero.com/clubs/harrowborough/news/stewart-signs-2860906.html",
+          "credit": "Harrow Borough FC",
+          "alt": "Carl Stewart at Harrow Borough with a red club scarf."
+        }
+      ]
     },
     {
       "name": "Ben Gill",
@@ -477,7 +897,15 @@
       "portrait": "img/pathway/ben-gill.webp",
       "reference": "https://www.aylesburyunitedarchive.com/player/ben-gill/11597",
       "lane": "https://www.aylesburyvaledynamos.co.uk/news/ben-gill-returns-2550625.html",
-      "career": "https://www.soccerbase.com/players/player.sd?player_id=42180"
+      "career": "https://www.soccerbase.com/players/player.sd?player_id=42180",
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/bengill-20220517.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/ben-gill/11597",
+          "credit": "Aylesbury United Archive",
+          "alt": "Ben Gill in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Bradley Clayton",
@@ -491,7 +919,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324",
       "career": "https://www.brentfordfc.com/en/news/bradley-clayton-swaps-the-classroom-for-the-training-pitch_71372",
       "club": "Egham Town",
-      "clubSource": "https://www.footballwebpages.co.uk/match/2026-2027/isthmian-football-league-south-central-division/harrow-borough/egham-town/580130"
+      "clubSource": "https://www.footballwebpages.co.uk/match/2026-2027/isthmian-football-league-south-central-division/harrow-borough/egham-town/580130",
+      "stats": {
+        "appearances": 3,
+        "starts": 1,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/bradleyclayton-20230121.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/bradley-clayton/29403",
+          "credit": "Aylesbury United Archive",
+          "alt": "Bradley Clayton in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Bobby Dunn",
@@ -505,7 +947,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324",
       "career": "https://www.kinetic-foundation.org.uk/news/events-fundraising/bobby-dunn-signs-for-sheffield-wednesday",
       "club": "Snodland Town",
-      "clubSource": "https://www.hollandsandblair.co.uk/results/1026/20260915-snodland-town?frt=all&fsea=all&offset=1&order=asc&sort=sground"
+      "clubSource": "https://www.hollandsandblair.co.uk/results/1026/20260915-snodland-town?frt=all&fsea=all&offset=1&order=asc&sort=sground",
+      "stats": {
+        "appearances": 3,
+        "starts": 1,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/bobbydunn-20231117.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/bobby-dunn/40316",
+          "credit": "Aylesbury United Archive",
+          "alt": "Bobby Dunn in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Callum Webb",
@@ -517,7 +973,21 @@
       "portrait": "img/pathway/callum-webb.webp",
       "reference": "https://www.aylesburyunitedarchive.com/player/callum-webb/21161",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324",
-      "career": "https://www.sloughtownfc.com/squad/callum-webb"
+      "career": "https://www.sloughtownfc.com/squad/callum-webb",
+      "stats": {
+        "appearances": 38,
+        "starts": 35,
+        "goals": 1,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/callumwebb-20210902.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/callum-webb/21161",
+          "credit": "Aylesbury United Archive",
+          "alt": "Callum Webb in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Jon Munday",
@@ -529,7 +999,21 @@
       "portrait": "img/pathway/jon-munday.webp",
       "reference": "https://www.aylesburyunitedarchive.com/player/jon-munday/5089",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202021",
-      "career": "https://www.northwoodfc.com/news-old/news-jul15.html"
+      "career": "https://www.northwoodfc.com/news-old/news-jul15.html",
+      "stats": {
+        "appearances": 4,
+        "starts": 4,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202021"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/jonmunday-20210610.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/jon-munday/5089",
+          "credit": "Aylesbury United Archive",
+          "alt": "Jon Munday in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "James Dobson",
@@ -544,7 +1028,21 @@
       "career": "https://daggers.co.uk/player-news-dobson-signs-daggers-deal/",
       "more": "https://www.pitchero.com/clubs/harrowborough/teams/60083/match-centre/0-6160852/report",
       "club": "Leighton Town",
-      "clubSource": "https://www.aylesburyunitedarchive.com/player/james-dobson/7983"
+      "clubSource": "https://www.aylesburyunitedarchive.com/player/james-dobson/7983",
+      "stats": {
+        "appearances": 14,
+        "starts": 8,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/jamesdobson-20220223.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/james-dobson/7983",
+          "credit": "Aylesbury United Archive",
+          "alt": "James Dobson in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Reece Grant",
@@ -556,7 +1054,23 @@
       "portrait": "img/pathway/reece-grant.webp",
       "reference": "https://www.aylesburyunitedarchive.com/player/reece-grant/12786",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425",
-      "career": "https://daggers.co.uk/reece-grant-departs/"
+      "career": "https://daggers.co.uk/reece-grant-departs/",
+      "stats": {
+        "appearances": 4,
+        "starts": 3,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "img/pathway/archive/reece-grant-1.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Reece_Grant_31082024.jpg",
+          "credit": "Timmy96",
+          "alt": "Reece Grant warming up before Welling United faced Chesham United, 31 August 2024.",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ]
     },
     {
       "name": "Bobby Bircham",
@@ -570,7 +1084,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526",
       "career": "https://www.northwoodfc.com/prog/2526/Hanworth%3DRaynersLane.pdf#page=29",
       "club": "Hadley",
-      "clubSource": "https://www.aylesburyunitedarchive.com/player/bobby-bircham/46064"
+      "clubSource": "https://www.aylesburyunitedarchive.com/player/bobby-bircham/46064",
+      "stats": {
+        "appearances": 25,
+        "starts": 23,
+        "goals": 1,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/bobbybircham-20250826.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/bobby-bircham/46064",
+          "credit": "Aylesbury United Archive",
+          "alt": "Bobby Bircham in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "London Brookshaw",
@@ -584,7 +1112,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526",
       "career": "https://myclubpro.blob.core.windows.net/images/FileUploads/1003/179141/2025_2026_Flackwell_Heath_Programme.pdf#page=19",
       "club": "Flackwell Heath",
-      "clubSource": "https://www.aylesburyunitedarchive.com/player/london-brookshaw/40821"
+      "clubSource": "https://www.aylesburyunitedarchive.com/player/london-brookshaw/40821",
+      "stats": {
+        "appearances": 12,
+        "starts": 3,
+        "goals": 1,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/londonbrookshaw-20250919.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/london-brookshaw/40821",
+          "credit": "Aylesbury United Archive",
+          "alt": "London Brookshaw in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Tom Chiabi",
@@ -596,7 +1138,21 @@
       "portrait": "img/pathway/tom-chiabi.webp",
       "reference": "https://www.sofascore.com/football/player/tom-chiabi/1396193",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526",
-      "career": "https://www.kingstonianfc.com/downloads/kingstonian/2025-12-10---Binfield.pdf#page=43"
+      "career": "https://www.kingstonianfc.com/downloads/kingstonian/2025-12-10---Binfield.pdf#page=43",
+      "stats": {
+        "appearances": 10,
+        "starts": 10,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526"
+      },
+      "gallery": [
+        {
+          "src": "https://static.flashscore.com/res/image/data/Q9D2z5fM-l8vgIuEe.png",
+          "source": "https://www.flashscore.com/player/chiabi-tom/j59RALxF/",
+          "credit": "Flashscore",
+          "alt": "Tom Chiabi in Cardiff City colours."
+        }
+      ]
     },
     {
       "name": "Kraig Noel-McLeod",
@@ -608,7 +1164,21 @@
       "portrait": "img/pathway/kraig-noel-mcleod.webp",
       "reference": "https://www.aylesburyunitedarchive.com/player/kraig-mcleod/38980",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526",
-      "career": "https://etfc.london/two-new-signings/"
+      "career": "https://etfc.london/two-new-signings/",
+      "stats": {
+        "appearances": 4,
+        "starts": 4,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/kraigmcleod-20250826.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/kraig-mcleod/38980",
+          "credit": "Aylesbury United Archive",
+          "alt": "Kraig Noel-McLeod in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Deago Dunbar-Bonnie",
@@ -622,7 +1192,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526",
       "career": "https://www.kingslangleyfc.co.uk/news/player-interview-deago-dunbarbonnie-2908510.html",
       "club": "Cheshunt",
-      "clubSource": "https://cheshuntfc.com/player/deago-dunbar-bonnie/"
+      "clubSource": "https://cheshuntfc.com/player/deago-dunbar-bonnie/",
+      "stats": {
+        "appearances": 3,
+        "starts": 3,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/deagodunbarbonnie-20240731.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/deago-dunbar-bonnie/38769",
+          "credit": "Aylesbury United Archive",
+          "alt": "Deago Dunbar-Bonnie in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "David Barbakadze",
@@ -634,7 +1218,27 @@
       "portrait": "img/pathway/david-barbakadze.webp",
       "reference": "https://www.youtube.com/watch?v=pWPBKxUFFu4",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526",
-      "career": "https://barnetfc.com/match-report-barnet-fc-0-3-north-greenford-united"
+      "career": "https://barnetfc.com/match-report-barnet-fc-0-3-north-greenford-united",
+      "stats": {
+        "appearances": 2,
+        "starts": 1,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526"
+      },
+      "gallery": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/69389f85c306f01ba22f5c0a/a3455d7a-57a2-4ddf-b3c9-e3f413bbe218/PHOTO-2025-06-29-06-09-56+2.jpg?format=1000w",
+          "source": "https://www.landkagency.com/",
+          "credit": "L&K Agency",
+          "alt": "David Barbakadze on the ball for Barnet."
+        },
+        {
+          "src": "https://i.ytimg.com/vi/pWPBKxUFFu4/maxresdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=pWPBKxUFFu4",
+          "credit": "Barnet FC",
+          "alt": "Patrick Matejko and David Barbakadze after Barnet’s FA Youth Cup victory over Boreham Wood."
+        }
+      ]
     },
     {
       "name": "Caleb Adomako-Mensah",
@@ -646,7 +1250,21 @@
       "portrait": "img/pathway/caleb-adomako-mensah.webp",
       "reference": "https://www.aylesburyunitedarchive.com/player/caleb-adomako-mensah/44376",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526",
-      "career": "https://www.northwoodfc.com/prog/2526/Hanworth%3DRaynersLane.pdf#page=28"
+      "career": "https://www.northwoodfc.com/prog/2526/Hanworth%3DRaynersLane.pdf#page=28",
+      "stats": {
+        "appearances": 2,
+        "starts": 0,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/calebadomakomensah-20250826.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/caleb-adomako-mensah/44376",
+          "credit": "Aylesbury United Archive",
+          "alt": "Caleb Adomako-Mensah in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Zak Brown",
@@ -658,7 +1276,21 @@
       "portrait": "img/pathway/zak-brown.webp",
       "reference": "https://www.aylesburyunitedarchive.com/player/zak-brown/35883",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526",
-      "career": "https://www.northwoodfc.com/prog/2526/Hanworth%3DRaynersLane.pdf#page=28"
+      "career": "https://www.northwoodfc.com/prog/2526/Hanworth%3DRaynersLane.pdf#page=28",
+      "stats": {
+        "appearances": 1,
+        "starts": 1,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/zakbrown2-20210818.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/zak-brown/35883",
+          "credit": "Aylesbury United Archive",
+          "alt": "Zak Brown in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Solomon Alidor-Hamilton",
@@ -672,7 +1304,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526",
       "career": "https://youthhawk.co.uk/wiki/West_Ham_United_0-3_Norwich_City_%282020-21_Under-18_Premier_League%29",
       "club": "Broadfields United",
-      "clubSource": "https://ptgfc.co.uk/matches/penn-vs-broadfields-united/"
+      "clubSource": "https://ptgfc.co.uk/matches/penn-vs-broadfields-united/",
+      "stats": {
+        "appearances": 1,
+        "starts": 0,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/solomonalidorhamilton-20250826.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/solomon-alidor-hamilton/40838",
+          "credit": "Aylesbury United Archive",
+          "alt": "Solomon Alidor-Hamilton in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Michael Hill",
@@ -684,7 +1330,21 @@
       "portrait": "img/pathway/michael-hill.webp",
       "reference": "https://ballerleague.uk/en/player/michael-hill",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425",
-      "career": "https://www.holisticfootballcoaching.com/meet-the-teaam"
+      "career": "https://www.holisticfootballcoaching.com/meet-the-teaam",
+      "stats": {
+        "appearances": 22,
+        "starts": 18,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "https://ballerleague.uk/uploads/players/player_1773_s7_1791639730.webp",
+          "source": "https://ballerleague.uk/en/player/michael-hill",
+          "credit": "Baller League UK",
+          "alt": "Michael Hill in a blue Baller League shirt."
+        }
+      ]
     },
     {
       "name": "Rhys Murrell-Williamson",
@@ -696,7 +1356,21 @@
       "portrait": "img/pathway/rhys-murrell-williamson.webp",
       "reference": "https://www.cray-wanderers.com/cray-wanderers-announce-signing-of-rhys-murrell-williamson/",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425",
-      "career": "https://www.cray-wanderers.com/cray-wanderers-announce-signing-of-rhys-murrell-williamson/"
+      "career": "https://www.cray-wanderers.com/cray-wanderers-announce-signing-of-rhys-murrell-williamson/",
+      "stats": {
+        "appearances": 1,
+        "starts": 0,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "https://www.cray-wanderers.com/wp-content/uploads/2020/01/28060296.png",
+          "source": "https://www.cray-wanderers.com/cray-wanderers-announce-signing-of-rhys-murrell-williamson/",
+          "credit": "Cray Wanderers FC",
+          "alt": "Rhys Murrell-Williamson in a portrait from Cray Wanderers."
+        }
+      ]
     },
     {
       "name": "Makael Scott",
@@ -710,7 +1384,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425",
       "career": "https://www.mynewsmag.co.uk/unprecedented-hillingdon-football-team-win-the-treble/",
       "club": "Southall",
-      "clubSource": "https://www.kingstonianfc.com/results/20261213-southall"
+      "clubSource": "https://www.kingstonianfc.com/results/20261213-southall",
+      "stats": {
+        "appearances": 10,
+        "starts": 7,
+        "goals": 4,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "https://images.pitchero.com/ui/4496024/image_6a7dac1e85c20.JPG",
+          "source": "https://www.southallfc.com/teams/253991",
+          "credit": "Southall FC",
+          "alt": "Makael Scott in Southall’s red and white stripes."
+        }
+      ]
     },
     {
       "name": "Hafed Al-Droubi",
@@ -724,7 +1412,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324",
       "career": "https://www.pitchero.com/clubs/harrowborough/teams/68461/player/hafed-aldroubi-2068477/93741",
       "club": "Waltham Abbey",
-      "clubSource": "https://www.wafc.info/player/hafed-al-droubi"
+      "clubSource": "https://www.wafc.info/player/hafed-al-droubi",
+      "stats": {
+        "appearances": 1,
+        "starts": 1,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324"
+      },
+      "gallery": [
+        {
+          "src": "https://images.pitchero.com/ui/826117/image_5b8d4d10a0f40.jpg",
+          "source": "https://www.pitchero.com/clubs/harrowborough/teams/68461/player/hafed-aldroubi-2068477/93741",
+          "credit": "Harrow Borough FC",
+          "alt": "Hafed Al-Droubi in goalkeeping kit at Harrow Borough."
+        }
+      ]
     },
     {
       "name": "Remy Bennison",
@@ -739,7 +1441,21 @@
       "career": "https://www.brentfordfc.com/en/news/club-news-remy-lee-bennison-joins-brentford-under-18s",
       "more": "https://www.isthmian.co.uk/articles/four-more-for-rayners-lane",
       "club": "Hayes & Yeading United",
-      "clubSource": "https://www.hyufc.com/news-media/october/"
+      "clubSource": "https://www.hyufc.com/news-media/october/",
+      "stats": {
+        "appearances": 12,
+        "starts": 10,
+        "goals": 3,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "https://res.cloudinary.com/brentford-fc/image/upload/c_fill,w_1200,h_630,g_center,f_auto,q_auto/Production/Remy_kuvcbp",
+          "source": "https://www.brentfordfc.com/en/news/club-news-remy-lee-bennison-joins-brentford-under-18s",
+          "credit": "Brentford FC",
+          "alt": "Remy Bennison holding up his Brentford shirt at the training ground."
+        }
+      ]
     },
     {
       "name": "Josh Green",
@@ -753,7 +1469,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425",
       "career": "https://www.hemelfc.com/post/welcome-to-the-tudors-josh-green",
       "club": "Hemel Hempstead Town",
-      "clubSource": "https://www.hemelfc.com/post/welcome-to-the-tudors-josh-green"
+      "clubSource": "https://www.hemelfc.com/post/welcome-to-the-tudors-josh-green",
+      "stats": {
+        "appearances": 20,
+        "starts": 16,
+        "goals": 1,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "https://static.wixstatic.com/media/b42e96_5489700518ee4e00ba351265f9f47698~mv2.jpg/v1/fill/w_2000,h_1333,al_c,q_90,usm_0.66_1.00_0.01/b42e96_5489700518ee4e00ba351265f9f47698~mv2.jpg",
+          "source": "https://www.hemelfc.com/post/welcome-to-the-tudors-josh-green",
+          "credit": "Nicola C Creative / Hemel Hempstead",
+          "alt": "Josh Green holding a red Hemel Hempstead Town scarf."
+        }
+      ]
     },
     {
       "name": "Jack McKnight",
@@ -767,7 +1497,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425",
       "career": "https://www.sloughtownfc.com/squad/jack-mcknight",
       "club": "Hayes & Yeading United",
-      "clubSource": "https://www.hyufc.com/news-media/june/"
+      "clubSource": "https://www.hyufc.com/news-media/june/",
+      "stats": {
+        "appearances": 6,
+        "starts": 3,
+        "goals": 1,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "https://fsoztvtspogvjuwtesxt.supabase.co/storage/v1/object/public/stfc/squad/img/2126.webp",
+          "source": "https://www.sloughtownfc.com/squad/jack-mcknight",
+          "credit": "Slough Town FC",
+          "alt": "Jack McKnight in Slough Town colours."
+        }
+      ]
     },
     {
       "name": "Kunle Otudeko",
@@ -779,7 +1523,21 @@
       "portrait": "img/pathway/kunle-otudeko.webp",
       "reference": "https://www.pitchero.com/clubs/harrowborough/teams/68461/the-team",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324",
-      "career": "https://www.kingstonianfc.com/downloads/kingstonian/2024-11-02--Harrow-Borough.pdf#page=37"
+      "career": "https://www.kingstonianfc.com/downloads/kingstonian/2024-11-02--Harrow-Borough.pdf#page=37",
+      "stats": {
+        "appearances": 4,
+        "starts": 0,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324"
+      },
+      "gallery": [
+        {
+          "src": "https://images.pitchero.com/ui/826117/image_61757812e22ca.jpg",
+          "source": "https://www.pitchero.com/clubs/harrowborough/teams/68461/the-team",
+          "credit": "Harrow Borough FC",
+          "alt": "Kunle Otudeko in front of the stand at Harrow Borough."
+        }
+      ]
     },
     {
       "name": "Keano Robinson",
@@ -793,7 +1551,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324",
       "career": "https://www.isthmian.co.uk/articles/robinson-returns-to-stow",
       "club": "Leighton Town",
-      "clubSource": "https://www.aylesburyunitedarchive.com/player/keano-robinson"
+      "clubSource": "https://www.aylesburyunitedarchive.com/player/keano-robinson",
+      "stats": {
+        "appearances": 44,
+        "starts": 43,
+        "goals": 1,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/keanorobinson-20210914.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/keano-robinson/27397",
+          "credit": "John Patrick Fletcher / Action Plus",
+          "alt": "Keano Robinson in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Rio Connell",
@@ -807,7 +1579,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324",
       "career": "https://barnetfc.com/academy-young-bees-defeat-wimbledon",
       "club": "Risborough Rangers",
-      "clubSource": "https://www.aylesburyunitedarchive.com/player/rio-connell"
+      "clubSource": "https://www.aylesburyunitedarchive.com/player/rio-connell",
+      "stats": {
+        "appearances": 45,
+        "starts": 37,
+        "goals": 9,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/rioconnell-20250513.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/rio-connell/30667",
+          "credit": "Aylesbury United Archive",
+          "alt": "Rio Connell in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Ravan Constable",
@@ -819,7 +1605,21 @@
       "portrait": "img/pathway/ravan-constable.webp",
       "reference": "https://www.aylesburyunitedarchive.com/player/ravan-constable",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425",
-      "career": "https://www.archive.pooletownfc.co.uk/downloads/pooletown/PTFC-Beaconsfield-Programme-WWW.pdf#page=14"
+      "career": "https://www.archive.pooletownfc.co.uk/downloads/pooletown/PTFC-Beaconsfield-Programme-WWW.pdf#page=14",
+      "stats": {
+        "appearances": 8,
+        "starts": 8,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/ravanconstable-20210914.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/ravan-constable/21321",
+          "credit": "Aylesbury United Archive",
+          "alt": "Ravan Constable in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Lucias Vine",
@@ -833,7 +1633,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425",
       "career": "https://www.brentfordfc.com/en/news/lucias-vine-joins-brentford-b",
       "club": "Harrow Borough",
-      "clubSource": "https://northwoodfc.com/Reports-2627/Harrow-A.html"
+      "clubSource": "https://northwoodfc.com/Reports-2627/Harrow-A.html",
+      "stats": {
+        "appearances": 2,
+        "starts": 1,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202425"
+      },
+      "gallery": [
+        {
+          "src": "https://res.cloudinary.com/brentford-fc/image/upload/c_fill,w_1200,h_630,g_center,f_auto,q_auto/Production/Lucias_Vine_web_ju6epo",
+          "source": "https://www.brentfordfc.com/en/news/lucias-vine-joins-brentford-b",
+          "credit": "Brentford FC",
+          "alt": "Lucias Vine holding a Brentford scarf in front of the goal."
+        }
+      ]
     },
     {
       "name": "Prince Kandolo",
@@ -847,7 +1661,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324",
       "career": "https://www.borehamwoodfootballclub.co.uk/seven-in-heaven-seven-pase-academy-players-make-their-senior-debuts/",
       "club": "Carshalton Athletic",
-      "clubSource": "https://www.isthmian.co.uk/players/3be04e38-6ee9-11f0-aa15-02eebc336bd5"
+      "clubSource": "https://www.isthmian.co.uk/players/3be04e38-6ee9-11f0-aa15-02eebc336bd5",
+      "stats": {
+        "appearances": 1,
+        "starts": 1,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202324"
+      },
+      "gallery": [
+        {
+          "src": "https://images.pitchero.com/ui/826117/image_65159f243a6ce.jpg",
+          "source": "https://www.pitchero.com/clubs/harrowborough/teams/68461/player/prince-kandolo-2944283",
+          "credit": "Harrow Borough FC",
+          "alt": "Prince Kandolo in a squad photograph for Harrow Borough."
+        }
+      ]
     },
     {
       "name": "Courtney Austin",
@@ -859,7 +1687,21 @@
       "portrait": "img/pathway/courtney-austin.webp",
       "reference": "https://londonsport.org/one-million-stories-courtney-austin/",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/201920",
-      "career": "https://www.brentfordfc.com/en/news/courtney-austin-scoops-youth-team-goal-of-the-year-prize_71339"
+      "career": "https://www.brentfordfc.com/en/news/courtney-austin-scoops-youth-team-goal-of-the-year-prize_71339",
+      "stats": {
+        "appearances": 10,
+        "starts": 10,
+        "goals": 11,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/201920"
+      },
+      "gallery": [
+        {
+          "src": "https://londonsport.org/wp-content/uploads/2018/06/CourtneyAustin-1024x768.jpg",
+          "source": "https://londonsport.org/one-million-stories-courtney-austin/",
+          "credit": "London Sport",
+          "alt": "Courtney Austin in a still from London Sport’s One Million Stories."
+        }
+      ]
     },
     {
       "name": "James Gurteen",
@@ -873,7 +1715,21 @@
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/201718",
       "career": "https://thefootball.network/football-directory/james-gurteen-central-defender/",
       "club": "Berkhamsted",
-      "clubSource": "https://www.pitchero.com/clubs/berkhamstedfootballclub/news/2627-squad-list-2980362.html"
+      "clubSource": "https://www.pitchero.com/clubs/berkhamstedfootballclub/news/2627-squad-list-2980362.html",
+      "stats": {
+        "appearances": 21,
+        "starts": 21,
+        "goals": 3,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/201718"
+      },
+      "gallery": [
+        {
+          "src": "https://images.pitchero.com/ui/5872269/1787391177_0.jpg",
+          "source": "https://www.pitchero.com/clubs/berkhamstedfootballclub/teams/109087/player/james-gurteen-3517311/96446",
+          "credit": "Berkhamsted FC",
+          "alt": "James Gurteen in Berkhamsted’s yellow and blue kit."
+        }
+      ]
     },
     {
       "name": "Freddie Moriarty",
@@ -887,7 +1743,21 @@
       "lane": "https://www.footballwebpages.co.uk/rayners-lane/appearances?page=2",
       "career": "https://rasoccercamps.wixsite.com/rasoccercamps/testimonials",
       "club": "Rayners Lane",
-      "clubSource": "https://www.footballwebpages.co.uk/rayners-lane/appearances?page=2"
+      "clubSource": "https://www.footballwebpages.co.uk/rayners-lane/appearances?page=2",
+      "stats": {
+        "appearances": 2,
+        "starts": 1,
+        "goals": 1,
+        "source": "https://www.footballwebpages.co.uk/rayners-lane/appearances/freddie-moriarty/1021404"
+      },
+      "gallery": [
+        {
+          "src": "https://www.aylesburyunitedarchive.com/images/people/sq/freddiemoriarty-20230509.jpg",
+          "source": "https://www.aylesburyunitedarchive.com/player/freddie-moriarty",
+          "credit": "Aylesbury United Archive",
+          "alt": "Freddie Moriarty in the Aylesbury United Archive."
+        }
+      ]
     },
     {
       "name": "Andoni Amphlett",
@@ -908,7 +1778,21 @@
         "sheet": "https://www.carshaltonathletic.co.uk/matches/carshalton-athletic-vs-st-albans-city-velocity/",
         "caption": "St Albans City at Carshalton, 23 November 2026",
         "alt": "Andoni Amphlett with arms outstretched, seen from behind in the white No. 22 shirt of St Albans City"
-      }
+      },
+      "stats": {
+        "appearances": 1,
+        "starts": 1,
+        "goals": 0,
+        "source": "https://www.footballwebpages.co.uk/rayners-lane/appearances/andoni-amphlett/1026125"
+      },
+      "gallery": [
+        {
+          "src": "https://live.staticflickr.com/65535/55671004873_de5a2a8118_b.jpg",
+          "source": "https://www.flickr.com/photos/198728458@N03/55671004873/in/album-72177720336885631/",
+          "credit": "Carshalton Athletic FC",
+          "alt": "Andoni Amphlett with his arms out in the white No. 22 shirt for St Albans City."
+        }
+      ]
     },
     {
       "name": "Jalen Johnson",
@@ -922,7 +1806,21 @@
       "lane": "https://www.footballwebpages.co.uk/rayners-lane/appearances/jalen-johnson/1017082",
       "career": "https://www.pitchero.com/clubs/hillingdonborough/teams/275912/player/jalenjohnson-3535262",
       "club": "North Greenford United",
-      "clubSource": "https://www.northgreenfordutdfc.co.uk/match/1009/20261228-rayners-lane"
+      "clubSource": "https://www.northgreenfordutdfc.co.uk/match/1009/20261228-rayners-lane",
+      "stats": {
+        "appearances": 11,
+        "starts": 11,
+        "goals": 1,
+        "source": "https://www.footballwebpages.co.uk/rayners-lane/appearances/jalen-johnson/1017082"
+      },
+      "gallery": [
+        {
+          "src": "img/players/jalen-johnson.webp",
+          "source": "https://raynerslanefc.co.uk/squad",
+          "credit": "Rayners Lane FC",
+          "alt": "Jalen Johnson in the yellow and green home kit at Tithe Farm."
+        }
+      ]
     },
     {
       "name": "Nathan Kpemou",
@@ -944,7 +1842,21 @@
         "sheet": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/bedfont/rayners-lane/578325",
         "caption": "Rayners Lane at Bedfont, 26 September 2026",
         "alt": "Nathan Kpemou looking over his shoulder in the sky-blue Rayners Lane kit at Bedfont"
-      }
+      },
+      "stats": {
+        "appearances": 19,
+        "starts": 18,
+        "goals": 1,
+        "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881"
+      },
+      "gallery": [
+        {
+          "src": "https://live.staticflickr.com/65535/55587811864_ed9c0bfd6f_b.jpg",
+          "source": "https://www.flickr.com/photos/102523749@N08/55587811864/in/album-72177720336127985/",
+          "credit": "J. Ginger",
+          "alt": "Nathan Kpemou in sky blue looking over his shoulder for Rayners Lane at Bedfont."
+        }
+      ]
     },
     {
       "name": "Le’Kai Chevannes",
@@ -959,7 +1871,21 @@
       "career": "https://fulltime.thefa.com/displayTeam.html?divisionseason=4515961&teamID=784634946",
       "club": "Rayners Lane",
       "clubSource": "https://www.footballwebpages.co.uk/rayners-lane/appearances/lekai-chevannes/1026836",
-      "more": "https://www.footballwebpages.co.uk/match/2026-2027/fa-vase/rayners-lane/new-bradwell-st-peter/571413"
+      "more": "https://www.footballwebpages.co.uk/match/2026-2027/fa-vase/rayners-lane/new-bradwell-st-peter/571413",
+      "stats": {
+        "appearances": 6,
+        "starts": 6,
+        "goals": 0,
+        "source": "https://www.footballwebpages.co.uk/rayners-lane/appearances/lekai-chevannes/1026836"
+      },
+      "gallery": [
+        {
+          "src": "img/players/le-kai-chevannes.webp",
+          "source": "https://raynerslanefc.co.uk/squad",
+          "credit": "Rayners Lane FC",
+          "alt": "Le’Kai Chevannes in the yellow and green home kit at Tithe Farm."
+        }
+      ]
     },
     {
       "name": "Temiloluwa Animashaun",
@@ -973,7 +1899,21 @@
       "lane": "https://www.footballwebpages.co.uk/rayners-lane/appearances/temiloluwa-animashaun/989735",
       "career": "https://fulltime.thefa.com/displayTeam.html?divisionseason=4515961&teamID=784634946",
       "club": "Rayners Lane",
-      "clubSource": "https://www.footballwebpages.co.uk/rayners-lane/appearances/temiloluwa-animashaun/989735"
+      "clubSource": "https://www.footballwebpages.co.uk/rayners-lane/appearances/temiloluwa-animashaun/989735",
+      "gallery": [
+        {
+          "src": "img/players/temi-animashaun.webp",
+          "source": "https://raynerslanefc.co.uk/squad",
+          "credit": "Rayners Lane FC",
+          "alt": "Temiloluwa Animashaun in the yellow and green home kit at Tithe Farm."
+        }
+      ],
+      "stats": {
+        "appearances": 11,
+        "starts": 7,
+        "goals": 0,
+        "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881"
+      }
     },
     {
       "name": "Mateo Dos Reis Guerra",
@@ -988,7 +1928,21 @@
       "career": "https://fulltime.thefa.com/displayTeam.html?divisionseason=399944999&teamID=260941648",
       "club": "Rayners Lane",
       "clubSource": "https://www.footballwebpages.co.uk/rayners-lane/appearances/mateo-dos-reis-guerra/1017076",
-      "more": "https://northwoodfc.com/Reports-2627/Rayners-H.html"
+      "more": "https://northwoodfc.com/Reports-2627/Rayners-H.html",
+      "stats": {
+        "appearances": 19,
+        "starts": 19,
+        "goals": 0,
+        "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881"
+      },
+      "gallery": [
+        {
+          "src": "img/players/mateo-dos-reis.webp",
+          "source": "https://raynerslanefc.co.uk/squad",
+          "credit": "Rayners Lane FC",
+          "alt": "Mateo Dos Reis Guerra in the purple goalkeeper kit at Tithe Farm."
+        }
+      ]
     },
     {
       "name": "Ruben Santangelo",
@@ -1003,7 +1957,21 @@
       "career": "https://fulltime.thefa.com/displayTeam.html?selectedOrgStatRecordingTypeID_ForSort=825339580&selectedStatisticDisplayMode=1&teamID=141126038",
       "club": "Rayners Lane",
       "clubSource": "https://www.footballwebpages.co.uk/rayners-lane/appearances/ruben-santangelo/1017086",
-      "more": "https://www.footballwebpages.co.uk/match/2026-2027/fa-cup/london-lions/rayners-lane/571321"
+      "more": "https://www.footballwebpages.co.uk/match/2026-2027/fa-cup/london-lions/rayners-lane/571321",
+      "stats": {
+        "appearances": 1,
+        "starts": 0,
+        "goals": 0,
+        "source": "https://www.footballwebpages.co.uk/rayners-lane/appearances/ruben-santangelo/1017086"
+      },
+      "gallery": [
+        {
+          "src": "img/players/ruben-santangelo.webp",
+          "source": "https://raynerslanefc.co.uk/squad",
+          "credit": "Rayners Lane FC",
+          "alt": "Ruben Santangelo in the yellow and green home kit at Tithe Farm."
+        }
+      ]
     },
     {
       "name": "Jenyo Balogun",
@@ -1018,7 +1986,21 @@
       "career": "https://fulltime.thefa.com/displayTeam.html?divisionseason=765971124&teamID=745403795",
       "club": "Rayners Lane",
       "clubSource": "https://www.footballwebpages.co.uk/rayners-lane/appearances/jenyo-balogun/1017069",
-      "more": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/wallingford-and-crowmarsh/578225"
+      "more": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/wallingford-and-crowmarsh/578225",
+      "stats": {
+        "appearances": 9,
+        "starts": 2,
+        "goals": 1,
+        "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881"
+      },
+      "gallery": [
+        {
+          "src": "img/players/jenyo-balogun.webp",
+          "source": "https://raynerslanefc.co.uk/squad",
+          "credit": "Rayners Lane FC",
+          "alt": "Jenyo Balogun in the yellow and green home kit at Tithe Farm."
+        }
+      ]
     },
     {
       "name": "Godwin Fuma",
@@ -1026,7 +2008,7 @@
       "group": "education",
       "season": "2026/27",
       "route": "Pro Direct Central London",
-      "story": "Godwin played youth football with Pro Direct Central London. One of his 16 Lane appearances by December 2026 came against Hilltop at Tithe Farm, where he broke down the left and struck the outside of the post.",
+      "story": "Godwin played youth football with Pro Direct Central London. Against Hilltop at Tithe Farm he broke down the left and struck the outside of the post.",
       "portrait": "img/pathway/godwin-fuma.webp",
       "reference": "https://www.flickr.com/photos/102523749@N08/55587624281/in/album-72177720336127985/",
       "lane": "https://www.footballwebpages.co.uk/rayners-lane/appearances/godwin-fuma/1018332",
@@ -1040,7 +2022,21 @@
         "sheet": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/bedfont/rayners-lane/578325",
         "caption": "Rayners Lane at Bedfont, 26 September 2026",
         "alt": "Godwin Fuma in profile running in the sky-blue Rayners Lane kit at Bedfont"
-      }
+      },
+      "stats": {
+        "appearances": 17,
+        "starts": 10,
+        "goals": 0,
+        "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881"
+      },
+      "gallery": [
+        {
+          "src": "https://live.staticflickr.com/65535/55587624281_b6ca7200ff_b.jpg",
+          "source": "https://www.flickr.com/photos/102523749@N08/55587624281/in/album-72177720336127985/",
+          "credit": "J. Ginger",
+          "alt": "Godwin Fuma in sky blue running for Rayners Lane at Bedfont."
+        }
+      ]
     },
     {
       "name": "Sairel Amali",
@@ -1052,7 +2048,21 @@
       "portrait": "img/pathway/sairel-amali.webp",
       "reference": "https://estudiantes.co.uk/data/annual-report-2026.pdf#page=19",
       "lane": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526",
-      "career": "https://fulltime.thefa.com/displayTeam.html?divisionseason=723806073&teamID=858831747"
+      "career": "https://fulltime.thefa.com/displayTeam.html?divisionseason=723806073&teamID=858831747",
+      "stats": {
+        "appearances": 5,
+        "starts": 2,
+        "goals": 0,
+        "source": "https://www.aylesburyunitedarchive.com/appearances/rayners-lane/202526"
+      },
+      "gallery": [
+        {
+          "src": "https://estudiantes.co.uk/airo-assets/images/pages/elite-football/match-psv",
+          "source": "https://estudiantes.co.uk/elite-football",
+          "credit": "PL Photography / Estudiantes",
+          "alt": "Sairel Amali in action for Estudiantes against PSV Eindhoven."
+        }
+      ]
     }
   ]
 }

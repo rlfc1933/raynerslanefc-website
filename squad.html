@@ -46,21 +46,21 @@
 <script src="js/lane-motion.js" defer></script>
 <link rel="stylesheet" href="css/lane-stories.css">
 <link rel="stylesheet" href="css/player-portrait.css?v=4">
+<link rel="stylesheet" href="css/first-team.css?v=1">
 </head>
 <body>
 <div id="nav-placeholder"></div>
 
 <div class="sq">
-<!-- TITLE CARD: the line-up. Three of the squad's own portraits, shoulder to
-     shoulder, the way a kit launch stands its players in a row. -->
-<section class="sq-ph" aria-labelledby="ph-title">
-  <div class="sq-strip" aria-hidden="true"></div>
-  <div class="kl-wrap kl-ph__inner">
-    <p class="kl-ph__meta">First team &middot; 2026/27</p>
-    <h1 class="kl-ph__title" id="ph-title"><span class="kl-line"><span>The</span></span><span class="kl-line"><span>Squad</span></span></h1>
-    <p class="kl-ph__line">Open a card for the player’s story, stats and recent matches.</p>
-    <div class="kl-ph__acts"><a class="kl-btn kl-btn--solid" href="#tab-cards">Player cards</a>
-      <a class="kl-more" href="acerbis.html">Kit by Acerbis</a></div>
+<section class="sq-ph sq-cover" aria-labelledby="ph-title">
+  <div class="kl-wrap">
+    <div class="sq-strip"><img class="sq-cover__portrait" alt="" data-no-opt fetchpriority="high" src="img/players/studio-2627/jaycob-campbell.webp" width="800" height="1000"></div>
+    <div class="sq-cover__copy">
+      <p>First team &middot; 2026/27</p>
+      <h1 id="ph-title">The Squad</h1>
+      <a class="sq-cover__cta" href="#tab-cards">View player cards <span aria-hidden="true">↓</span></a>
+      <a class="sq-cover__kit" href="acerbis.html">Kit by Acerbis</a>
+    </div>
   </div>
 </section>
 
@@ -75,9 +75,11 @@
       <button type="button" class="filter-tab" data-pos="forward" hidden aria-label="Forwards"><span class="sq-long">Forwards</span><span aria-hidden="true" class="sq-short">FWD</span></button>
       <button type="button" class="filter-tab" data-pos="position pending" hidden aria-label="Other players"><span class="sq-long">Other players</span><span aria-hidden="true" class="sq-short">Other</span></button>
     </div>
-    <div class="sq-coverage">
-      <p class="kl-p sq-period">Match squads · 1–28 December 2026<br>AI studio portraits · Illustrative shirt numbers</p>
-      <a class="sq-fa" href="https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&amp;teamID=387063881">Full player list on FA Full-Time</a>
+    <div class="sq-tools">
+      <div><p class="kl-p sq-period">Match squads · 1–28 December 2026<br>AI portraits and named shirts with illustrative numbers.</p>
+        <a class="sq-fa" href="https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&amp;teamID=387063881">Full player list on FA Full-Time</a>
+      </div>
+      <label class="sq-jump" hidden><span>Find a player</span><select id="sq-pick"><option value="">Choose a player</option></select></label>
     </div>
     <ul class="kl-rows" id="matchday-fallback"><li>Alfie Campbell</li><li>Ati Diamond</li><li>Badou Faye</li><li>Brayden Bailey</li><li>Callum Miles</li><li>Carl Adiku</li><li>Curtis Kiboma</li><li>Daniel Ezeigwe Udanoh</li><li>Daryl Bryan-Samuels</li><li>Dillon Gordon</li><li>Godwin Fuma</li><li>Jaycob Campbell</li><li>Jaylen Corbin</li><li>Jenyo Balogun</li><li>Keiran Barnard-White</li><li>Mateo Dos Reis Guerra</li><li>Nathan Kpemou</li><li>Nathaniel Coote</li><li>Savas Barima</li><li>Seraj Talibi</li><li>Shaquan Jones</li><li>Temi Animashaun</li><li>Tobi Bolaji</li><li>Verrell George</li></ul>
     <div class="squad-grid" id="squad-grid"></div>
@@ -122,13 +124,14 @@
 <script src="js/player-highlights.js?v=4"></script>
 <script src="js/player-record.js?v=10"></script>
 <script src="js/lane-moments.js"></script>
-<script src="js/squad-review.js?v=5"></script>
+<script src="js/squad-review.js?v=6"></script>
 <script src="js/player-portrait.js?v=2"></script>
-<script src="js/squad.js?v=17"></script>
+<script src="js/first-team.js?v=1"></script>
+<script src="js/squad.js?v=18"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
-  // Tab switching
+  // Keep names in the jump list available across position filters.
 
   // Position filter tabs
   document.querySelectorAll(".filter-tab[data-pos]").forEach(tab => {

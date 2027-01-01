@@ -170,3 +170,37 @@ test('studio portraits use the ten approved player IDs only and leave club origi
   assert.equal(withPortrait(fresh),fresh);
   assert.ok(!withPortrait({id:'another-id',name:'Dillon Gordon',matchdayPeriod:'recent'}).photo);
 });
+
+test('all 24 players have a consistent card, with portrait credits or personalised shirt art', () => {
+  const {merge,withPortrait}=load('squad-review').LaneSquadReview;
+  const review = require('../data/first-team-matchday-review.json');
+  const players = merge(require('../data/squad.json'),review).map(withPortrait);
+  assert.equal(players.length,24);
+  const seen=new Set();
+  for (const p of players) {
+    const art = p.artwork;
+    assert.ok(art && ['shirt','portrait'].includes(art.kind),p.name);
+    if (art.kind === 'portrait') assert.ok(art.src && art.reference?.credit && art.reference?.url,p.name);
+    if (art.src) {
+      assert.ok(!seen.has(art.src),p.name);
+      seen.add(art.src);
+      assert.equal(fs.readFileSync(require.resolve('../'+art.src.replace(/^\//,''))).toString('ascii',8,12),'WEBP');
+    }
+    assert.equal(p.number,null);
+  }
+});
+test('later team lists retain matched artwork only when no newer club photo is available',()=>{
+  const {merge}=load('squad-review').LaneSquadReview;
+  const review=require('../data/first-team-matchday-review.json');
+  const next={updatedAt:'2027-01-04',players:[
+    {id:'player-alfie-campbell',photo:''},{id:'player-mateo-dos-reis',photo:'new.webp'},
+    {id:'player-new-signing',photo:''}
+  ]};
+  const entries=merge(next,review);
+  assert.equal(entries.length,3);
+  assert.equal(entries[0].artwork.kind,'portrait');
+  assert.equal(entries[1].photo,'new.webp');
+  assert.equal(entries[1].artwork,undefined);
+  assert.equal(entries[2].artwork,undefined);
+  assert.equal(next.players[0].artwork,undefined);
+});

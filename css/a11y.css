@@ -161,3 +161,13 @@ body.has-cookie-banner .a11y-panel { bottom: 212px; }
   body.has-cookie-banner .a11y-fab   { bottom: 96px; }
   body.has-cookie-banner .a11y-panel { bottom: 158px; }
 }
+
+/* A docked control on mobile player pages leaves the card unobscured. */
+@media (max-width: 900px) {
+  .nav__actions #a11y-fab {position:static;width:44px;height:44px;box-shadow:none;flex:none}
+  .nav__actions #a11y-fab svg {width:24px;height:24px}
+}
+@media (max-width: 365px) {
+  .nav__i:has(#a11y-fab) .nav__title-sub {display:none}
+  .nav__i:has(#a11y-fab) .nav__actions {margin-right:0;gap:4px}
+}

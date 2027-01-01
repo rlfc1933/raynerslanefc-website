@@ -13,7 +13,8 @@
   const byId = new Map(people.map(p => [p.id, p]));
   const normal = text => text.toLowerCase().normalize('NFD')
     .replace(/[\u0300-\u036f'’]/g, '').replaceAll('&',' and ').replace(/[^a-z0-9]+/g,' ').trim();
-  const index = people.map(p => normal(p.textContent + ' ' + p.id));
+  const index = people.map(p => normal([p.id,'.pw-name','.pw-route','.pw-affiliation','.pw-bio p']
+    .map((value,i)=>i ? p.querySelector(value)?.textContent : value).join(' ')));
   const notes = {
     all:'Choose a player for their story and match records.',
     after:'Players who made the step into full-time or overseas league football after the Lane.',
@@ -22,7 +23,7 @@
     development:'Players from non-league academies and development teams.',
     education:'College and education teams compete separately from professional club academies.'
   };
-  let group = 'all', current, source, returnFocus, previousHash = '', copyTimer;
+  let group = 'all', current, source, returnFocus, previousHash = '', copyTimer, changePhoto;
   function filter() {
     const terms = normal(search.value).split(' ');
     let count = 0;
@@ -31,7 +32,7 @@
       if (!p.hidden) count++;
     });
     for (const b of filters) b.setAttribute('aria-pressed', String(b.dataset.filter === group));
-    find('#pw-note').textContent = notes[group] + ' Studio portraits are AI recreations. Match photographs are credited in the profiles.';
+    find('#pw-note').textContent = notes[group] + ' Swipe a card’s photo for the originals. Studio portraits are AI recreations.';
     find('#pw-count').textContent = count;
     find('.pw-status').textContent = count + (count === 1 ? ' player' : ' players');
     empty.hidden = !!count;
@@ -49,28 +50,136 @@
   filter();
   if (typeof dialog.showModal !== 'function') return;
 
+  function element(tag, cls, text) {
+    const el = document.createElement(tag);
+    el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  function playerCard(player) {
+    const visual = element('div','pw-visual');
+    const intro = element('div','pw-intro');
+    const heading = element('h2','pw-title');
+    heading.id = 'pw-who';
+    const name = player.querySelector('.pw-name');
+    heading.append(name.firstElementChild.cloneNode(true),' ',element('span','pw-last',name.lastChild.textContent.trim()));
+    const label = element('div','pw-club');
+    const crest = element('img','pw-crest');
+    crest.src = 'img/badge.png';
+    crest.alt = '';
+    label.append(crest,element('span','', 'Rayners Lane FC'));
+    label.lastChild.append(player.querySelector('.pw-meta').cloneNode(true));
+    intro.append(label,heading,element('div','pw-route',player.querySelector('.pw-route').textContent));
+    const portrait = player.querySelector('.pw-face').cloneNode(true);
+    portrait.loading = 'eager';
+    portrait.draggable = false;
+    visual.append(portrait,intro);
+
+    const photos = Array.from(player.querySelectorAll('.pw-archive-photos [data-src]'));
+    const total = photos.length+1;
+    const strip = element('div','pw-strip');
+    const credit = element('div','pw-source');
+    credit.setAttribute('aria-live','polite');
+    credit.setAttribute('aria-atomic','true');
+    strip.append(credit);
+    const position = element('span','pw-position');
+    const original = player.querySelector('.pw-records a[href*="flickr.com"]');
+    let slide = 0, down;
+    function draw(step) {
+      slide = (slide + step + total) % total;
+      const photo = photos[slide-1];
+      visual.querySelector('.pw-original')?.remove();
+      visual.classList.toggle('is-archive', !!photo);
+      portrait.hidden = !!photo;
+      credit.replaceChildren();
+      const count = (slide+1)+' / '+total;
+      position.textContent = count;
+      credit.append(element('span','pw-status','Image '+count+'. '));
+      if (!photo) {
+        if (original) {
+          const link = original.cloneNode(false);
+          link.textContent = portrait.dataset.credit;
+          credit.append(link);
+        } else credit.append('Higgsfield · AI portrait');
+        return;
+      }
+      const image = element('img','pw-original');
+      image.alt = photo.dataset.alt;
+      image.draggable = false;
+      image.referrerPolicy = 'no-referrer';
+      image.addEventListener('error',()=>{
+        if (image.isConnected) {
+          image.remove();
+          visual.classList.remove('is-archive');
+          portrait.hidden = false;
+          credit.prepend('Photo unavailable · ');
+        }
+      });
+      image.src = photo.dataset.src;
+      visual.append(image);
+      credit.append(...photo.cloneNode(true).childNodes);
+      if (photo.querySelectorAll('a').length > 1) credit.append(' · WebP');
+    }
+    changePhoto = null;
+    if (photos.length) {
+      changePhoto = draw;
+      visual.classList.add('pw-swipe');
+      const controls = element('div','pw-photo-nav');
+      function button(step) {
+        const btn = element('button','pw-photo-step');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', step<0 ? 'Previous photo' : 'Next photo');
+        btn.append(dialog.querySelector('[data-step] svg').cloneNode(true));
+        btn.addEventListener('click',()=>draw(step));
+        return btn;
+      }
+      controls.append(button(-1),position,button(1));
+      strip.append(controls);
+      visual.append(element('span','pw-hint','Swipe photos'));
+      visual.addEventListener('pointerdown',e=>{
+        if (!e.isPrimary || e.button !== 0) {down = null;return;}
+        down = {x:e.clientX, y:e.clientY};
+        visual.setPointerCapture(e.pointerId);
+      });
+      visual.addEventListener('pointercancel',()=>{down = null;});
+      visual.addEventListener('pointerup',e=>{
+        if (!down || !e.isPrimary) return;
+        const dx = e.clientX-down.x, dy = e.clientY-down.y;
+        down = null;
+        if (Math.abs(dx)>36 && Math.abs(dx)>Math.abs(dy)*1.4) draw(dx>0 ? -1 : 1);
+      });
+    }
+    draw(0);
+    const content = player.querySelector('.pw-bio').cloneNode(true);
+    content.querySelector('.pw-meta').remove();
+    content.querySelector('.pw-archive-photos')?.remove();
+    const stats = content.querySelector('.pw-record');
+    const story = element('h3','pw-story','Player story');
+    content.prepend(story);
+    page.replaceChildren(visual,strip);
+    if (stats) page.append(stats);
+    page.append(content);
+  }
+
+  function fitName() {
+    for (const line of page.querySelectorAll('.pw-title span')) {
+      line.style.fontSize = '';
+      if (line.scrollWidth > line.clientWidth && line.clientWidth) {
+        line.style.fontSize = Math.floor(parseFloat(getComputedStyle(line).fontSize)*(line.clientWidth-4)/line.scrollWidth)+'px';
+      }
+    }
+  }
+  new ResizeObserver(fitName).observe(page);
+  document.fonts?.ready.then(fitName);
   function show(player) {
     current = player;
     dialog.querySelectorAll('[data-step]').forEach(b => { b.disabled = source.length < 2; });
-    const visual = document.createElement('div');
-    visual.className = 'pw-visual';
-    const picture = player.querySelector('.pw-face,.pw-type').cloneNode(true);
-    if (picture.tagName === 'IMG') {
-      picture.loading = 'eager';
-      const label = document.createElement('small');
-      label.textContent = picture.dataset.credit || 'AI-recreated portrait';
-      visual.append(picture,label);
-    } else visual.append(picture);
-    const content = document.createElement('div');
-    content.className = 'pw-copy';
-    const heading = document.createElement('h2');
-    heading.id = 'pw-who';
-    heading.textContent = player.querySelector('.pw-name').textContent;
-    content.append(heading,player.querySelector('.pw-bio').cloneNode(true));
-    page.replaceChildren(visual,content);
+    playerCard(player);
     clearTimeout(copyTimer);
     copy.textContent = 'Copy profile link';
     if (!dialog.open) dialog.showModal();
+    fitName();
     dialog.scrollTop = 0;
   }
   function address(id, method) {
@@ -118,7 +227,9 @@
   dialog.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
-      move(e.key === 'ArrowLeft' ? -1 : 1);
+      const direction = e.key === 'ArrowLeft' ? -1 : 1;
+      if (changePhoto && !e.shiftKey && !e.target.closest('[data-step]')) changePhoto(direction);
+      else move(direction);
     }
   });
   dialog.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click',() => move(Number(b.dataset.step))));

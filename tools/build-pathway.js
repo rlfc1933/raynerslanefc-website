@@ -42,6 +42,26 @@ function affiliation(p) {
   if (!p.club) return '';
   return '<a class="pw-affiliation" href="'+esc(p.clubSource)+'" target="_blank" rel="noopener"><img data-no-opt width="46" height="46" loading="lazy" alt="" src="'+esc(badges[p.club].file)+'"><span><small>'+season+' club record</small>'+esc(p.club)+'</span>'+arrow+'</a>';
 }
+function record(p) {
+  const stats = p.stats;
+  if (!stats) return '';
+  const numbers = [['Appearances',stats.appearances],['Starts',stats.starts],['Sub apps',stats.appearances-stats.starts],['Goals',stats.goals]];
+  return `<section class="pw-record" aria-label="Rayners Lane statistics">
+        <a class="pw-ribbon" target="_blank" rel="noopener" href="${esc(stats.source)}">
+          <span>${stats.recentOnly ? 'Three home games' : (p.season === season ? 'Season so far' : 'Lane record') + ' · All competitions'}</span>
+          <span>${stats.recentOnly ? '12–28 Dec 2026' : p.season + (p.season === season ? ' · 28 Dec 2026' : '')} ${arrow}</span>
+        </a>
+        <dl class="pw-figures">${numbers.map(([key,value])=>'<div><dt>'+key+'</dt><dd>'+value+'</dd></div>').join('')}</dl>
+      </section>`;
+}
+function archive(p) {
+  if (!p.gallery?.length) return '';
+  return `<div class="pw-archive-photos">${p.gallery.map(photo=>`
+        <div data-src="${esc(photo.src)}" data-alt="${esc(photo.alt)}">
+          <a href="${esc(photo.source)}" target="_blank" rel="noopener"${photo.title ? ' title="'+esc(photo.title)+'"' : ''}>${esc(photo.credit)}</a>${photo.licenseUrl ? ' · <a href="'+esc(photo.licenseUrl)+'" target="_blank" rel="noopener">'+esc(photo.license)+'</a>' : ''}
+        </div>`).join('')}
+      </div>`;
+}
 function card(p,i) {
   const links = new Map([[p.lane,'Lane record'],[p.career,'Career record']]);
   if (p.more && !links.has(p.more)) links.set(p.more,'Further reading');
@@ -49,19 +69,22 @@ function card(p,i) {
     links.set(p.reference,'Original photo');
     links.set(p.matchPhoto.sheet,'Team sheet');
   }
-  const name=p.name.split(' ');
-  const surname=name.pop();
+  const surname = p.name.match(/(?:De Lacy-Turner|Dos Reis Guerra|[^ ]+)$/)[0];
+  const firstName = p.name.slice(0,-surname.length).trim();
+  const count = (p.gallery?.length || 0) + 1;
   return `  <details class="pw-player" data-group="${p.group}" id="${p.id}">
     <summary aria-label="Read about ${esc(p.name)}">
-      <span class="pw-photo">${picture(p)}<span class="pw-num">/ ${String(i+1).padStart(2,'0')}</span><span class="pw-plus" aria-hidden="true"></span></span>
-      <span class="pw-name"><span>${esc(name.join(' '))}</span> ${esc(surname)}</span>
+      <span class="pw-photo">${picture(p)}<span class="pw-num">/ ${String(i+1).padStart(2,'0')}</span>${count>1 ? '<span class="pw-count" aria-label="'+count+' images"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="15" height="14" rx="1"/><path d="M3 7v14h14M7 14l4-4 4 4 3-3 3 3"/></svg>'+count+'</span>' : ''}<span class="pw-plus" aria-hidden="true"></span></span>
+      <span class="pw-name"><span>${esc(firstName)}</span> ${esc(surname)}</span>
       <span class="pw-route">${esc(p.route)}</span>
     </summary>
     <div class="pw-bio">
       <div class="pw-meta">${labels[p.group]} <span>Lane · ${p.season}</span></div>
+      ${record(p)}
       <p>${esc(p.story)}</p>
       ${p.matchPhoto ? '<p class="pw-photo-credit">No. '+p.matchPhoto.no+' · '+esc(p.matchPhoto.caption)+'<br>Photograph © '+esc(p.matchPhoto.credit)+'</p>' : ''}
       ${affiliation(p)}
+      ${archive(p)}
       <div class="pw-records">${[...links].map(([url,label])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+label+arrow+'</a>').join('')}</div>
     </div>
   </details>`;
@@ -79,7 +102,7 @@ const html = head+`<!-- lane-schema:end -->
   <script type="application/ld+json" id="lane-pathway">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
   <link rel="stylesheet" href="css/edition.css">
   <link rel="stylesheet" href="css/kl.css">
-  <link rel="stylesheet" href="css/p-pathway.css">
+  <link rel="stylesheet" href="css/p-pathway.css?v=2">
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -116,13 +139,13 @@ ${players.map(card).join('\n')}
   <dialog class="pw-dialog" aria-labelledby="pw-who">
     <button class="pw-close" type="button" aria-label="Close player story" autofocus><span aria-hidden="true">×</span></button>
     <div class="pw-page"></div>
-    <div class="pw-controls"><button aria-label="Previous player" type="button" data-step="-1">${arrow}</button><button id="pw-copy" type="button" aria-live="polite">Copy profile link</button><button aria-label="Next player" type="button" data-step="1">${arrow}</button></div>
+    <div class="pw-controls"><button aria-label="Previous player" type="button" data-step="-1">${arrow} Previous</button><button id="pw-copy" type="button" aria-live="polite">Copy profile link</button><button aria-label="Next player" type="button" data-step="1">Next ${arrow}</button></div>
   </dialog>
 </main>
 <div id="footer-placeholder"></div>
 <script src="js/consent.js?v=1"></script>
 <script src="js/components.js"></script>
-<script src="js/pathway.js"></script>
+<script src="js/pathway.js?v=2"></script>
 </body>
 </html>
 `.replace(/^ +$/gm, '');
