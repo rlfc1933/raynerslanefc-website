@@ -15,6 +15,15 @@
       return Object.assign({}, p, {lastNamed:date,id:e.id,name:e.name,position:p.position || p.pos || e.position || '',pos:p.position || p.pos || e.position || '',photo:p.photo || '',number:null,no:null,matchdayPeriod:e.period});
     });
   }
-  function read(){return fetch('data/first-team-matchday-review.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+  function read() {
+    // This reviewed selection ships with the profile scripts. A string path
+    // goes through the instant-content CDN, which can prefer an older file
+    // when neither copy has updatedAt. Always use this deploy's own sheet.
+    // The editable players and squad feeds still use the HQ freshness rules.
+    var url = new URL('data/first-team-matchday-review.json', root.location.href);
+    return fetch(url, {cache:'no-store'}).then(function(r){
+      return r.ok ? r.json() : null;
+    }).catch(function(){return null;});
+  }
   root.LaneSquadReview={merge:merge,read:read};
 })(typeof window==='undefined'?globalThis:window);
