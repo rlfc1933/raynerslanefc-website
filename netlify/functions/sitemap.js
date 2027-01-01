@@ -16,6 +16,7 @@ var PAGES = [
   ['/match-centre.html', 'daily', '0.8'],
   ['/news.html', 'daily', '0.9'],
   ['/squad.html', 'weekly', '0.8'],
+  ['/pathway.html', 'monthly', '0.7'],
   ['/trials.html', 'monthly', '0.8'],
   ['/membership.html', 'monthly', '0.7'],
   // Season tickets sat in the nav and on the homepage but never in the sitemap,

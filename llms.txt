@@ -84,6 +84,7 @@ carried as text, with no profile page attached to it.
 
 - [Home](https://raynerslanefc.co.uk/): next fixture, live countdown, club news
 - [Fixtures & Results](https://raynerslanefc.co.uk/fixtures.html): full 2026-27 season, league table, directions to every away ground
+- [The Lane Pathway](https://raynerslanefc.co.uk/pathway.html) covers former and current players, professional careers, academies, development and college football. Club records are dated by season.
 - [The Squad](https://raynerslanefc.co.uk/squad.html): 2026-27 first-team players with photos and profiles
 - [The Club](https://raynerslanefc.co.uk/about.html): committee, staff and the ground
 - [History](https://raynerslanefc.co.uk/history.html): the club's story since 1933
