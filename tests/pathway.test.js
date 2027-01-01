@@ -49,6 +49,8 @@ test('each player has a picture and match photos have the right credit and team 
     assert.ok(card.includes('src="'+p.portrait+'"'), p.name);
     if (p.matchPhoto) {
       assert.ok(card.includes('pw-cutout') && !card.includes('AI portrait'), p.name);
+      assert.ok(p.matchPhoto.alt?.includes(p.name), p.name);
+      assert.ok(card.includes('alt="'+p.matchPhoto.alt+'"'), p.name);
       assert.ok(card.includes('data-credit="© '+p.matchPhoto.credit+'"'), p.name);
       assert.ok(card.includes('href="'+p.matchPhoto.sheet+'"'), p.name);
       assert.ok(card.includes('href="'+p.reference+'"'), p.name);
