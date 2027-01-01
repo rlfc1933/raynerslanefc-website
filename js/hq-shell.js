@@ -484,7 +484,7 @@
     }
     var att = lastAttendance();
     out.push(row('Last home attendance', att && att.n != null ? String(att.n) : (d.md && d.md.rows ? 'Not recorded' : 'Unavailable'), 'mdops',
-      att ? att.label : (d.md && d.md.rows ? 'Next step: record the official attendance for the last home match in Matchday ops' : 'Attendance records could not be loaded')));
+      att ? att.label : (d.md && d.md.rows ? 'Next step: record the official attendance for the last home match in Turnstile' : 'Attendance records could not be loaded')));
     var nh = d.fixtures ? M.nextHome(d.fixtures, now()) : null;
     if (nh) out.push(row('Promote the next home match', '', 'poststudio', nh.opponent + ', ' + T.kickoffLabel(nh, now()) + ' — make the matchday graphic'));
     return '<ul class="hq-rows" role="list">' + out.join('') + '</ul>';
@@ -599,7 +599,7 @@
   // so creating it from either place can never make a second set.
   var HOME_TASKS = ['Confirm fixture, kick-off and officials', 'Pitch and facilities ready', 'Stewards and volunteers confirmed', 'Turnstile float and card reader ready',
     'First aid cover confirmed', 'Programme printed / published', 'Sponsor obligations for this match (boards, hospitality, announcements)', 'Hospitality set up',
-    'Kit, balls and equipment', 'Matchday announcements approved', 'After the match: attendance and takings reconciled in Match Day Ops', 'After the match: result entered and report drafted'];
+    'Kit, balls and equipment', 'Matchday announcements approved', 'After the match: attendance and takings reconciled in Turnstile', 'After the match: result entered and report drafted'];
   var AWAY_TASKS = ['Confirm fixture, kick-off and venue', 'Squad and travel confirmed', 'Kit, balls and equipment', 'Matchday announcements approved', 'After the match: result checked and report drafted'];
 
   function selectedFixture() {
@@ -674,7 +674,7 @@
     if (home) links.push(linkRow('Programme', prog ? ({ notstarted: 'Not started', other: 'Not started for this fixture', started: 'Started', draft: 'Draft · ' + prog.have + ' of ' + prog.of + ' sections', published: 'Published' }[prog.state]) : '', 'programme'));
     links.push(linkRow('Matchday graphics', 'Make the graphics for this fixture', 'poststudio'));
     links.push(linkRow('Squad', 'Who is available', 'squad'));
-    if (home) links.push(linkRow('Attendance and takings', 'Private record for this home match', 'mdops'));
+    if (home) links.push(linkRow('Turnstile', 'Gate, guests, sales and cash up', 'mdops'));
     links.push(linkRow('Live scoreboard', 'On the day', 'matchday'));
     links.push(linkRow('Result and report', 'After full time', 'matchreport'));
 

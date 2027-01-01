@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Lane 100 | Rayners Lane FC</title>
-  <meta name="description" content="The Lane 100: the first hundred founding supporters of Rayners Lane FC. Free to join, with your own supporter number. Not ownership, not investment.">
+  <meta name="description" content="Join The Lane 100 for free as a founding supporter of Rayners Lane FC. Get your own supporter number and choose whether to appear on the wall.">
   <link rel="canonical" href="https://raynerslanefc.co.uk/lane-100.html">
   <link rel="alternate" hreflang="en-GB" href="https://raynerslanefc.co.uk/lane-100.html">
   <link rel="alternate" hreflang="en" href="https://raynerslanefc.co.uk/lane-100.html">
@@ -14,11 +14,11 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://raynerslanefc.co.uk/lane-100.html">
   <meta property="og:title" content="The Lane 100 | Rayners Lane FC">
-  <meta property="og:description" content="The Lane 100: the first hundred founding supporters of Rayners Lane FC. Free to join, with your own supporter number. Not ownership, not investment.">
+  <meta property="og:description" content="Join The Lane 100 for free as a founding supporter of Rayners Lane FC. Get your own supporter number and choose whether to appear on the wall.">
   <meta property="og:image" content="https://raynerslanefc.co.uk/img/og-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Lane 100 | Rayners Lane FC">
-  <meta name="twitter:description" content="The Lane 100: the first hundred founding supporters of Rayners Lane FC. Free to join, with your own supporter number. Not ownership, not investment.">
+  <meta name="twitter:description" content="Join The Lane 100 for free as a founding supporter of Rayners Lane FC. Get your own supporter number and choose whether to appear on the wall.">
   <meta name="twitter:image" content="https://raynerslanefc.co.uk/img/og-card.jpg">
   <link rel="icon" type="image/png" href="img/badge.png">
   <!-- Self-hosted type: Bebas Neue (display) + Manrope (everything else). No Google Fonts request. -->
@@ -44,16 +44,13 @@
 <link rel="stylesheet" href="css/kl.css">
 <script src="js/lane-motion.js" defer></script>
 <link rel="stylesheet" href="css/p-forms.css">
-<link rel="stylesheet" href="css/p-lane-100.css">
+<link rel="stylesheet" href="css/p-lane-100.css?v=2">
 <link rel="stylesheet" href="css/lane-community.css">
 </head>
 <body>
 <div id="nav-placeholder"></div>
 
-<!-- THE LANE 100 — founding supporters. Participation and recognition only:
-     not ownership, not investment, no payment. The counter and the wall are
-     read live from the club database (js/lane-100.js); nothing on this page
-     is a typed-in number. -->
+<!-- THE LANE 100 — founding supporters -->
 <section class="kl-ph l100-ph" aria-labelledby="ph-title">
   <div class="kl-ph__media" aria-hidden="true">
     <picture>
@@ -66,20 +63,10 @@
   <div class="kl-wrap kl-ph__inner">
     <p class="kl-ph__meta">Founding supporters &middot; Harrow since 1933</p>
     <h1 class="kl-ph__title" id="ph-title"><span class="kl-line"><span>The Lane</span></span><span class="kl-line"><span><em>100</em></span></span></h1>
-    <p class="kl-ph__line">Rayners Lane took its name from a neighbourhood in 1933. Now there&rsquo;s room for a hundred supporters&rsquo; names on our wall. Join for free, get your number and choose whether to appear.</p>
+    <p class="kl-ph__line">Rayners Lane took its name from a neighbourhood in 1933. Add yours to the supporters&rsquo; wall or keep it private. It&rsquo;s free to join either way.</p>
     <div class="kl-ph__acts">
       <a class="kl-btn kl-btn--solid" href="#l100-join">Join The Lane 100</a>
       <a class="kl-btn kl-btn--line" href="#l100-what">What it is</a>
-    </div>
-  </div>
-</section>
-
-<!-- The count — live from the database -->
-<section class="kl-sec kl-sec--yellow l100-count-sec" aria-labelledby="l100-count-h">
-  <div class="kl-wrap l100-count-grid">
-    <h2 class="kl-h2" id="l100-count-h">Places taken</h2>
-    <div class="l100c" id="l100-count" aria-live="polite">
-      <p class="l100c__msg">Loading the count&hellip;</p>
     </div>
   </div>
 </section>
@@ -92,7 +79,7 @@
       <div>
         <h3 class="l100-what__h">You get</h3>
         <ul class="kl-rows l100-what__list">
-          <li>A Lane 100 supporter number, from 1 to 100, in the order people join. Numbers are never reused.</li>
+          <li>Your own Lane 100 supporter number. It stays off the public wall.</li>
           <li>Your first name, initial and town if given on the <a href="#l100-wall-h">supporters&rsquo; wall</a>, only if you opt in.</li>
           <li>Club updates by email, only if you ask for them.</li>
           <li>First word on ways to help: matchdays, bringing friends, <a href="volunteer.html">small volunteer jobs</a>.</li>
@@ -140,7 +127,7 @@
       <p class="l100f__err" role="alert" hidden></p>
       <div class="kf__submit">
         <button class="kl-btn kl-btn--solid" type="submit">Join The Lane 100</button>
-        <p class="kf__fine">We assign numbers in joining order. You can keep yours private.</p>
+        <p class="kf__fine">Sharing your name on the wall is optional.</p>
       </div>
     </form>
   </div>
@@ -150,14 +137,14 @@
 <section class="kl-sec l100-wall-sec" aria-labelledby="l100-wall-h">
   <div class="kl-wrap">
     <div class="kl-sec__head"><h2 class="kl-h2" id="l100-wall-h">The wall</h2><a class="kl-more" href="#l100-join">Join The Lane 100</a></div>
-    <ol class="l100w" id="l100-wall" aria-live="polite"><li class="l100w__empty">Loading&hellip;</li></ol>
+    <ul class="l100w" id="l100-wall" aria-live="polite"><li class="l100w__empty">Loading&hellip;</li></ul>
   </div>
 </section>
 
 <div id="footer-placeholder"></div>
 <script src="js/consent.js?v=1"></script>
 <script src="js/components.js"></script>
-<script src="js/lane-100.js" defer></script>
+<script src="js/lane-100.js?v=2" defer></script>
 <script>
   (function () {
     function go() { try { initComponents("lane-100.html"); } catch (e) {} }

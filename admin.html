@@ -10,11 +10,11 @@
   <!-- Match Day Operations core: season derivation, competition mapping, ticket
        categories and every calculation. The SAME file the server requires, so
        the phone and the database can never disagree about the arithmetic. -->
-  <script src="js/matchday-core.js"></script>
-  <script src="js/matchday-ops.js"></script>
+  <script src="js/matchday-core.js?v=turnstile1"></script>
+  <script src="js/matchday-ops.js?v=turnstile1"></script>
   <!-- Release 1: the attention-led front door. Navigation only — it does not
        touch a single save function, API call or data path. -->
-  <script src="js/portal-tools.js"></script>
+  <script src="js/portal-tools.js?v=turnstile1"></script>
   <script src="js/club-os.js"></script>
   <script src="js/portal-recent.js"></script>
   <script src="js/portal-safety.js"></script>
@@ -27,9 +27,9 @@
   <script src="js/football-data.js"></script>
   <script src="js/programme-edition.js?v=2"></script>
   <script src="js/hq-time.js"></script>
-  <script src="js/hq-model.js"></script>
+  <script src="js/hq-model.js?v=turnstile1"></script>
   <script src="js/lane-icons.js"></script>
-  <script src="js/hq-shell.js"></script>
+  <script src="js/hq-shell.js?v=turnstile1"></script>
   <script defer src="js/hq-game-day.js"></script>
   <script src="js/match-officials.js?v=1" defer></script>
   <script src="js/opp-results.js?v=1" defer></script>
@@ -131,7 +131,7 @@
   <link rel="preload" href="fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/icons.css">
-  <link rel="stylesheet" href="css/matchday-ops.css">
+  <link rel="stylesheet" href="css/matchday-ops.css?v=turnstile1">
   <link rel="stylesheet" href="css/club-os.css">
   <link rel="stylesheet" href="css/portal-home.css">
   <link rel="stylesheet" href="css/hq.css">
@@ -1037,7 +1037,7 @@
         </button>
         <button class="tile" style="--accent:#FFD100" onclick="openPanel('mdops')">
           <span class="tile-ic"><svg viewBox="0 0 24 24"><path d="M3 8h18M6 3v3M18 3v3"/><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 12h3M8 16h3M14 12h2M14 16h2"/></svg></span>
-          <div class="tile-name">Match Day Ops</div><div class="tile-desc">Gate, attendance &amp; takings &mdash; every home game</div>
+          <div class="tile-name">Turnstile</div><div class="tile-desc">Gate, guests, sales, payouts &amp; cash up</div>
         </button>
         <button class="tile" style="--accent:#10B981" onclick="openPanel('venues')">
           <span class="tile-arrow">&#8594;</span>
@@ -1414,7 +1414,7 @@
          server-side; the tile itself is not hidden, because the person on the
          gate on a Saturday must be able to find it. -->
     <div class="panel" id="panel-mdops">
-      <div class="phdr"><button class="pback" onclick="back()">&#8592; Back</button><div class="pttl"><i class="ico ico-ticket"></i> Match Day Ops</div></div>
+      <div class="phdr"><button class="pback" onclick="back()">&#8592; Back</button><div class="pttl"><i class="ico ico-ticket"></i> Turnstile</div></div>
       <div class="snote">
         <p><strong style="color:var(--w)">Every home game, start to finish.</strong> Fixtures come straight from your
         season schedule &mdash; you never enter a match twice. Prepare it, count the gate on your phone, reconcile the
@@ -2376,22 +2376,22 @@ Rayners Lane v [OPPONENT] — 3pm kick-off. Pay on the gate, bar open, all welco
 
            It is READ-ONLY now. The history stays visible here until the club
            has checked it against the migrated records — nothing has been
-           deleted — but new match days are recorded in Match Day Ops, so there
+           deleted — but new match days are recorded in Turnstile, so there
            is only ever ONE place taking writes. -->
       <div class="ph-retired">
         <b>Historic Match-Day Takings &mdash; archived, read-only.</b><br>
-        Historic takings recorded before Match-Day Attendance and Takings. Nothing here can be edited, and no
+        Historic takings recorded before Turnstile. Nothing here can be edited, and no
         new match should be recorded here.<br><br>
-        <b>New matches go in Match-Day Attendance and Takings</b> (Home &rsaquo; Match Days), which links each
+        <b>New matches go in Turnstile</b> (Home &rsaquo; Match Days), which links each
         record to the real fixture, counts admissions by ticket category, reconciles cash and card and keeps an
         audit trail.
-        <div style="margin-top:12px"><button class="save sec" style="margin:0" onclick="back();openPanel('mdops')">Open Match-Day Attendance and Takings &#8594;</button></div>
+        <div style="margin-top:12px"><button class="save sec" style="margin:0" onclick="back();openPanel('mdops')">Open Turnstile &#8594;</button></div>
       </div>
       <div class="md-var md-var--warn" style="margin-bottom:14px;display:none">
         <b>This tab is now read-only — history only.</b><br>
-        Record new match days in <b>Match Day Ops</b> (Dashboard &rarr; Match Day). It links each record to the
+        Record new match days in <b>Turnstile</b> (Dashboard &rarr; Match Day). It links each record to the
         real fixture, counts admissions by ticket category, reconciles cash and card, and keeps an audit trail.
-        <div style="margin-top:10px"><button class="save sec" style="margin:0" onclick="back();openPanel('mdops')">Open Match Day Ops &#8594;</button></div>
+        <div style="margin-top:10px"><button class="save sec" style="margin:0" onclick="back();openPanel('mdops')">Open Turnstile &#8594;</button></div>
       </div>
 
       <div class="an-stats" id="an-summary"></div>
@@ -3844,7 +3844,7 @@ const BUILD_HOOK = 'https://api.netlify.com/build_hooks/6a10e5d0c22b131a9544d269
 // is a genuinely new service worker, and nothing reloads by itself.
 //
 // What counts as unsaved work. The update bar asks this before reloading.
-// A gate count in Match Day Ops that has not reached the server, or any field
+// A gate count in Turnstile that has not reached the server, or any field
 // a person has typed into on the open screen since its last confirmed save.
 var _hqDirty = {};
 document.addEventListener('input', function (e) {
@@ -3970,7 +3970,7 @@ function applyStaffIdentity() {
 var TILE_INFO = {
   playbook:   ['The Lane Business Playbook', 'The big one — how the club grows its income. Real examples, an income calculator, a pitch generator, the Wins Board and every role\'s job. Start here.'],
   matchday:   ['Match Day', 'Turn the live scoreboard on/off and tap the score during a game — fans see it within seconds on the home page.'],
-  mdops:      ['Match Day Ops', 'Every home fixture, from your season schedule. Prepare the gate, count admissions on your phone, reconcile cash and card, then a senior officer approves and locks the record. Open to all committee — the money figures and approval need your own staff password.'],
+  mdops:      ['Turnstile', 'Count admissions, check in guests and log shop sales and cash payouts. Cash up for review by a senior officer. Open to all committee — the money figures and approval need your own staff password.'],
   programme:  ['Programme', 'Set the match-day programme notes & preview that appear on the Programme page.'],
   matchreport:['Match Report', 'Write the post-match report that goes to the News page.'],
   gallery:    ['Gallery', 'Upload match-day and squad photos to the public Gallery.'],
@@ -4102,7 +4102,7 @@ var staffUsers = []; // [{username, role, isChairman}] merged defaults + custom
 // ── STAFF ADMINISTRATION: the signed token ────────────────────────────────
 // Managing staff logins now needs proof of WHO is asking, not just the club
 // PIN. md-session mints a signed token after checking the person's own
-// password server-side; the browser cannot forge one. Match Day Ops already
+// password server-side; the browser cannot forge one. Turnstile already
 // stores it under this key, so a user who has signed in there is ready.
 var STAFF_TOKEN_KEY = 'rlfc_md_token';
 function staffToken() { try { return sessionStorage.getItem(STAFF_TOKEN_KEY) || ''; } catch (e) { return ''; } }
@@ -4406,8 +4406,8 @@ async function submitRoleLogin() {
   if (!ok && !serverRejected) ok = (pass === STAFF_DEFAULT_PW);
   if (!ok) { document.getElementById('role-err').textContent = 'Wrong password — try again'; setVal('role-pass', ''); return; }
   try { sessionStorage.setItem('rlfc_staff', JSON.stringify({ username: username, role: role, isChairman: isChair, name: sName, title: sTitle, at: Date.now() })); } catch (e) {}
-  // Mint the signed Match Day Ops identity NOW, while the password is still in
-  // hand. That is what lets Match Day Ops open in one tap with no second
+  // Mint the signed Turnstile identity NOW, while the password is still in
+  // hand. That is what lets Turnstile open in one tap with no second
   // password, while every entry it writes is still attributed server-side.
   // Best-effort: it must never block getting into the portal.
   try { if (window.MDOps) MDOps.mintSession(PIN, username, pass); } catch (e) {}
@@ -9985,7 +9985,7 @@ function nmSave() {
     competition: gv('nm-comp') || 'Pre-Season Friendly',
     pinned: pinned || undefined,          // absent rather than false — keeps the file clean
     // Same stamping as every other fixture write path — a late-arranged
-    // friendly is still a fixture Match Day Ops has to be able to find.
+    // friendly is still a fixture Turnstile has to be able to find.
     season: fxSeasonOf(date),
     competitionId: fxCompetitionId(gv('nm-comp') || 'Pre-Season Friendly') || undefined,
   });
@@ -10194,7 +10194,7 @@ var fxCompetitions = [];   // data/competitions.json → the competition registr
 var fxSeasonsCfg = null;   // data/seasons.json      → the current season
 
 // Season + competition derivation come from the SHARED core (js/matchday-core.js),
-// which the Match Day Ops server functions require too. One owner, one answer.
+// which the Turnstile server functions require too. One owner, one answer.
 function fxSeasonOf(iso) {
   if (window.MatchdayCore) return MatchdayCore.seasonOf(iso);
   return (fxSeasonsCfg && fxSeasonsCfg.current) || '';
@@ -10278,7 +10278,7 @@ function addFixture() {
     opponent: oppName, oppCrest: oppFile, isHome: fxHome,
     venue: gv('fx-venue'), competition: compLabel,
     // 'played', never 'ft'. Two spellings of one state meant nothing could
-    // filter on it; Match Day Ops needs a status it can trust.
+    // filter on it; Turnstile needs a status it can trust.
     status: played ? 'played' : 'scheduled',
     us: played ? Number(us) : null, them: played ? Number(them) : null,
     scorers: gv('fx-scorers'),
@@ -10677,7 +10677,7 @@ function getChecked(containerId) {
 var ANALYTICS_RETIRED = true;
 function analyticsRetired() {
   alert('Match Day Analytics is now read-only.\n\n' +
-        'Record match days in Match Day Ops (Dashboard → Match Day). It links each record to the real ' +
+        'Record match days in Turnstile (Dashboard → Match Day). It links each record to the real ' +
         'fixture, counts admissions by ticket category, reconciles cash and card, and keeps an audit trail.\n\n' +
         'This history stays here, untouched, until it has been checked against the migrated records.');
   return true;

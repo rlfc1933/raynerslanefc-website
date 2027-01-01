@@ -42,7 +42,8 @@
 <div id="footer-placeholder"></div>
 <script src="js/consent.js?v=1"></script>
 <script src="js/components.js"></script>
-<script src="js/player-record.js?v=7"></script>
+<script src="js/player-highlights.js?v=1"></script>
+<script src="js/player-record.js?v=8"></script>
 <script src="js/lane-moments.js"></script>
 <script src="js/squad-review.js?v=2"></script>
 <script>
@@ -50,6 +51,11 @@ document.addEventListener('DOMContentLoaded', function() {
   initComponents('player.html');
   loadPlayer();
 });
+
+function seasonTotals(record) {
+  var season = record && record.currentSeason;
+  return season && (season.all || season);
+}
 
 // GATE 7 — the page answers to two addresses.
 //   ?id=player-beau-pryce   the club's own roster id, which every existing
@@ -73,6 +79,9 @@ async function loadPlayer() {
     var player = (d.players || []).find(function(p) { return p.id === id; });
     var recent = window.LaneSquadReview.merge(d, review).find(function(p){return p.id===id;});
     if (recent) player = recent;
+    // A later HQ selection changes the squad grid. An older match-sheet
+    // link should still open, even if that player was never in players.json.
+    if (!player) player = window.LaneSquadReview.merge(null, review).find(function(p){return p.id===id;});
     if (!player && record) {
       // Confirmed, but not in the roster file — a player who has left. His
       // record still stands; it is his, and the club does not delete it.
@@ -80,13 +89,20 @@ async function loadPlayer() {
     }
     if (!player) { window.location.href = 'squad.html'; return; }
 
-    if (!record && window.LaneRecord) {
+    if (window.LaneRecord && !window.LaneRecord.hasRecord(seasonTotals(record))) {
       var season = await window.LaneRecord.season();
       var s = season[player.id];
-      if (s && s.playerPage) record = await window.LaneRecord.detail(s.playerPage.split('p=')[1]);
-      else if (s) record = { currentSeason: { all: s }, matches: [] };
+      if (!record && s && s.playerPage) record = await window.LaneRecord.detail(s.playerPage.split('p=')[1]);
+      // The squad endpoint may have live totals even if detail is unavailable.
+      if (window.LaneRecord.hasRecord(s) && !window.LaneRecord.hasRecord(seasonTotals(record))) {
+        record = Object.assign({}, record, {currentSeason: {all: s}});
+      }
     }
-    player = Object.assign({},player,{matchdayReviewed:!!(recent && recent.matchdayPeriod), rosterPublished:!!(recent && !recent.matchdayPeriod)});
+    player = Object.assign({},player,{
+      bio: player.bio || (record && record.bio) || (s && s.bio) || '',
+      matchdayReviewed: !!player.matchdayPeriod,
+      rosterPublished: !!(recent && !recent.matchdayPeriod)
+    });
     renderPlayer(player, record);
   } catch(e) { window.location.href = 'squad.html'; }
 }
@@ -122,6 +138,11 @@ function renderPlayer(p, record) {
   var last = parts.length > 1 ? parts.slice(1).join(' ') : (p.name || '');
   var num = Number(p.number) > 0 ? String(p.number) : '';
   var meta = [p.position, p.role && p.role !== p.position ? p.role : '', p.age ? 'Age ' + p.age : '', p.nationality].filter(Boolean).map(esc).join(' &middot; ');
+  var profile = window.LaneRecord ? window.LaneRecord.profile(p, seasonTotals(record)) : {bio: p.bio};
+  var credits = profile.note ? '<p class="kl-p"><small>' + esc(profile.note) +
+    profile.sources.map(function(source) {
+      return ' · <a class="story-link" href="' + esc(source.url) + '">' + esc(source.label) + '</a>';
+    }).join('') + '</small></p>' : '';
 
   // The portrait sits on the right edge and the player’s name is as large
   // as the screen allows. No photo yet: the yellow field, and the name alone.
@@ -141,16 +162,10 @@ function renderPlayer(p, record) {
     playerStory(p.id) +
     '<section class="kl-sec pl-season" aria-labelledby="pl-season-h">' +
       '<div class="kl-wrap pl-season__in">' +
-        '<h2 class="kl-h2" id="pl-season-h">This season</h2>' +
-        (p.matchdayReviewed ? '<p class="kl-p">Named in a published Rayners Lane match squad between 14 November and 4 December 2026; current registration not independently verified.</p>' : (p.rosterPublished ? '' : '<p class="kl-p">Historical club profile; current first-team status not verified.</p>')) +
-        (p.bio ? '<p class="kl-p pl-bio">' + esc(p.bio) + '</p>' : '') +
-        // Statistics the club has not recorded are shown as "–", never as 0.
-        // A zero is a claim — "he has played no games" — and right now the club
-        // simply hasn't counted. The squad modal (js/squad.js pmStat) has always
-        // done this; the full profile was the one place still printing noughts.
-        // The whole block hides when there is nothing real to show at all, rather
-        // than presenting a row of dashes as though it were a record.
-        statBlock(p, record) +
+        '<h2 class="kl-h2" id="pl-season-h">' + (profile.isSnapshot ? 'At the Lane' : 'This season') + '</h2>' +
+        (profile.bio ? '<p class="kl-p pl-bio">' + esc(profile.bio) + '</p>' : '') +
+        (profile.isSnapshot ? statBlock(p, profile.stats) + credits : credits + statBlock(p, profile.stats)) +
+        (p.matchdayReviewed ? '<p class="kl-p"><small>Named in a Rayners Lane match squad between 14 November and 4 December 2026. This matchday list does not confirm current registration.</small></p>' : (p.rosterPublished ? '' : '<p class="kl-p"><small>From the club archive. Current first-team status is unconfirmed.</small></p>')) +
       '</div>' +
     '</section>' +
     matchBlock(record) +
@@ -165,16 +180,12 @@ function statCard(val, label) {
   // A genuine tally (not the shirt number) counts up once when first seen
   // (data-kl-count, driven by js/lane-motion.js).
   var count = /^\d+$/.test(String(val)) && label !== 'Squad No.' ? ' data-kl-count="' + val + '"' : '';
-  return '<div class="stat-card"><div class="stat-num"' + count + '>' + val + '</div><div class="stat-lbl">' + label + '</div></div>';
+  return '<div class="stat-card"><div class="stat-num"' + count + '>' + esc(val == null ? '–' : val) + '</div><div class="stat-lbl">' + label + '</div></div>';
 }
 // A number the club has actually recorded, or an em-dash. Never a fabricated 0.
-function statVal(v) { return (v == null || Number(v) === 0) ? '&ndash;' : v; }
-function statBlock(p, record) {
-  // The computed record outranks the hand-maintained figures. It is derived
-  // from the matches themselves, so it follows every correction; the numbers in
-  // players.json do not, and cannot.
-  var s = record && record.currentSeason && (record.currentSeason.all || record.currentSeason);
-  if (window.LaneRecord && window.LaneRecord.hasRecord(s)) {
+function statVal(v) { return (v == null || Number(v) === 0) ? '–' : v; }
+function statBlock(p, s) {
+  if (s) {
     var mins = window.LaneRecord.minutes(s);
     return '<div class="stat-grid">' +
       statCard(s.appearances, 'Appearances') +
@@ -186,7 +197,7 @@ function statBlock(p, record) {
       (mins != null ? statCard(mins, 'Minutes') : '') +
       (s.yellowCards ? statCard(s.yellowCards, 'Bookings') : '') +
       (s.redCards ? statCard(s.redCards, 'Red Cards') : '') +
-      statCard(statVal(p.number), 'Squad No.') +
+      (p.number > 0 ? statCard(p.number, 'Squad No.') : '') +
     '</div>';
   }
   var has = [p.apps, p.goals, p.assists, p.number].some(function (v) { return Number(v) > 0; });

@@ -312,17 +312,13 @@ async function initFanZone() {
   renderByNumbers();
 }
 
-// Social proof — adaptive: only shows numbers that are real, so it never looks
-// empty at launch (heritage stats always show; community stats appear as they grow).
-async function renderByNumbers() {
+// Club history and matchday activity.
+function renderByNumbers() {
   var el = document.getElementById('fz-nums'); if (!el) return;
   var hearts = 0;
   (fanAttendance || []).forEach(function (m) { hearts += (m.lanes || []).length; });
-  var patrons = 0;
-  try { var p = await (await fetch('data/patrons.json?t=' + Date.now())).json(); patrons = (p.patrons || []).length; } catch (e) {}
   var stats = [{ b: '1933', s: 'Founded' }, { b: '90+', s: 'Years a Family' }];
   if (hearts > 0)  stats.push({ b: hearts.toLocaleString('en-GB'), s: 'Hearts Awarded' });
-  if (patrons > 0) stats.push({ b: patrons, s: 'Patrons Championed' });
   el.innerHTML = stats.map(function (x) { return '<div class="fz-num"><b>' + x.b + '</b><span>' + x.s + '</span></div>'; }).join('');
   document.getElementById('nums-sec').style.display = 'block';
 }
@@ -573,7 +569,7 @@ async function renderWall() {
     var d = await (await fetch('data/patrons.json?t=' + Date.now())).json();
     var list = d.patrons || [];
     if (!list.length) {
-      el.innerHTML = '<p class="fz-wall__empty">Our patrons wall is just getting started. Get to the games, climb the ladder, and be one of the first names up here.</p>';
+      el.innerHTML = '<p class="fz-wall__empty">Bring your Lane Card to home games to earn hearts and a place on the Patrons Wall.</p>';
       return;
     }
     var fom = d.fanOfMonth;

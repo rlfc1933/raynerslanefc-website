@@ -111,6 +111,97 @@ function cleanSales(input) {
   return out;
 }
 
+// Keep till entries in the fixture's existing private JSON. Only the server
+// creates / cancels an entry. A normal preparation or cash-up cannot erase it.
+function turnstile(rec, patch, cats, actor) {
+  const old = rec.sales || {};
+  const sales = patch.sales == null ? { ...old } : cleanSales(patch.sales);
+  const desk = { ...(old.turnstile || {}) };
+  const attendance = patch.attendance == null ? { ...rec.attendance } : cleanTally(patch.attendance, cats);
+  if (old.other && !(patch.sales && patch.sales.other)) sales.other = old.other;
+  if (old.stock || patch.stock) {
+    sales.stock = { ...old.stock };
+    for (const k of ['programmes','badges','merch']) {
+      if (patch.stock && Object.prototype.hasOwnProperty.call(patch.stock, k)) {
+        const n = patch.stock[k];
+        if (n === '' || n == null) delete sales.stock[k];
+        else sales.stock[k] = qty(n, k + ' opening stock');
+      }
+    }
+  }
+  const e = patch.turnstile;
+  if (e) {
+    if (Object.keys(patch).length !== 1) throw new HttpError(400, 'Log one action at a time.');
+    const stamp = { actor, at: new Date().toISOString() };
+    if (rec.operator) stamp.operator = rec.operator;
+    const code = String(e.code || '').trim().toUpperCase();
+    switch (e.kind) {
+      case 'guest':
+        if (!cats.some(c => c.key === 'guest_list' && c.enabled !== false && c.counts && !c.price_pence && !c.revenue))
+          throw new HttpError(400, 'This match has no complimentary guest category.');
+        if (!/^[A-Z0-9-]{2,24}$/.test(code) || !/\d/.test(code))
+          throw new HttpError(400, 'Use the code on the guest list, e.g. G-017. Include a number.');
+        if ((desk.guests || []).some(g => !g.voided && g.code === code))
+          throw new HttpError(409, 'This guest is already checked in.');
+        desk.guests = [...(desk.guests || []), { code, ...stamp }];
+        attendance.guest_list = qty((attendance.guest_list || 0) + 1, 'guests');
+        break;
+      case 'payout': {
+        if (!Number.isSafeInteger(e.pence) || e.pence <= 0 || !(text(e.reason, 120) || '').length)
+          throw new HttpError(400, 'Enter a positive cash amount and what it was for.');
+        const entry = { pence: pence(e.pence, 'cash paid out'), reason: text(e.reason, 120), reference: text(e.reference, 48), ...stamp };
+        desk.payouts = [...(desk.payouts || []), entry];
+        break;
+      }
+      case 'voidPayout':
+      case 'undoGuest': {
+        const key = e.kind === 'undoGuest' ? 'guests' : 'payouts';
+        const list = (desk[key] || []).slice();
+        if (!Number.isInteger(e.index) || !list[e.index] || list[e.index].voided)
+          throw new HttpError(409, 'This entry is no longer active.');
+        const reason = text(e.reason, 120);
+        if (!reason) throw new HttpError(400, 'Enter a reason for the correction.');
+        list[e.index] = { ...list[e.index], voided: { ...stamp, reason } };
+        desk[key] = list;
+        if (key === 'guests') attendance.guest_list = qty(attendance.guest_list - 1, 'guests');
+        break;
+      }
+      case 'sell': {
+        if (![1,-1].includes(e.delta)) throw new HttpError(400, 'Use plus or minus one.');
+        const k = e.product;
+        if (k === 'other') {
+          const items = (sales.other || []).slice();
+          const name = text(e.label, 60);
+          if (!name || !Number.isSafeInteger(e.unit_pence) || e.unit_pence <= 0)
+            throw new HttpError(400, 'Enter the item and price.');
+          const price = pence(e.unit_pence, 'item price');
+          let i = items.findIndex(o => o.label.toLowerCase() === name.toLowerCase() && o.unit_pence === price);
+          if (i < 0) {
+            if (items.length >= 20) throw new HttpError(400, 'This match already has 20 extra items.');
+            i = items.push({ label: name, qty: 0, unit_pence: price }) - 1;
+          }
+          items[i] = { ...items[i], qty: qty(items[i].qty + e.delta, 'units sold') };
+          sales.other = items;
+        } else {
+          if (!['programmes','badges','merch'].includes(k) || !(sales[k] && sales[k].unit_pence))
+            throw new HttpError(400, 'Set a price in Prepare first.');
+          sales[k] = { ...sales[k], qty: qty(sales[k].qty + e.delta, 'units sold') };
+        }
+        break;
+      }
+      default: throw new HttpError(400, 'Unknown turnstile action.');
+    }
+  }
+  for (const k of ['programmes','badges','merch']) {
+    if (sales.stock && sales.stock[k] != null && (sales[k] || {}).qty > sales.stock[k])
+      throw new HttpError(400, 'More ' + k + ' sold than in stock. Check the quantity in Prepare.');
+  }
+  if ((desk.guests || []).filter(g => !g.voided).length > (attendance.guest_list || 0))
+    throw new HttpError(400, 'Undo the guest check-in before reducing the guest count.');
+  if (Object.keys(desk).length) sales.turnstile = desk;
+  return { sales, attendance };
+}
+
 function cleanReceipts(input) {
   const r = input || {};
   const out = {};
@@ -377,8 +468,19 @@ async function actionSave(b, session) {
     || (await S.pricingFor(rec.fixture_id)).categories;
   const next = {};
 
-  if (patch.attendance != null)  next.attendance = cleanTally(patch.attendance, cats);
-  if (patch.sales != null)       next.sales = cleanSales(patch.sales);
+  if (['completed','cancelled','postponed','abandoned'].includes(rec.status)) {
+    throw new HttpError(409, 'This record is closed to edits.');
+  }
+  if (patch.turnstile && !Number.isInteger(b.version)) throw new HttpError(400, 'Reload the fixture before recording an entry.');
+  if (Number.isInteger(b.version) && b.version !== rec.version) {
+    throw new HttpError(409, 'The gate figures changed on another device. Check the latest figures before retrying.',
+      { conflict: true, current: present(rec, session) });
+  }
+  if (patch.turnstile || patch.sales != null || patch.stock != null || patch.attendance != null) {
+    const result = turnstile(rec, patch, cats, AUTH.actorOf(session));
+    if (patch.turnstile || patch.sales != null || patch.stock != null) next.sales = result.sales;
+    if (patch.attendance != null || (patch.turnstile && ['guest','undoGuest'].includes(patch.turnstile.kind))) next.attendance = result.attendance;
+  }
   if (patch.receipts != null)    next.receipts = cleanReceipts(patch.receipts);
   if (patch.notes != null)       next.notes = cleanNotes(patch.notes);
   if (patch.weather !== undefined)  next.weather = text(patch.weather, 120);
@@ -752,6 +854,7 @@ function buildReports(season, records, fixtures) {
   const attendances = counted.map(r => Number(r.attendance_official != null ? r.attendance_official : r.attendance_calculated) || 0);
   const totalAtt = attendances.reduce((a, b) => a + b, 0);
   const gate = sum(r => r.declared_pence);
+  const paidOut = sum(r => MDC.till(r).paid_out);
 
   // Per competition
   const byComp = {};
@@ -803,6 +906,8 @@ function buildReports(season, records, fixtures) {
     },
     money: {
       total_receipts_pence: gate,
+      paid_out_pence: paidOut,
+      net_takings_pence: gate - paidOut,
       average_per_attendee_pence: totalAtt ? Math.round(gate / totalAtt) : 0,
       expected_pence: sum(r => r.expected_pence),
       cash_pence: receipts('cash_pence'),
@@ -813,7 +918,7 @@ function buildReports(season, records, fixtures) {
     sales: {
       programmes: salesQty('programmes'),
       badges: salesQty('badges'),
-      merch: salesQty('merch'),
+      merch: salesQty('merch') + sum(r => ((r.sales || {}).other || []).reduce((n, item) => n + (Number(item.qty) || 0), 0)),
       sales_pence: sum(r => r.sales_pence),
     },
     byCompetition: Object.values(byComp).sort((a, b) => b.receipts_pence - a.receipts_pence),
@@ -902,7 +1007,7 @@ async function actionExport(b, session) {
     'price_source', 'expected_gate_pence', 'sales_pence',
     'expected_pence', 'cash_pence', 'card_pence', 'online_pence', 'other_pence',
     'declared_pence', 'financial_variance_pence', 'reconciliation_note',
-    'float_open_pence', 'float_close_pence',
+    'float_open_pence', 'float_close_pence', 'cash_paid_out_pence', 'net_takings_pence', 'cash_to_bank_pence', 'guest_check_ins',
     'completed_by', 'approved_by', 'updated_at',
   ]);
   const esc = (v) => {
@@ -923,7 +1028,7 @@ async function actionExport(b, session) {
       r.expected_gate_pence, r.sales_pence,
       r.expected_pence, rc.cash_pence || 0, rc.card_pence || 0, rc.online_pence || 0, rc.other_pence || 0,
       r.declared_pence, r.financial_variance_pence, r.reconciliation_note,
-      r.float_open_pence, r.float_close_pence,
+      r.float_open_pence, r.float_close_pence, MDC.till(r).paid_out, MDC.till(r).net, MDC.till(r).bank, MDC.till(r).guest_count,
       r.completed_by, r.approved_by, r.updated_at,
     ]).map(esc).join(',');
   });
@@ -986,4 +1091,4 @@ exports.handler = async function (event) {
 };
 
 // Exported for the test suite (no network, no database).
-exports._internal = { buildReports, cleanTally, cleanSales, cleanReceipts, cleanNotes, derivedColumns, qty, pence, present };
+exports._internal = { turnstile, buildReports, cleanTally, cleanSales, cleanReceipts, cleanNotes, derivedColumns, qty, pence, present };

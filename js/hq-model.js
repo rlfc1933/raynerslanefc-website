@@ -35,7 +35,7 @@
     { key: 'football', name: 'Football', items: [
       { id: 'preparematch', label: 'Matchday preparation' },
       { id: 'fixtures', label: 'Fixtures and results' },
-      { id: 'mdops', label: 'Attendance and takings' },
+      { id: 'mdops', label: 'Turnstile' },
       { id: 'attendance', label: 'Verified attendance' },
       { id: 'matchday', label: 'Live scoreboard' },
       { id: 'programme', label: 'Programmes' },

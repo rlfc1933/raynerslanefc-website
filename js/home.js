@@ -5,7 +5,6 @@
      the same one Club Now and the fixtures page use.
    · Next HOME match: the same registry list through js/next-home.js.
    · Prices: data/config.json. Squad: data/squad.json.
-   · The Lane 100 count: /.netlify/functions/lane-100 via js/lane-100.js.
    Every block has an honest empty/failed state: if a source is down the
    page says so; it never fills a gap with a guess.
    ════════════════════════════════════════════════════════════════════════ */
@@ -168,7 +167,6 @@
       F.table().then(table);
       Promise.all([F.fixtures(), F.results()]).then(function (r) { run(r[0], r[1]); nextHome(r[0]); });
     } else { bug(null); run(null, null); nextHome(null); }
-    if (window.Lane100 && $('kl-l100-count')) Lane100.load().then(function (d) { Lane100.counter($('kl-l100-count'), d); });
     getJSON('data/config.json').then(prices);
     Promise.all([getJSON('data/squad.json'), window.LaneSquadReview.read()]).then(function(r){ squad({players:window.LaneSquadReview.merge(r[0],r[1])}); });
   });

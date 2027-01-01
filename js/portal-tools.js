@@ -116,8 +116,8 @@
       roles: ['Committee', 'Match Day Secretary', 'Club Secretary', 'Club Management',
               'Media', 'Social Media', 'Chairman', 'V Chairman'] },
 
-    { id: 'mdops', name: 'Match-Day Attendance and Takings', effect: 'internal',
-      desc: 'Complete the attendance and takings sheet for each home match. Internal only.',
+    { id: 'mdops', name: 'Turnstile', effect: 'internal',
+      desc: 'Count admissions, check in guests, sell programmes and merchandise, record cash paid out and cash up.',
       roles: ['Committee', 'Match Day Secretary', 'Club Secretary', 'Club Management', 'Chairman', 'V Chairman'] },
 
     { id: 'matchday', name: 'Live Scoreboard', effect: 'public',
@@ -327,7 +327,7 @@
       roles: ['Committee', 'Marketing/Media', 'Club Secretary', 'Match Day Secretary', 'Club Management', 'Chairman', 'V Chairman'] },
 
     { id: 'analytics', name: 'Historic Match-Day Takings', effect: 'view', archived: true,
-      desc: 'Historic takings recorded before Match-Day Attendance and Takings. Read-only.',
+      desc: 'Historic takings recorded before Turnstile. Read-only.',
       roles: ['Chairman', 'V Chairman'] },
 
     // Not `chairman: true`. The Vice Chairman must be able to REACH this screen

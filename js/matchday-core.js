@@ -53,6 +53,7 @@
     // Combined Counties League Cup
     'combined counties league cup': 'ccl-league-cup',
     'ccl league cup': 'ccl-league-cup',
+    'premier challenge cup 2': 'ccl-league-cup',
     // Middlesex County Senior Cup
     'middlesex county senior cup': 'middlesex-senior-cup',
     'middlesex senior cup': 'middlesex-senior-cup',
@@ -338,6 +339,21 @@
     return total;
   }
 
+  // Cash paid out is an expense. The till includes the opening float, while
+  // receipts and any discrepancy are always calculated gross, before expenses.
+  function till(record) {
+    var r = record || {}, desk = (r.sales || {}).turnstile || {};
+    var paid = (desk.payouts || []).reduce(function (n, entry) {
+      return n + (entry.voided ? 0 : entry.pence);
+    }, 0);
+    var drawer = Number(r.float_open_pence || 0) + Number((r.receipts || {}).cash_pence || 0) - paid;
+    return {
+      paid_out: paid, net: calcDeclaredPence(r.receipts) - paid, drawer: drawer,
+      bank: drawer - Number(r.float_close_pence || 0),
+      guest_count: (desk.guests || []).filter(function (g) { return !g.voided; }).length
+    };
+  }
+
   /** Declared receipts = what was actually counted in the tin and on the reader. */
   function calcDeclaredPence(receipts) {
     var r = receipts || {};
@@ -422,6 +438,7 @@
     intOrZero: intOrZero,
     calcAttendance: calcAttendance,
     calcExpectedPence: calcExpectedPence,
+    till: till,
     calcSalesPence: calcSalesPence,
     calcDeclaredPence: calcDeclaredPence,
     derive: derive,

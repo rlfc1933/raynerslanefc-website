@@ -479,6 +479,7 @@
       "isHome": true,
       "venue": "Tithe Farm Sports & Social Club",
       "competition": "Premier Challenge Cup 2",
+      "competitionId": "ccl-league-cup",
       "status": "scheduled",
       "us": null,
       "them": null,

@@ -93,7 +93,7 @@
 
   // ── SESSION ──────────────────────────────────────────────────────────────
   // The token is minted at staff-login time (admin.html → submitRoleLogin) so
-  // Match Day Ops opens in ONE TAP with no second password. If it is missing
+  // Turnstile opens in ONE TAP with no second password. If it is missing
   // (an older session, or the mint failed) we say so plainly and offer the
   // sign-in again, rather than silently failing to save later.
   function token() {
@@ -191,8 +191,8 @@
   }
 
   function needSignIn() {
-    return '<div class="md-error"><b>Sign in again to open Match Day Ops</b>' +
-      'Match Day Ops needs a signed staff session so every figure is recorded against a person. ' +
+    return '<div class="md-error"><b>Sign in again to open Turnstile</b>' +
+      'Turnstile needs a signed staff session so every figure is recorded against a person. ' +
       'Yours has expired, or it was ended when the club\'s security key was changed. ' +
       'Nothing has been lost &mdash; sign in again and your fixtures come straight back.' +
       '<div style="margin-top:12px"><button class="save" onclick="MDOps.reauth()">Sign in again</button></div></div>';
@@ -244,12 +244,12 @@
   function viewHome() {
     // Always offer the sign-in route as well as a retry. A retry alone is a
     // dead end whenever the cause is the session rather than the network.
-    if (S.loadErr) return '<div class="md-error"><b>Could not load Match Day Ops</b>' + esc(S.loadErr) +
+    if (S.loadErr) return '<div class="md-error"><b>Could not load Turnstile</b>' + esc(S.loadErr) +
       '<div style="margin-top:12px"><button class="save sec" onclick="MDOps.load()">Try again</button>' +
       '<button class="save sec" style="margin-top:8px" onclick="MDOps.reauth()">Sign in again</button></div></div>';
     if (!S.rows.length) {
       return '<div class="md-empty"><b>No home fixtures for ' + esc(S.season) + ' yet</b>' +
-        'Match Day Ops lists every home fixture from your season schedule. Add fixtures in the ' +
+        'Turnstile lists every home fixture from your season schedule. Add fixtures in the ' +
         '<b style="display:inline">Fixtures</b> tab and they appear here automatically — you never enter a fixture twice.</div>';
     }
     var c = counts();
@@ -319,13 +319,13 @@
   function seasonTable(rows) {
     var head = '<thead><tr><th>Date</th><th>KO</th><th>Opposition</th><th>Competition</th>' +
       '<th>Fixture</th><th>Record</th><th class="md-num">Attendance</th>' +
-      (S.canMoney ? '<th class="md-num">Gate receipts</th>' : '') +
+      (S.canMoney ? '<th class="md-num">Gross receipts</th>' : '') +
       '<th>Completed by</th><th>Updated</th><th></th></tr></thead>';
     var body = rows.map(function (r) {
       var f = r.fixture, rec = r.record;
       var att = rec ? (rec.attendance_official != null ? rec.attendance_official : rec.attendance_calculated) : null;
       // The WHOLE ROW opens the match. The action button alone was not enough:
-      // once the Gate receipts column appeared for recorders the table grew
+      // once the Gross receipts column appeared for recorders the table grew
       // wider than its scroll container and the button was clipped off the
       // right-hand edge — visible in the markup, unreachable with a mouse.
       // Clicking anywhere on the match now works, at any width.
@@ -340,7 +340,7 @@
         td('Fixture', esc(STATUS_LABEL[f.status] || f.status)) +
         td('Record', pill(r.recordStatus, rec && rec.is_legacy_import)) +
         td('Attendance', att == null ? '—' : att, 'md-num') +
-        (S.canMoney ? td('Gate receipts', rec && rec.declared_pence != null ? money(rec.declared_pence) : '—', 'md-num') : '') +
+        (S.canMoney ? td('Gross receipts', rec && rec.declared_pence != null ? money(rec.declared_pence) : '—', 'md-num') : '') +
         td('Completed by', esc((rec && rec.completed_by) || '—')) +
         td('Updated', esc(rec ? fmtWhen(rec.updated_at) : '—')) +
         '<td class="md-cell-action"><button class="save sec" style="margin:0;width:100%" ' +
@@ -356,7 +356,7 @@
 
   // ── FIXTURE DETAIL ───────────────────────────────────────────────────────
   function open(fixtureId) {
-    S.fixtureId = fixtureId; S.view = 'fixture'; S.record = null; S.fixture = null;
+    S.saveState = 'idle'; S.saveMsg = ''; S.nextTab = ''; S.fixtureId = fixtureId; S.view = 'fixture'; S.record = null; S.fixture = null;
     S.tab = 'prepare'; S.loadErr = '';
     render();
     api('get', { fixture_id: fixtureId }).then(function (j) {
@@ -364,7 +364,7 @@
       S.fixture = j.fixture; S.record = j.record; S.priceList = j.priceList; S.audit = j.audit || [];
       if (j.capabilities) S.caps = j.capabilities;
       restoreDraft();
-      S.tab = S.record ? defaultTab(S.record.status) : 'prepare';
+      S.tab = S.record ? (S.saveState === 'dirty' && editable(S.record) ? 'tally' : defaultTab(S.record.status)) : 'prepare';
       render();
     }).catch(function () {
       S.loadErr = 'No connection.';
@@ -406,9 +406,12 @@
     }
 
     h += saveBar();
+    if ((S.saveState === 'error' || S.saveState === 'dirty') && S.tab === 'tally' && editable(rec)) {
+      h += '<button class="save sec" onclick="MDOps.syncNow()">Save the checked gate count</button>';
+    }
     h += '<div class="md-tabs" role="tablist">' +
-      dTab('prepare', 'Prepare') + dTab('tally', 'Tally') +
-      dTab('reconcile', 'Reconcile') + dTab('review', 'Review') + '</div>';
+      dTab('prepare', 'Prepare') + dTab('tally', 'Gate') + (S.canMoney ? dTab('desk','Guests & shop') : '') +
+      dTab('reconcile', 'Cash up') + dTab('review', 'Review') + '</div>';
 
     if (rec.status === 'locked') {
       h += '<div class="md-var md-var--ok"><b>This record is locked.</b> ' +
@@ -419,6 +422,7 @@
     }
 
     if (S.tab === 'prepare')   h += tabPrepare(rec);
+    if (S.tab === 'desk')      h += tabDesk(rec);
     if (S.tab === 'tally')     h += tabTally(rec);
     if (S.tab === 'reconcile') h += tabReconcile(rec);
     if (S.tab === 'review')    h += tabReview(rec);
@@ -433,7 +437,7 @@
 
   function saveBar() {
     var st = S.saveState, msg = S.saveMsg;
-    if (!isOnline() && st !== 'saving') { st = 'offline'; msg = msg || 'Offline — saved on this phone'; }
+    if (!isOnline() && st !== 'saving') { st = 'offline'; msg = msg || (S.tab === 'tally' ? 'Gate count saved on this phone' : 'Reconnect to save changes'); }
     var txt = { idle: 'All saved', saving: 'Saving…', dirty: 'Unsaved changes', offline: 'Offline', error: 'Not saved' }[st] || 'Saved';
     return '<div class="md-savebar" data-state="' + st + '" role="status" aria-live="polite">' +
       '<span class="md-savebar__dot"></span><span class="md-savebar__txt">' + esc(txt) + '</span>' +
@@ -443,7 +447,7 @@
   // ── TAB: PREPARE ─────────────────────────────────────────────────────────
   function tabPrepare(rec) {
     var cats = (rec.price_snapshot && rec.price_snapshot.categories) || (S.priceList && S.priceList.categories) || [];
-    var ro = rec.status === 'locked';
+    var ro = !editable(rec);
     var h = '<div class="slbl">Before the match</div>';
     h += field('Assigned match-day operator', 'md-operator', rec.operator || '', 'Who is running the gate?', ro);
     h += field('Weather', 'md-weather', rec.weather || '', 'Dry and cold, heavy rain…', ro);
@@ -472,13 +476,15 @@
     }
 
     if (S.canMoney) {
-      h += '<div class="div"></div><div class="slbl">Stock on hand</div>';
+      h += '<div class="div"></div><div class="slbl">Opening stock</div><p class="ts-help">Leave a quantity blank for untracked stock. This sets availability only. Record sales in Guests &amp; shop.</p>';
       h += row2(
-        field('Programmes available', 'md-prog-qty', qtyOf(rec, 'programmes'), '0', ro, 'number'),
+        field('Programmes available', 'md-prog-qty', stockOf(rec, 'programmes'), '0', ro, 'number'),
         field('Programme price (£)', 'md-prog-price', unitOf(rec, 'programmes'), '2.00', ro, 'number'));
       h += row2(
-        field('Pin badges available', 'md-badge-qty', qtyOf(rec, 'badges'), '0', ro, 'number'),
+        field('Pin badges available', 'md-badge-qty', stockOf(rec, 'badges'), '0', ro, 'number'),
         field('Badge price (£)', 'md-badge-price', unitOf(rec, 'badges'), '3.00', ro, 'number'));
+      h += row2(field('Merch available', 'md-merch-qty', stockOf(rec, 'merch'), '', ro, 'number'),
+                field('Merch price (£)', 'md-merch-price', unitOf(rec, 'merch'), '', ro, 'number'));
     }
     if (!ro) h += '<button class="save" onclick="MDOps.savePrepare()">Save preparation</button>';
     if (!ro && rec.status === 'ready') {
@@ -534,7 +540,7 @@
   // ── TAB: TALLY ───────────────────────────────────────────────────────────
   function tabTally(rec) {
     if (rec.status === 'locked') return '<div class="md-denied">This record is locked. Reopen it to change the count.</div>';
-    if (!has('can_matchday_record')) return '<div class="md-denied"><b>You do not have permission to record.</b></div>';
+    if (!editable(rec)) return '<div class="md-denied"><b>This record is read-only.</b></div>';
 
     var cats = (rec.price_snapshot && rec.price_snapshot.categories) || S.priceList.categories || [];
     var g = splitCats(cats);
@@ -574,6 +580,7 @@
       }).join('');
     }
 
+    if (S.canMoney) h += '<button class="save sec" onclick="MDOps.tab(\'desk\')">Check in a guest or record a sale</button>';
     h += '<div class="md-grouphdr">Paying at the gate</div>';
     h += '<div class="md-tally">' + rows(g.paid, true) + '</div>';
     h += '<div class="md-grouphdr md-grouphdr--free">Admitted free ' +
@@ -597,8 +604,115 @@
   }
 
   // ── TAB: RECONCILE ───────────────────────────────────────────────────────
+  function editable(r) {
+    return has('can_matchday_record') && ['ready', 'in_progress', 'awaiting_reconciliation'].indexOf(r.status) >= 0;
+  }
+  function stockOf(rec, k) {
+    var stock = (rec.sales || {}).stock || {};
+    return stock[k] == null ? '' : stock[k];
+  }
+  var products = ['programmes','badges','merch'];
+  var shortIds = ['prog','badge','merch'];
+  function cashRows(r) {
+    var till = MDC.till(r);
+    return sumRow('Cash paid out', money(till.paid_out)) +
+      sumRow('Net takings after cash payouts', money(till.net)) +
+      sumRow('Till including float', money(till.drawer)) +
+      sumRow('Cash to bank after retaining float', money(till.bank));
+  }
+  function logEntries(r, edit) {
+    var desk = (r.sales || {}).turnstile || {};
+    var h = '';
+    ['guests','payouts'].forEach(function (key) {
+      var guests = key === 'guests', entries = desk[key] || [];
+      if (!entries.length) return;
+      h += '<div class="slbl">' + (guests ? 'Guest check-ins' : 'Cash paid out') + '</div>';
+      h += entries.map(function (e,i) {
+        var title = guests ? e.code : money(e.pence) + ' · ' + e.reason + (e.reference ? ' · ' + e.reference : '');
+        var voided = e.voided;
+        return '<div class="ts-line"><div><strong>' + (voided ? '<s>' : '') + esc(title) + (voided ? '</s>' : '') +
+          '</strong><small>' + esc(e.actor) + (e.operator ? ' · ' + esc(e.operator) : '') + ' · ' + esc(fmtWhen(e.at)) +
+          (voided ? '<br>Reversed by ' + esc(voided.actor) + ' · ' + esc(fmtWhen(voided.at)) + ' · ' + esc(voided.reason) : '') +
+          '</small></div>' + (edit && !voided ? '<button onclick="MDOps.entry(\'' +
+          (guests ? 'undoGuest' : 'voidPayout') + '\',' + i + ')">Reverse</button>' : '') + '</div>';
+      }).reverse().join('');
+    });
+    return h;
+  }
+  function tabDesk(r) {
+    if (!S.canMoney) return '<div class="md-denied">Turnstile access required.</div>';
+    var edit = editable(r) && isOnline() && S.saveState !== 'saving';
+    var s = r.sales || {}, t = MDC.till(r), d = MDC.derive(r);
+    function statCell(v,k) { return '<div><b>' + esc(v) + '</b><small>' + esc(k) + '</small></div>'; }
+    var h = '<section class="ts-desk"><div class="ts-board">' +
+      statCell(d.attendance_calculated,'Through the gate') + statCell(money(d.expected_gate_pence),'Gate expected') +
+      statCell(money(d.sales_pence),'Sales & other income') + statCell(money(t.paid_out),'Cash paid out') + '</div>' +
+      '<div class="md-sum">' + sumRow('Total expected',money(d.expected_pence)) +
+      sumRow('Receipts entered at cash up',money(d.declared_pence)) + '</div>';
+    if (!isOnline()) h += '<p>Reconnect to record sales, guest codes or payouts. You can still count people on Gate.</p>';
+    h += '<div class="slbl">Guests · ' + t.guest_count + ' checked in by code</div>';
+    if (edit) h += '<p>Check the guest list first. Each code admits one person free and adds them to Gate automatically. Use a code only, never a name.</p>' +
+      field('Guest list reference','ts-ref','','G-017') + '<button class="save" onclick="MDOps.entry(\'guest\')">Check in guest</button>';
+    h += '<div class="slbl">Club shop</div>';
+    function product(name, line, i, stock) {
+      line = line || {};
+      var n = line.qty || 0, price = line.unit_pence, left = stock == null ? null : stock - n;
+      function btn(delta, label, disabled) {
+        return '<button aria-label="' + esc((delta > 0 ? 'Sell ' : 'Remove one ') + name) + '" onclick="MDOps.sell(' + i + ',' + delta + ')"' +
+          (disabled ? ' disabled' : '') + '>' + label + '</button>';
+      }
+      return '<div class="ts-line"><div><strong>' + esc(name) + '</strong><small>' +
+        (price ? money(price) + ' each' : 'Set price in Prepare') + (left == null ? '' : ' · ' + left + ' left') +
+        '</small></div><div class="ts-qty">' + (edit && price ? btn(-1,'−',!n) : '') + '<strong>' + n +
+        '</strong>' + (edit && price ? btn(1,'+',left != null && left <= 0) : '') + '</div></div>';
+    }
+    products.forEach(function (k,i) { h += product(['Programmes','Pin badges','Merchandise'][i], s[k], i, (s.stock || {})[k]); });
+    (s.other || []).forEach(function (o,i) { h += product(o.label,o,i+3); });
+    if (edit) h += '<details><summary>Sell a different item</summary>' +
+      row2(field('Item','ts-item','','Scarf'), field('Price (£)','ts-price','','12.00',false,'number')) +
+      '<button class="save sec" onclick="MDOps.entry(\'sell\')">Record one sale</button></details>' +
+      '<details><summary>Record cash paid out</summary><p>Log cash already taken from this till. This records an expense and does not transfer money.</p>' +
+      field('Amount (£)','ts-paid','','0.00',false,'number') + field('What was it for?','ts-why','','Match official expenses') +
+      field('Receipt reference (optional)','ts-receipt','','R-012') +
+      '<button class="save sec" onclick="MDOps.entry(\'payout\')">Log cash paid out</button></details>';
+    return h + logEntries(r, edit) + '</section>';
+  }
+  function entry(kind, index, event) {
+    if (!isOnline() || !editable(S.record) || S.inflight || S.saveState === 'saving') return;
+    var e = event || { kind: kind };
+    if (kind === 'guest') e.code = val('ts-ref');
+    if (kind === 'sell' && !event) {
+      e.product = 'other'; e.label = val('ts-item'); e.unit_pence = toP(val('ts-price')); e.delta = 1;
+    }
+    if (kind === 'payout') {
+      e.reason = val('ts-why').trim(); e.pence = toP(val('ts-paid')); e.reference = val('ts-receipt');
+      if (!(e.pence > 0 && e.reason)) { alert('Enter a positive amount and a reason.'); return; }
+      if (!confirm('Record ' + money(e.pence) + ' paid out for ' + e.reason + '?')) return;
+    }
+    if (kind === 'voidPayout' || kind === 'undoGuest') {
+      e.index = index; e.reason = (prompt('Reason for reversing this entry?') || '').trim();
+      if (!e.reason) return;
+    }
+    push({ turnstile: e }, {guest:'Guest checked in',sell:e.delta > 0 ? 'Sale saved' : 'Sale corrected',payout:'Cash payout recorded'}[kind] || 'Reversed');
+  }
+  function sell(i, delta) {
+    var event = { kind: 'sell', delta: delta, product: products[i] || 'other' };
+    if (i >= 3) {
+      var line = S.record.sales.other[i - 3];
+      event.label = line.label; event.unit_pence = line.unit_pence;
+    }
+    entry('sell', null, event);
+  }
+  function readDrawer() {
+    var counted = MDC.toPence(val('ts-counted'));
+    var gross = counted - toP(val('md-float-open')) + MDC.till(S.record).paid_out;
+    if (counted == null || counted < 0 || gross < 0) { alert('Check the till amount, float and payouts.'); return; }
+    $('md-cash').value = pounds(gross);
+    $('md-cash').focus();
+  }
+
   function tabReconcile(rec) {
-    var ro = rec.status === 'locked';
+    var ro = !editable(rec);
     var d = draft();
     var cats = (rec.price_snapshot && rec.price_snapshot.categories) || S.priceList.categories || [];
     var merged = Object.assign({}, rec, d, { price_snapshot: { categories: cats } });
@@ -663,7 +777,9 @@
                 field('Match sponsorship (£)', 'md-spons', pounds((rec.sales || {}).sponsorship_pence), '0.00', ro, 'number'));
 
       h += '<div class="div"></div><div class="slbl">Gate reconciliation</div>';
-      h += row2(field('Cash counted (£)', 'md-cash', pounds((rec.receipts || {}).cash_pence), '0.00', ro, 'number'),
+      if (!ro) h += '<details class="ts-calc"><summary>Calculate gross cash from the till</summary><p>Enter the opening float below first. Count all cash before setting aside the closing float. We subtract the opening float and add back logged payouts.</p>' +
+        field('Cash in the till (£)','ts-counted','','0.00',false,'number') + '<button class="save sec" onclick="MDOps.readDrawer()">Fill gross cash</button></details>';
+      h += row2(field('Gross cash takings (£)', 'md-cash', pounds((rec.receipts || {}).cash_pence), '0.00', ro, 'number'),
                 field('Card takings (£)', 'md-card', pounds((rec.receipts || {}).card_pence), '0.00', ro, 'number'));
       h += row2(field('Online / advance (£)', 'md-online', pounds((rec.receipts || {}).online_pence), '0.00', ro, 'number'),
                 field('Other receipts (£)', 'md-other', pounds((rec.receipts || {}).other_pence), '0.00', ro, 'number'));
@@ -677,6 +793,8 @@
         '<div class="md-sum__row"><span>Declared receipts (cash + card + online + other)</span><span class="md-money">' + money(calc.declared_pence) + '</span></div>' +
         '<div class="md-sum__row" style="color:var(--gr)"><span>Float is working capital and is excluded</span><span class="md-money">' + money(calc.float_open_pence) + ' out, ' + money(calc.float_close_pence) + ' back</span></div>' +
         '</div>';
+      h += '<div class="md-sum">' + sumRow('Checked in by guest code', MDC.till(rec).guest_count) + cashRows(rec) + '</div>' +
+        '<p class="ts-help">Figures show the last saved cash up. Save draft to update.</p>';
       h += varBox(calc.financial_variance_pence,
         'Declared receipts match the ' + money(calc.expected_pence) + ' expected exactly.',
         function (v) {
@@ -718,12 +836,14 @@
       (S.canMoney ? sumRow('Expected', money(rec.expected_pence)) : '') +
       (S.canMoney ? sumRow('Declared', money(rec.declared_pence)) : '') +
       (S.canMoney ? sumRow('Discrepancy', (rec.financial_variance_pence > 0 ? '+' : '') + money(rec.financial_variance_pence)) : '') +
-      sumRow('Completed by', rec.completed_by || '—') +
+      (S.canMoney ? cashRows(rec) : '') +
+      sumRow('Completed by', esc(rec.completed_by || '—')) +
       sumRow('Submitted', rec.submitted_by ? esc(rec.submitted_by) + ' · ' + fmtWhen(rec.submitted_at) : '—') +
       sumRow('Approved', rec.approved_by ? esc(rec.approved_by) + ' · ' + fmtWhen(rec.approved_at) : '—') +
       (rec.reopen_count ? sumRow('Reopened', rec.reopen_count + ' time(s)') : '') +
       '</div>';
 
+    if (S.canMoney) h += '<section class="ts-desk">' + logEntries(rec, false) + '</section>';
     if (rec.status === 'awaiting_reconciliation') {
       h += has('can_matchday_approve')
         ? '<button class="save" onclick="MDOps.approve()"><i class="ico ico-check"></i> Approve this record</button>'
@@ -779,8 +899,9 @@
       '</tbody></table>' +
       '<h2>Reconciliation</h2><table><tbody>' +
       '<tr><td>Opening float</td><td class="md-print__rule"></td><td>Closing float</td><td class="md-print__rule"></td></tr>' +
-      '<tr><td>Cash</td><td class="md-print__rule"></td><td>Card</td><td class="md-print__rule"></td></tr>' +
+      '<tr><td>Gross cash</td><td class="md-print__rule"></td><td>Card</td><td class="md-print__rule"></td></tr>' +
       '<tr><td>Online / advance</td><td class="md-print__rule"></td><td>Other</td><td class="md-print__rule"></td></tr>' +
+      '<tr><td>Cash paid out</td><td class="md-print__rule"></td><td>Cash to bank</td><td class="md-print__rule"></td></tr>' +
       '<tr><td><b>Official attendance</b></td><td class="md-print__rule"></td><td><b>Total declared</b></td><td class="md-print__rule"></td></tr>' +
       '</tbody></table>' +
       '<h2>Notes</h2><p style="border:1px solid #999;height:30mm"></p>' +
@@ -801,7 +922,7 @@
   }
   function seedDraft() {
     var rec = S.record || {};
-    return { attendance: Object.assign({}, rec.attendance || {}) };
+    return { attendance: Object.assign({}, rec.attendance || {}), dirty: false };
   }
   function setDraft(d) {
     try { localStorage.setItem(draftKey(), JSON.stringify(d)); } catch (e) {}
@@ -814,7 +935,10 @@
     // count to a stale server copy is the one failure this must never have.
     var localTotal = sumVals(local.attendance);
     var serverTotal = sumVals((S.record || {}).attendance);
-    if (serverTotal > localTotal) setDraft(seedDraft());
+    if (local.dirty || (local.dirty == null && localTotal > serverTotal)) {
+      S.saveState = 'dirty';
+      S.saveMsg = 'Unsynced count on this phone. Review the numbers before saving.';
+    } else setDraft(seedDraft());
   }
   function sumVals(o) {
     return Object.keys(o || {}).reduce(function (a, k) { return a + (Number(o[k]) || 0); }, 0);
@@ -825,9 +949,9 @@
     var d = draft();
     d.attendance = d.attendance || {};
     var n = Number(d.attendance[key] || 0) + by;
-    if (n < 0) n = 0;                       // a negative count is not a thing
+    n = Math.max(n, key === 'guest_list' ? MDC.till(S.record).guest_count : 0);
     d.attendance[key] = n;
-    setDraft(d);
+    d.dirty = true; setDraft(d);
     S.saveState = 'dirty';
     render();
     queueSync();
@@ -835,16 +959,20 @@
   function setCount(key, val) {
     var n = parseInt(val, 10);
     if (!isFinite(n) || n < 0) n = 0;
+    if (key === 'guest_list') n = Math.max(n, MDC.till(S.record).guest_count);
     var d = draft();
     d.attendance = d.attendance || {};
     d.attendance[key] = n;
-    setDraft(d);
+    d.dirty = true; setDraft(d);
     S.saveState = 'dirty';
     render();
     queueSync();
   }
   /** The turnstile accountability box. Saves immediately — not on a debounce. */
   function setOperator(name) {
+    if (S.inflight || S.saveState === 'dirty' || S.saveState === 'saving' || !isOnline()) {
+      alert('Finish syncing the gate before changing operator.'); render(); return;
+    }
     var v = String(name || '').trim().slice(0, 120);
     if (!S.record) return;
     S.saveState = 'saving'; render();
@@ -863,8 +991,9 @@
   }
 
   function resetTally() {
+    if (MDC.till(S.record).guest_count) { alert('Reverse the checked-in guest codes first.'); return; }
     if (!confirm('Reset the count for this match back to zero?\n\nThis clears every category on this phone. It cannot be undone.')) return;
-    setDraft({ attendance: {} });
+    setDraft({ attendance: {}, dirty: true });
     S.saveState = 'dirty';
     render();
     queueSync();
@@ -876,7 +1005,8 @@
   }
 
   function syncNow() {
-    if (S.inflight || !S.record) return;
+    if (S.inflight || !S.record || !editable(S.record) || S.saveState === 'saving') return;
+    clearTimeout(S.timer);
     if (!isOnline()) { S.saveState = 'offline'; S.saveMsg = 'Saved on this phone — will sync when signal returns'; render(); return; }
     S.inflight = true; S.saveState = 'saving'; S.saveMsg = ''; render();
     var d = draft();
@@ -888,7 +1018,12 @@
       S.inflight = false;
       if (j.ok) {
         S.record = j.record;
+        if (JSON.stringify(draft().attendance) !== JSON.stringify(d.attendance)) {
+          S.saveState = 'dirty'; queueSync(); render(); return;
+        }
         S.saveState = 'idle'; S.lastSavedAt = Date.now(); S.saveMsg = '';
+        setDraft(seedDraft());
+        if (S.nextTab) { S.tab = S.nextTab; S.nextTab = ''; }
       } else if (j.conflict && j.current) {
         // Another device got there first. We do NOT overwrite it and we do NOT
         // throw this phone's count away — both are shown and the volunteer
@@ -931,9 +1066,13 @@
     };
     if (S.canMoney) {
       patch.float_open_pence = toP(val('md-float-open'));
-      patch.sales = Object.assign({}, S.record.sales || {}, {
-        programmes: { qty: parseInt(val('md-prog-qty'), 10) || 0, unit_pence: toP(val('md-prog-price')) },
-        badges: { qty: parseInt(val('md-badge-qty'), 10) || 0, unit_pence: toP(val('md-badge-price')) }
+      patch.stock = {};
+      patch.sales = Object.assign({}, S.record.sales);
+      delete patch.sales.turnstile;
+      products.forEach(function (k,i) {
+        var id = 'md-' + shortIds[i];
+        patch.stock[k] = val(id + '-qty');
+        patch.sales[k] = { qty: qtyOf(S.record, k) || 0, unit_pence: toP(val(id + '-price')) };
       });
     }
     push(patch, 'Preparation saved');
@@ -972,24 +1111,31 @@
   }
 
   function push(patch, okMsg) {
+    if (S.inflight || S.saveState === 'saving') return;
+    if (!isOnline()) { alert('Reconnect before saving this change.'); return; }
+    S.saveMsg = '';
     S.saveState = 'saving'; render();
     api('save', { fixture_id: S.fixtureId, version: S.record.version, patch: patch }).then(function (j) {
       if (j.ok) {
         S.record = j.record; S.saveState = 'idle'; S.lastSavedAt = Date.now();
+        setDraft(seedDraft());
         if (typeof global.toast === 'function') global.toast(okMsg);
       } else {
         S.saveState = 'error'; S.saveMsg = j.error;
-        if (j.conflict && j.current) S.record = j.current;
+        if (j.conflict && j.current) { S.record = j.current; setDraft(seedDraft()); }
         alert(j.error);
       }
       render();
+    }).catch(function () {
+      S.saveState = 'error'; S.saveMsg = 'Could not confirm save. Reopen the match and check before retrying.'; render();
     });
   }
 
   function submit() {
-    // Push the latest values first so the server validates what is on screen.
+    if (S.saveState === 'saving' || S.inflight) return;
+    var submitted = reconcilePatch();
     S.saveState = 'saving'; render();
-    api('save', { fixture_id: S.fixtureId, version: S.record.version, patch: reconcilePatch() }).then(function (j) {
+    api('save', { fixture_id: S.fixtureId, version: S.record.version, patch: submitted }).then(function (j) {
       if (!j.ok) { S.saveState = 'error'; S.saveMsg = j.error; render(); alert(j.error); return; }
       S.record = j.record;
       var key = 'submit-' + S.fixtureId + '-' + S.record.version;   // replay-safe
@@ -1072,8 +1218,8 @@
     h += '<div class="slbl">Attendance make-up</div><div class="md-sum">' +
       sumRow('Paid admissions', r.attendance.paid) +
       sumRow('Admitted free', r.attendance.free) +
-      sumRow('&nbsp;&nbsp;of which Guest List / Complimentary', r.attendance.guestList) +
-      sumRow('&nbsp;&nbsp;of which season ticket', r.attendance.seasonTicket) + '</div>';
+      sumRow('Of which Guest List / Complimentary', r.attendance.guestList) +
+      sumRow('Of which season ticket', r.attendance.seasonTicket) + '</div>';
 
     h += '<div class="slbl">Ticket categories</div><div class="md-sum">';
     var lastFree = null;
@@ -1093,6 +1239,10 @@
       sumRow('Pin badges', r.sales.badges) +
       sumRow('Merchandise', r.sales.merch) +
       sumRow('Sales income', money(r.sales.sales_pence)) + '</div>';
+    h += '<div class="slbl">Turnstile cash up</div><div class="md-sum">' +
+      sumRow('Gross receipts', money(r.money.total_receipts_pence)) +
+      sumRow('Cash paid out', money(r.money.paid_out_pence)) +
+      sumRow('Net takings', money(r.money.net_takings_pence)) + '</div>';
 
     h += '<div class="div"></div><div class="slbl">Needs attention</div>';
     h += exceptionList('Home fixtures with no completed record', r.exceptions.missingRecords,
@@ -1202,7 +1352,7 @@
 
     h += '<div class="md-var md-var--ok"><b>Where these come from</b><br>' +
       'Season admission prices are website content — the same block that shows on the fixtures and contact pages. ' +
-      'They are fixed for the season and edited once, on the site. Match Day Ops reads them, so there is nothing ' +
+      'They are fixed for the season and edited once, on the site. Turnstile reads them, so there is nothing ' +
       'to keep in step and no second price list to drift.' +
       (priceData.seasonPrices
         ? '<div style="margin-top:8px">' + priceData.seasonPrices.map(function (r) {
@@ -1276,6 +1426,8 @@
 
   // ── NAV ──────────────────────────────────────────────────────────────────
   function go(view) {
+    if (S.inflight || S.saveState === 'saving') return;
+    if (S.view === 'fixture' && S.saveState === 'dirty') { clearTimeout(S.timer); syncNow(); return; }
     S.view = view;
     if (view === 'home') { S.fixtureId = null; S.record = null; load(); }
     if (view === 'reports') reportData = null;
@@ -1285,7 +1437,17 @@
     render();
   }
   function filter(k) { S.filter = k; render(); }
-  function tab(k) { S.tab = k; render(); }
+  function tab(k) {
+    if (S.saveState === 'saving' || S.inflight) return;
+    if (S.tab === 'tally' && S.saveState === 'error' && k !== 'tally') {
+      alert('Review the gate count and save it before leaving Gate.'); return;
+    }
+    if (S.tab === 'tally' && (S.saveState === 'dirty' || S.saveState === 'offline')) {
+      if (!isOnline()) { alert('Reconnect to sync this gate count before leaving Gate.'); return; }
+      S.nextTab = k; clearTimeout(S.timer); syncNow(); return;
+    }
+    S.tab = k; render();
+  }
 
   function wire() {
     // Keep focus usable after a re-render on the tally screen.
@@ -1298,7 +1460,7 @@
 
   // Sync whatever is pending as soon as signal returns.
   global.addEventListener('online', function () {
-    if (S.record && S.saveState !== 'idle') syncNow();
+    if (S.record && S.tab === 'tally' && ['offline','dirty'].indexOf(S.saveState) !== -1) syncNow();
     else render();
   });
   global.addEventListener('offline', render);
@@ -1309,6 +1471,7 @@
   });
 
   global.MDOps = {
+    sell: sell, entry: entry, readDrawer: readDrawer, syncNow: syncNow,
     init: init, load: load, go: go, filter: filter, tab: tab, open: open, arch: arch,
     prepare: prepare, savePrepare: savePrepare, saveReconcile: saveReconcile,
     submit: submit, approve: approve, lock: lock, reopen: reopen,
