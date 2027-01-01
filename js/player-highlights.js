@@ -4,10 +4,10 @@ window.LaneProfiles = {
     "bio": "Mateo kept the Lane level at Northwood with two late saves, turning away an 83rd-minute header and then clawing out a chip in stoppage time. Northwood’s own match report picked him as man of the match. He also kept a clean sheet in the cup win at Camberley Town.",
     "source": "https://northwoodfc.com/Reports-2627/Rayners-H.html",
     "snapshot": {
-      "appearances": 17,
-      "starts": 17,
+      "appearances": 19,
+      "starts": 19,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/mateo-dos-reis-guerra/1017076",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "4 Dec 2026",
@@ -21,17 +21,18 @@ window.LaneProfiles = {
           "role": "Started",
           "sheet": 0
         }
-      ]
+      ],
+      "substituteAppearances": 0
     }
   },
   "player-godwin-fuma": {
     "bio": "Godwin played for Pro Direct Central London’s Under-18s before his time at the Lane. Against Hilltop in September he broke down the left and struck the outside of the post with a low drive.",
     "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=981169784&teamID=583944139",
     "snapshot": {
-      "appearances": 16,
+      "appearances": 17,
       "starts": 10,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/godwin-fuma/1018332",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "19 Dec 2026",
@@ -57,7 +58,8 @@ window.LaneProfiles = {
           "role": "Started",
           "sheet": 0
         }
-      ]
+      ],
+      "substituteAppearances": 7
     }
   },
   "player-badou-faye": {
@@ -94,11 +96,10 @@ window.LaneProfiles = {
     "bio": "Daniel played for Sport London e Benfica and London Samurai Rovers before his time at the Lane. He started in the side that kept a clean sheet away at Northwood in September.",
     "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=571630056&teamID=610732612",
     "snapshot": {
-      "appearances": 2,
-      "starts": 2,
+      "appearances": 19,
+      "starts": 19,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/daniel-ezeigwe-udanoh/992611",
-      "recentOnly": true,
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "19 Dec 2026",
@@ -112,7 +113,8 @@ window.LaneProfiles = {
           "role": "Started",
           "sheet": 2
         }
-      ]
+      ],
+      "substituteAppearances": 0
     }
   },
   "player-nathan-kpemou": {
@@ -122,7 +124,7 @@ window.LaneProfiles = {
       "appearances": 19,
       "starts": 18,
       "goals": 1,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/nathan-kpemou/1017083",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -148,17 +150,18 @@ window.LaneProfiles = {
           "role": "Started",
           "sheet": 0
         }
-      ]
+      ],
+      "substituteAppearances": 1
     }
   },
   "player-jaycob-campbell": {
     "bio": "Jaycob made 11 appearances for Hillingdon Borough last season. He came off the bench in the Lane’s first two league games, then started in the defence that kept a clean sheet at Camberley Town in the Premier Challenge Cup.",
     "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=571630056&teamID=375213994",
     "snapshot": {
-      "appearances": 10,
+      "appearances": 14,
       "starts": 5,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/jaycob-campbell/1017073",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -190,7 +193,8 @@ window.LaneProfiles = {
           "role": "On 67′",
           "sheet": 0
         }
-      ]
+      ],
+      "substituteAppearances": 8
     }
   },
   "player-ati-diamond": {
@@ -200,7 +204,7 @@ window.LaneProfiles = {
       "appearances": 17,
       "starts": 14,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/ati-diamond/1017075",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "19 Dec 2026",
@@ -220,7 +224,8 @@ window.LaneProfiles = {
           "role": "On 60′",
           "sheet": 0
         }
-      ]
+      ],
+      "substituteAppearances": 3
     }
   },
   "player-carl-adiku": {
@@ -230,7 +235,7 @@ window.LaneProfiles = {
       "appearances": 14,
       "starts": 11,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/carl-adiku/989736",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -262,7 +267,8 @@ window.LaneProfiles = {
           "role": "Started",
           "sheet": 0
         }
-      ]
+      ],
+      "substituteAppearances": 3
     }
   },
   "player-dillon-gordan": {
@@ -272,7 +278,7 @@ window.LaneProfiles = {
       "appearances": 15,
       "starts": 14,
       "goals": 1,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/dillon-gordan/1027048",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -304,7 +310,8 @@ window.LaneProfiles = {
           "role": "Started",
           "sheet": 0
         }
-      ]
+      ],
+      "substituteAppearances": 1
     }
   },
   "player-keiran-barnard-white": {
@@ -314,7 +321,7 @@ window.LaneProfiles = {
       "appearances": 22,
       "starts": 21,
       "goals": 3,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/keiran-barnard-white/1017070",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -346,17 +353,18 @@ window.LaneProfiles = {
           "role": "Started",
           "sheet": 0
         }
-      ]
+      ],
+      "substituteAppearances": 1
     }
   },
   "player-jaylen-corbin": {
     "bio": "Jaylen scored for Boreham Wood Blues in the National League Under-19 Alliance last season.",
     "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=975955893&teamID=689029485",
     "snapshot": {
-      "appearances": 6,
+      "appearances": 8,
       "starts": 6,
       "goals": 1,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/jaylen-corbin/1030457",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -388,7 +396,8 @@ window.LaneProfiles = {
           "role": "Started · Goal 8′",
           "sheet": 0
         }
-      ]
+      ],
+      "substituteAppearances": 2
     }
   },
   "player-alfie-campbell": {
@@ -398,7 +407,7 @@ window.LaneProfiles = {
       "appearances": 22,
       "starts": 19,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/alfie-campbell/1017072",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -430,17 +439,18 @@ window.LaneProfiles = {
           "role": "Started",
           "sheet": 0
         }
-      ]
+      ],
+      "substituteAppearances": 3
     }
   },
   "player-savas-barima": {
     "bio": "Savas came on for the second half of the Tithe Farm derby against Broadfields United in November. He featured twice more at home in December, against Burnham and North Greenford United.",
     "source": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/broadfields-united/578415",
     "snapshot": {
-      "appearances": 3,
+      "appearances": 4,
       "starts": 0,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/savas-barima/1033665",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -466,7 +476,8 @@ window.LaneProfiles = {
           "role": "Unused substitute",
           "sheet": 0
         }
-      ]
+      ],
+      "substituteAppearances": 4
     }
   },
   "player-verrell-george": {
@@ -476,7 +487,7 @@ window.LaneProfiles = {
       "appearances": 6,
       "starts": 4,
       "goals": 1,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/verrell-george/1022800",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -502,17 +513,18 @@ window.LaneProfiles = {
           "role": "On 60′ · Goal 87′",
           "sheet": 0
         }
-      ]
+      ],
+      "substituteAppearances": 2
     }
   },
   "player-jenyo-balogun": {
     "bio": "Jenyo struck twice for Reading City against Oxford United in the FA Youth Cup, including a low free-kick. He opened his Lane account for the season in the 3–3 draw with Wallingford & Crowmarsh at Tithe Farm.",
     "source": "https://footballinberkshire.co.uk/news/results/59387/archie-walker-shines-as-reading-citys-fa-youth-cup-run-ends/",
     "snapshot": {
-      "appearances": 7,
+      "appearances": 9,
       "starts": 2,
       "goals": 1,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/jenyo-balogun/1017069",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "12 Dec 2026",
@@ -526,17 +538,18 @@ window.LaneProfiles = {
           "role": "On 58′",
           "sheet": 1
         }
-      ]
+      ],
+      "substituteAppearances": 7
     }
   },
   "player-nathaniel-coote": {
     "bio": "Nathaniel drew the Lane level in the Tithe Farm derby against Broadfields United, scoring on the half-hour. Three days later he started the 2–1 win over Amersham Town. He previously played for Hillingdon Borough.",
     "source": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/broadfields-united/578415",
     "snapshot": {
-      "appearances": 10,
+      "appearances": 11,
       "starts": 4,
       "goals": 1,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/nathaniel-coote/1023616",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -556,7 +569,8 @@ window.LaneProfiles = {
           "role": "Started",
           "sheet": 0
         }
-      ]
+      ],
+      "substituteAppearances": 7
     }
   },
   "player-jayden-preko": {
@@ -663,11 +677,10 @@ window.LaneProfiles = {
     "bio": "Temi captained the Lane against Ardley United at Tithe Farm in August. He had started 37 games for Hillingdon Borough the season before, scoring four times.",
     "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=571630056&teamID=375213994",
     "snapshot": {
-      "appearances": 2,
-      "starts": 2,
+      "appearances": 11,
+      "starts": 7,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/temiloluwa-animashaun/1035484",
-      "recentOnly": true,
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -681,7 +694,8 @@ window.LaneProfiles = {
           "role": "Started",
           "sheet": 3
         }
-      ]
+      ],
+      "substituteAppearances": 4
     }
   },
   "player-le'kai-chevannes": {
@@ -753,11 +767,10 @@ window.LaneProfiles = {
     "bio": "Tobi was in the Lane’s starting XI for three successive home matches in December, against Burnham, Harefield United and North Greenford United.",
     "source": "https://www.footballwebpages.co.uk/rayners-lane/appearances/tobi-bolagi/1033663",
     "snapshot": {
-      "appearances": 3,
+      "appearances": 6,
       "starts": 3,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/tobi-bolagi/1033663",
-      "recentOnly": true,
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -777,7 +790,8 @@ window.LaneProfiles = {
           "role": "Started",
           "sheet": 2
         }
-      ]
+      ],
+      "substituteAppearances": 3
     }
   },
   "player-beau-pryce": {
@@ -797,7 +811,7 @@ window.LaneProfiles = {
       "appearances": 3,
       "starts": 3,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/callum-miles/1032627",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -817,7 +831,8 @@ window.LaneProfiles = {
           "role": "Started",
           "sheet": 2
         }
-      ]
+      ],
+      "substituteAppearances": 0
     }
   },
   "player-daryl-bryan-samuels": {
@@ -827,7 +842,7 @@ window.LaneProfiles = {
       "appearances": 1,
       "starts": 1,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/daryl-bryan-samuels/1035997",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -835,7 +850,8 @@ window.LaneProfiles = {
           "role": "Started",
           "sheet": 4
         }
-      ]
+      ],
+      "substituteAppearances": 0
     }
   },
   "player-brayden-bailey": {
@@ -845,7 +861,7 @@ window.LaneProfiles = {
       "appearances": 1,
       "starts": 0,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/brayden-bailey/1036001",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -853,7 +869,8 @@ window.LaneProfiles = {
           "role": "On 76′",
           "sheet": 4
         }
-      ]
+      ],
+      "substituteAppearances": 1
     }
   },
   "player-seraj-talibi": {
@@ -863,7 +880,7 @@ window.LaneProfiles = {
       "appearances": 2,
       "starts": 0,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/seraj-talibi/1035483",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "28 Dec 2026",
@@ -877,7 +894,8 @@ window.LaneProfiles = {
           "role": "On 46′",
           "sheet": 3
         }
-      ]
+      ],
+      "substituteAppearances": 2
     }
   },
   "player-shaquan-jones": {
@@ -887,7 +905,7 @@ window.LaneProfiles = {
       "appearances": 1,
       "starts": 1,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/shaquan-jones/1035482",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "19 Dec 2026",
@@ -895,17 +913,18 @@ window.LaneProfiles = {
           "role": "Started",
           "sheet": 3
         }
-      ]
+      ],
+      "substituteAppearances": 0
     }
   },
   "player-curtis-kiboma": {
     "bio": "Curtis came on for Carl Adiku in the 24th minute against Burnham. It was his fourth competitive appearance of the season for the Lane.",
     "source": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/burnham/578435",
     "snapshot": {
-      "appearances": 4,
+      "appearances": 5,
       "starts": 1,
       "goals": 0,
-      "url": "https://www.footballwebpages.co.uk/rayners-lane/appearances/curtis-kiboma/1021402",
+      "url": "https://fulltime.thefa.com/displayTeam.html?divisionseason=497177847&teamID=387063881",
       "recent": [
         {
           "date": "12 Dec 2026",
@@ -913,7 +932,8 @@ window.LaneProfiles = {
           "role": "On 24′",
           "sheet": 2
         }
-      ]
+      ],
+      "substituteAppearances": 4
     }
   }
 };
