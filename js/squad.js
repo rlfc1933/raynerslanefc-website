@@ -207,7 +207,7 @@ function showCardStats(el, player) {
   var profile = window.LaneRecord.profile(player, _record[player.id]);
   var stats = profile.stats;
   var period = profile.isSnapshot
-    ? (stats.recentOnly ? '3 home games · 12–28 Dec' : '2026/27 · to 28 Dec')
+    ? (stats.recentOnly ? '3 home games · 12–28 Dec' : (profile.isFA ? 'FA · 2026/27 · to 28 Dec' : '2026/27 · to 28 Dec'))
     : 'Club record';
   if (!stats && (player.apps > 0 || player.goals > 0)) {
     stats = {appearances: player.apps || null, goals: player.goals || null};

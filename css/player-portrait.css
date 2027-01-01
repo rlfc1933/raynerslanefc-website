@@ -48,7 +48,20 @@
 }
 
 /* Keep the first rows of the squad within easy reach on a phone. */
-.sq .sq-ph { min-height: 0; }
+/* The Squad supplies its own photos. The shared .kl-ph scene adds a second
+   background and image-sized top padding on small screens. */
+.sq .sq-ph {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 0;
+  color: var(--white);
+  background: #002c21;
+}
+.sq .sq-ph .kl-ph__inner { position: relative; z-index: 1; }
+.sq .sq-ph .kl-ph__meta { color: var(--yellow); }
+.sq .sq-ph .kl-ph__acts { align-items: center; }
+.sq .sq-ph .kl-more { color: var(--white); }
 
 .sq .sq-ph .kl-ph__title { font-size: clamp(66px,10vw,150px); }
 .sq .sq-ph .kl-line { display: inline-block; }
@@ -88,7 +101,7 @@
   inset: 0 0 0 48%;
   display: flex;
   gap: 3px;
-  mask-image: linear-gradient(105deg,transparent 4%,black 22%);
+  mask-image: linear-gradient(100deg,transparent,black 20%);
   pointer-events: none;
 }
 .sq .sq-strip img { width: 0; flex: 1; object-fit: cover; object-position: center 24%; }
@@ -102,12 +115,67 @@
   .sq .sq-ph .kl-ph__acts .kl-more { font-size: 12px; }
 }
 @media (max-width: 620px) {
-  .sq .sq-strip { left: 47%; mask-image: linear-gradient(98deg,transparent 5%,black 34%); }
+  .sq .sq-strip { left: 50%; mask-image: linear-gradient(97deg,transparent,black 32%); }
   .sq .sq-strip img:nth-child(n+2) {display: none;}
-  .sq .sq-ph .kl-ph__acts { flex-direction: column; align-items: start; }
+  .sq .sq-ph .kl-ph__acts { flex-direction: column; align-items: start; gap: 12px; margin: 0; }
   .sq .sq-ph .kl-ph__acts .kl-btn { padding-inline: 12px; font-size: 13px; }
-  .sq .sq-ph .kl-ph__meta { font-size: 12px; }
-  .sq .sq-ph .kl-ph__title { font-size: 15vw; }
-  .sq .sq-ph .kl-ph__inner { gap: 8px; }
+  .sq .sq-ph .kl-ph__meta { font-size: clamp(10px,2.9vw,13px); }
+  .sq .sq-ph .kl-ph__title { font-size: 14vw; }
+  .sq .sq-ph .kl-ph__inner { gap: 14px; padding-block: clamp(24px,8vw,42px); }
   .sq .sq-period { font-size: 12px; }
+}
+
+.sq .sq-coverage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 18px;
+  flex-wrap: wrap;
+  margin-block: 14px 8px;
+}
+.sq .sq-coverage .sq-period { margin: 0; line-height: 1.45; }
+.sq .sq-fa {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--yellow);
+  font: 750 13px/1.4 var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sq .sq-fa:focus-visible { outline: 2px solid currentColor; }
+.sq .sq-short { display: none; }
+@media(max-width:740px) {
+  .sq .sq-short { display: inline; }
+  .sq .sq-long { display: none; }
+  .sq .sq-fa { margin-left: auto; }
+  /* Keep filters together without a second row above the player cards. */
+  #tab-cards .sq-filter.filter-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    justify-content: space-between;
+    gap: 0;
+    padding-block: 4px;
+    padding-inline: 0;
+    scroll-padding-inline: 8px;
+  }
+  #tab-cards .sq-filter.filter-tabs button.filter-tab[data-pos] {
+    flex: 1 0 44px;
+    min-width: 44px;
+    text-align: center;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: 13px;
+    margin-bottom: 0;
+  }
+  .sq .sq-ph .kl-ph__acts .kl-btn { min-height: 44px; }
+}
+
+@media(max-width:380px) {
+  .sq .sq-strip { left: 51%; }
+  .sq .sq-ph .kl-ph__acts .kl-btn { font-size: 12px; }
+}
+@media(max-width:345px) {
+  .sq .sq-strip { left: 56%; }
 }

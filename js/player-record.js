@@ -69,16 +69,21 @@
     if (bio && !authored && /^https:\/\//i.test(entry.source) && (!snapshot || entry.source !== snapshot.url)) {
       sources.push({ label: 'Profile source', url: entry.source });
     }
+    var fromFA = !!(snapshot && snapshot.url && snapshot.url.indexOf('https://fulltime.thefa.com/') === 0);
     if (snapshot && /^https:\/\//i.test(snapshot.url)) {
-      sources.push({ label: 'Football Web Pages', url: snapshot.url });
+      sources.push({ label: fromFA ? 'FA Full-Time' : 'Football Web Pages', url: snapshot.url });
     }
     return {
       bio: bio,
       stats: stats || snapshot || null,
       isSnapshot: !!snapshot,
+      isFA: fromFA,
       note: snapshot ? (snapshot.recentOnly
         ? 'Three home fixtures · 12–28 December 2026'
-        : '2026/27 · All competitions to 28 December 2026')
+        : (fromFA ? '2026/27 · FA figures to 28 December 2026' +
+            (snapshot.appearances !== snapshot.starts + snapshot.substituteAppearances
+              ? '. The FA lists ' + snapshot.appearances + ' appearances, ' + snapshot.starts +
+                ' starts and ' + snapshot.substituteAppearances + ' substitute appearances. The breakdown differs from the total.' : '') : '2026/27 · All competitions to 28 December 2026'))
         : (bio && !authored ? 'Profile as of 28 December 2026' : ''),
       sources: sources
     };
