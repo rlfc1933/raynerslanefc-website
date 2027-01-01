@@ -4,7 +4,7 @@
 --  private proposals, Future of the Lane research and the confidential
 --  operating-cost model.
 --
---  Builds on 20261009120000_club_os.sql (hq_items stays the one workflow
+--  Builds on 20261009215359_club_os.sql (hq_items stays the one workflow
 --  table; four new kinds). Privacy: RLS on, no policies, anon/authenticated
 --  revoked → only the service role (Netlify functions) can read or write.
 --  Idempotent: safe to run twice.

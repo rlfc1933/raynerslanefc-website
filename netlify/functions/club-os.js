@@ -4,7 +4,7 @@
 //
 //  POST { pin, actor, action, ... }      actor = the person acting (required for writes)
 //
-//  Storage: Supabase (supabase/migrations/20261009120000_club_os.sql), service
+//  Storage: Supabase (supabase/migrations/20261009215359_club_os.sql), service
 //  role only — none of this is ever written to the public repo or /data.
 //  Rules: lib/club-os.js. Every write is audited (hq_audit). Nothing here
 //  sends an email, posts to social media or moves money: outreach is
@@ -516,7 +516,7 @@ exports.handler = async function (event) {
     return resp(200,result);
   }
   catch (e) {
-    if (e.notSetUp) return resp(200, fail('Club OS is not set up yet: run supabase/migrations/20261009120000_club_os.sql and 20261009140000_rebirth_hq.sql once in Supabase → SQL Editor.', { notSetUp: true }));
+    if (e.notSetUp) return resp(200, fail('Club OS is not set up yet: run supabase/migrations/20261009215359_club_os.sql and 20261010035511_rebirth_hq.sql once in Supabase → SQL Editor.', { notSetUp: true }));
     if (e.message && !e.status) return resp(200, fail(e.message));       // validation messages from clean*()
     console.error('[club-os]', b.action, e.status, e.message);
     return resp(200, fail('Database error. Check the record before retrying. (' + (e.code || e.status) + ')'));

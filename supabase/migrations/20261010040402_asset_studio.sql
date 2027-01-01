@@ -4,7 +4,7 @@
 --
 --  Service role only (netlify/functions/studio-assets.js). Nothing here is
 --  readable by anon or authenticated clients. Idempotent: safe to re-run.
---  Depends on hq_audit (20261009120000_club_os.sql).
+--  Depends on hq_audit (20261009215359_club_os.sql).
 --
 --  Promises the database enforces, not just the code:
 --    • an approved revision's document can never be changed or deleted;
@@ -129,10 +129,7 @@ create table if not exists studio_publications (
   recorded_at     timestamptz not null default now()
 );
 
--- updated_at maintenance (hq_touch is defined by the Club OS migration; define
--- it here too so this file can be applied on its own).
-create or replace function hq_touch() returns trigger language plpgsql set search_path = public as $$
-begin new.updated_at := now(); return new; end $$;
+-- The Club OS migration defines hq_touch() for updated_at triggers.
 create or replace trigger studio_assets_touch before update on studio_assets for each row execute function hq_touch();
 create or replace trigger studio_compositions_touch before update on studio_compositions for each row execute function hq_touch();
 

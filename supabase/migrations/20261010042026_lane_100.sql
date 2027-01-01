@@ -56,7 +56,7 @@ create or replace trigger lane100_assign_no before insert on public.lane100_memb
 
 -- Numbers are permanent once given.
 create or replace function public.lane100_freeze_no() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = public as $$
 begin
   if new.supporter_no is distinct from old.supporter_no then
     raise exception 'supporter numbers cannot be changed';

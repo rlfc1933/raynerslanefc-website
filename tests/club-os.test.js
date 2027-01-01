@@ -138,7 +138,7 @@ test('club-os function: refuses without the committee password, and unsigned wri
 });
 
 test('migration: Club OS tables are private (RLS on, no anon/authenticated access)', () => {
-  const sql = require('fs').readFileSync(require('path').join(__dirname, '..', 'supabase', 'migrations', '20261009120000_club_os.sql'), 'utf8');
+  const sql = require('fs').readFileSync(require('path').join(__dirname, '..', 'supabase', 'migrations', '20261009215359_club_os.sql'), 'utf8');
   for (const t of ['hq_orgs', 'hq_suppression', 'hq_items', 'hq_redemptions', 'hq_audit']) {
     assert.match(sql, new RegExp(`alter table ${t}\\s+enable row level security`), t);
   }
