@@ -4,14 +4,6 @@ document.addEventListener('DOMContentLoaded', loadSquad);
 var SHEET = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR1-egjqN8gi8QpgL5-oGC_hMSzH5MzC5fFYL0ZxoTxT9dyb4YAGOPx9m9KT3pUtI2oCBUJ4ptRX9qz/pub?output=csv';
 var POS_ORDER = ['Goalkeeper','Defender','Midfielder','Forward','Position pending'];
 var POS_COLOUR = {Goalkeeper:'#1A5C32',Defender:'#1A3A6E',Midfielder:'#6B3A1F',Forward:'#8B0000'};
-var POS_IMG = {
-  Goalkeeper:'img/players/player-gk-1.svg',
-  Defender:'img/players/player-def-1.svg',
-  Midfielder:'img/players/player-mid-1.svg',
-  Forward:'img/players/player-forward-1.svg'
-};
-var FALLBACK_IMG = 'img/players/player-forward-1.svg';
-
 async function loadSquad() {
   try {
     var results = await Promise.all([
@@ -43,20 +35,6 @@ function csvToPlayers(csv) {
     });
   }
   return out;
-}
-
-function initialsOf(name) {
-  return String(name || '').split(/\s+/).filter(Boolean).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
-}
-// A player with no photo yet gets his initials set in Bebas on the dark field,
-// not a cartoon stand-in: the line-up is real photography or plain type.
-function typeTile(wrap, name) {
-  wrap.classList.add('is-placeholder');
-  wrap.innerHTML = '';
-  var t = document.createElement('span');
-  t.className = 'player-card__init'; t.setAttribute('aria-hidden', 'true');
-  t.textContent = initialsOf(name);
-  wrap.appendChild(t);
 }
 
 function renderSquad(players) {
@@ -125,21 +103,7 @@ function renderSquad(players) {
 
       var imgWrap = document.createElement('div');
       imgWrap.className = 'player-card__img';
-      if (p.photo) {
-        var imgEl = document.createElement('img');
-        imgEl.src = p.photo;
-        imgEl.alt = '';
-        imgEl.width = 800; imgEl.height = 1071;
-        imgEl.loading = 'lazy'; imgEl.decoding = 'async';
-        // Never reclassify on a load error. img.js re-points images at
-        // Netlify's image CDN, which 404s anywhere that CDN isn't running
-        // (localhost, previews) and fires error even though img.js then falls
-        // back and the photo loads fine. The placeholder is decided by the
-        // DATA (does this player have a photo), never by a load event.
-        imgWrap.appendChild(imgEl);
-      } else {
-        typeTile(imgWrap, name);
-      }
+      window.showPlayerPortrait(imgWrap, p.photo || (_profiles[id] || {}).photo, 'grid');
 
       card.appendChild(imgWrap);
       if (num) {
@@ -158,7 +122,7 @@ function renderSquad(players) {
 
       var posEl = document.createElement('span');
       posEl.className = 'player-card__pos';
-      posEl.textContent = role + (p.matchdayPeriod === 'earlier' ? ' · Named 14 Nov' : '') + (num ? ' · No. ' + num : '');
+      posEl.textContent = role + (p.matchdayPeriod === 'earlier' && p.lastNamed ? ' · Named ' + p.lastNamed : '') + (num ? ' · No. ' + num : '');
 
       card.appendChild(nameEl);
       card.appendChild(posEl);
@@ -323,7 +287,7 @@ function openPlayerModal(id, basic) {
     '<button class="pm-close" onclick="closePlayerModal()" aria-label="Close">&times;</button>' +
     '<div class="pm-hero">' +
       (p.number ? '<div class="pm-num">'+pmEsc(p.number)+'</div>' : '') +
-      (photo ? '<img class="pm-photo" src="'+pmEsc(photo)+'" alt="">' : '') +
+      '<div class="pm-photo"></div>' +
       '<div class="pm-id">' +
         (pos ? '<span class="pm-pos">'+pmEsc(pos)+'</span>' : '') +
         '<div class="pm-name" id="pm-name">'+pmEsc(name)+'</div>' +
@@ -336,6 +300,7 @@ function openPlayerModal(id, basic) {
       '<div id="pm-profile">' + pmProfile(p) + '</div>' +
       '<a class="pm-full" href="player.html?id=' + encodeURIComponent(id) + '">View full profile &rarr;</a>' +
     '</div>';
+  window.showPlayerPortrait(card.querySelector('.pm-photo'), photo, 'popup');
   document.getElementById('pm-overlay').classList.add('on');
   document.body.style.overflow = 'hidden';
   card.scrollTop = 0;

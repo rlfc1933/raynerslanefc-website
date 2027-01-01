@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="css/p-player.css">
 <script src="js/lane-motion.js" defer></script>
 <link rel="stylesheet" href="css/lane-stories.css">
+<link rel="stylesheet" href="css/player-portrait.css?v=1">
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -45,7 +46,8 @@
 <script src="js/player-highlights.js?v=1"></script>
 <script src="js/player-record.js?v=8"></script>
 <script src="js/lane-moments.js"></script>
-<script src="js/squad-review.js?v=2"></script>
+<script src="js/squad-review.js?v=3"></script>
+<script src="js/player-portrait.js?v=1"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   initComponents('player.html');
@@ -82,6 +84,9 @@ async function loadPlayer() {
     // A later HQ selection changes the squad grid. An older match-sheet
     // link should still open, even if that player was never in players.json.
     if (!player) player = window.LaneSquadReview.merge(null, review).find(function(p){return p.id===id;});
+    if (!player && review && Array.isArray(review.archive)) {
+      player = review.archive.find(function(p){return p.id===id;});
+    }
     if (!player && record) {
       // Confirmed, but not in the roster file — a player who has left. His
       // record still stands; it is his, and the club does not delete it.
@@ -99,6 +104,7 @@ async function loadPlayer() {
       }
     }
     player = Object.assign({},player,{
+      photo: player.photo || (record && record.portrait) || '',
       bio: player.bio || (record && record.bio) || (s && s.bio) || '',
       matchdayReviewed: !!player.matchdayPeriod,
       rosterPublished: !!(recent && !recent.matchdayPeriod)
@@ -145,12 +151,12 @@ function renderPlayer(p, record) {
     }).join('') + '</small></p>' : '';
 
   // The portrait sits on the right edge and the player’s name is as large
-  // as the screen allows. No photo yet: the yellow field, and the name alone.
+  // as the screen allows. Missing portraits keep the same layout.
   // Long surnames step the title down a size so they never run off a phone.
   var longest = parts.reduce(function (n, w) { return Math.max(n, w.length); }, 0);
-  var html = '<section class="kl-ph pl-ph' + (p.photo ? '' : ' kl-ph--yellow pl-ph--type') + (longest > 9 ? ' pl-ph--long' : '') + (num ? ' pl-ph--num' : '') + '" aria-labelledby="ph-title">' +
+  var html = '<section class="kl-ph pl-ph' + (longest > 9 ? ' pl-ph--long' : '') + (num ? ' pl-ph--num' : '') + '" aria-labelledby="ph-title">' +
       (num ? '<span class="pl-ph__num" aria-hidden="true">' + esc(num) + '</span>' : '') +
-      (p.photo ? '<div class="kl-ph__media pl-ph__photo"><img src="' + esc(p.photo) + '" alt="' + esc(p.name || '') + '" width="800" height="1071" data-no-opt fetchpriority="high"></div>' : '') +
+      '<div class="kl-ph__media pl-ph__photo"></div>' +
       '<div class="kl-wrap kl-ph__inner">' +
         (meta ? '<p class="kl-ph__meta">' + meta + '</p>' : '') +
         '<h1 class="kl-ph__title" id="ph-title">' +
@@ -165,13 +171,14 @@ function renderPlayer(p, record) {
         '<h2 class="kl-h2" id="pl-season-h">' + (profile.isSnapshot ? 'At the Lane' : 'This season') + '</h2>' +
         (profile.bio ? '<p class="kl-p pl-bio">' + esc(profile.bio) + '</p>' : '') +
         (profile.isSnapshot ? statBlock(p, profile.stats) + credits : credits + statBlock(p, profile.stats)) +
-        (p.matchdayReviewed ? '<p class="kl-p"><small>Named in a Rayners Lane match squad between 14 November and 4 December 2026. This matchday list does not confirm current registration.</small></p>' : (p.rosterPublished ? '' : '<p class="kl-p"><small>From the club archive. Current first-team status is unconfirmed.</small></p>')) +
+        (p.matchdayReviewed ? '<p class="kl-p"><small>Named in a Rayners Lane match squad between 1 and 28 December 2026. This matchday list does not confirm current registration.</small></p>' : (p.rosterPublished ? '' : '<p class="kl-p"><small>From the club archive. Current first-team status is unconfirmed.</small></p>')) +
       '</div>' +
     '</section>' +
     matchBlock(record) +
     '<div class="pl-back"><div class="kl-wrap"><a class="kl-more" href="squad.html">Back to the squad</a></div></div>';
 
   document.getElementById('player-content').innerHTML = html;
+  window.showPlayerPortrait(document.querySelector('#player-content .pl-ph__photo'), p.photo, 'profile', p.name);
 }
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
