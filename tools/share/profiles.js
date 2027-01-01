@@ -33,7 +33,7 @@ const squad = matchdayPlayers({players:data('players').players},review).map(with
 });
 const pathway = data('pathway').players.map(p=>({
   id:p.id,name:p.name,description:summary(p.story),
-  alt:p.name + ' · The Lane Pathway · ' + (p.matchPhoto ? 'Photo by '+p.matchPhoto.credit : 'Portrait'),
+  alt:p.name + ' · The Lane Pathway · ' + (p.matchPhoto ? 'Photo by '+p.matchPhoto.credit : p.shirt ? 'Personalised shirt with an illustrative number' : 'Portrait'),
   category:'pathway',photo:p.portrait,credit:p.matchPhoto?'Photo · '+p.matchPhoto.credit:'',action:!!p.matchPhoto
 }));
 function manifest() {

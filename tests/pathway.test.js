@@ -60,6 +60,14 @@ test('each player has a picture and match photos have the right credit and team 
 test('archive photos have credits and links, and load only when requested', () => {
   for (const p of players) {
     const card = cardFor(p.id);
+    if(p.shirt) {
+      assert.ok(shirtIds.has(p.id),p.id);
+      assert.equal(p.reference,'https://raynerslanefc.co.uk/img/players/lane-home-back.webp');
+      assert.ok(card.includes('Personalised shirt · Illustrative number'));
+      assert.ok(card.includes(' — personalised Lane shirt'));
+      assert.ok(!p.gallery && !p.matchPhoto && !card.includes('pw-swipe'));
+      continue;
+    }
     assert.ok(p.gallery?.length, p.name);
     for (const photo of p.gallery) {
       assert.ok(photo.credit && photo.alt, p.name);
@@ -77,6 +85,8 @@ test('archive photos have credits and links, and load only when requested', () =
     }
   }
 });
+const shirtIds = new Set(['ahmed-dousa','sam-adetiba','tobi-bolaji','josiah-clayton',
+  'jaylen-corbin','germaine-dua','bendie-idikayi','beaumont-pryce','martin-youngah','sammy-zerrout']);
 const {seasonSources}=JSON.parse(file('data/pathway.json'));
 const sheets=JSON.parse(file('data/pathway-matches.json'));
 const cardFor = id => html.split('id="'+id+'">')[1].split('  </details>')[0];
@@ -84,7 +94,7 @@ const numbers = part => [...part.matchAll(/<dd>([^<]+)<\/dd>/g)].map(m=>m[1]);
 const escaped = url => url.replaceAll('&','&amp;');
 
 test('each season is sourced once and every Lane career total uses starts plus used subs',()=>{
-  assert.equal(players.length,67);
+  assert.equal(players.length,115);
   for(const p of players) {
     const card=cardFor(p.id);
     assert.ok(card.includes('class="pw-record"'),p.id);
@@ -104,8 +114,8 @@ test('each season is sourced once and every Lane career total uses starts plus u
       const line=card.split('<tr>').slice(1).find(t=>t.split('</tr>')[0].includes(season))?.split('</tr>')[0];
       assert.ok(line,p.id+' '+season);
       if(status==='squad') {
-        assert.equal(p.id,'charlie-patmore');
-        assert.equal(season,'2024/25');
+        assert.equal(season,{'charlie-patmore':'2024/25','toby-nnadozie':'2023/24'}[p.id]);
+        if(p.id==='toby-nnadozie')assert.ok(line.includes(escaped(seasonSources[source].url)));
         assert.match(line,/Squad member/);
         assert.equal(appearances,undefined);
         continue;
@@ -114,8 +124,17 @@ test('each season is sourced once and every Lane career total uses starts plus u
       assert.equal(new URL(url).protocol,'https:');
       assert.ok(line.includes('href="'+escaped(url)+'"'),p.id+' '+season);
       if(status) {
-        assert.ok(['minimum','player-manager'].includes(status));
-        assert.ok(['ben-gill','micky-tomkys'].includes(p.id));
+        if(status==='youth'){
+          assert.equal(p.id,'jaden-sharman');
+          assert.match(line,/Under-18s/);
+          assert.equal(appearances,undefined);
+        } else if(status==='minimum'){
+          assert.ok(['ben-gill','jay-thorne','lewis-lavender','julian-smith'].includes(p.id));
+          assert.ok(line.includes('<td>'+appearances+'+</td><td>—</td><td>—</td><td>'+goals+'+</td>'));
+        } else {
+          assert.equal(status,'player-manager');
+          assert.equal(p.id,'micky-tomkys');
+        }
         continue;
       }
       assert.equal(season.slice(2,4),source.slice(2));
@@ -125,7 +144,7 @@ test('each season is sourced once and every Lane career total uses starts plus u
       assert.deepEqual([...line.matchAll(/<td>(\d+)<\/td>/g)].map(m=>Number(m[1])),expected,p.id);
       totals=totals.map((v,i)=>v+expected[i]);
     }
-    if(!['charlie-patmore','ben-gill','micky-tomkys'].includes(p.id)) {
+    if(!p.playerTotal && p.seasons.every(r=>!r.status||r.status==='squad')) {
       assert.equal(p.playerTotal,undefined);
       assert.deepEqual(numbers(card),totals.map(String),p.id);
     }
@@ -152,7 +171,7 @@ test('the player total is independent of the publicly documented starts and squa
 
 test('dated sheets corroborate selections separately, with every difference explained',()=>{
   const active=players.filter(p=>p.season===sheets.season);
-  assert.equal(active.length,12);
+  assert.equal(active.length,19);
   const ids=new Set(active.map(p=>p.id));
   assert.equal(sheets.matches.length,25);
   assert.equal(new Set(sheets.matches.map(m=>m.url)).size,sheets.matches.length);
@@ -183,5 +202,39 @@ test('dated sheets corroborate selections separately, with every difference expl
     assert.ok(card.includes(sheets.through));
     assert.ok(card.includes('class="pw-matches"'));
   }
-  assert.equal(differences,7);
+  assert.equal(differences,8);
+});
+
+test('the expanded archive keeps squad, youth and partial seasons separate from full returns',()=>{
+  assert.deepEqual(players.filter(p=>p.playerTotal).map(p=>p.id),['charlie-patmore']);
+  for(const [id,expected] of Object.entries({
+    'lewis-lavender':['95+','—','—','10+'],
+    'jay-thorne':['10+','—','—','3+'],
+    'julian-smith':['16+','—','—','3+'],
+    'jaden-sharman':['—','—','—','—'],
+    'toby-nnadozie':['9','5','4','0'],
+    'max-holland':['28','21','7','4'],
+    'connor-maher':['125','101','24','21'],
+    'frankie-bircham':['59','53','6','3'],
+    'jack-smith':['44','44','0','0'],
+    'nathan-webb':['14','1','13','0'],
+    'keiran-barnard-white':['22','21','1','3'],
+    'jaylen-corbin':['8','6','2','1']
+  })) assert.deepEqual(numbers(cardFor(id)),expected,id);
+  assert.match(cardFor('connor-maher'),/FA headline gives 40/);
+  assert.match(cardFor('max-holland'),/Five more starts/);
+  assert.deepEqual(numbers(cardFor('germaine-dua')),['30','23','7','2']);
+  assert.match(cardFor('germaine-dua'),/29 games/);
+  const ids=players.slice(67);
+  assert.equal(ids.length,48);
+  assert.equal(new Set(ids.map(p=>p.portrait)).size,48);
+  for(const p of ids){
+    assert.ok(html.includes('data-filter="'+p.group+'"'));
+    assert.ok(!p.shirt || shirtIds.has(p.id));
+    assert.ok(p.shirt || p.gallery?.length,p.id);
+    assert.equal(p.portrait,'img/pathway/'+p.id+'.webp');
+    const card=cardFor(p.id);
+    assert.ok(card.includes('class="pw-records"'));
+    for(const alias of p.aliases||[]) assert.ok(card.includes(alias));
+  }
 });

@@ -13,7 +13,7 @@
   const byId = new Map(people.map(p => [p.id, p]));
   const normal = text => text.toLowerCase().normalize('NFD')
     .replace(/[\u0300-\u036f'’]/g, '').replaceAll('&',' and ').replace(/[^a-z0-9]+/g,' ').trim();
-  const index = people.map(p => normal([p.id,'.pw-name','.pw-route','.pw-affiliation','.pw-bio p','.pw-meta']
+  const index = people.map(p => normal([p.id,'.pw-name','.pw-route','.pw-affiliation','.pw-bio p','.pw-meta','.pw-aliases']
     .map((value,i)=>i ? p.querySelector(value)?.textContent : value).join(' ')));
   const notes = {
     all:'Choose a player for their story, Lane career and season records.',
@@ -21,6 +21,8 @@
     pro:'Players who signed professional terms or played senior football for professional clubs.',
     academy:'Players with a background in a professional club’s youth system.',
     development:'Players from non-league academies and development teams.',
+    trials:'Invitations to train or play on trial. A trial alone does not establish a signing.',
+    rep:'Players selected for a county or representative team.',
     education:'College and education teams compete separately from professional club academies.'
   };
   let group = 'all', current, source, returnFocus, previousHash = '', copyTimer, changePhoto;
