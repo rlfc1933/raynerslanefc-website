@@ -99,6 +99,16 @@
 
     document.body.appendChild(fab);
     document.body.appendChild(panel);
+    // Player sheets use the full width of the phone. Keep accessibility
+    // controls out of the print area and in reach beside the menu.
+    function placePlayerControl() {
+      const menu = document.querySelector('.nav__actions .nav__menu-btn');
+      if (menu && document.querySelector('.sq-cover, #player-content, .pw-hero')) {
+        menu.before(fab);
+      }
+    }
+    if (document.readyState === 'complete') placePlayerControl();
+    else window.addEventListener('load', placePlayerControl, {once:true});
 
     var segBtns = panel.querySelectorAll('.a11y-seg button');
     var contrastBtn = panel.querySelector('#a11y-contrast');

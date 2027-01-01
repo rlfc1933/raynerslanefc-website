@@ -1,0 +1,97 @@
+/* A single portrait on a colour field. No generic matchday scene or kit overlay. */
+.sq .sq-ph.sq-cover {overflow:hidden;background:radial-gradient(ellipse at 30% 120%,#09513b,#031c16 75%);color:#fcf9ed}
+.sq .sq-cover .sq-strip {display:contents}
+.sq-cover .kl-wrap {display:flex;position:relative;align-items:center;min-height:clamp(280px,32vw,460px)}
+.sq .sq-cover .sq-strip .sq-cover__portrait {position:absolute;right:0;top:0;height:100%;width:50%;object-fit:cover;object-position:center 19%;mask-image:linear-gradient(90deg,transparent,#000 25%,#000 85%,transparent)}
+.sq-cover__copy {isolation:isolate;position:relative;padding-block:clamp(28px,4vw,60px)}
+.sq-cover__copy p {margin:0;color:#ffd100;font:800 clamp(11px,1.2vw,17px)/1.4 var(--font-body);text-transform:uppercase;letter-spacing:.1em}
+.sq-cover__copy h1 {margin:12px 0 24px;color:inherit;font:400 clamp(50px,10.7vw,154px)/.92 var(--font-display);letter-spacing:-.02em}
+.sq-cover__copy a {display:inline-flex;align-items:center;min-height:44px;font:800 clamp(13px,1.2vw,17px)/1.3 var(--font-body)}
+.sq-cover__cta {gap:1em;padding:8px 16px;background:#ffd100;color:#031c16;text-decoration:none}
+.sq-cover__cta span {font-size:1.45em}
+.sq-cover__cta:hover {background:#fff}
+.sq-cover__kit {margin-left:24px;color:inherit;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffd100}
+.sq .sq-tools {display:flex;justify-content:space-between;align-items:center;gap:16px;margin:24px 0;flex-wrap:wrap}
+.sq .sq-tools .sq-period {margin:0;color:#bdd2c9;line-height:1.55}
+.sq-jump:not([hidden]) {display:flex;gap:12px;align-items:center;color:#fff;font-size:14px;font-weight:700}
+.sq-jump select {padding:8px;min-height:44px;max-width:100%;font:inherit;color:#fff;background:#062d22;border:1px solid #688b81;border-radius:0}
+.sq .squad-group {padding-top:36px}
+.sq .ft-heading {color:#fff9ed;font:400 clamp(36px,5vw,66px)/1 var(--font-display);margin:0 0 16px}
+.sq .squad-row {gap:clamp(18px,2.4vw,36px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.sq .squad-row__item {scroll-margin-top:calc(var(--nav-h,72px) + 82px)}
+.sq .sq-filter {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#d7b700 #031c16}
+.sq .sq-filter button {flex-shrink:0;white-space:nowrap}
+@media(max-width:840px){
+  .sq .squad-row {grid-template-columns:minmax(0,1fr)}
+  .sq .squad-group {padding-top:14px}
+  .sq-cover .kl-wrap {min-height:0}
+  .sq .sq-cover .sq-strip .sq-cover__portrait {right:-6%;width:57%;mask-image:linear-gradient(90deg,transparent,#000 30%)}
+  .sq-cover__copy {padding:28px 0 14px}
+  .sq-cover__copy h1 {font-size:13.5vw;margin-bottom:18px}
+  .sq-cover__copy p {font-size:clamp(10px,2.8vw,14px)}
+  .sq-cover__kit {margin:4px 0 0;display:flex!important;width:max-content}
+  .sq-cover__cta {padding-inline:10px;gap:8px}
+  .sq-jump:not([hidden]) {width:100%;justify-content:space-between}
+  .sq-jump select {max-width:65%;font-size:16px}
+  .sq .sq-tools {margin:16px 0}
+  .sq .sq-filter {position:static}
+  .sq .squad-row__item {scroll-margin-top:calc(var(--nav-h,72px) + 12px)}
+}
+/* Each 4:5 player print scales to its own column. Long stories and larger
+   text settings can extend the card instead of being clipped. */
+.ft-page {max-width:740px;margin:auto;padding:0 16px 56px}
+.ft-page .ft-back {display:inline-flex;align-items:center;min-height:54px;color:#ffd100;font-weight:800}
+.ft-card, .sq .ft-card.player-card {
+  --paper:#fcf9ed;--gold:#ffd100;--muted:#bad0c7;--line:#48675e;
+  container-type:inline-size;display:flex;flex-direction:column;position:relative;
+  width:100%;background:#031c16;color:var(--paper);text-decoration:none;font:700 16px/1.4 var(--font-body)
+}
+.sq .ft-card.player-card {flex:1}
+.ft-card .ft-top {position:relative;aspect-ratio:1080/563;overflow:hidden;background:radial-gradient(ellipse at 30% 78%,#0a4432 0%,#031c16 75%)}
+.ft-card .ft-photo {position:absolute;inset:0 0 0 auto;width:45%;height:100%;mask-image:linear-gradient(90deg,transparent 0,#000 25%)}
+.ft-card .ft-photo img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.ft-card .ft-photo.ft-shirt {width:42%}
+.ft-card .ft-photo.ft-shirt img {object-position:center top}
+.ft-card .ft-brand {position:absolute;left:5%;top:8.9%;display:flex;align-items:center;gap:2.4cqw;font:400 3.65cqw/1 var(--font-display);letter-spacing:.035em}
+.ft-card .ft-brand img {width:8.8cqw;height:8.8cqw;object-fit:contain}
+.ft-card .ft-brand small {display:block;font:800 max(1.69cqw,9px)/1.3 var(--font-body);margin-top:.8cqw;color:var(--muted);letter-spacing:.075em;text-transform:uppercase}
+.ft-card .ft-name {position:absolute;bottom:7.8%;left:4.8%;font:400 var(--last-size)/.88 var(--font-display);margin:0;color:var(--paper);letter-spacing:-.018em;text-shadow:0 2px 9px #031c1680}
+.ft-card .ft-name span {display:block}
+.ft-card .ft-name span:first-child {font-size:var(--first-size);color:var(--gold);margin-bottom:1cqw}
+.ft-card .ft-band,.ft-card .ft-foot {display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:1.35cqw 4.8%;background:var(--gold);color:#031c16;text-transform:uppercase;letter-spacing:.075em;font:800 max(2.01cqw,9px)/1.35 var(--font-body)}
+.ft-card .ft-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:3.5cqw 0 3cqw;margin:0 4.8%}
+.ft-card .ft-stats div {display:flex;flex-direction:column-reverse;padding-left:4cqw;border-left:1px solid var(--line)}
+.ft-card .ft-stats div:first-child {border:none;padding:0}
+.ft-card .ft-stats dd {font:400 9.5cqw/.92 var(--font-display);margin:0}
+.ft-card .ft-stats dt {margin:.5cqw 0 0;text-transform:uppercase;font:800 max(1.85cqw,9px)/1.35 var(--font-body);letter-spacing:.08em;color:var(--muted)}
+.ft-card .ft-story {margin:0 4.8%;padding:2.6cqw 0 3cqw;border-top:1px solid var(--line);min-height:24.4cqw;flex:auto}
+.ft-card .ft-story strong {display:block;font:800 max(1.9cqw,10px)/1.35 var(--font-body);letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+.ft-card .ft-story p {font:700 max(2.65cqw,14px)/1.4 var(--font-body);color:var(--paper);margin:1.2cqw 0 0;letter-spacing:0}
+.ft-card .ft-games {display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;list-style:none;margin:0 4.8%;padding:2cqw 0 3.7cqw;border-top:1px solid var(--line)}
+.ft-card .ft-games a {color:inherit;text-decoration:none;display:block}
+.ft-card .ft-games a:hover b {text-decoration:underline}
+.ft-card .ft-games small,.ft-card .ft-games b {display:block;font:800 max(1.72cqw,9px)/1.25 var(--font-body);color:var(--muted);text-transform:uppercase}
+.ft-card .ft-games b {font-size:max(2.12cqw,10px);text-transform:none;color:var(--paper);margin:.7cqw 0 1cqw}
+.ft-card .ft-games strong {display:flex;align-items:center;gap:.65cqw;flex-wrap:wrap;color:var(--gold);font:400 max(3.3cqw,15px)/1 var(--font-display)}
+.ft-card .ft-games strong.ft-absent {color:#8aa49a}
+.ft-card .ft-games mark {background:var(--gold);font:800 max(1.6cqw,9px)/1.5 var(--font-body);color:#031c16;padding:.1cqw .36cqw}
+.ft-card .ft-foot {background:#011510;color:var(--muted);font-size:max(1.65cqw,9px);padding-block:2.25cqw}
+.ft-card .ft-links {display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;padding:0 4.8%;border-top:1px solid var(--line)}
+.ft-card .ft-links a {display:flex;align-items:center;color:var(--gold);font-size:13px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.sq a.ft-card:hover,.sq a.ft-card:focus-visible {outline:2px solid #ffd100;outline-offset:3px}
+@container(max-width:475px) {
+  .ft-card .ft-band,.ft-card .ft-foot,.ft-card .ft-stats dt {letter-spacing:.015em}
+  .ft-card .ft-stats div {padding-left:2cqw}
+  .ft-card .ft-stats {grid-template-columns:1.2fr repeat(3,1fr)}
+  .ft-card .ft-games {gap:1cqw}
+  .ft-card .ft-games b {min-height:2.5em}
+  .ft-card .ft-games strong {align-items:start}
+  .ft-card .ft-foot {font-size:9px}
+}
+@container(max-width:335px) {
+  .ft-card .ft-brand {font-size:4cqw}
+  .ft-card .ft-band,.ft-card .ft-foot {gap:2px 8px;padding-block:7px}
+  .ft-card .ft-stats {grid-template-columns:1.4fr repeat(3,1fr)}
+  .ft-card .ft-stats dt {font-size:8px}
+}
+.ft-card .ft-discrepancy {margin:0 4.8% 12px;font-size:13px;color:var(--muted)}

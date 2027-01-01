@@ -57,3 +57,37 @@ test('each player has a picture and match photos have the right credit and team 
     }
   }
 });
+test('archive photos have credits and links, and load only when requested', () => {
+  for (const p of players) {
+    const card = html.split('id="'+p.id+'">')[1].split('</details>')[0];
+    assert.ok(p.gallery?.length, p.name);
+    for (const photo of p.gallery) {
+      assert.ok(photo.credit && photo.alt, p.name);
+      assert.equal(new URL(photo.source).protocol,'https:');
+      const src = photo.src.replaceAll('&','&amp;');
+      assert.ok(card.includes('data-src="'+src+'"'),p.name);
+      assert.ok(!card.includes(' src="'+src+'"'),p.name);
+      assert.ok(card.includes('href="'+photo.source.replaceAll('&','&amp;')+'"'),p.name);
+      assert.ok(card.includes(photo.credit.replaceAll('&','&amp;')),p.name);
+      if (!src.startsWith('https://')) assert.ok(fs.existsSync(path.join(root,photo.src)),p.name);
+      if (photo.license || photo.source.includes('commons.wikimedia.org')) {
+        assert.match(photo.licenseUrl,/^https:\/\/creativecommons\.org\//);
+        assert.ok(card.includes('href="'+photo.licenseUrl+'"') && card.includes(photo.license),p.name);
+      }
+    }
+  }
+});
+test('appearance totals, starts, substitute appearances and goals come from a linked record', () => {
+  for (const p of players) {
+    const card = html.split('id="'+p.id+'">')[1].split('</details>')[0];
+    const numbers = [...card.matchAll(/<dd>(\d+)<\/dd>/g)].map(match=>Number(match[1]));
+    if (!p.stats) {
+      assert.ok(!card.includes('class="pw-record"'),p.name);
+      continue;
+    }
+    const {appearances,starts,goals,source} = p.stats;
+    assert.equal(new URL(source).protocol,'https:');
+    assert.ok(card.includes('href="'+source.replaceAll('&','&amp;')+'"'),p.name);
+    assert.deepEqual(numbers,[appearances,starts,appearances-starts,goals],p.name);
+  }
+});

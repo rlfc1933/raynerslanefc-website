@@ -14,7 +14,11 @@
       "name": "Callum Miles",
       "period": "recent",
       "lastNamed": "2026-12-28",
-      "position": "Goalkeeper"
+      "position": "Goalkeeper",
+      "artwork": {
+        "src": "img/squad/2026-27/callum-miles.webp",
+        "kind": "shirt"
+      }
     },
     {
       "id": "player-jaycob-campbell",
@@ -35,7 +39,10 @@
       "name": "Nathan Kpemou",
       "period": "recent",
       "lastNamed": "2026-12-28",
-      "position": ""
+      "position": "",
+      "artwork": {
+        "kind": "shirt"
+      }
     },
     {
       "id": "player-dillon-gordan",
@@ -56,7 +63,11 @@
       "name": "Tobi Bolaji",
       "period": "recent",
       "lastNamed": "2026-12-28",
-      "position": ""
+      "position": "",
+      "artwork": {
+        "src": "img/squad/2026-27/tobi-bolaji.webp",
+        "kind": "shirt"
+      }
     },
     {
       "id": "player-temi-animashaun",
@@ -84,49 +95,75 @@
       "name": "Jaylen Corbin",
       "period": "recent",
       "lastNamed": "2026-12-28",
-      "position": ""
+      "position": "",
+      "artwork": {
+        "src": "img/squad/2026-27/jaylen-corbin.webp",
+        "kind": "shirt"
+      }
     },
     {
       "id": "player-brayden-bailey",
       "name": "Brayden Bailey",
       "period": "recent",
       "lastNamed": "2026-12-28",
-      "position": ""
+      "position": "",
+      "artwork": {
+        "src": "img/squad/2026-27/brayden-bailey.webp",
+        "kind": "shirt"
+      }
     },
     {
       "id": "player-carl-adiku",
       "name": "Carl Adiku",
       "period": "recent",
       "lastNamed": "2026-12-28",
-      "position": ""
+      "position": "",
+      "artwork": {
+        "kind": "shirt"
+      }
     },
     {
       "id": "player-nathaniel-coote",
       "name": "Nathaniel Coote",
       "period": "recent",
       "lastNamed": "2026-12-28",
-      "position": "Midfielder"
+      "position": "Midfielder",
+      "artwork": {
+        "src": "img/squad/2026-27/nathaniel-coote.webp",
+        "kind": "shirt"
+      }
     },
     {
       "id": "player-savas-barima",
       "name": "Savas Barima",
       "period": "recent",
       "lastNamed": "2026-12-28",
-      "position": ""
+      "position": "",
+      "artwork": {
+        "src": "img/squad/2026-27/savas-barima.webp",
+        "kind": "shirt"
+      }
     },
     {
       "id": "player-seraj-talibi",
       "name": "Seraj Talibi",
       "period": "recent",
       "lastNamed": "2026-12-28",
-      "position": ""
+      "position": "",
+      "artwork": {
+        "src": "img/squad/2026-27/seraj-talibi.webp",
+        "kind": "shirt"
+      }
     },
     {
       "id": "player-godwin-fuma",
       "name": "Godwin Fuma",
       "period": "earlier",
       "lastNamed": "2026-12-19",
-      "position": ""
+      "position": "",
+      "artwork": {
+        "kind": "shirt"
+      }
     },
     {
       "id": "player-ati-diamond",
@@ -140,28 +177,42 @@
       "name": "Daniel Ezeigwe Udanoh",
       "period": "earlier",
       "lastNamed": "2026-12-19",
-      "position": ""
+      "position": "",
+      "artwork": {
+        "kind": "shirt"
+      }
     },
     {
       "id": "player-badou-faye",
       "name": "Badou Faye",
       "period": "earlier",
       "lastNamed": "2026-12-19",
-      "position": ""
+      "position": "",
+      "artwork": {
+        "kind": "shirt"
+      }
     },
     {
       "id": "player-shaquan-jones",
       "name": "Shaquan Jones",
       "period": "earlier",
       "lastNamed": "2026-12-19",
-      "position": ""
+      "position": "",
+      "artwork": {
+        "src": "img/squad/2026-27/shaquan-jones.webp",
+        "kind": "shirt"
+      }
     },
     {
       "id": "player-curtis-kiboma",
       "name": "Curtis Kiboma",
       "period": "earlier",
       "lastNamed": "2026-12-12",
-      "position": ""
+      "position": "",
+      "artwork": {
+        "src": "img/squad/2026-27/curtis-kiboma.webp",
+        "kind": "shirt"
+      }
     },
     {
       "id": "player-jenyo-balogun",
