@@ -109,6 +109,7 @@ const CRUMB_NAME = {
   'membership.html': 'Membership',
   'news-article.html': 'News Article',
   'news.html': 'Newsroom',
+  'pathway.html': 'The Lane Pathway',
   'player.html': 'Player Profile',
   'policies.html': 'Policies & Legal',
   'programme.html': 'Match Day Programme',

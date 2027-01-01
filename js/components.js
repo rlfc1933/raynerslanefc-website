@@ -336,7 +336,7 @@ function buildNav(currentPage) {
   // bottom "More" open this same sheet, so no page is unreachable on a phone.
   const menuGroups = [
     { h:'Matchday',     items:[['Your First Visit','matchday.html'],['Fixtures & Results','fixtures.html'],['Match Centre','match-centre.html'],['Match Programme','programme.html'],['Programme archive','programmes.html'],['The Squad','squad.html'],['Gallery','gallery.html']] },
-    { h:'The Club',     items:[['About The Club','about.html'],['Our History','history.html'],['Technology & The Lane','innovation.html'],['Club policies','policies.html'],['Media','media.html'],['News','news.html'],['Contact','contact.html']] },
+    { h:'The Club',     items:[['About The Club','about.html'],['Our History','history.html'],['The Lane Pathway','pathway.html'],['Technology & The Lane','innovation.html'],['Club policies','policies.html'],['Media','media.html'],['News','news.html'],['Contact','contact.html']] },
     { h:'Get Involved', items:[['Membership','membership.html'],['Season Tickets','season-tickets.html'],['Fan Zone','fan-zone.html'],['The Lane 100','lane-100.html'],['Volunteer','volunteer.html'],['Player Trials','trials.html']] },
     { h:'Commercial',   items:[['Sponsorship','investment.html'],['Club Shop','shop.html'],['Acerbis','acerbis.html']] },
   ];
@@ -685,6 +685,7 @@ function buildFooter() {
               <li><a href="fixtures.html#calendar">Sync to Phone</a></li>
               <li><a href="programme.html">Programme</a></li>
               <li><a href="squad.html">The Squad</a></li>
+              <li><a href="pathway.html">The Lane Pathway</a></li>
             </ul>
           </div>
 
