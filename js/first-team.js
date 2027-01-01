@@ -111,9 +111,12 @@
     }
     if (snapshot) card.append(form(snapshot, player.matchSheets, full));
     const footer = node('div','ft-foot');
-    const credit = node('span','',art?.kind === 'portrait' ? 'AI portrait' :
-      art?.kind === 'shirt' || !player.photo ? 'Illustrative shirt number' : 'Club portrait');
-    footer.append(credit, node('span','',profile.isFA ? 'FA Full-Time / 2026–27' : profile.isSnapshot ? 'Football Web Pages / 2026–27' : 'Rayners Lane FC'));
+    const credit = node('span');
+    if (art?.kind !== 'portrait') {
+      credit.textContent = art?.kind === 'shirt' || !player.photo ? 'Illustrative shirt number' : 'Club portrait';
+      footer.append(credit);
+    }
+    footer.append(node('span','',profile.isFA ? 'FA Full-Time / 2026–27' : profile.isSnapshot ? 'Football Web Pages / 2026–27' : 'Rayners Lane FC'));
     card.append(footer);
     if (full) {
       const sources = node('div','ft-links');
@@ -130,8 +133,11 @@
     const photo = frame.querySelector('img');
     if (photo) {
       photo.setAttribute('data-no-opt','');
-      photo.alt = full ? (art?.kind === 'shirt' ? 'Named shirt for ' : art ? 'AI portrait of ' : 'Portrait of ') + name : '';
-      photo.addEventListener('error', () => {credit.textContent = 'Illustrative shirt number';});
+      photo.alt = full ? (art?.kind === 'shirt' ? 'Named shirt for ' : 'Portrait of ') + name : '';
+      photo.addEventListener('error', () => {
+        credit.textContent = 'Illustrative shirt number';
+        footer.prepend(credit);
+      });
     }
     const hadFocus = host.querySelector('.ft-card') === document.activeElement;
     host.replaceChildren(card);

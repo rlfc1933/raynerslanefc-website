@@ -303,12 +303,11 @@
     var m = (window.__cmMembers || [])[i]; if (!m) return;
     opener = from || null;
     var photo = m.photo ? '<div class="ab-sheet__ph"><img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '" data-no-opt width="460" height="575"></div>' : '';
-    var credit = m.photo && m.photoCredit ? '<p class="ab-sheet__credit">' + esc(m.photoCredit) + '</p>' : '';
     var note = m.note ? '<p class="ab-sheet__note">' + esc(m.note) + '</p>' : '';
     var bio = m.bio ? '<p class="ab-sheet__bio">' + esc(m.bio).replace(/\n/g, '<br>') + '</p>' : '';
     document.getElementById('cm-profile-body').innerHTML = photo +
       '<div class="ab-sheet__in"><h2 class="ab-sheet__name" id="cm-profile-h">' + esc(m.name) + '</h2>' +
-      '<p class="ab-sheet__role">' + esc(m.role) + '</p>' + note + bio + credit + '</div>';
+      '<p class="ab-sheet__role">' + esc(m.role) + '</p>' + note + bio + '</div>';
     document.getElementById('cm-profile').style.display = 'flex';
     document.querySelector('#cm-profile .ab-sheet__card').scrollTop = 0;
     document.body.style.overflow = 'hidden';

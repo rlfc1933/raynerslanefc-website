@@ -34,7 +34,7 @@ function picture(p, eager=false) {
     const {alt, credit} = p.matchPhoto;
     return '<img data-no-opt class="pw-face pw-cutout" src="'+esc(p.portrait)+'" width="720" height="900" loading="lazy" alt="'+esc(alt)+'" data-credit="© '+esc(credit)+'">';
   }
-  if (p.portrait) return '<img data-no-opt class="pw-face" src="'+esc(p.portrait)+'" width="720" height="900" alt="'+esc(p.name)+' — AI portrait" '+(eager?'fetchpriority="high"':'loading="lazy" decoding="async"')+'>';
+  if (p.portrait) return '<img data-no-opt class="pw-face" src="'+esc(p.portrait)+'" width="720" height="900" alt="'+esc(p.name)+' — portrait" '+(eager?'fetchpriority="high"':'loading="lazy" decoding="async"')+'>';
   const initials = p.name.split(' ').map(word=>word[0]).join('');
   return '<span class="pw-type" aria-hidden="true">'+esc(initials)+'</span>';
 }
@@ -124,7 +124,7 @@ const html = head+`<!-- lane-schema:end -->
     <div class="pw-filters" role="group" aria-label="Filter by football background" hidden>
       ${Object.entries(groups).map(([key,value])=>'<button type="button" data-filter="'+key+'" aria-pressed="'+(key==='all')+'">'+value+'</button>').join('\n      ')}
     </div>
-    <p class="pw-note" id="pw-note">Choose a player for their story and match records. Studio portraits are AI recreations. Match photographs are credited in the profiles.</p>
+    <p class="pw-note" id="pw-note">Choose a player for their story and match records. Match photographs are credited in the profiles.</p>
     <span class="pw-status" role="status"></span>
     <div class="pw-empty" hidden><p>No matching players. Try another name or club.</p><button type="button" class="kl-btn kl-btn--solid">Show everyone</button></div>
     <div class="pw-grid">
@@ -145,7 +145,7 @@ ${players.map(card).join('\n')}
 <div id="footer-placeholder"></div>
 <script src="js/consent.js?v=1"></script>
 <script src="js/components.js"></script>
-<script src="js/pathway.js?v=3"></script>
+<script src="js/pathway.js?v=4"></script>
 </body>
 </html>
 `.replace(/^ +$/gm, '');

@@ -24,14 +24,14 @@ const squad = merge({players:data('players').players},review).map(withPortrait).
   const shirt = artwork.kind === 'shirt';
   const desc = window.LaneProfiles[id]?.bio || name + ' · Rayners Lane FC first team. Read the player profile and match record.';
   return {
-    id,name,description:summary(desc),alt:name+' · Rayners Lane FC · '+(shirt?'Personalised shirt with an illustrative number':'AI studio portrait'),
-    category:'first-team',position,shirt,photo:artwork.src,credit:shirt?'Illustrative shirt number':'AI portrait'
+    id,name,description:summary(desc),alt:name+' · Rayners Lane FC · '+(shirt?'Personalised shirt with an illustrative number':'Studio portrait'),
+    category:'first-team',position,shirt,photo:artwork.src,credit:shirt?'Illustrative shirt number':''
   };
 });
 const pathway = data('pathway').players.map(p=>({
   id:p.id,name:p.name,description:summary(p.story),
-  alt:p.name + ' · The Lane Pathway · ' + (p.matchPhoto ? 'Photo by '+p.matchPhoto.credit : 'AI portrait'),
-  category:'pathway',photo:p.portrait,credit:p.matchPhoto?'Photo · '+p.matchPhoto.credit:'AI portrait',action:!!p.matchPhoto
+  alt:p.name + ' · The Lane Pathway · ' + (p.matchPhoto ? 'Photo by '+p.matchPhoto.credit : 'Portrait'),
+  category:'pathway',photo:p.portrait,credit:p.matchPhoto?'Photo · '+p.matchPhoto.credit:'',action:!!p.matchPhoto
 }));
 function manifest() {
   const fields = ({id,name,description,alt}) => ({id,name,description,alt});

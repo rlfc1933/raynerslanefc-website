@@ -32,7 +32,7 @@
       if (!p.hidden) count++;
     });
     for (const b of filters) b.setAttribute('aria-pressed', String(b.dataset.filter === group));
-    find('#pw-note').textContent = notes[group] + ' Swipe a card’s photo for the originals. Studio portraits are AI recreations.';
+    find('#pw-note').textContent = notes[group] + ' Swipe a card’s photo for the originals.';
     find('#pw-count').textContent = count;
     find('.pw-status').textContent = count + (count === 1 ? ' player' : ' players');
     empty.hidden = !!count;
@@ -130,7 +130,7 @@
           const link = original.cloneNode(false);
           link.textContent = portrait.dataset.credit;
           credit.append(link);
-        } else credit.append('Higgsfield · AI portrait');
+        }
         return;
       }
       const image = element('img','pw-original');

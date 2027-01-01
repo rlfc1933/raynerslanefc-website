@@ -10,13 +10,13 @@
       "id": "player-jaycob-campbell",
       "name": "Jaycob Campbell",
       "description": "Jaycob made 11 appearances for Hillingdon Borough last season.",
-      "alt": "Jaycob Campbell · Rayners Lane FC · AI studio portrait"
+      "alt": "Jaycob Campbell · Rayners Lane FC · Studio portrait"
     },
     {
       "id": "player-daryl-bryan-samuels",
       "name": "Daryl Bryan-Samuels",
       "description": "Daryl started against North Greenford United at Tithe Farm on 28 December. Savas Barima took over from him in the 82nd minute.",
-      "alt": "Daryl Bryan-Samuels · Rayners Lane FC · AI studio portrait"
+      "alt": "Daryl Bryan-Samuels · Rayners Lane FC · Studio portrait"
     },
     {
       "id": "player-nathan-kpemou",
@@ -28,13 +28,13 @@
       "id": "player-dillon-gordan",
       "name": "Dillon Gordon",
       "description": "Dillon put the Lane ahead inside three minutes against Burnham at Tithe Farm.",
-      "alt": "Dillon Gordon · Rayners Lane FC · AI studio portrait"
+      "alt": "Dillon Gordon · Rayners Lane FC · Studio portrait"
     },
     {
       "id": "player-alfie-campbell",
       "name": "Alfie Campbell",
       "description": "Alfie captained Hillingdon Borough 26 times last season.",
-      "alt": "Alfie Campbell · Rayners Lane FC · AI studio portrait"
+      "alt": "Alfie Campbell · Rayners Lane FC · Studio portrait"
     },
     {
       "id": "player-tobi-bolagi",
@@ -46,19 +46,19 @@
       "id": "player-temi-animashaun",
       "name": "Temi Animashaun",
       "description": "Temi captained the Lane against Ardley United at Tithe Farm in August. He had started 37 games for Hillingdon Borough the season before, scoring four times.",
-      "alt": "Temi Animashaun · Rayners Lane FC · AI studio portrait"
+      "alt": "Temi Animashaun · Rayners Lane FC · Studio portrait"
     },
     {
       "id": "player-verrell-george",
       "name": "Verrell George",
       "description": "Verrell scored both goals in Reading Under-18s’ 2–0 win over Tottenham and went on to play for Slough Town and Egham Town.",
-      "alt": "Verrell George · Rayners Lane FC · AI studio portrait"
+      "alt": "Verrell George · Rayners Lane FC · Studio portrait"
     },
     {
       "id": "player-keiran-barnard-white",
       "name": "Keiran Barnard-White",
       "description": "Keiran scored 11 times for Hillingdon Borough last season.",
-      "alt": "Keiran Barnard-White · Rayners Lane FC · AI studio portrait"
+      "alt": "Keiran Barnard-White · Rayners Lane FC · Studio portrait"
     },
     {
       "id": "player-jaylen-corbin",
@@ -106,7 +106,7 @@
       "id": "player-ati-diamond",
       "name": "Ati Diamond",
       "description": "Ati started in the goalless draws against Broadfields United and Northwood. He wore the number three shirt in November’s 1–0 cup win at Camberley Town.",
-      "alt": "Ati Diamond · Rayners Lane FC · AI studio portrait"
+      "alt": "Ati Diamond · Rayners Lane FC · Studio portrait"
     },
     {
       "id": "player-daniel-ezeigwe-udanoh",
@@ -136,13 +136,13 @@
       "id": "player-jenyo-balogun",
       "name": "Jenyo Balogun",
       "description": "Jenyo struck twice for Reading City against Oxford United in the FA Youth Cup, including a low free-kick.",
-      "alt": "Jenyo Balogun · Rayners Lane FC · AI studio portrait"
+      "alt": "Jenyo Balogun · Rayners Lane FC · Studio portrait"
     },
     {
       "id": "player-mateo-dos-reis",
       "name": "Mateo Dos Reis Guerra",
       "description": "Mateo kept the Lane level at Northwood with two late saves, turning away an 83rd-minute header and then clawing out a chip in stoppage time.",
-      "alt": "Mateo Dos Reis Guerra · Rayners Lane FC · AI studio portrait"
+      "alt": "Mateo Dos Reis Guerra · Rayners Lane FC · Studio portrait"
     }
   ],
   "pathway": [
@@ -150,343 +150,343 @@
       "id": "jake-tabor",
       "name": "Jake Tabor",
       "description": "Two finals. Four goals. Jake scored both against British Airways in the Middlesex Premier Cup final, then both against Langley to clinch promotion.",
-      "alt": "Jake Tabor · The Lane Pathway · AI portrait"
+      "alt": "Jake Tabor · The Lane Pathway · Portrait"
     },
     {
       "id": "marvin-sordell",
       "name": "Marvin Sordell",
       "description": "With the Middlesex Senior Cup on the line in March 2025, Marvin set up Elliott Buchanan and scored himself two minutes later.",
-      "alt": "Marvin Sordell · The Lane Pathway · AI portrait"
+      "alt": "Marvin Sordell · The Lane Pathway · Portrait"
     },
     {
       "id": "reece-jhuti",
       "name": "Reece Singh Jhuti",
       "description": "Reece came through a scholarship at Leyton Orient.",
-      "alt": "Reece Singh Jhuti · The Lane Pathway · AI portrait"
+      "alt": "Reece Singh Jhuti · The Lane Pathway · Portrait"
     },
     {
       "id": "charlie-patmore",
       "name": "Charlie Patmore",
       "description": "Charlie kept a clean sheet on the night Jake Tabor hit four against CB Hounslow.",
-      "alt": "Charlie Patmore · The Lane Pathway · AI portrait"
+      "alt": "Charlie Patmore · The Lane Pathway · Portrait"
     },
     {
       "id": "troy-perez-duah",
       "name": "Troy Perez-Duah",
       "description": "From Walsall’s U18s to two seasons in Lane colours.",
-      "alt": "Troy Perez-Duah · The Lane Pathway · AI portrait"
+      "alt": "Troy Perez-Duah · The Lane Pathway · Portrait"
     },
     {
       "id": "kyel-reid",
       "name": "Kyel Reid",
       "description": "Kyel made the step from West Ham’s academy into the Premier League.",
-      "alt": "Kyel Reid · The Lane Pathway · AI portrait"
+      "alt": "Kyel Reid · The Lane Pathway · Portrait"
     },
     {
       "id": "verrell-george",
       "name": "Verrell George",
       "description": "A double against Tottenham for Reading’s U18s gave an early glimpse of Verrell’s finishing.",
-      "alt": "Verrell George · The Lane Pathway · AI portrait"
+      "alt": "Verrell George · The Lane Pathway · Portrait"
     },
     {
       "id": "elliott-buchanan",
       "name": "Elliott Buchanan",
       "description": "Elliott hit 33 goals in 38 games for the Lane in 2023/24.",
-      "alt": "Elliott Buchanan · The Lane Pathway · AI portrait"
+      "alt": "Elliott Buchanan · The Lane Pathway · Portrait"
     },
     {
       "id": "endurance-johnson",
       "name": "Endurance Johnson",
       "description": "After time with Brentford and Colchester, Endurance made 34 appearances for the Lane.",
-      "alt": "Endurance Johnson · The Lane Pathway · AI portrait"
+      "alt": "Endurance Johnson · The Lane Pathway · Portrait"
     },
     {
       "id": "frank-keita",
       "name": "Frank Keita",
       "description": "Frank came through Boreham Wood’s PASE programme. The Lane captain finished 2024/25 with a Middlesex Senior Cup winner’s medal and the club’s Golden Boot.",
-      "alt": "Frank Keita · The Lane Pathway · AI portrait"
+      "alt": "Frank Keita · The Lane Pathway · Portrait"
     },
     {
       "id": "trent-carter-rogers",
       "name": "Trent Carter-Rogers",
       "description": "Trent played in goal for Barnsley U18s and made 13 appearances for the Lane. In September 2026 he kept goal for Montserrat against the British Virgin Islands.",
-      "alt": "Trent Carter-Rogers · The Lane Pathway · AI portrait"
+      "alt": "Trent Carter-Rogers · The Lane Pathway · Portrait"
     },
     {
       "id": "micky-tomkys",
       "name": "Micky Tomkys",
       "description": "After close to a century of games for QPR, Micky became the Lane’s player-manager in 1970.",
-      "alt": "Micky Tomkys · The Lane Pathway · AI portrait"
+      "alt": "Micky Tomkys · The Lane Pathway · Portrait"
     },
     {
       "id": "scott-doe",
       "name": "Scott Doe",
       "description": "Scott was part of the Dagenham & Redbridge side that won promotion at Wembley in 2010.",
-      "alt": "Scott Doe · The Lane Pathway · AI portrait"
+      "alt": "Scott Doe · The Lane Pathway · Portrait"
     },
     {
       "id": "bradley-bubb",
       "name": "Bradley Bubb",
       "description": "Bradley played League football with Aldershot Town and international football for Grenada. The forward made 34 appearances for the Lane in 2023/24.",
-      "alt": "Bradley Bubb · The Lane Pathway · AI portrait"
+      "alt": "Bradley Bubb · The Lane Pathway · Portrait"
     },
     {
       "id": "amos-nasha",
       "name": "Amos Nasha",
       "description": "On 9 July 2015 Amos stepped out for West Ham against Lusitanos in a Europa League qualifier. Nine seasons later the midfielder made 18 appearances for the Lane.",
-      "alt": "Amos Nasha · The Lane Pathway · AI portrait"
+      "alt": "Amos Nasha · The Lane Pathway · Portrait"
     },
     {
       "id": "myles-anderson",
       "name": "Myles Anderson",
       "description": "Myles’ career took him from Leyton Orient’s youth ranks to Aberdeen and Exeter City.",
-      "alt": "Myles Anderson · The Lane Pathway · AI portrait"
+      "alt": "Myles Anderson · The Lane Pathway · Portrait"
     },
     {
       "id": "ben-de-lacy-turner",
       "name": "Ben De Lacy-Turner",
       "description": "Aldershot rewarded Ben’s progress through their academy with a professional development contract.",
-      "alt": "Ben De Lacy-Turner · The Lane Pathway · AI portrait"
+      "alt": "Ben De Lacy-Turner · The Lane Pathway · Portrait"
     },
     {
       "id": "deshane-dalling",
       "name": "Deshane Dalling",
       "description": "Deshane made his QPR first-team debut against Swansea City in the FA Cup in January 2020.",
-      "alt": "Deshane Dalling · The Lane Pathway · AI portrait"
+      "alt": "Deshane Dalling · The Lane Pathway · Portrait"
     },
     {
       "id": "david-ijaha",
       "name": "David Ijaha",
       "description": "David spent time in the youth systems at Chelsea and Wolves before playing for Plymouth Argyle.",
-      "alt": "David Ijaha · The Lane Pathway · AI portrait"
+      "alt": "David Ijaha · The Lane Pathway · Portrait"
     },
     {
       "id": "anthony-cook",
       "name": "Anthony Cook",
       "description": "Anthony went from Cardiff City’s youth set-up to a Football League debut with Dagenham & Redbridge.",
-      "alt": "Anthony Cook · The Lane Pathway · AI portrait"
+      "alt": "Anthony Cook · The Lane Pathway · Portrait"
     },
     {
       "id": "daniel-uchechi",
       "name": "Daniel Uchechi",
       "description": "Daniel’s career included Charlton’s youth sides, Nigeria U20s, Sheffield Wednesday and Aberdeen.",
-      "alt": "Daniel Uchechi · The Lane Pathway · AI portrait"
+      "alt": "Daniel Uchechi · The Lane Pathway · Portrait"
     },
     {
       "id": "kelechi-etienne",
       "name": "Kelechi Etienne",
       "description": "Kelechi spent time at Fulham as a youngster and made senior appearances for Shrewsbury Town in the EFL Trophy. Both his Lane outings in 2024/25 came in cup football.",
-      "alt": "Kelechi Etienne · The Lane Pathway · AI portrait"
+      "alt": "Kelechi Etienne · The Lane Pathway · Portrait"
     },
     {
       "id": "sean-shields",
       "name": "Sean Shields",
       "description": "Sean spent eight years in Tottenham’s youth set-up before playing in the Football League with Dagenham & Redbridge.",
-      "alt": "Sean Shields · The Lane Pathway · AI portrait"
+      "alt": "Sean Shields · The Lane Pathway · Portrait"
     },
     {
       "id": "sam-beasant",
       "name": "Sam Beasant",
       "description": "Sam’s route into goalkeeping took him through Chelsea, Wycombe and the Glenn Hoddle Academy.",
-      "alt": "Sam Beasant · The Lane Pathway · AI portrait"
+      "alt": "Sam Beasant · The Lane Pathway · Portrait"
     },
     {
       "id": "carl-stewart",
       "name": "Carl Stewart",
       "description": "Carl developed at Watford and Udinese and played for Watford against Burton Albion in the FA Cup in 2017. His Lane appearance in 2020/21 also came in a cup tie.",
-      "alt": "Carl Stewart · The Lane Pathway · AI portrait"
+      "alt": "Carl Stewart · The Lane Pathway · Portrait"
     },
     {
       "id": "ben-gill",
       "name": "Ben Gill",
       "description": "After his youth football at Arsenal and Watford, Ben played in the Football League for Cheltenham Town.",
-      "alt": "Ben Gill · The Lane Pathway · AI portrait"
+      "alt": "Ben Gill · The Lane Pathway · Portrait"
     },
     {
       "id": "bradley-clayton",
       "name": "Bradley Clayton",
       "description": "Bradley joined Brentford at nine, earned a professional contract and played for the B team. His spell at Tithe Farm included three appearances in 2023/24.",
-      "alt": "Bradley Clayton · The Lane Pathway · AI portrait"
+      "alt": "Bradley Clayton · The Lane Pathway · Portrait"
     },
     {
       "id": "bobby-dunn",
       "name": "Bobby Dunn",
       "description": "Bobby’s route through Charlton and the Kinetic Foundation took him to a professional contract with Sheffield Wednesday’s U21s.",
-      "alt": "Bobby Dunn · The Lane Pathway · AI portrait"
+      "alt": "Bobby Dunn · The Lane Pathway · Portrait"
     },
     {
       "id": "callum-webb",
       "name": "Callum Webb",
       "description": "Millwall offered Callum a year as a professional after his time with their U18s. At the Lane he was a regular in 2023/24, making 38 appearances.",
-      "alt": "Callum Webb · The Lane Pathway · AI portrait"
+      "alt": "Callum Webb · The Lane Pathway · Portrait"
     },
     {
       "id": "jon-munday",
       "name": "Jon Munday",
       "description": "Jon earned a professional deal after progressing through the QPR youth sides. The defender started four games for the Lane in the shortened 2020/21 season.",
-      "alt": "Jon Munday · The Lane Pathway · AI portrait"
+      "alt": "Jon Munday · The Lane Pathway · Portrait"
     },
     {
       "id": "james-dobson",
       "name": "James Dobson",
       "description": "James played National League football with Dagenham & Redbridge before making 14 appearances for the Lane.",
-      "alt": "James Dobson · The Lane Pathway · AI portrait"
+      "alt": "James Dobson · The Lane Pathway · Portrait"
     },
     {
       "id": "reece-grant",
       "name": "Reece Grant",
       "description": "Reece made 30 appearances for Dagenham & Redbridge. The forward’s four games for the Lane in 2024/25 came in the season we lifted the Middlesex Senior Cup.",
-      "alt": "Reece Grant · The Lane Pathway · AI portrait"
+      "alt": "Reece Grant · The Lane Pathway · Portrait"
     },
     {
       "id": "bobby-bircham",
       "name": "Bobby Bircham",
       "description": "Bobby spent nine years in QPR’s academy. In 2025/26 he made 25 appearances for the Lane.",
-      "alt": "Bobby Bircham · The Lane Pathway · AI portrait"
+      "alt": "Bobby Bircham · The Lane Pathway · Portrait"
     },
     {
       "id": "london-brookshaw",
       "name": "London Brookshaw",
       "description": "London’s youth football included time at Tottenham and Wealdstone. He played 12 times for the Lane in the 2025/26 campaign.",
-      "alt": "London Brookshaw · The Lane Pathway · AI portrait"
+      "alt": "London Brookshaw · The Lane Pathway · Portrait"
     },
     {
       "id": "tom-chiabi",
       "name": "Tom Chiabi",
       "description": "Tom played at U18 level with Cardiff and moved through the U21 set-ups at Middlesbrough and Sunderland.",
-      "alt": "Tom Chiabi · The Lane Pathway · AI portrait"
+      "alt": "Tom Chiabi · The Lane Pathway · Portrait"
     },
     {
       "id": "kraig-noel-mcleod",
       "name": "Kraig Noel-McLeod",
       "description": "The Grenada international came through youth football with Norwich and QPR. Kraig made four appearances for the Lane in 2025/26.",
-      "alt": "Kraig Noel-McLeod · The Lane Pathway · AI portrait"
+      "alt": "Kraig Noel-McLeod · The Lane Pathway · Portrait"
     },
     {
       "id": "deago-dunbar-bonnie",
       "name": "Deago Dunbar-Bonnie",
       "description": "A scholarship at Leyton Orient gave Deago his grounding in academy football. He went on to play three times for the Lane in 2025/26.",
-      "alt": "Deago Dunbar-Bonnie · The Lane Pathway · AI portrait"
+      "alt": "Deago Dunbar-Bonnie · The Lane Pathway · Portrait"
     },
     {
       "id": "david-barbakadze",
       "name": "David Barbakadze",
       "description": "David played up front for Barnet’s academy. His senior record at the Lane includes two appearances in the 2025/26 season.",
-      "alt": "David Barbakadze · The Lane Pathway · AI portrait"
+      "alt": "David Barbakadze · The Lane Pathway · Portrait"
     },
     {
       "id": "caleb-adomako-mensah",
       "name": "Caleb Adomako-Mensah",
       "description": "Caleb spent time in the youth set-ups at Norwich and Watford. He made two appearances for the Lane in 2025/26.",
-      "alt": "Caleb Adomako-Mensah · The Lane Pathway · AI portrait"
+      "alt": "Caleb Adomako-Mensah · The Lane Pathway · Portrait"
     },
     {
       "id": "zak-brown",
       "name": "Zak Brown",
       "description": "The former Norwich City youth defender made his Lane appearance in a cup tie during the 2025/26 season.",
-      "alt": "Zak Brown · The Lane Pathway · AI portrait"
+      "alt": "Zak Brown · The Lane Pathway · Portrait"
     },
     {
       "id": "solomon-alidor-hamilton",
       "name": "Solomon Alidor-Hamilton",
       "description": "Solomon represented Norwich in the U18 Premier League. He came off the bench for the Lane during the 2025/26 campaign.",
-      "alt": "Solomon Alidor-Hamilton · The Lane Pathway · AI portrait"
+      "alt": "Solomon Alidor-Hamilton · The Lane Pathway · Portrait"
     },
     {
       "id": "michael-hill",
       "name": "Michael Hill",
       "description": "Michael’s football education included Chelsea, Fulham and the Kinetic Foundation. He made 22 appearances for the Lane in 2024/25.",
-      "alt": "Michael Hill · The Lane Pathway · AI portrait"
+      "alt": "Michael Hill · The Lane Pathway · Portrait"
     },
     {
       "id": "rhys-murrell-williamson",
       "name": "Rhys Murrell-Williamson",
       "description": "Rhys spent time with Fulham, Crystal Palace and Celtic as a youngster. His appearance for the Lane in 2024/25 came in cup competition.",
-      "alt": "Rhys Murrell-Williamson · The Lane Pathway · AI portrait"
+      "alt": "Rhys Murrell-Williamson · The Lane Pathway · Portrait"
     },
     {
       "id": "makael-scott",
       "name": "Makael Scott",
       "description": "Eight years with Reading formed the core of Makael’s youth career, alongside spells at Crystal Palace and Watford. He played ten times for the Lane in 2024/25.",
-      "alt": "Makael Scott · The Lane Pathway · AI portrait"
+      "alt": "Makael Scott · The Lane Pathway · Portrait"
     },
     {
       "id": "hafed-al-droubi",
       "name": "Hafed Al-Droubi",
       "description": "Hafed’s path as a goalkeeper took him from Fulham and Luton Town to Beşiktaş U19s in Istanbul. He made one appearance for the Lane in 2023/24.",
-      "alt": "Hafed Al-Droubi · The Lane Pathway · AI portrait"
+      "alt": "Hafed Al-Droubi · The Lane Pathway · Portrait"
     },
     {
       "id": "remy-bennison",
       "name": "Remy Bennison",
       "description": "Brentford brought Remy into their U18s. The forward scored three times in 12 appearances for the Lane in 2024/25.",
-      "alt": "Remy Bennison · The Lane Pathway · AI portrait"
+      "alt": "Remy Bennison · The Lane Pathway · Portrait"
     },
     {
       "id": "josh-green",
       "name": "Josh Green",
       "description": "Josh came through Reading’s youth system and made 20 appearances at the Lane in 2024/25. His next steps included a move to Hemel Hempstead Town.",
-      "alt": "Josh Green · The Lane Pathway · AI portrait"
+      "alt": "Josh Green · The Lane Pathway · Portrait"
     },
     {
       "id": "jack-mcknight",
       "name": "Jack McKnight",
       "description": "From Reading’s academy, Jack went on to play for Eastleigh in the National League. He made six appearances for the Lane in 2024/25.",
-      "alt": "Jack McKnight · The Lane Pathway · AI portrait"
+      "alt": "Jack McKnight · The Lane Pathway · Portrait"
     },
     {
       "id": "kunle-otudeko",
       "name": "Kunle Otudeko",
       "description": "Kunle’s youth career included Watford and Bristol Rovers U21s. All four of his Lane appearances in 2023/24 came from the bench.",
-      "alt": "Kunle Otudeko · The Lane Pathway · AI portrait"
+      "alt": "Kunle Otudeko · The Lane Pathway · Portrait"
     },
     {
       "id": "keano-robinson",
       "name": "Keano Robinson",
       "description": "The former Peterborough U18 defender played 44 times for the Lane in 2023/24. Six more games the following year took him to 50 across those two seasons.",
-      "alt": "Keano Robinson · The Lane Pathway · AI portrait"
+      "alt": "Keano Robinson · The Lane Pathway · Portrait"
     },
     {
       "id": "rio-connell",
       "name": "Rio Connell",
       "description": "Rio played for Barnet’s academy before becoming a regular at the Lane. He made 45 appearances in 2023/24 and another 24 the following season.",
-      "alt": "Rio Connell · The Lane Pathway · AI portrait"
+      "alt": "Rio Connell · The Lane Pathway · Portrait"
     },
     {
       "id": "ravan-constable",
       "name": "Ravan Constable",
       "description": "Ravan spent time in Barnet’s youth ranks. The goalkeeper made eight appearances for the Lane in 2024/25.",
-      "alt": "Ravan Constable · The Lane Pathway · AI portrait"
+      "alt": "Ravan Constable · The Lane Pathway · Portrait"
     },
     {
       "id": "lucias-vine",
       "name": "Lucias Vine",
       "description": "After playing for Aldershot’s U23s, Lucias joined Brentford B. He made two appearances for the Lane in 2024/25.",
-      "alt": "Lucias Vine · The Lane Pathway · AI portrait"
+      "alt": "Lucias Vine · The Lane Pathway · Portrait"
     },
     {
       "id": "prince-kandolo",
       "name": "Prince Kandolo",
       "description": "Prince made his first-team debut for Boreham Wood through their PASE programme. He started a league fixture for the Lane in 2023/24.",
-      "alt": "Prince Kandolo · The Lane Pathway · AI portrait"
+      "alt": "Prince Kandolo · The Lane Pathway · Portrait"
     },
     {
       "id": "courtney-austin",
       "name": "Courtney Austin",
       "description": "Courtney spent four years at Brentford and won the club’s youth team goal of the year award in 2015. His return at the Lane in 2019/20 was eleven goals in ten games.",
-      "alt": "Courtney Austin · The Lane Pathway · AI portrait"
+      "alt": "Courtney Austin · The Lane Pathway · Portrait"
     },
     {
       "id": "james-gurteen",
       "name": "James Gurteen",
       "description": "James lists two years at Fulham’s academy from 2007 on his playing CV. The centre-back played 21 times for the Lane in 2017/18.",
-      "alt": "James Gurteen · The Lane Pathway · AI portrait"
+      "alt": "James Gurteen · The Lane Pathway · Portrait"
     },
     {
       "id": "freddie-moriarty",
       "name": "Freddie Moriarty",
       "description": "Freddie was a scholar at Watford and came off the bench against Chelsea in the FA Youth Cup. His Lane record includes two appearances in 2026/27.",
-      "alt": "Freddie Moriarty · The Lane Pathway · AI portrait"
+      "alt": "Freddie Moriarty · The Lane Pathway · Portrait"
     },
     {
       "id": "andoni-amphlett",
@@ -498,7 +498,7 @@
       "id": "jalen-johnson",
       "name": "Jalen Johnson",
       "description": "Jalen began with Pro-Shottas in Barbados and later trained at Barking and Boreham Wood.",
-      "alt": "Jalen Johnson · The Lane Pathway · AI portrait"
+      "alt": "Jalen Johnson · The Lane Pathway · Portrait"
     },
     {
       "id": "nathan-kpemou",
@@ -510,31 +510,31 @@
       "id": "lekai-chevannes",
       "name": "Le’Kai Chevannes",
       "description": "Le’Kai went from Harrow Borough’s U23s to six starts for the Lane in August 2026.",
-      "alt": "Le’Kai Chevannes · The Lane Pathway · AI portrait"
+      "alt": "Le’Kai Chevannes · The Lane Pathway · Portrait"
     },
     {
       "id": "temiloluwa-animashaun",
       "name": "Temiloluwa Animashaun",
       "description": "Temi moved from Harrow Borough U23 football to a first-team start for the Lane against North Greenford United in December 2026.",
-      "alt": "Temiloluwa Animashaun · The Lane Pathway · AI portrait"
+      "alt": "Temiloluwa Animashaun · The Lane Pathway · Portrait"
     },
     {
       "id": "mateo-dos-reis-guerra",
       "name": "Mateo Dos Reis Guerra",
       "description": "Mateo represented QPR in the Community & Education Football Alliance.",
-      "alt": "Mateo Dos Reis Guerra · The Lane Pathway · AI portrait"
+      "alt": "Mateo Dos Reis Guerra · The Lane Pathway · Portrait"
     },
     {
       "id": "ruben-santangelo",
       "name": "Ruben Santangelo",
       "description": "The QPR College U19 Reserves midfielder made his Lane appearance in the FA Cup at London Lions. Ruben came on for Keiran Barnard-White in the 77th minute.",
-      "alt": "Ruben Santangelo · The Lane Pathway · AI portrait"
+      "alt": "Ruben Santangelo · The Lane Pathway · Portrait"
     },
     {
       "id": "jenyo-balogun",
       "name": "Jenyo Balogun",
       "description": "Jenyo played for JMA Reading U19 Shadow and scored twice for Reading City against Oxford United in the FA Youth Cup.",
-      "alt": "Jenyo Balogun · The Lane Pathway · AI portrait"
+      "alt": "Jenyo Balogun · The Lane Pathway · Portrait"
     },
     {
       "id": "godwin-fuma",
@@ -546,7 +546,7 @@
       "id": "sairel-amali",
       "name": "Sairel Amali",
       "description": "Sairel made seven appearances for BSC Tottenham Hotspur in the National Football Youth League.",
-      "alt": "Sairel Amali · The Lane Pathway · AI portrait"
+      "alt": "Sairel Amali · The Lane Pathway · Portrait"
     }
   ]
 }
