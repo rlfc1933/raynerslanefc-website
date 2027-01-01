@@ -1,0 +1,389 @@
+{
+  "season": "2026/27",
+  "through": "28 Dec 2026",
+  "matches": [
+    {
+      "date": "1 Aug 2026",
+      "fixture": "Rayners Lane 3–3 Wallingford & Crowmarsh",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/wallingford-and-crowmarsh/578225",
+      "starts": [
+        "nathan-kpemou",
+        "lekai-chevannes",
+        "mateo-dos-reis-guerra",
+        "jenyo-balogun"
+      ],
+      "cameOn": [
+        "godwin-fuma"
+      ],
+      "bench": [],
+      "goals": {
+        "jenyo-balogun": 1
+      }
+    },
+    {
+      "date": "4 Aug 2026",
+      "fixture": "Broadfields United 0–0 Rayners Lane",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/broadfields-united/rayners-lane/578227",
+      "starts": [
+        "nathan-kpemou",
+        "lekai-chevannes",
+        "mateo-dos-reis-guerra",
+        "godwin-fuma"
+      ],
+      "cameOn": [
+        "temiloluwa-animashaun"
+      ],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "8 Aug 2026",
+      "fixture": "London Lions 3–1 Rayners Lane",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/fa-cup/london-lions/rayners-lane/571321",
+      "starts": [
+        "nathan-kpemou",
+        "lekai-chevannes",
+        "temiloluwa-animashaun",
+        "mateo-dos-reis-guerra"
+      ],
+      "cameOn": [
+        "ruben-santangelo",
+        "godwin-fuma"
+      ],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "15 Aug 2026",
+      "fixture": "Rayners Lane 1–2 New Bradwell St Peter",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/fa-vase/rayners-lane/new-bradwell-st-peter/571413",
+      "starts": [
+        "lekai-chevannes",
+        "temiloluwa-animashaun",
+        "mateo-dos-reis-guerra",
+        "jenyo-balogun",
+        "godwin-fuma"
+      ],
+      "cameOn": [
+        "freddie-moriarty"
+      ],
+      "bench": [],
+      "goals": {
+        "freddie-moriarty": 1
+      }
+    },
+    {
+      "date": "19 Aug 2026",
+      "fixture": "Burnham 1–0 Rayners Lane",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/burnham/rayners-lane/578256",
+      "starts": [
+        "freddie-moriarty",
+        "jalen-johnson",
+        "lekai-chevannes",
+        "mateo-dos-reis-guerra"
+      ],
+      "cameOn": [],
+      "bench": [
+        "temiloluwa-animashaun",
+        "jenyo-balogun"
+      ],
+      "goals": {}
+    },
+    {
+      "date": "29 Aug 2026",
+      "fixture": "Rayners Lane 0–1 Ardley United",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/ardley-united/578278",
+      "starts": [
+        "jalen-johnson",
+        "lekai-chevannes",
+        "temiloluwa-animashaun"
+      ],
+      "cameOn": [
+        "godwin-fuma"
+      ],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "31 Aug 2026",
+      "fixture": "North Greenford United 4–1 Rayners Lane",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/north-greenford-united/rayners-lane/578283",
+      "starts": [
+        "jalen-johnson",
+        "temiloluwa-animashaun",
+        "godwin-fuma"
+      ],
+      "cameOn": [],
+      "bench": [
+        "ruben-santangelo",
+        "jenyo-balogun"
+      ],
+      "goals": {}
+    },
+    {
+      "date": "8 Sep 2026",
+      "fixture": "Rayners Lane 0–1 Hilltop",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/hilltop/590749",
+      "starts": [
+        "jalen-johnson",
+        "nathan-kpemou",
+        "godwin-fuma"
+      ],
+      "cameOn": [
+        "temiloluwa-animashaun"
+      ],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "15 Sep 2026",
+      "fixture": "Northwood 0–0 Rayners Lane",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/northwood/rayners-lane/578309",
+      "starts": [
+        "jalen-johnson",
+        "nathan-kpemou",
+        "mateo-dos-reis-guerra",
+        "godwin-fuma"
+      ],
+      "cameOn": [],
+      "bench": [
+        "andoni-amphlett"
+      ],
+      "goals": {}
+    },
+    {
+      "date": "26 Sep 2026",
+      "fixture": "Bedfont 2–2 Rayners Lane",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/bedfont/rayners-lane/578325",
+      "starts": [
+        "jalen-johnson",
+        "nathan-kpemou",
+        "mateo-dos-reis-guerra"
+      ],
+      "cameOn": [
+        "godwin-fuma"
+      ],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "29 Sep 2026",
+      "fixture": "Harefield United 5–0 Rayners Lane",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/harefield-united/rayners-lane/578264",
+      "starts": [
+        "jalen-johnson",
+        "nathan-kpemou",
+        "temiloluwa-animashaun"
+      ],
+      "cameOn": [
+        "godwin-fuma"
+      ],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "3 Oct 2026",
+      "fixture": "Easington Sports 2–0 Rayners Lane",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/easington-sports/rayners-lane/578338",
+      "starts": [
+        "nathan-kpemou"
+      ],
+      "cameOn": [
+        "jenyo-balogun",
+        "godwin-fuma"
+      ],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "10 Oct 2026",
+      "fixture": "Holyport 2–1 Rayners Lane",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/holyport/rayners-lane/593622",
+      "starts": [
+        "nathan-kpemou",
+        "mateo-dos-reis-guerra"
+      ],
+      "cameOn": [
+        "temiloluwa-animashaun",
+        "jenyo-balogun"
+      ],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "17 Oct 2026",
+      "fixture": "Reading City 1–1 Rayners Lane",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/reading-city/rayners-lane/578359",
+      "starts": [
+        "jalen-johnson",
+        "nathan-kpemou",
+        "mateo-dos-reis-guerra"
+      ],
+      "cameOn": [],
+      "bench": [
+        "andoni-amphlett"
+      ],
+      "goals": {
+        "jalen-johnson": 1
+      }
+    },
+    {
+      "date": "24 Oct 2026",
+      "fixture": "Penn & Tylers Green 1–0 Rayners Lane",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/penn-and-tylers-green/rayners-lane/578371",
+      "starts": [
+        "andoni-amphlett",
+        "jalen-johnson",
+        "nathan-kpemou",
+        "mateo-dos-reis-guerra"
+      ],
+      "cameOn": [],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "31 Oct 2026",
+      "fixture": "Rayners Lane 0–2 Thatcham Town",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/thatcham-town/578384",
+      "starts": [
+        "ben-de-lacy-turner",
+        "jalen-johnson",
+        "nathan-kpemou",
+        "mateo-dos-reis-guerra"
+      ],
+      "cameOn": [],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "7 Nov 2026",
+      "fixture": "Rayners Lane 0–1 Abingdon United",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/abingdon-united/578395",
+      "starts": [
+        "ben-de-lacy-turner",
+        "jalen-johnson",
+        "nathan-kpemou",
+        "mateo-dos-reis-guerra"
+      ],
+      "cameOn": [],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "14 Nov 2026",
+      "fixture": "Kidlington 4–0 Rayners Lane",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/kidlington/rayners-lane/578402",
+      "starts": [
+        "mateo-dos-reis-guerra"
+      ],
+      "cameOn": [],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "21 Nov 2026",
+      "fixture": "Camberley Town 0–1 Rayners Lane",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-challenge-cup/camberley-town/rayners-lane/594563",
+      "starts": [
+        "verrell-george",
+        "nathan-kpemou",
+        "mateo-dos-reis-guerra"
+      ],
+      "cameOn": [
+        "jenyo-balogun"
+      ],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "28 Nov 2026",
+      "fixture": "Rayners Lane 1–3 Broadfields United",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/broadfields-united/578415",
+      "starts": [
+        "verrell-george",
+        "nathan-kpemou",
+        "mateo-dos-reis-guerra",
+        "godwin-fuma"
+      ],
+      "cameOn": [],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "1 Dec 2026",
+      "fixture": "Rayners Lane 2–1 Amersham Town",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/amersham-town/578362",
+      "starts": [
+        "nathan-kpemou",
+        "mateo-dos-reis-guerra",
+        "godwin-fuma"
+      ],
+      "cameOn": [
+        "verrell-george"
+      ],
+      "bench": [],
+      "goals": {
+        "verrell-george": 1
+      }
+    },
+    {
+      "date": "4 Dec 2026",
+      "fixture": "Hilltop 1–1 Rayners Lane",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/hilltop/rayners-lane/578417",
+      "starts": [
+        "nathan-kpemou",
+        "mateo-dos-reis-guerra",
+        "godwin-fuma"
+      ],
+      "cameOn": [
+        "verrell-george",
+        "jenyo-balogun"
+      ],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "12 Dec 2026",
+      "fixture": "Rayners Lane 1–8 Burnham",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/burnham/578435",
+      "starts": [
+        "verrell-george",
+        "godwin-fuma"
+      ],
+      "cameOn": [
+        "jenyo-balogun"
+      ],
+      "bench": [],
+      "goals": {}
+    },
+    {
+      "date": "19 Dec 2026",
+      "fixture": "Rayners Lane 1–3 Harefield United",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/harefield-united/578445",
+      "starts": [
+        "temiloluwa-animashaun",
+        "godwin-fuma"
+      ],
+      "cameOn": [
+        "nathan-kpemou"
+      ],
+      "bench": [],
+      "goals": {
+        "nathan-kpemou": 1
+      }
+    },
+    {
+      "date": "28 Dec 2026",
+      "fixture": "Rayners Lane 0–2 North Greenford United",
+      "url": "https://www.footballwebpages.co.uk/match/2026-2027/combined-counties-league-premier-division-north/rayners-lane/north-greenford-united/578455",
+      "starts": [
+        "verrell-george",
+        "nathan-kpemou",
+        "temiloluwa-animashaun"
+      ],
+      "cameOn": [],
+      "bench": [],
+      "goals": {}
+    }
+  ]
+}

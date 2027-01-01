@@ -45,7 +45,7 @@ test('search crawlers see the same players and order as the archive', () => {
 test('each player has a picture and match photos have the right credit and team sheet', () => {
   for (const p of players) {
     assert.ok(p.portrait, p.name);
-    const card = html.split('id="'+p.id+'">')[1].split('</details>')[0];
+    const card = cardFor(p.id);
     assert.ok(card.includes('src="'+p.portrait+'"'), p.name);
     if (p.matchPhoto) {
       assert.ok(card.includes('pw-cutout') && !card.includes('AI portrait'), p.name);
@@ -59,7 +59,7 @@ test('each player has a picture and match photos have the right credit and team 
 });
 test('archive photos have credits and links, and load only when requested', () => {
   for (const p of players) {
-    const card = html.split('id="'+p.id+'">')[1].split('</details>')[0];
+    const card = cardFor(p.id);
     assert.ok(p.gallery?.length, p.name);
     for (const photo of p.gallery) {
       assert.ok(photo.credit && photo.alt, p.name);
@@ -77,17 +77,111 @@ test('archive photos have credits and links, and load only when requested', () =
     }
   }
 });
-test('appearance totals, starts, substitute appearances and goals come from a linked record', () => {
-  for (const p of players) {
-    const card = html.split('id="'+p.id+'">')[1].split('</details>')[0];
-    const numbers = [...card.matchAll(/<dd>(\d+)<\/dd>/g)].map(match=>Number(match[1]));
-    if (!p.stats) {
-      assert.ok(!card.includes('class="pw-record"'),p.name);
-      continue;
+const {seasonSources}=JSON.parse(file('data/pathway.json'));
+const sheets=JSON.parse(file('data/pathway-matches.json'));
+const cardFor = id => html.split('id="'+id+'">')[1].split('  </details>')[0];
+const numbers = part => [...part.matchAll(/<dd>([^<]+)<\/dd>/g)].map(m=>m[1]);
+const escaped = url => url.replaceAll('&','&amp;');
+
+test('each season is sourced once and every Lane career total uses starts plus used subs',()=>{
+  assert.equal(players.length,67);
+  for(const p of players) {
+    const card=cardFor(p.id);
+    assert.ok(card.includes('class="pw-record"'),p.id);
+    assert.ok(p.seasons.length);
+    const years=p.seasons.map(r=>r.season);
+    assert.deepEqual(years,[...new Set(years)].sort(),p.id);
+    assert.equal(p.season,years.at(-1));
+    assert.equal(card.match(/<th scope="row">/g).length,years.length);
+    if(p.recordNote) assert.ok(card.includes(escaped(p.recordNote)),p.id);
+    for (const {url} of p.evidence) {
+      assert.equal(new URL(url).protocol,'https:');
+      assert.ok(card.includes('href="'+escaped(url)+'"'),p.id);
     }
-    const {appearances,starts,goals,source} = p.stats;
-    assert.equal(new URL(source).protocol,'https:');
-    assert.ok(card.includes('href="'+source.replaceAll('&','&amp;')+'"'),p.name);
-    assert.deepEqual(numbers,[appearances,starts,appearances-starts,goals],p.name);
+    let totals=[0,0,0,0];
+    for (const row of p.seasons) {
+      const {season,source,appearances,starts,goals,status}=row;
+      const line=card.split('<tr>').slice(1).find(t=>t.split('</tr>')[0].includes(season))?.split('</tr>')[0];
+      assert.ok(line,p.id+' '+season);
+      if(status==='squad') {
+        assert.equal(p.id,'charlie-patmore');
+        assert.equal(season,'2024/25');
+        assert.match(line,/Squad member/);
+        assert.equal(appearances,undefined);
+        continue;
+      }
+      const url=seasonSources[source].url;
+      assert.equal(new URL(url).protocol,'https:');
+      assert.ok(line.includes('href="'+escaped(url)+'"'),p.id+' '+season);
+      if(status) {
+        assert.ok(['minimum','player-manager'].includes(status));
+        assert.ok(['ben-gill','micky-tomkys'].includes(p.id));
+        continue;
+      }
+      assert.equal(season.slice(2,4),source.slice(2));
+      assert.ok([appearances,starts,goals].every(x=>Number.isSafeInteger(x)&&x>=0));
+      assert.ok(appearances>=starts);
+      const expected=[appearances,starts,appearances-starts,goals];
+      assert.deepEqual([...line.matchAll(/<td>(\d+)<\/td>/g)].map(m=>Number(m[1])),expected,p.id);
+      totals=totals.map((v,i)=>v+expected[i]);
+    }
+    if(!['charlie-patmore','ben-gill','micky-tomkys'].includes(p.id)) {
+      assert.equal(p.playerTotal,undefined);
+      assert.deepEqual(numbers(card),totals.map(String),p.id);
+    }
   }
+});
+
+test('the player total is independent of the publicly documented starts and squad listing',()=>{
+  const p=players.find(p=>p.id==='charlie-patmore');
+  const card=cardFor(p.id);
+  assert.deepEqual(numbers(card),['153','—','—','—']);
+  assert.deepEqual(p.seasons.map(r=>[r.season,r.appearances,r.starts]),[
+    ['2019/20',7,6],['2021/22',44,44],['2022/23',45,45],['2024/25',undefined,undefined],['2025/26',15,15]
+  ]);
+  assert.match(card,/111 \(110 starts and 1 as a substitute\).*remaining 42/);
+  assert.deepEqual(numbers(cardFor('ben-gill')),['1+','—','—','1+']);
+  assert.match(cardFor('ben-gill'),/<td>1\+<\/td><td>—<\/td><td>—<\/td><td>1\+<\/td>/);
+  assert.deepEqual(numbers(cardFor('micky-tomkys')),['—','—','—','—']);
+  assert.equal(cardFor('micky-tomkys').match(/Player-manager/g).length,2);
+  assert.deepEqual(numbers(cardFor('james-gurteen')),['22','21','1','3']);
+  assert.deepEqual(numbers(cardFor('elliott-buchanan')),['72','57','15','48']);
+  assert.deepEqual(numbers(cardFor('courtney-austin')),['25','20','5','19']);
+  assert.deepEqual(numbers(cardFor('frank-keita')),['89','75','14','54']);
+});
+
+test('dated sheets corroborate selections separately, with every difference explained',()=>{
+  const active=players.filter(p=>p.season===sheets.season);
+  assert.equal(active.length,12);
+  const ids=new Set(active.map(p=>p.id));
+  assert.equal(sheets.matches.length,25);
+  assert.equal(new Set(sheets.matches.map(m=>m.url)).size,sheets.matches.length);
+  assert.equal(sheets.through,sheets.matches.at(-1).date);
+  for(const m of sheets.matches) {
+    const listed=[...m.starts,...m.cameOn,...m.bench];
+    assert.equal(listed.length,new Set(listed).size);
+    for(const id of listed) assert.ok(ids.has(id));
+    for(const id in m.goals) assert.ok(m.starts.includes(id)||m.cameOn.includes(id));
+    assert.equal(new URL(m.url).hostname,'www.footballwebpages.co.uk');
+  }
+  let differences=0;
+  for(const p of active) {
+    const card=cardFor(p.id);
+    const row=p.seasons.at(-1);
+    let starts=0,subs=0,goals=0;
+    for(const m of sheets.matches) {
+      const start=m.starts.includes(p.id), sub=m.cameOn.includes(p.id);
+      starts+=Number(start);
+      subs+=Number(sub);
+      goals+=m.goals[p.id]||0;
+      if(start||sub||m.bench.includes(p.id)) assert.ok(card.includes('href="'+escaped(m.url)+'"'));
+    }
+    assert.equal(row.goals,goals);
+    const differs=row.starts!==starts||row.appearances!==starts+subs;
+    assert.equal(Boolean(p.recordNote),differs,p.id);
+    if(differs) differences++;
+    assert.ok(card.includes(sheets.through));
+    assert.ok(card.includes('class="pw-matches"'));
+  }
+  assert.equal(differences,7);
 });
