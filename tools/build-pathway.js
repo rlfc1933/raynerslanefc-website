@@ -21,13 +21,13 @@ const schema = {
   }))}
 };
 const squad = read('squad.html');
-const head = squad.slice(0,squad.indexOf('<!-- lane-schema:end -->'))
+const shareMetadata = require('./share/metadata');
+const head = shareMetadata(squad.slice(0,squad.indexOf('<!-- lane-schema:end -->'))
   .replaceAll('squad.html','pathway.html')
   .replaceAll('The Squad | Rayners Lane FC',esc(title))
   .replaceAll('The Squad','The Lane Pathway')
   .replaceAll(squad.match(/name="description" content="([^"]+)"/)[1],esc(desc))
-  .replaceAll('img/og-card.jpg','img/pathway/cover.jpg')
-  .replace('lang="en"', 'lang="en-GB"');
+  .replace('lang="en"', 'lang="en-GB"'), 'pathway');
 const arrow = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
 function picture(p, eager=false) {
   if (p.matchPhoto) {
@@ -145,7 +145,7 @@ ${players.map(card).join('\n')}
 <div id="footer-placeholder"></div>
 <script src="js/consent.js?v=1"></script>
 <script src="js/components.js"></script>
-<script src="js/pathway.js?v=2"></script>
+<script src="js/pathway.js?v=3"></script>
 </body>
 </html>
 `.replace(/^ +$/gm, '');

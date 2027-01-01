@@ -1,4 +1,4 @@
-/* Server-side <head> for the ?id= pages.
+/* Server-side <head> for the ?id= pages and Pathway's ?player= links.
  *
  * THE PROBLEM
  * news-article.html?id=… and player.html?id=… are one HTML shell that fills
@@ -121,27 +121,74 @@ function headFor(page, item) {
              (pos ? ' — ' + pos : '') };
 }
 
+// Only the published, pre-rendered set has a card. Never build a public
+// image URL or profile statement from a query parameter alone.
+async function shareProfile(request, id, pathway) {
+  if (!/^[a-z0-9-]+$/.test(id)) return null;
+  const data = await loadJSON(new URL('/data/share-profiles.json', request.url));
+  const entry = (pathway ? data.pathway : data.squad).find(p => p.id === id);
+  if (!entry) return null;
+  const url = ORIGIN + (pathway ? '/pathway.html?player=' : '/player.html?id=') + entry.id;
+  const img = ORIGIN + '/img/share/' + (pathway ? 'pathway' : 'first-team') + '/' + entry.id + '.jpg';
+  const title = entry.name + (pathway ? ' | The Lane Pathway' : '') + ' | Rayners Lane FC';
+  const desc = entry.description;
+  return {
+    title, url, img, alt: entry.alt, desc, type:'profile',
+    heading:entry.name, body:pathway ? '' : desc,
+    ld:{'@context':'https://schema.org','@type':'Person',name:entry.name,url,description:desc,image:img}
+  };
+}
+
+// Preserve the original listing metadata for closing a directly shared
+// Pathway card. The archive's ItemList and the rest of the page stay intact.
+function pathwayHead(html, h) {
+  const values = {
+    'og:type':'profile', 'og:url':h.url, 'og:title':h.title,
+    'og:image':h.img, 'og:image:secure_url':h.img, 'og:image:alt':h.alt,
+    'og:description':h.desc, description:h.desc, 'twitter:title':h.title,
+    'twitter:image':h.img, 'twitter:image:alt':h.alt, 'twitter:description':h.desc
+  };
+  return html.replace(/<head>([\s\S]*?)<\/head>/i, (_, head) => '<head>' + head
+    .replace(/<title>([^<]*)<\/title>/i, (_, old) =>
+      '<title data-listing="' + old.replace(/"/g,'&quot;') + '">' + esc(h.title) + '</title>')
+    .replace(/(<meta\s+(?:name|property)="([^"]+)"\s+content=")([^"]+)"/gi,
+      (tag, start, key, old) => Object.hasOwn(values,key)
+        ? start + esc(values[key]) + '" data-listing="' + old + '"' : tag)
+    .replace(/(<link\s+rel="(?:canonical|alternate)"[^>]*?\shref=")([^"]+)"/gi,
+      (_, start, old) => start + esc(h.url) + '" data-listing="' + old + '"')
+    + '</head>');
+}
+
 export default async function handler(request, context) {
   let res;
   try {
     res = await context.next();
     const ct = res.headers.get('content-type') || '';
-    if (!ct.includes('text/html')) return res;
+    if (!res.ok || !ct.includes('text/html') || request.method === 'HEAD') return res;
 
     const url = new URL(request.url);
-    const id = url.searchParams.get('id');
+    const pathway = url.pathname.includes('pathway');
+    const id = url.searchParams.get(pathway ? 'player' : 'id');
     const isNews = url.pathname.includes('news-article');
     if (!id) return res;   // the bare page is fine as-is
 
-    const data = await loadJSON(ORIGIN + (isNews ? '/data/news.json' : '/data/players.json'));
-    const list = isNews ? (data.articles || []) : (data.players || []);
-    const item = list.find(function (x) { return String(x.id) === String(id); });
-    // Unknown id → hand back the original. Never invent a title for something
-    // the club doesn't have.
-    if (!item) return res;
-
-    const h = headFor(isNews ? 'news' : 'player', item);
-    let html = await res.text();
+    let item, h;
+    if (!isNews) h = await shareProfile(request,id,pathway).catch(() => null);
+    if (!h) {
+      if (pathway) return res;
+      // Retain the existing article and club-directory fallbacks for any
+      // newly published player or unavailable card manifest.
+      const data = await loadJSON(ORIGIN + (isNews ? '/data/news.json' : '/data/players.json'));
+      const list = isNews ? (data.articles || []) : (data.players || []);
+      item = list.find(x => String(x.id) === id);
+      if (!item) return res;
+      h = headFor(isNews ? 'news' : 'player', item);
+    }
+    const headers = new Headers(res.headers);
+    for (const key of ['content-length','etag','content-encoding']) headers.delete(key);
+    headers.set('cache-control','public, max-age=0, must-revalidate');
+    let html = await res.clone().text();
+    if (pathway) return new Response(pathwayHead(html,h), {status:res.status,headers});
 
     const tags = [
       '<title>' + esc(h.title) + '</title>',
@@ -154,13 +201,21 @@ export default async function handler(request, context) {
       '<meta property="og:title" content="' + esc(h.title) + '">',
       '<meta property="og:description" content="' + esc(h.desc) + '">',
       '<meta property="og:image" content="' + esc(h.img) + '">',
+      ...(h.alt ? [
+        '<meta property="og:image:secure_url" content="' + esc(h.img) + '">',
+        '<meta property="og:image:type" content="image/jpeg">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:alt" content="' + esc(h.alt) + '">',
+        '<meta name="twitter:image:alt" content="' + esc(h.alt) + '">'
+      ] : []),
       '<meta name="twitter:card" content="summary_large_image">',
       '<meta name="twitter:title" content="' + esc(h.title) + '">',
       '<meta name="twitter:description" content="' + esc(h.desc) + '">',
       '<meta name="twitter:image" content="' + esc(h.img) + '">',
       '<link rel="alternate" hreflang="en-GB" href="' + esc(h.url) + '">',
       '<link rel="alternate" hreflang="x-default" href="' + esc(h.url) + '">',
-      '<script type="application/ld+json">' + JSON.stringify(h.ld) + '</script>'
+      '<script type="application/ld+json"' + (h.alt ? ' id="lane-page-ld"' : '') + '>' + JSON.stringify(h.ld).replace(/</g,'\\u003c') + '</script>'
     ].join('\n  ');
 
     // Strip the shell's own head tags BEFORE injecting, or the page ends up
@@ -172,7 +227,7 @@ export default async function handler(request, context) {
       .replace(/<meta\s+(?:property|name)=["'](?:og|twitter):[^"']*["'][^>]*>/gi, '')
       .replace(/<link\s+rel=["']canonical["'][^>]*>/gi, '')
       .replace(/<link\s+rel=["']alternate["'][^>]*hreflang[^>]*>/gi, '');
-    html = html.replace(/<\/head>/i, '  ' + tags + '\n</head>');
+    html = html.replace(/<head>/i, () => '<head>\n  ' + tags + '\n');
 
     // A copy of the real content for crawlers that never run the page's JS.
     // <noscript> is ignored by browsers (the JS renders the pretty version) but
@@ -186,11 +241,11 @@ export default async function handler(request, context) {
         '</article></noscript>');
     }
 
-    return new Response(html, { status: res.status, headers: res.headers });
+    return new Response(html, { status: res.status, headers });
   } catch (e) {
     // Never break the page for a real visitor over a meta tag.
     return res || context.next();
   }
 }
 
-export const config = { path: ['/news-article.html', '/player.html'] };
+export const config = { path: ['/news-article.html', '/player.html', '/player', '/pathway.html', '/pathway'] };
